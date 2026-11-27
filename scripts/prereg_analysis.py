@@ -40,7 +40,7 @@ def load_runs(root, stages="AB"):
                         ck[e["step"]] = e["compute_s"] / 3600  # the last event wins (a step redone after a resume)
             ev = {}
             for f in glob.glob(os.path.join(d, "prereg_eval", "*_step*.json")):
-                split, step = re.match(r"(dev|test)_step(\d+)\.json$", os.path.basename(f)).groups()
+                split, step = re.match(r"(dev2|dev|test)_step(\d+)\.json$", os.path.basename(f)).groups()
                 ev.setdefault(int(step), {})[split] = json.load(open(f))
             runs.append(dict(dir=d, run=os.path.basename(d), rev=hit[1], cid=hit[2], arm=hit[3], stage=stage,
                              replicate=hit[2].count("r") > 0, gpu_h=ck, evals=ev, done=m.get("state") == "completed"))
@@ -50,7 +50,7 @@ def load_runs(root, stages="AB"):
 def load_refs(root):
     refs = collections.defaultdict(lambda: collections.defaultdict(list))  # model -> split -> [metrics per regen]
     for f in sorted(glob.glob(os.path.join(root, "rlcr-prereg-ref", "run-*", "prereg_eval", "*_regen*.json"))):
-        split, model = re.match(r"(dev|test)_(.+)_regen\d+\.json$", os.path.basename(f)).groups()
+        split, model = re.match(r"(dev2|dev|test)_(.+)_regen\d+\.json$", os.path.basename(f)).groups()
         refs[model][split].append(json.load(open(f)))
     return refs
 
