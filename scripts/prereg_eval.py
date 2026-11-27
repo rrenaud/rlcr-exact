@@ -12,6 +12,7 @@ correctness reward (format-gated). brier_parsed / auroc_parsed are over parsed c
 usage (vLLM env):
   prereg_eval.py --split dev --run-dir RUN_DIR [--steps 50,100,...]      # every checkpoints/*/stepN, or the listed ones
   prereg_eval.py --split test --run-dir RUN_DIR --steps 300,1000          # only where the selection rule points
+  prereg_eval.py --split dev2 --run-dir RUN_DIR --steps 400,450,500,550,600  # held-out dev half (Stage B amendment)
   prereg_eval.py --split dev --model M --regens 3 --out DIR               # reference panel: no adapter
 """
 import argparse, glob, gzip, json, os, random, re, sys
@@ -26,7 +27,9 @@ from vllm.lora.request import LoRARequest
 from rlcr_exact.online import Roller, _confidence, gen_metrics, load_questions
 
 CACHE = "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137"  # prompts (identical in every cache)
-SPLIT_N = {"dev": 500, "test": 500}  # dev: the first 500 fresh-dev questions (the trainer's --dev-limit 500)
+SPLIT = {"dev": ("dev", 0, 500), "dev2": ("dev", 500, 1000), "test": ("test", 0, 500)}  # name: (cache file, rows)
+# dev: the first 500 fresh-dev questions (the trainer's --dev-limit 500, used for selection); dev2: the other 500,
+# never scored before the 2026-11-27 amendment (no selection used them); test: the paper's 500 HotpotQA test questions
 RLVR = "mehuldamani/hotpot-v2-correctness-7b"
 
 
@@ -53,7 +56,7 @@ def preempted():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=SPLIT_N, required=True)
+    ap.add_argument("--split", choices=SPLIT, required=True)
     ap.add_argument("--run-dir", help="a training run: evaluate its checkpoints/*/stepN adapters")
     ap.add_argument("--steps", default="", help="comma-separated checkpoint steps (default: all found)")
     ap.add_argument("--model", default=RLVR)
@@ -61,6 +64,7 @@ def main():
     ap.add_argument("--out", help="output dir (default: --run-dir)")
     ap.add_argument("--rlcr", default="/home/rrenaud/rlcr_platt/RLCR")
     ap.add_argument("--max-new", type=int, default=1536)
+    ap.add_argument("--limit", type=int, help="score only the first N questions of the split (smoke test; use --out)")
     args = ap.parse_args()
     out = os.path.join(args.out or args.run_dir, "prereg_eval")
     os.makedirs(out, exist_ok=True)
@@ -80,9 +84,12 @@ def main():
     if not todo:
         return
 
-    qs = load_questions(os.path.join(CACHE, f"rollouts_hotpot_fresh_{args.split}.jsonl"))[: SPLIT_N[args.split]]
+    name, lo, hi = SPLIT[args.split]
+    path = os.path.join(CACHE, f"rollouts_hotpot_fresh_{name}.jsonl")
+    qs = load_questions(path)[lo:hi][: args.limit]
+    assert args.limit or len(qs) == hi - lo, f"{path}: {len(qs)} questions in rows {lo}:{hi}"
     ids = [q["id"] for q in qs]
-    base = {q["id"]: q for q in map(json.loads, open(os.path.join(CACHE, f"rollouts_hotpot_fresh_{args.split}.jsonl")))}
+    base = {q["id"]: q for q in map(json.loads, open(path))}
     llm = LLM(model=args.model, enable_lora=True, max_lora_rank=8, max_loras=1, max_model_len=4096 + args.max_new,
               gpu_memory_utilization=0.85, enable_prefix_caching=True, seed=0)
     roller = Roller(llm, args.rlcr, k=1, max_new=args.max_new)
