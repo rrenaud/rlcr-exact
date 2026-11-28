@@ -1053,3 +1053,31 @@ fits on every head at once overfit. To help selection, training needs a within-q
 several distinct answers and a loss that ranks the right one above the others). An earlier version labelled a
 candidate by its first sample, which the format gate often zeroes (vote 0.390, best pick 0.469); fixed.
 Write-up: https://claude.ai/artifact/XHsGFkVS6CXejbKy4bLuhU
+
+## Online isotonic (PAVA) calibration co-learned with the confidence (2026-11-28)
+
+`--pava-half-life H` (src/rlcr_exact/online_pava.py). One reward, not a raw + calibrated blend: the Brier term
+scores T(c), a monotone map of the stated confidence, 0.5 * (1 + y + 1 - (y - T(c))^2). Off-list completions still
+earn 0. T is an 11-entry table for rlcr11 (one bin per distinct candidate value; spellings share a bin), so both
+arms re-score the candidates through it unchanged, and T is never differentiated. The exact objective is
+sum_j q_j R(T(c_j), y), with the answer PG on the detached r(a). The sampled arm draws c ~ q and earns R(T(c), y).
+
+- Statistics: per bin, N <- gamma N + sum_i q_iv and S <- gamma S + sum_i q_iv y_i, with gamma = 2^(-1/H) per
+  optimizer step. q is the policy's listed probability (tempered with --policy-temperature), detached, from before
+  the update, and not renormalized. These are expected counts under confidence sampling; both arms use q, so the
+  calibrator matches across arms. Tail-fault rows are left out (their reward is 0 whatever c).
+- Fit: weighted PAVA on (S + k c) / (N + k) with weights N + k, where k = --pava-prior (default 5) is an identity
+  prior added at fit time only. An empty tracker is the identity, so step 1 is RLCR's reward.
+- Order: score step t with the table fitted through step t-1 (frozen for the whole step, all groups and parts),
+  update, then add step t's rows and refit. A rollout's own label never enters the table that scores it. Refitting
+  more often than once per step changes nothing, because the counts only change when a batch lands.
+- Logged: every 10 steps the train event carries pava_table, pava_n (effective counts), pava_blocks (number of
+  plateaus) and pava_gap (count-weighted |T(c) - c|, the reliability the map absorbs), plus fresh_iso_brier/auroc
+  (the step's rows through the table that scored them, out of sample). Dev eval adds greedy_iso_* / expected_iso_*,
+  and gen_dev adds brier_iso / auroc_iso (parsed text confidence, linear between bins). The PAVA state is in the
+  resume checkpoint.
+- Knobs vs RLCR: H (default off) and k. Expected risk: the raw tag is pinned only by the prior k. Once N >> k, any
+  monotone relabeling scores the same, so the stated number can drift (gauge freedom), and plateaus give no
+  gradient between pooled levels. Watch pava_gap and raw expected_brier against expected_iso_brier. The planned
+  comparison is RLCR reward + the same online PAVA applied post hoc vs this reward, both scored through an
+  equally fitted map.

@@ -92,6 +92,16 @@ def test_evaluate_reports_zero_answer_kl_untrained():
     assert metrics["rows"] == 3 and "greedy_sd" in metrics
 
 
+def test_evaluate_identity_table_matches_raw():
+    from rlcr_exact.online_pava import OnlineIsotonic
+    model = lora(True)
+    metrics = evaluate(model, ROWS, LEVELS, score, 2, cal_values=OnlineIsotonic(LEVELS, 10).candidate_values())
+    for name in ("greedy", "expected"):
+        np.testing.assert_equal(metrics[f"{name}_iso_brier"], metrics[f"{name}_brier"])  # nan == nan when greedy is off the list
+        np.testing.assert_equal(metrics[f"{name}_iso_mean"], metrics[f"{name}_mean"])
+    assert not np.isnan(metrics["expected_iso_brier"])
+
+
 def test_backward_stops_at_first_adapter_with_same_grads():
     from peft import LoraConfig, get_peft_model
     from train_frozen import LINEAR_MODULES, stop_backward_at_first_adapter

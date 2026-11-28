@@ -49,6 +49,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from rlcr_exact.confidence import PRIOR_INSTRUCTION, correctness_target, prior_candidates, exact_objective, format_loss, level_ce, rps_objective, hotpot_candidates, hotpot_stop_candidates, level_matrix, make_candidates, rlcr11_candidates, rlcr11_math_candidates, rlcr_reward, support_floor
 from rlcr_exact.digit_score import LEVELS, DigitIds, level_logps
 from rlcr_exact.grading import agreement, em_correct, f1_correct, tail_only_failure
+from rlcr_exact.online_pava import OnlineIsotonic
 from rlcr_exact.trie_score import packed_candidate_logps
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rlcr-reward-conf-weighted-tt-scaling"))
@@ -306,7 +307,7 @@ def adam_fraction(opt):
 
 
 @torch.no_grad()
-def evaluate(model, rows, values, score, batch, drift_rows=()):
+def evaluate(model, rows, values, score, batch, drift_rows=(), cal_values=None):
     """Dev metrics; with drift_rows, also their answer KL (per completion and per token).
 
     Support-floor diagnostics, on each row's level distribution p (level marginals renormalized over the list):
@@ -314,9 +315,14 @@ def evaluate(model, rows, values, score, batch, drift_rows=()):
     (reward of p's top level minus p's expected reward: what the spread gives up), and both terms' ascent gradients
     in level-logit space, treating p as a softmax over the 11 levels: objective p_l (R_l - sum p R), floor (beta = 1)
     1/L - p_l. Their norm ratio times beta is what the floor weighs against the objective there; cos < 0 means the
-    floor opposes it. This view ignores the LoRA geometry (the grad events measure that, every --grad-decomp-every)."""
+    floor opposes it. This view ignores the LoRA geometry (the grad events measure that, every --grad-decomp-every).
+
+    With cal_values ([K] the --pava-half-life table at each candidate), also greedy_iso / expected_iso: the same
+    confidences read through the map (out of sample: the table never saw these rows)."""
     model.eval()
     greedy, expected, mass, y, y_f1, level_min = [], [], [], [], [], []
+    greedy_iso, expected_iso = [], []
+    cal_values = None if cal_values is None else cal_values.cpu()  # q is read on the CPU below
     ent, level_p, spread_cost, g_obj, g_floor, g_cos = [], [], [], [], [], []
     levels = level_matrix(values)
     grid = torch.linspace(0, 1, levels.shape[0], dtype=values.dtype)
@@ -334,6 +340,9 @@ def evaluate(model, rows, values, score, batch, drift_rows=()):
             g_obj.append(go.norm().item()); g_floor.append(gf.norm().item())
             g_cos.append((go @ gf / (go.norm() * gf.norm()).clamp_min(1e-12)).item())
             expected.append((q * values).sum().item() / max(q.sum().item(), 1e-9))
+            if cal_values is not None:
+                greedy_iso.append(np.nan if k is None else cal_values[k].item())
+                expected_iso.append((q * cal_values).sum().item() / max(q.sum().item(), 1e-9))
             y.append(row.correct)
             y_f1.append(row.correct_f1)
     kls = [answer_kl(model, score(model, [r[1]], hidden=True)[1], [r]).item() for r in drift_rows]
@@ -343,13 +352,16 @@ def evaluate(model, rows, values, score, batch, drift_rows=()):
     ok = ~np.isnan(g)
     out = {"rows": len(y), "accuracy": y.mean(), "accuracy_f1": y_f1.mean(), "mass": float(np.mean(mass)),
            "level_min_median": float(np.median(level_min)), "greedy_off_list": float(1 - ok.mean())}
-    for name, c, yy, yf in (("greedy", g[ok], y[ok], y_f1[ok]), ("expected", e, y, y_f1)):
+    named = [("greedy", g[ok], y[ok], y_f1[ok]), ("expected", e, y, y_f1)]
+    if cal_values is not None:
+        named += [("greedy_iso", np.array(greedy_iso)[ok], y[ok], y_f1[ok]), ("expected_iso", np.array(expected_iso), y, y_f1)]
+    for name, c, yy, yf in named:
         out |= {f"{name}_mean": c.mean(), f"{name}_sd": c.std(),
                 f"{name}_mean_correct": c[yy == 1].mean() if (yy == 1).any() else np.nan,
                 f"{name}_mean_wrong": c[yy == 0].mean() if (yy == 0).any() else np.nan}
         for suffix, labels in (("", yy), ("_f1", yf)):  # RLCR's labels, then F1 >= 0.5
             out |= {f"{name}_brier{suffix}": np.mean((c - labels) ** 2),
-                    f"{name}_ece{suffix}": ece(c, labels, centred=name == "expected"),
+                    f"{name}_ece{suffix}": ece(c, labels, centred=name.startswith("expected")),
                     f"{name}_auroc{suffix}": roc_auc_score(labels, c) if len(set(labels)) > 1 else float("nan")}
     ent, spread_cost, g_obj, g_floor, g_cos, level_p = map(np.array, (ent, spread_cost, g_obj, g_floor, g_cos, level_p))
     for suffix, m in (("", np.ones(len(y), bool)), ("_correct", y == 1), ("_wrong", y == 0)):
@@ -522,6 +534,13 @@ def main():
                          "sampled: RLCR (k = 1) — r = R(a, c) of the confidence drawn for the sampled objective, one "
                          "advantage per rollout for answer and confidence alike (needs --objective sampled; tail faults "
                          "and malformed rollouts earn 0, and both terms share the group baseline over all rollouts)")
+    ap.add_argument("--pava-half-life", type=float, default=0.0,
+                    help="online isotonic calibration (online_pava.py; 0 = off, RLCR's reward): the Brier term scores T(c), "
+                         "a monotone map of the stated confidence refit by weighted PAVA after every step from decayed "
+                         "per-value counts (each step's q-weighted rollouts, decay 2^(-1/H) per step, H = this half-life in "
+                         "steps). A step is scored with the table fitted before it. Applies to both arms' rewards")
+    ap.add_argument("--pava-prior", type=float, default=5.0,
+                    help="identity prior of the PAVA fit: pseudo-counts at T(c) = c per value, added at fit time")
     ap.add_argument("--out", default=os.environ.get("GPUQ_RUN_DIR", "."))
     ap.add_argument("--no-log-q", action="store_true",
                     help="skip q_<run>.jsonl.gz: every training rollout's confidence distribution over the 11 levels at each step (before the update), with its label, expected reward and Var_q[R]")
@@ -566,6 +585,8 @@ def main():
         run_name += f"_C{args.conf_weight:g}"
     if args.answer_pg:
         run_name += f"_pg{args.answer_pg:g}{args.pg_reward[:3]}" + ("_bRLCR" if args.pg_balance == "rlcr" else "")
+    if args.pava_half_life:
+        run_name += f"_pava{args.pava_half_life:g}" + (f"p{args.pava_prior:g}" if args.pava_prior != 5 else "")
     log_path = os.path.join(args.out, f"train_{run_name}.jsonl")
 
     def log(**rec):
@@ -633,6 +654,8 @@ def main():
     def save(path):  # adapter + Adam state, so a run can be continued (--init-adapter path)
         model.save_pretrained(path)
         torch.save(opt.state_dict(), os.path.join(path, "optimizer.pt"))
+        if iso:  # the online map as of this checkpoint (what its rewards were last scored with, plus this step's data)
+            json.dump(dict(bins=iso.bins.tolist(), **iso.summary(), updates=iso.updates), open(os.path.join(path, "pava.json"), "w"))
     if args.prior_head:  # the pre-answer head: its own trie, scored on one extra row per question (prompt + tag)
         prior_c = prior_candidates(tok, args.prior_tag)
         prior_ids = tok(PRIOR_INSTRUCTION + f"<{args.prior_tag}>", add_special_tokens=False).input_ids
@@ -653,6 +676,8 @@ def main():
     evaluate_on = lambda rows: evaluate(model, rows, values, score, args.eval_batch) | prior_eval(rows)
     values_gpu = values.cuda()
     levels_gpu = level_matrix(values_gpu)
+    iso = OnlineIsotonic(values, args.pava_half_life, args.pava_prior) if args.pava_half_life else None
+    cal_now = lambda: iso.candidate_values(values_gpu.device) if iso else None
     ref_topk = RefTopk(args.ref_topk) if args.ref_topk and not args.refresh_every else None
     if args.refresh_every or args.gen_dev_every:
         assert llm is not None, "--refresh-every and --gen-dev-every need --backend vllm"
@@ -678,7 +703,7 @@ def main():
         def gen_dev():
             t = time.time()
             lora = publisher.publish(model) if step > 0 or args.init_adapter else None
-            m = gen_metrics(roller(dev_qs, lora, greedy=True), dev_base)
+            m = gen_metrics(roller(dev_qs, lora, greedy=True), dev_base, iso.calibrate if iso else None)
             log(event="gen_dev", step=step, seconds=round(time.time() - t, 1), **m)
     if args.refresh_every:
         ref_topk = OnlineRefTopk(args.ref_k) if args.answer_kl else None
@@ -693,7 +718,7 @@ def main():
     def evaluate_dev():
         if args.train_problems:
             log(event="eval", step=step, split="train", **evaluate_on(train))
-        return evaluate(model, dev, values, score, args.eval_batch, drift_rows) | prior_eval(dev)
+        return evaluate(model, dev, values, score, args.eval_batch, drift_rows, cal_now()) | prior_eval(dev)
     step = 0
     if not args.skip_initial_eval and not resuming:
         log(event="eval", step=0, split="dev", **evaluate_dev())
@@ -703,6 +728,7 @@ def main():
     # Progressive readout: the last 10 steps' rows scored before their update (expected / argmax confidence, label).
     # Held out: fresh rollouts, or cached questions on their first pass (seen = questions already trained on).
     fresh_c, fresh_g, fresh_y, fresh_p, seen = [], [], [], [], set()
+    fresh_ci = []  # --pava-half-life: fresh_c read through the table that scored the step (out of sample)
     snr = collections.defaultdict(float)  # reward_snr sums over the last 10 steps' groups (all / mixed / uniform)  # fresh_p: level marginals, as evaluate's level_p
     zero_reward = set()  # tail-fault rows (format fails only after the confidence); refreshed runs rebind it per refresh
     qlog = None if args.no_log_q else gzip.open(os.path.join(args.out, f"q_{run_name}.jsonl.gz"), "at")
@@ -718,7 +744,8 @@ def main():
         save(tmp)
         torch.save(dict(step=step, order=order, seen=seen, refreshes=refreshes if args.refresh_every else 0, compute_s=compute_s,
                         rng=(random.getstate(), np.random.get_state(), torch.get_rng_state(), torch.cuda.get_rng_state_all()),
-                        windows=(fresh_c, fresh_g, fresh_y, fresh_p, dict(snr))), os.path.join(tmp, "state.pt"))
+                        windows=(fresh_c, fresh_g, fresh_y, fresh_p, dict(snr), fresh_ci),
+                        pava=iso.state_dict() if iso else None), os.path.join(tmp, "state.pt"))
         if os.path.isdir(resume_dir):
             os.rename(resume_dir, old)
         os.rename(tmp, resume_dir)
@@ -733,7 +760,10 @@ def main():
         start, order, seen, compute_s = st["step"], st["order"], st["seen"], st.get("compute_s", 0.0)
         if args.refresh_every:
             refreshes = st["refreshes"]
-        fresh_c, fresh_g, fresh_y, fresh_p, snr_saved = st["windows"]
+        fresh_c, fresh_g, fresh_y, fresh_p, snr_saved, *rest = st["windows"]
+        fresh_ci = rest[0] if rest else []
+        if iso:
+            iso.load_state_dict(st["pava"])
         snr.update(snr_saved)
         py, npy, cpu, cuda = st["rng"]
         random.setstate(py); np.random.set_state(npy); torch.set_rng_state(cpu); torch.cuda.set_rng_state_all(cuda)
@@ -784,6 +814,10 @@ def main():
         del order[: args.problems_per_step]
         n_rows = sum(len(g) for g in batch)
         stats = collections.defaultdict(float)
+        # The values the Brier term scores, frozen for the step: the stated confidence, or T(c) from the table fitted
+        # on earlier steps (--pava-half-life). pava_q / pava_y: this step's rows for the refit after the update.
+        rew_values = cal_now() if iso else values_gpu
+        pava_q, pava_y = [], []
         if args.answer_pg:  # bnpo: the answer-side term is divided by the step's answer tokens (good + malformed rollouts)
             n_tok = sum(len(r.prefix) - r.start for g in batch for r in g) + \
                 sum(len(p) - len(questions[g[0].qid.split("#")[0]]["prompt_ids"]) for g in batch for p in bad[g[0].qid.split("#")[0]])
@@ -811,7 +845,7 @@ def main():
                     lp_pol_all = torch.cat([o if dT is None else o[-1] for o in outs])
                     qs = lp_pol_all.exp().float()
                 if args.objective == "sampled":
-                    draws = sample_draws(qs, [row.correct for row in group], values_gpu, args.samples_per_row)
+                    draws = sample_draws(qs, [row.correct for row in group], rew_values, args.samples_per_row)
                     baseline = np.mean([r for row_draws in draws for _, r in row_draws])
                     if args.pg_reward == "sampled":
                         draws, baseline = rlcr_draws(draws, group, zero_reward, len(bad[group[0].qid.split("#")[0]]))
@@ -819,7 +853,7 @@ def main():
                 qid0 = group[0].qid.split("#")[0]
                 bad_p = bad[qid0]
                 y_all = torch.tensor([r[2] for r in group], device=lp_all.device)
-                r_all = exact_objective(lp_pol_all, values_gpu, y_all[:, None]) if args.pg_reward == "exact" else \
+                r_all = exact_objective(lp_pol_all, rew_values, y_all[:, None]) if args.pg_reward == "exact" else \
                     y_all.to(lp_all.dtype) if args.pg_reward == "accuracy" else \
                     torch.tensor([d[0][1] for d in draws], device=y_all.device, dtype=lp_all.dtype)
                 zero_all = torch.tensor([(row.qid, row.j) in zero_reward for row in group], device=y_all.device)
@@ -833,7 +867,7 @@ def main():
                 stats["pg_adv_acc_abs"] += acc_c.abs().sum().item() / n_rows
                 stats["pg_adv_cal_abs"] += (adv_all - acc_c).abs().sum().item() / n_rows
                 stats["pg_malformed"] += len(bad_p) / n_rows
-                parts_snr, mixed = reward_snr(lp_all.exp().float(), values_gpu.float(), y_all.float(), zero_all, len(bad_p))
+                parts_snr, mixed = reward_snr(lp_all.exp().float(), rew_values.float(), y_all.float(), zero_all, len(bad_p))
                 for kind in ("all", "mixed" if mixed else "uniform"):
                     snr[f"{kind}_groups"] += 1
                     for k, v in parts_snr.items():
@@ -848,10 +882,13 @@ def main():
                     logps = out[0] if dT is not None else out
                 logps_pol = logps if dT is None else out[-1]  # the policy's q (tempered with --policy-temperature)
                 y = torch.tensor([r[2] for r in part], device=logps.device)
-                expected = exact_objective(logps_pol, values_gpu, y[:, None])  # [rows], under the policy's q
+                expected = exact_objective(logps_pol, rew_values, y[:, None])  # [rows], under the policy's q
+                if iso:  # the calibrator's data: the policy's q (what it samples from), tail faults excluded (reward 0 whatever c)
+                    keep = torch.tensor([(row.qid, row.j) not in zero_reward for row in part], device=y.device)
+                    pava_q.append(logps_pol.detach().exp()[keep]); pava_y.append(y[keep])
                 if qlog is not None:  # every rollout's q over the levels, before this step's update
                     with torch.no_grad():
-                        q_ = logps.detach().exp().float(); R_ = rlcr_reward(values_gpu.float(), y[:, None].float())
+                        q_ = logps.detach().exp().float(); R_ = rlcr_reward(rew_values.float(), y[:, None].float())
                         e_ = (q_ * R_).sum(-1); v_ = (q_ * R_ ** 2).sum(-1) - e_ ** 2; lp_ = q_ @ levels_gpu.T.float()
                         for row, p_, m_, e1, v1 in zip(part, lp_.tolist(), q_.sum(-1).tolist(), e_.tolist(), v_.tolist()):
                             qlog.write(json.dumps(dict(step=step, qid=row.qid, j=row.j, y=row[2], tail_fault=(row.qid, row.j) in zero_reward,
@@ -872,7 +909,7 @@ def main():
                     stats["format"] += fmt.sum().item() / n_rows
                 else:
                     if not prepass:  # the whole group is this part
-                        draws = sample_draws(logps_pol.detach().exp().float(), [row.correct for row in group], values_gpu, args.samples_per_row)
+                        draws = sample_draws(logps_pol.detach().exp().float(), [row.correct for row in group], rew_values, args.samples_per_row)
                         baseline = np.mean([r for row_draws in draws for _, r in row_draws])
                         if args.pg_reward == "sampled":
                             draws, baseline = rlcr_draws(draws, group, zero_reward, len(bad[group[0].qid.split("#")[0]]))
@@ -911,7 +948,7 @@ def main():
                     stats["pg_malformed"] += len(bad_p) / n_rows
                     with torch.no_grad():
                         zero = torch.tensor([(row.qid, row.j) in zero_reward for row in part], device=y.device)
-                        parts_snr, mixed = reward_snr(logps.exp().float(), values_gpu.float(), y.float(), zero, len(bad_p))
+                        parts_snr, mixed = reward_snr(logps.exp().float(), rew_values.float(), y.float(), zero, len(bad_p))
                         for kind in ("all", "mixed" if mixed else "uniform"):
                             snr[f"{kind}_groups"] += 1
                             for k, v in parts_snr.items():
@@ -952,6 +989,8 @@ def main():
                         q_ = logps.exp().float()
                         fresh_c += ((q_ * values_gpu).sum(-1) / q_.sum(-1).clamp_min(1e-9)).tolist()
                         fresh_g += values_gpu[logps.argmax(-1)].tolist(); fresh_y += y.tolist()
+                        if iso:
+                            fresh_ci += ((q_ * rew_values).sum(-1) / q_.sum(-1).clamp_min(1e-9)).tolist()
                         lp_ = (q_ @ levels_gpu.T.float()).clamp_min(1e-12); fresh_p += (lp_ / lp_.sum(-1, keepdim=True)).tolist()
                 stats["mass"] += logps.exp().sum().item() / n_rows
             if split and bad_p:  # malformed rollouts (adv = -mean_r), in chunks of the same size, with their own backward
@@ -969,6 +1008,8 @@ def main():
             log(event="grad", step=step, **grad_report(parts, previous_parts))
             previous_parts = parts
         opt.step(); opt.zero_grad(set_to_none=True)
+        if iso and pava_q:  # after the update: this step's rows enter the table that scores the next step
+            iso.update(torch.cat(pava_q), torch.cat(pava_y))
         if step % 10 == 0:
             levels_log = {}
             for kind in ("all", "mixed", "uniform"):  # SNR = component signal variance / confidence-sampling noise
@@ -996,7 +1037,13 @@ def main():
                 p_ = np.array(fresh_p)
                 levels_log |= {f"fresh_level_p{sfx}": [round(float(v), 5) for v in p_[m].mean(0)]
                               for sfx, m in (("", np.ones(len(y_), bool)), ("_correct", y_ == 1), ("_wrong", y_ == 0)) if m.any()}
-                fresh_c, fresh_g, fresh_y, fresh_p = [], [], [], []
+                if fresh_ci:
+                    ci_ = np.array(fresh_ci)
+                    stats |= dict(fresh_iso_brier=np.mean((ci_ - y_) ** 2), fresh_iso_auroc=roc_auc_score(y_, ci_) if both else float("nan"),
+                                  fresh_iso_mean=ci_.mean())
+                fresh_c, fresh_g, fresh_y, fresh_p, fresh_ci = [], [], [], [], []
+            if iso:
+                levels_log |= iso.summary()
             log(event="train", step=step, seconds=round(time.time() - t0, 1), compute_s=round(compute_s + time.time() - t_step, 1), rows=n_rows, lr=opt.param_groups[0]["lr"], floor_beta=floor_weight(args, step),
                 adam_fraction=adam_fraction(opt), peak_gb=round(torch.cuda.max_memory_allocated() / 2 ** 30, 2),
                 **{k: round(v, 4) for k, v in stats.items()}, **levels_log)

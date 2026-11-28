@@ -91,10 +91,11 @@ def _confidence(text):
     return c if 0 <= c <= 1 else None
 
 
-def gen_metrics(qs, base):
+def gen_metrics(qs, base, cal=None):
     """The online dev eval: greedy completions (Roller(..., greedy=True)) graded as gen_eval.py grades them, plus
     how many final answers differ from the base policy's cached greedy ones (base: id -> cached question).
-    Confidence metrics are over completions whose last <confidence> parses into [0, 1], against RLCR's label."""
+    Confidence metrics are over completions whose last <confidence> parses into [0, 1], against RLCR's label.
+    cal: the --pava-half-life map (OnlineIsotonic.calibrate); adds brier_iso / auroc_iso / mean_conf_iso on T(c)."""
     from sklearn.metrics import roc_auc_score
     from rlcr_exact.grading import em_correct
     rows = []
@@ -114,6 +115,10 @@ def gen_metrics(qs, base):
     out |= dict(conf_parsed=len(ok) / len(rows), mean_conf=float(c.mean()) if len(c) else None,
                 brier=float(np.mean((c - y) ** 2)) if len(c) else None,
                 auroc=float(roc_auc_score(y, c)) if len(c) and 0 < y.mean() < 1 else None)
+    if cal is not None and len(c):
+        ci = cal(c).numpy()
+        out |= dict(mean_conf_iso=float(ci.mean()), brier_iso=float(np.mean((ci - y) ** 2)),
+                    auroc_iso=float(roc_auc_score(y, ci)) if 0 < y.mean() < 1 else None)
     return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in out.items()} | dict(questions=len(rows))
 
 
