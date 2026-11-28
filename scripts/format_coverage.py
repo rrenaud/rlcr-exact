@@ -18,8 +18,8 @@ import collections, gzip, json, math, os, re, sys
 import numpy as np
 from transformers import AutoTokenizer
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rlcr-reward-conf-weighted-tt-scaling"))
-from logprob_spans import cut_point, make_token_bytes
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from rlcr_exact.logprob_spans import cut_point, make_token_bytes
 
 # What digit_score counts as a level: 0.d, a bare "0", or "1" (with any ".0..." after it).
 LEVEL = re.compile(r"0|0\.\d|1(\.0*)?")

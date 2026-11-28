@@ -15,8 +15,8 @@ import argparse, gzip, json, os, sys, time
 from vllm import LLM, SamplingParams
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "rlcr-reward-conf-weighted-tt-scaling"))
-from logprob_spans import make_token_bytes, sampled_logprobs, span_topk
+sys.path.insert(0, os.path.join(HERE, "..", "src"))
+from rlcr_exact.logprob_spans import make_token_bytes, sampled_logprobs, span_topk
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--rlcr", required=True)

@@ -145,8 +145,8 @@ def group_of(c, y):
 def cmd_readout(args):
     import jlens
     from jlens.hooks import ActivationRecorder
-    from train_frozen import load_rows, make_scorer  # puts the conf-vote repo's logprob_spans on the path
-    from logprob_spans import make_token_bytes
+    from train_frozen import load_rows, make_scorer  # puts src/ on the path
+    from rlcr_exact.logprob_spans import make_token_bytes
     lenses = {"logit": None}
     for spec in args.lens:
         k, path = spec.split("=", 1)
@@ -254,7 +254,7 @@ def cmd_readout_steps(args):
     from jlens.hooks import ActivationRecorder
     from peft import PeftModel
     from train_frozen import load_rows, make_scorer
-    from logprob_spans import make_token_bytes
+    from rlcr_exact.logprob_spans import make_token_bytes
     layers = [int(l) for l in args.layers.split(",")]  # top-20 tokens here; probes at every LAYERS layer
     read_at = sorted(set(layers) | set(LAYERS))
     lenses = {"logit": None}

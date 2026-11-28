@@ -31,8 +31,6 @@ app = modal.App("rlcr-jspace", image=image)
 def run(args: list[str]):
     import os, subprocess, sys
     repo = "/root/rlcr-exact"
-    if not os.path.exists(f"{repo}/rlcr-reward-conf-weighted-tt-scaling"):
-        os.symlink(f"{VOL}/code", f"{repo}/rlcr-reward-conf-weighted-tt-scaling")
     if not os.path.exists(GPUQ):
         os.makedirs(os.path.dirname(GPUQ), exist_ok=True)
         os.symlink(f"{VOL}/gpuq-runs", GPUQ)

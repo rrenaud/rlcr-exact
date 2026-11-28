@@ -133,7 +133,8 @@ Short version of the sections below; each point names its evidence.
 - All GPU work goes through `gpuq` (experiments `rlcr-4090-fit`, `rlcr-math-cache`).
 - **Rollout logging is shared with the conf-weighted-vote work stream.** Its repo
   `rlcr-reward-conf-weighted-tt-scaling/` (git `main`) owns `logprob_spans.py`, documented there as a
-  stable interface since `8adabe2`. `scripts/cache_rollouts.py` imports it by path and writes the same schema:
+  stable interface since `8adabe2`; this repo vendors a copy as `src/rlcr_exact/logprob_spans.py` (2026-11-28), so
+  train_frozen.py and friends run without that checkout. `scripts/cache_rollouts.py` uses it and writes the same schema:
   per-question JSONL with prompt/completion ids, sampled logprobs and policy metadata, plus top-64 raw
   logprobs over the `<answer>` and `<confidence>` spans in `.topk.jsonl.gz`. That session folded my
   additions (jsonl input, greedy mode, chunking/resume, RLCR labels, infra revision in the policy) into its
