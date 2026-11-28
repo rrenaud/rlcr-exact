@@ -51,9 +51,7 @@ from rlcr_exact.digit_score import LEVELS, DigitIds, level_logps
 from rlcr_exact.grading import agreement, em_correct, f1_correct, tail_only_failure
 from rlcr_exact.online_pava import OnlineIsotonic
 from rlcr_exact.trie_score import packed_candidate_logps
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rlcr-reward-conf-weighted-tt-scaling"))
-from logprob_spans import cut_point, make_token_bytes
+from rlcr_exact.logprob_spans import cut_point, make_token_bytes
 
 
 # Every linear layer of a Qwen2 block, as "all-linear" selects; peft refuses a string with layers_to_transform.

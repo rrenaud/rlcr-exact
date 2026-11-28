@@ -1,7 +1,6 @@
 """Modal runner for train_frozen.py (Stage A, cached rollouts) on a rented GPU.
 
-The data volume `rlcr-exact-data` mirrors the gpuq run directories under /gpuq-runs (copied from the 4090 box) and
-holds the conf-vote repo's logprob_spans.py under /code. Hub checkpoints are cached in `rlcr-hf-cache`. Each run
+The data volume `rlcr-exact-data` mirrors the gpuq run directories under /gpuq-runs (copied from the 4090 box). Hub checkpoints are cached in `rlcr-hf-cache`. Each run
 writes its log and adapter to /modal-runs/<name> on the data volume.
 
     modal run modal_app.py::smoke                        # 10 steps of --objective rps at the rlcr11 leader config
@@ -40,8 +39,6 @@ app = modal.App("rlcr-exact", image=image)
 def run(name: str, args: str, script: str = "scripts/train_frozen.py"):
     import os, subprocess, sys
     repo = "/root/rlcr-exact"
-    if not os.path.exists(f"{repo}/rlcr-reward-conf-weighted-tt-scaling"):  # train_frozen imports logprob_spans from here
-        os.symlink(f"{VOL}/code", f"{repo}/rlcr-reward-conf-weighted-tt-scaling")
     if not os.path.exists(GPUQ):
         os.makedirs(os.path.dirname(GPUQ), exist_ok=True)
         os.symlink(f"{VOL}/gpuq-runs", GPUQ)
