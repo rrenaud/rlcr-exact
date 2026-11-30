@@ -1082,3 +1082,21 @@ sum_j q_j R(T(c_j), y), with the answer PG on the detached r(a). The sampled arm
   gradient between pooled levels. Watch pava_gap and raw expected_brier against expected_iso_brier. The planned
   comparison is RLCR reward + the same online PAVA applied post hoc vs this reward, both scored through an
   equally fitted map.
+
+### Results (2026-11-29): negative in 3 of 4 runs
+
+Each prereg config was re-run with only the reward changed, with snapshot @afdaa85. A0 used H=40 and B2 used H=10. Scored on dev (500 questions, greedy) by `scripts/pava_compare.py`; iso = 5-fold cross-fit isotonic.
+
+| run | final Brier raw (pava / base) | final iso Brier | final AUROC | best AUROC over steps |
+|---|---|---|---|---|
+| A0 exact | 0.367 / 0.180 | 0.227 / 0.162 | 0.648 / 0.846 | 0.648 / 0.846 |
+| A0 sampled | 0.362 / 0.225 | 0.249 / 0.178 | 0.503 / 0.808 | 0.561 / 0.810 |
+| B2 exact | 0.177 / 0.158 | 0.166 / 0.161 | 0.829 / 0.846 | 0.843 / 0.846 |
+| B2 sampled | 0.472 / 0.178 | 0.251 / 0.174 | 0.500 / 0.808 | 0.504 / 0.808 |
+
+The chicken-and-egg failure that the feedback warned about happened, by two routes:
+- **B2 sampled:** the RLVR start says 0.9 or 1.0 to nearly everything (the n mass sits in the top bin from step 10). T pools the top levels into one block at about the base rate, around 0.55. A pooled plateau gives no gradient between its levels, and the levels below it have no counts, so their identity-prior values (0.2, 0.4) are worse than the plateau. The policy therefore stays at 1.0 forever, with AUROC 0.50.
+- **A0, both arms:** once T is flat (by step 20 it spans about 0.46 to 0.52), the reward barely depends on the tag. The support floor and KL then spread q over all 11 levels (n is nearly uniform), and the raw tag wanders by gauge freedom: dev mean confidence swings between 0.03 and 0.80 from one checkpoint to the next. AUROC never recovers. Because T is flat, there is no signal to separate levels.
+- **B2 exact** is the only run that escapes. Exact q puts some mass on low levels, and those levels are right less often, so T acquires slope (gap 0.42 → 0.07, 11 blocks). It reaches baseline AUROC (0.83 vs 0.85) but not better. At step 500 its iso Brier is 0.155 vs 0.170, but at 600 it is 0.166 vs 0.161, i.e. no consistent gain.
+
+Conclusion: a single reward through an online T is unstable whenever T starts flat or pooled. The RLCR identity gradient is what creates discrimination in the first place. Fixes that keep a single reward would need T to stay strictly increasing (for example a floor on slope, or a much larger prior k that decays) or a warm-up period without T. Both are knobs on the same idea, not a free win.
