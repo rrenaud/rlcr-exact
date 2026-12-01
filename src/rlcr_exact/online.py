@@ -26,8 +26,11 @@ def load_questions(path):
 class Roller:
     """Generate and grade k rollouts per question with a LoRARequest (None = base)."""
 
-    def __init__(self, llm, rlcr_dir, k=8, temperature=0.7, max_new=1536, seed=0):
+    def __init__(self, llm, rlcr_dir, k=8, temperature=0.7, max_new=1536, seed=0, grade_text=None):
+        """grade_text: text -> the text graded and kept as the output (digit9_as_rlcr for the digit format); the
+        generated text is kept as raw_outputs."""
         sys.path.insert(0, rlcr_dir)
+        self.grade_text = grade_text or (lambda t: t)
         from reward_fns import accuracy_reward, format_reward
         self.accuracy_reward, self.format_reward = accuracy_reward, format_reward
         self.llm, self.k, self.temperature, self.max_new, self.seed, self.calls = llm, k, temperature, max_new, seed, 0
@@ -43,9 +46,10 @@ class Roller:
                                 lora_request=lora, use_tqdm=False)
         out = []
         for q, r in zip(questions, res):
-            comps = [[{"role": "assistant", "content": o.text}] for o in r.outputs]
+            texts = [self.grade_text(o.text) for o in r.outputs]
+            comps = [[{"role": "assistant", "content": t}] for t in texts]
             out.append(dict(id=q["id"], answer=q["answer"], source=q["source"], prompt_ids=q["prompt_ids"],
-                            outputs=[o.text for o in r.outputs], completion_ids=[list(o.token_ids) for o in r.outputs],
+                            outputs=texts, raw_outputs=[o.text for o in r.outputs], completion_ids=[list(o.token_ids) for o in r.outputs],
                             truncated=[o.finish_reason == "length" for o in r.outputs],
                             format_ok=self.format_reward("tabc", comps),
                             correct=self.accuracy_reward("tabc", comps, [q["answer"]] * len(comps), [q["source"]] * len(comps))))
@@ -89,6 +93,19 @@ def _confidence(text):
     except (TypeError, ValueError):
         return None
     return c if 0 <= c <= 1 else None
+
+
+def digit9_as_rlcr(text):
+    """A completion under the digit prompt, rewritten for RLCR's grading: the last <confidence> holding one digit d
+    becomes d/9; anything else there becomes unparseable, so it fails the format check (as a malformed confidence
+    does in RLCR) instead of reading "0" or "1" as a probability."""
+    found = list(re.finditer(r"<confidence>(.*?)</confidence>", text, re.S))
+    if not found:
+        return text
+    m = found[-1]
+    d = m.group(1).strip()
+    value = f"{int(d) / 9:.4f}" if re.fullmatch(r"\d", d) else "unparsed"
+    return text[: m.start(1)] + value + text[m.end(1):]
 
 
 def gen_metrics(qs, base):

@@ -4,7 +4,7 @@ The answer-KL penalty compares the current model with the untrained one along ea
 The rows are fixed, so the untrained side can be computed once and reused by every sweep run instead of a
 reference forward pass per row per step.
 
-usage: ref_topk.py ROLLOUTS OUT_DIR [--k 64] [--max-prefix 4608]
+usage: ref_topk.py ROLLOUTS OUT_DIR [--k 64] [--max-prefix 4608] [--tail-ok] [--digit9]
 Writes OUT_DIR/ids.int32 and OUT_DIR/logp.float16 ([positions, k] memmaps, rows back to back) and
 OUT_DIR/meta.json (index of (qid, j, offset, length), and what the cache was built from).
 """
@@ -16,6 +16,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from train_frozen import load_rows, make_token_bytes
+from rlcr_exact.digit9 import Reprompter
 
 LM_HEAD_CHUNK = 1024  # completion positions per lm_head call, to bound the fp32 [positions, vocab] buffer
 
@@ -57,12 +58,14 @@ def main():
     ap.add_argument("--k", type=int, default=64)
     ap.add_argument("--tail-ok", action="store_true", help="also rows whose only fault is after </confidence> (scorer hotpot-stop)")
     ap.add_argument("--max-prefix", type=int, default=4608)
+    ap.add_argument("--digit9", action="store_true", help="the rows re-posed under the digit prompt (scorer digit9; implies --tail-ok)")
     a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(a.model)
-    rows, dropped = load_rows(a.rollouts, make_token_bytes(tok), a.max_prefix, a.tail_ok)
+    a.tail_ok = a.tail_ok or a.digit9
+    rows, dropped = load_rows(a.rollouts, make_token_bytes(tok), a.max_prefix, a.tail_ok, Reprompter(tok) if a.digit9 else None)
     model = AutoModelForCausalLM.from_pretrained(a.model, dtype=torch.bfloat16, attn_implementation="sdpa",
                                                  device_map={"": 0}).eval()
-    meta = write_cache(model, rows, a.out_dir, a.k, dict(rollouts=os.path.abspath(a.rollouts), max_prefix=a.max_prefix, tail_ok=a.tail_ok,
+    meta = write_cache(model, rows, a.out_dir, a.k, dict(rollouts=os.path.abspath(a.rollouts), max_prefix=a.max_prefix, tail_ok=a.tail_ok, digit9=a.digit9,
                                                           model=a.model, dropped=dropped))
     print(json.dumps(dict(event="done", rows=meta["rows"], positions=meta["positions"], out=a.out_dir)), flush=True)
 

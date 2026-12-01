@@ -9,6 +9,10 @@ confidence completion is trained, over one of two candidate sets scored exactly:
   --scorer trie:  114 strings x 2 end tokens, through a token trie (trie_score.py); the reference
   --scorer hotpot: RLCR-hotpot's 21 values x {spaced, unspaced}, through a trie up to the closing `</`
                   (confidence.hotpot_candidates)
+  --scorer digit9: a single digit 0..9 (value d/9), read at the digit position of the plain causal forward, with
+                  nothing appended; rows are re-posed under the digit prompt and cut at the digit (digit9.py)
+  --scorer digit9-stop: digit9 with the tail scored: a fixed digit then `</confidence><|endoftext|>` is appended
+                  (4 positions) and its log-prob added to every digit's, so training also teaches the model to stop
 
   exact:   maximize sum_j q_j R_j (the unlisted mass earns 0, as a malformed completion does in RLCR)
   rps:     forecast the question's correctness rate: RPS of the row's level distribution against the Beta posterior
@@ -36,7 +40,7 @@ the only signal that regenerated answers would change.
 usage: train_frozen.py --train ROLLOUTS --dev ROLLOUTS [--test ROLLOUTS] --objective exact|sampled
                        [--scorer digit|trie] ...
 """
-import argparse, collections, gzip, json, math, os, random, sys, time, zlib
+import argparse, collections, gzip, json, math, os, random, shutil, signal, sys, time, zlib
 
 import numpy as np
 import torch
@@ -46,8 +50,9 @@ from sklearn.metrics import roc_auc_score
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from rlcr_exact.confidence import PRIOR_INSTRUCTION, correctness_target, prior_candidates, exact_objective, format_loss, level_ce, rps_objective, hotpot_candidates, hotpot_stop_candidates, level_matrix, make_candidates, rlcr11_candidates, rlcr11_math_candidates, rlcr_reward, support_floor
+from rlcr_exact.confidence import PRIOR_INSTRUCTION, correctness_target, prior_candidates, exact_objective, format_loss, level_ce, rps_objective, hotpot_candidates, hotpot_stop_candidates, level_matrix, make_candidates, digit9_candidates, digit9_tail, rlcr11_candidates, rlcr11_math_candidates, rlcr_reward, support_floor
 from rlcr_exact.digit_score import LEVELS, DigitIds, level_logps
+from rlcr_exact.digit9 import Reprompter
 from rlcr_exact.grading import agreement, em_correct, f1_correct, tail_only_failure
 from rlcr_exact.trie_score import packed_candidate_logps
 
@@ -61,10 +66,11 @@ LINEAR_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj"
 # A training row: one cached rollout, cut after "<confidence>". j is the output's index within its question.
 # correct is RLCR's label (exact match for HotpotQA), which training uses; correct_f1 (F1 >= 0.5) is reported.
 STOP_SCORERS = ("hotpot-stop", "rlcr11")  # score through the end token, so tail-fault rows are kept (earn 0 off-list)
+TAIL_OK_SCORERS = STOP_SCORERS + ("digit9", "digit9-stop")  # digit9 does not score the tail; it keeps those rows to match rlcr11's set
 Row = collections.namedtuple("Row", "qid prefix correct start j correct_f1 agree", defaults=(None,))  # agree: (k, m), grading.agreement
 
 
-def load_rows(path, token_bytes, max_prefix, tail_ok=False):
+def load_rows(path, token_bytes, max_prefix, tail_ok=False, reprompt=None):
     """Well-formed rollouts as Rows (problem id, prefix token ids, correctness, prompt length, output index);
     counts what was dropped.
 
@@ -72,28 +78,31 @@ def load_rows(path, token_bytes, max_prefix, tail_ok=False):
     tag that opens the final confidence, so training scores exactly the tokens the policy produced.
     With tail_ok, rows whose only format fault is after </confidence> (a junk token instead of end of text) are
     kept too, labelled by exact match of their last <answer> (RLCR's own label is 0 for them, gated on format).
+    With reprompt (a digit9.Reprompter) the prompt is re-posed under the digit prompt and the completion is cut at
+    its digit position instead.
     """
     rows, dropped = [], collections.Counter()
     for line in open(path):
-        rows += question_rows(json.loads(line), token_bytes, max_prefix, tail_ok, dropped)
+        rows += question_rows(json.loads(line), token_bytes, max_prefix, tail_ok, dropped, reprompt=reprompt)
     return rows, dict(dropped)
 
 
-def question_rows(q, token_bytes, max_prefix, tail_ok, dropped, qid=None):
+def question_rows(q, token_bytes, max_prefix, tail_ok, dropped, qid=None, reprompt=None):
     """load_rows for one question's rollouts (a cache line, or a fresh rollout dict from online.Roller)."""
     rows, agree = [], agreement(q["outputs"])
+    prompt = reprompt(q["prompt_ids"]) if reprompt else q["prompt_ids"]
     for j, (text, ids, ok, correct) in enumerate(zip(q["outputs"], q["completion_ids"], q["format_ok"], q["correct"])):
         tail_fault = tail_ok and not ok and tail_only_failure(text)
-        cut = cut_point(text, ids, "confidence", token_bytes) if ok or tail_fault else None
+        cut = None if not (ok or tail_fault) else reprompt.cut(ids) if reprompt else cut_point(text, ids, "confidence", token_bytes)
         if cut is None:
             dropped["format"] += 1; continue
         if tail_fault:
             correct = em_correct(text, q["answer"])
             dropped["kept_tail_fault"] += 1
-        prefix = q["prompt_ids"] + ids[:cut]
+        prefix = prompt + ids[:cut]
         if len(prefix) > max_prefix:
             dropped["long"] += 1; continue
-        rows.append(Row(qid or q["id"], prefix, float(correct), len(q["prompt_ids"]), j, f1_correct(text, q["answer"]), agree[j]))
+        rows.append(Row(qid or q["id"], prefix, float(correct), len(prompt), j, f1_correct(text, q["answer"]), agree[j]))
     return rows
 
 
@@ -110,7 +119,35 @@ def make_scorer(name, tok):
         return LEVELS, score, dict(levels=len(LEVELS))
     cands = (hotpot_candidates(tok) if name == "hotpot" else hotpot_stop_candidates(tok) if name == "hotpot-stop"
              else rlcr11_candidates(tok) if name == "rlcr11" else rlcr11_math_candidates(tok) if name == "rlcr11-math"
+             else digit9_candidates(tok) if name.startswith("digit9")
              else make_candidates(tok))
+
+    if name == "digit9-stop":
+        digits = torch.tensor([int(t) for t in cands.trie.tokens])
+        tail = torch.tensor(digit9_tail(tok))
+        def score(model, prefixes, greedy=False, hidden=False, temperature=None):
+            # The plain causal forward of prefix + tail[:-1] (no mask): the digit is read at the prefix's last
+            # position, and the tail's tokens at the appended ones; the tail's log-prob is shared by all ten digits.
+            states = packed_candidate_logps(model, [p + tail[:-1].tolist() for p in prefixes], None)
+            head = (model.get_base_model() if hasattr(model, "get_base_model") else model).lm_head
+            n_t = len(tail)
+            h = torch.stack([s[len(p) - 1: len(p) - 1 + n_t] for s, p in zip(states, prefixes)])  # [rows, n_t, d]
+            logits = head(h).float()
+            def cand_of(lp):
+                tail_lp = lp[:, 1:].gather(-1, tail[1:].to(lp.device)[None, :, None].expand(len(prefixes), -1, 1)).sum((1, 2))
+                return lp[:, 0, digits.to(lp.device)] + tail_lp[:, None]
+            out = [cand_of(logits.log_softmax(-1))]
+            if greedy:
+                am = logits.argmax(-1).cpu()
+                ok = (am[:, 1:] == tail[1:]).all(-1)
+                pos = {int(t): k for k, t in enumerate(digits)}
+                out.append([pos.get(int(a)) if o else None for a, o in zip(am[:, 0], ok)])
+            if hidden:
+                out.append([s[: len(p)] for s, p in zip(states, prefixes)])
+            if temperature is not None:
+                out.append(cand_of((logits / temperature).log_softmax(-1)))
+            return out[0] if len(out) == 1 else tuple(out)
+        return cands.values, score, dict(candidates=len(cands.strings), tail_tokens=len(tail) - 1)
 
     def score(model, prefixes, greedy=False, hidden=False, temperature=None):
         # One packed forward: the rows' common start (a question's prompt, shared by its rollouts) runs once.
@@ -306,7 +343,7 @@ def adam_fraction(opt):
 
 
 @torch.no_grad()
-def evaluate(model, rows, values, score, batch, drift_rows=()):
+def evaluate(model, rows, values, score, batch, drift_rows=(), n_levels=11):
     """Dev metrics; with drift_rows, also their answer KL (per completion and per token).
 
     Support-floor diagnostics, on each row's level distribution p (level marginals renormalized over the list):
@@ -318,7 +355,7 @@ def evaluate(model, rows, values, score, batch, drift_rows=()):
     model.eval()
     greedy, expected, mass, y, y_f1, level_min = [], [], [], [], [], []
     ent, level_p, spread_cost, g_obj, g_floor, g_cos = [], [], [], [], [], []
-    levels = level_matrix(values)
+    levels = level_matrix(values, n_levels)
     grid = torch.linspace(0, 1, levels.shape[0], dtype=values.dtype)
     for part in chunks(rows, batch):
         logps, picks = score(model, [r[1] for r in part], greedy=True)
@@ -421,7 +458,7 @@ def main():
     ap.add_argument("--format-weight", type=float, default=1.0, help="rps: weight of the format term -log(listed mass + eps)")
     ap.add_argument("--format-eps", type=float, default=0.0,
                     help="rps: eps in the format term (0 = the log; larger softens it toward linear 1 - mass at low mass)")
-    ap.add_argument("--scorer", choices=["digit", "trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math"], default="digit",
+    ap.add_argument("--scorer", choices=["digit", "trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math", "digit9", "digit9-stop"], default="digit",
                     help="hotpot-stop: the hotpot candidates through `confidence>` + end token, and rows whose only fault is the "
                          "tail after </confidence> are kept (needs a reference cache built with ref_topk.py --tail-ok); rlcr11: only "
                          "0.0 .. 1.0 in the spaced spelling, each through the end token, same rows as hotpot-stop; rlcr11-math: "
@@ -449,6 +486,12 @@ def main():
                     help="continue from a saved adapter dir (and its optimizer.pt, if there) instead of a fresh LoRA")
     ap.add_argument("--save-every", type=int, default=0,
                     help="also save adapter + optimizer state every N steps, to checkpoints/RUN/stepN")
+    ap.add_argument("--save-steps", default="",
+                    help="comma-separated steps at which to save adapter + optimizer state to checkpoints/RUN/stepN "
+                         "(the pre-registered evaluation checkpoints), each logged as a checkpoint event with its compute_s")
+    ap.add_argument("--resume-every", type=int, default=25,
+                    help="save the full training state every N steps to checkpoints/RUN/resume (0 = only when preempted). "
+                         "A run whose --out holds that state resumes from it, as a gpuq requeue after preemption does")
     ap.add_argument("--eval-every", type=int, default=100)
     ap.add_argument("--skip-initial-eval", action="store_true",
                     help="no step-0 dev eval (identical for every run from the same base; saves ~3.5 min on hotpot)")
@@ -520,7 +563,13 @@ def main():
     ap.add_argument("--no-log-q", action="store_true",
                     help="skip q_<run>.jsonl.gz: every training rollout's confidence distribution over the 11 levels at each step (before the update), with its label, expected reward and Var_q[R]")
     args = ap.parse_args()
-    packed = args.scorer in ("trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math")
+    packed = args.scorer in ("trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math", "digit9", "digit9-stop")
+    if args.scorer.startswith("digit9"):
+        # The rows are re-posed under the digit prompt: fresh rollouts would be under RLCR's, and --ref-topk must be a
+        # cache built under the digit prompt (ref_topk.py --digit9).
+        assert args.model, "--scorer digit9 needs --model"
+        assert not (args.refresh_every or args.gen_dev_every or args.train_questions), \
+            "--scorer digit9 supports cached rollouts only"
     args.model = args.model or ("mehuldamani/hotpot-v2-brier-7b-no-split" if args.scorer.startswith("hotpot") or args.scorer == "rlcr11"
                                 else "mehuldamani/big-math-digits-v2-correctness" if args.scorer == "rlcr11-math"
                                 else "mehuldamani/big-math-digits-v2-brier-base-tabc")
@@ -570,11 +619,12 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.model)
     values, score, scorer_info = make_scorer(args.scorer, tok)
     token_bytes = make_token_bytes(tok)
-    tail_ok = args.scorer in STOP_SCORERS
-    train, dropped = load_rows(args.train, token_bytes, args.max_prefix, tail_ok)
-    dev, dev_dropped = load_rows(args.dev, token_bytes, args.max_prefix, tail_ok)
+    tail_ok = args.scorer in TAIL_OK_SCORERS
+    reprompt = Reprompter(tok) if args.scorer.startswith("digit9") else None
+    train, dropped = load_rows(args.train, token_bytes, args.max_prefix, tail_ok, reprompt)
+    dev, dev_dropped = load_rows(args.dev, token_bytes, args.max_prefix, tail_ok, reprompt)
     dev = dev[: args.dev_limit]
-    test = load_rows(args.test, token_bytes, args.max_prefix, tail_ok)[0] if args.test else None
+    test = load_rows(args.test, token_bytes, args.max_prefix, tail_ok, reprompt)[0] if args.test else None
     groups = collections.defaultdict(list)
     for row in train:
         groups[row[0]].append(row)
@@ -585,6 +635,17 @@ def main():
         train = [r for g in group_ids for r in groups[g]]
     log(event="data", train_rows=len(train), train_problems=len(groups), dropped=dropped, dev_rows=len(dev),
         dev_dropped=dev_dropped, test_rows=len(test) if test else 0, **scorer_info, args=vars(args))
+
+    # Preemption (gpuq --priority low): SIGUSR1 or $GPUQ_PREEMPT_FILE asks for the full state to be saved at the next
+    # step boundary and an exit with 75; the requeued run (same --out) resumes from it.
+    resume_dir = os.path.join(args.out, "checkpoints", run_name, "resume")
+    if not os.path.isdir(resume_dir) and os.path.isdir(resume_dir + ".old"):  # interrupted between the two renames
+        os.rename(resume_dir + ".old", resume_dir)
+    resuming = os.path.exists(os.path.join(resume_dir, "state.pt"))
+    preempt = {"requested": False}
+    signal.signal(signal.SIGUSR1, lambda *_: preempt.update(requested=True))
+    preempt_file = os.environ.get("GPUQ_PREEMPT_FILE")
+    adapter_dir = resume_dir if resuming else args.init_adapter
 
     llm = None
     if args.backend == "vllm":
@@ -599,17 +660,17 @@ def main():
                                                      device_map={"": 0})
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     layers = list(range(args.lora_first_layer, model.config.num_hidden_layers))
-    if args.init_adapter:
+    if adapter_dir:
         from peft import PeftModel
-        model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+        model = PeftModel.from_pretrained(model, adapter_dir, is_trainable=True)
     else:
         model = get_peft_model(model, LoraConfig(r=args.lora_r, lora_alpha=args.lora_r, lora_dropout=0.0,
                                                  target_modules=LINEAR_MODULES, layers_to_transform=layers))
     stop_backward_at_first_adapter(model)
     model.train()
     opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=args.lr)
-    opt_path = os.path.join(args.init_adapter or "", "optimizer.pt")
-    if args.init_adapter and os.path.exists(opt_path):
+    opt_path = os.path.join(adapter_dir or "", "optimizer.pt")
+    if adapter_dir and os.path.exists(opt_path):
         opt.load_state_dict(torch.load(opt_path))
         for g in opt.param_groups:
             g["lr"] = args.lr
@@ -633,9 +694,10 @@ def main():
         return dict(prior_mass=mass.mean().item(), prior_entropy=-(pn * pn.clamp_min(1e-12).log()).sum(-1).mean().item(),
                     prior_expected_mean=float(c.mean()), prior_expected_brier=float(np.mean((c - y) ** 2)),
                     prior_expected_auroc=roc_auc_score(y, c) if 0 < y.mean() < 1 else float("nan"))
-    evaluate_on = lambda rows: evaluate(model, rows, values, score, args.eval_batch) | prior_eval(rows)
+    n_levels = 10 if args.scorer.startswith("digit9") else 11  # digit9's values d/9 are their own 10 levels
+    evaluate_on = lambda rows: evaluate(model, rows, values, score, args.eval_batch, n_levels=n_levels) | prior_eval(rows)
     values_gpu = values.cuda()
-    levels_gpu = level_matrix(values_gpu)
+    levels_gpu = level_matrix(values_gpu, n_levels)
     ref_topk = RefTopk(args.ref_topk) if args.ref_topk and not args.refresh_every else None
     if args.refresh_every or args.gen_dev_every:
         assert llm is not None, "--refresh-every and --gen-dev-every need --backend vllm"
@@ -670,17 +732,18 @@ def main():
         m = ref_topk.meta
         assert (m["rollouts"], m["max_prefix"], m["model"]) == (os.path.abspath(args.train), args.max_prefix, args.model), \
             f"--ref-topk was built for {m['rollouts']} (max_prefix {m['max_prefix']}, {m['model']})"
+        assert m.get("digit9", False) == args.scorer.startswith("digit9"), "--ref-topk was built under the other prompt"
         assert all((r.qid, r.j) in ref_topk.index for r in train), "--ref-topk is missing training rows"
 
     drift_rows = dev[: args.drift_rows]
     def evaluate_dev():
         if args.train_problems:
             log(event="eval", step=step, split="train", **evaluate_on(train))
-        return evaluate(model, dev, values, score, args.eval_batch, drift_rows) | prior_eval(dev)
+        return evaluate(model, dev, values, score, args.eval_batch, drift_rows, n_levels) | prior_eval(dev)
     step = 0
-    if not args.skip_initial_eval:
+    if not args.skip_initial_eval and not resuming:
         log(event="eval", step=0, split="dev", **evaluate_dev())
-    if args.gen_dev_every:
+    if args.gen_dev_every and not resuming:
         gen_dev()
     order, t0, previous_parts = [], time.time(), {}
     # Progressive readout: the last 10 steps' rows scored before their update (expected / argmax confidence, label).
@@ -691,7 +754,38 @@ def main():
     qlog = None if args.no_log_q else gzip.open(os.path.join(args.out, f"q_{run_name}.jsonl.gz"), "at")
     trainable = [p for p in model.parameters() if p.requires_grad]
     dT = args.policy_temperature
-    for step in range(1, args.steps + 1):
+
+    def save_resume(step):
+        """Everything the step loop carries across steps, so a resumed run continues it. Saved only where a refresh
+        is about to start (fresh rollouts are not carried). vLLM's sampling state is not saved: a resumed run's
+        rollouts are new draws, not the ones the uninterrupted run would have made."""
+        tmp, old = resume_dir + ".tmp", resume_dir + ".old"
+        shutil.rmtree(tmp, ignore_errors=True)
+        save(tmp)
+        torch.save(dict(step=step, order=order, seen=seen, refreshes=refreshes if args.refresh_every else 0, compute_s=compute_s,
+                        rng=(random.getstate(), np.random.get_state(), torch.get_rng_state(), torch.cuda.get_rng_state_all()),
+                        windows=(fresh_c, fresh_g, fresh_y, fresh_p, dict(snr))), os.path.join(tmp, "state.pt"))
+        if os.path.isdir(resume_dir):
+            os.rename(resume_dir, old)
+        os.rename(tmp, resume_dir)
+        shutil.rmtree(old, ignore_errors=True)
+
+    # compute_s: training-loop GPU time (rollouts, scoring, updates), without evals, checkpoint saves, model loads or
+    # time lost to preemption; carried across resumes. The cost axis of the pre-registered time/quality frontier.
+    start, compute_s = 0, 0.0
+    save_steps = {int(x) for x in args.save_steps.split(",") if x}
+    if resuming:
+        st = torch.load(os.path.join(resume_dir, "state.pt"), weights_only=False)
+        start, order, seen, compute_s = st["step"], st["order"], st["seen"], st.get("compute_s", 0.0)
+        if args.refresh_every:
+            refreshes = st["refreshes"]
+        fresh_c, fresh_g, fresh_y, fresh_p, snr_saved = st["windows"]
+        snr.update(snr_saved)
+        py, npy, cpu, cuda = st["rng"]
+        random.setstate(py); np.random.set_state(npy); torch.set_rng_state(cpu); torch.cuda.set_rng_state_all(cuda)
+        log(event="resumed", step=start, attempt=os.environ.get("GPUQ_ATTEMPT"))
+    for step in range(start + 1, args.steps + 1):
+        t_step = time.time()
         if args.warmup_steps:
             for g in opt.param_groups:
                 g["lr"] = args.lr * min(1.0, step / args.warmup_steps)
@@ -949,19 +1043,38 @@ def main():
                 levels_log |= {f"fresh_level_p{sfx}": [round(float(v), 5) for v in p_[m].mean(0)]
                               for sfx, m in (("", np.ones(len(y_), bool)), ("_correct", y_ == 1), ("_wrong", y_ == 0)) if m.any()}
                 fresh_c, fresh_g, fresh_y, fresh_p = [], [], [], []
-            log(event="train", step=step, seconds=round(time.time() - t0, 1), rows=n_rows, lr=opt.param_groups[0]["lr"], floor_beta=floor_weight(args, step),
+            log(event="train", step=step, seconds=round(time.time() - t0, 1), compute_s=round(compute_s + time.time() - t_step, 1), rows=n_rows, lr=opt.param_groups[0]["lr"], floor_beta=floor_weight(args, step),
                 adam_fraction=adam_fraction(opt), peak_gb=round(torch.cuda.max_memory_allocated() / 2 ** 30, 2),
                 **{k: round(v, 4) for k, v in stats.items()}, **levels_log)
             torch.cuda.reset_peak_memory_stats()  # peak_gb: the largest allocation since the last train record
+        compute_s += time.time() - t_step
+        if step in save_steps:
+            save(os.path.join(args.out, "checkpoints", run_name, f"step{step}"))
+            log(event="checkpoint", step=step, compute_s=round(compute_s, 1), attempt=os.environ.get("GPUQ_ATTEMPT"))
         if step % args.eval_every == 0 or step == args.steps:
             log(event="eval", step=step, split="dev", **evaluate_dev())
         if args.gen_dev_every and (step % args.gen_dev_every == 0 or step == args.steps):
             gen_dev()
         if args.save_every and step % args.save_every == 0 and step < args.steps:
             save(os.path.join(args.out, "checkpoints", run_name, f"step{step}"))
+        boundary = step < args.steps and (not args.refresh_every or step % args.refresh_every == 0)
+        if boundary and (preempt["requested"] or (preempt_file and os.path.exists(preempt_file))):
+            save_resume(step)
+            log(event="preempted", step=step)
+            if qlog is not None:
+                qlog.close()
+            if args.refresh_every:
+                publisher.close()
+            sys.stdout.flush()
+            os._exit(75)  # EX_TEMPFAIL: gpuq requeues the run (os._exit: in-process vLLM's shutdown can hang)
+        if boundary and args.resume_every and step % args.resume_every == 0:
+            save_resume(step)
     if test:
         log(event="eval", step=args.steps, split="test", **evaluate_on(test))
     save(os.path.join(args.out, "checkpoints", run_name))
+    shutil.rmtree(resume_dir, ignore_errors=True)
+    if os.environ.get("GPUQ_RUN_DIR"):
+        open(os.path.join(args.out, "train_done"), "w").close()  # run_frozen.sh: a requeued run skips to its evals
     if qlog is not None:
         qlog.close()
     if args.refresh_every:

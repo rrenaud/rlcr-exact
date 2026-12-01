@@ -115,6 +115,25 @@ def rlcr11_math_candidates(tokenizer) -> Candidates:
     return Candidates(strings, torch.tensor(values), build_trie(seqs))
 
 
+def digit9_candidates(tokenizer) -> Candidates:
+    """The single-digit format (digit9.py): `0` .. `9`, value d/9, read at the digit position itself. A one-level trie,
+    so scoring appends nothing to the prefix (packed_candidate_logps). The tail after the digit is not scored."""
+    ids = [tokenizer.convert_tokens_to_ids(str(d)) for d in range(10)]
+    assert all(tokenizer.decode([t]) == str(d) for d, t in enumerate(ids)), "each digit must be one token"
+    return Candidates([str(d) for d in range(10)], torch.arange(10, dtype=torch.float32) / 9, build_trie([[t] for t in ids]))
+
+
+DIGIT9_TAIL_DIGIT = "5"  # the digit the tail is scored after (digit9-stop); the tail is taken to be digit-independent
+
+
+def digit9_tail(tokenizer) -> list[int]:
+    """digit9-stop's fixed tail: a digit then `Ġ</` `confidence` `>` `<|endoftext|>` (the checkpoint's only eos), as the
+    model writes `<confidence> 8 </confidence>`. Its log-prob after DIGIT9_TAIL_DIGIT is added to every digit's, the
+    factor rlcr11 gets by scoring each value through its own stop, with that stop taken as the same for all ten digits."""
+    tid = tokenizer.convert_tokens_to_ids
+    return [tid(DIGIT9_TAIL_DIGIT), tid("Ġ</"), tid("confidence"), tid(">"), tid("<|endoftext|>")]
+
+
 PRIOR_INSTRUCTION = "Before answering, I estimate the probability that my final answer will be correct.\n"
 
 
@@ -133,7 +152,9 @@ def rlcr_reward(values: torch.Tensor, correct: torch.Tensor) -> torch.Tensor:
 
 
 def level_matrix(values: torch.Tensor, levels: int = 11) -> torch.Tensor:
-    """[levels, K] 0/1: which candidates spell each of 0.0, 0.1, ..., 1.0 (all spellings of a value count)."""
+    """[levels, K] 0/1: which candidates spell each of the evenly spaced levels 0, ..., 1: 0.0, 0.1, ..., 1.0 by
+    default (all spellings of a value count; a value between levels, such as 0.75, belongs to none). digit9 uses 10,
+    the grid of its values d/9."""
     grid = torch.linspace(0, 1, levels, dtype=values.dtype, device=values.device)
     return ((values[None, :] - grid[:, None]).abs() < 1e-6).to(values.dtype)
 

@@ -120,3 +120,36 @@ def test_packed_temperature_matches_full_sequences():
                 logp = (model(input_ids=torch.tensor([p + c])).logits[0].float() / 0.7).log_softmax(-1)
                 want.append(sum(logp[len(p) - 1 + i, t] for i, t in enumerate(c)))
             assert torch.allclose(cand_t[b], torch.stack(want), atol=1e-4), (b, cand_t[b], want)
+
+
+def test_one_level_trie_appends_nothing_and_matches_plain_forward():
+    # A trie of single tokens (digit9) is read at each row's last prefix position: no nodes are appended, and the
+    # logps, greedy picks, hidden states and gradients equal a plain causal forward of each row.
+    from rlcr_exact.trie_score import packed_candidate_logps
+    prefixes = [PREFIX + [40, 41], PREFIX + [42], PREFIX + [43, 44, 45]]
+    digits = [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    trie = build_trie([[t] for t in digits])
+    model = get_peft_model(tiny_model(seed=4), LoraConfig(r=4, target_modules=["q_proj", "v_proj"], init_lora_weights=False))
+    base = model.get_base_model()
+    calls = []
+    hook = base.model.register_forward_hook(lambda m, args, kw, out: calls.append(kw["input_ids"].shape[1]), with_kwargs=True)
+    got, picks, states = packed_candidate_logps(model, prefixes, trie, greedy=True, hidden=True)
+    hook.remove()
+    shared = len(PREFIX)
+    assert calls == [shared + sum(len(p) - shared for p in prefixes)]  # prompt once + each row's suffix, nothing more
+    w = torch.randn(len(prefixes), len(digits))
+    (got * w).sum().backward()
+    packed_grads = {n: p.grad.clone() for n, p in model.named_parameters() if p.requires_grad}
+    model.zero_grad()
+    want = []
+    for b, p in enumerate(prefixes):
+        logp = base(input_ids=torch.tensor([p])).logits[0, -1].float().log_softmax(-1)
+        want.append(logp[digits])
+        best = int(logp.argmax())
+        assert picks[b] == (digits.index(best) if best in digits else None)
+        with torch.no_grad():
+            assert torch.allclose(states[b], base.model(input_ids=torch.tensor([p])).last_hidden_state[0], atol=1e-4)
+    want = torch.stack(want)
+    assert torch.allclose(got, want, atol=1e-4)
+    (want * w).sum().backward()
+    assert all(torch.allclose(packed_grads[n], p.grad, atol=1e-5) for n, p in model.named_parameters() if p.requires_grad)

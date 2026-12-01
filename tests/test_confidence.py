@@ -96,3 +96,13 @@ def test_level_ce_is_proper_and_counts_unlisted_mass():
     assert torch.allclose(level_ce((target * 0.5).log(), levels, target), best + torch.log(torch.tensor(2.0)))
     q = torch.randn(3, 11).log_softmax(-1)  # the floor is the uniform-target case
     assert torch.allclose(support_floor(q, levels), level_ce(q, levels, torch.full((1, 11), 1 / 11)))
+
+
+def test_level_matrix_on_the_digit9_grid():
+    from rlcr_exact.confidence import level_matrix, support_floor
+    digits = torch.arange(10, dtype=torch.float32) / 9
+    assert level_matrix(digits).sum() == 2  # on the tenths grid only 0 and 1 are levels: the floor would be infinite
+    m = level_matrix(digits, 10)
+    assert torch.equal(m, torch.eye(10))  # each digit is its own level, none empty
+    uniform = torch.full((1, 10), 0.1).log()
+    assert torch.allclose(support_floor(uniform, m), torch.tensor([2.302585]), atol=1e-4)  # log 10

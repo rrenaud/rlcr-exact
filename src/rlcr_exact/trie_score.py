@@ -126,7 +126,10 @@ def packed_candidate_logps(model, prefixes: list[list[int]], trie: Trie | None, 
     while shared < limit and all(p[shared] == prefixes[0][shared] for p in prefixes):
         shared += 1
     n = len(trie.tokens) if trie is not None else 0
-    anc = _ancestor_matrix(trie) if n else None
+    # A one-level trie (every node a child of the prefix) is read entirely at the prefix's last position, so its
+    # nodes need not be in the sequence: nothing is appended (n_seq = 0) and the forward is the plain causal one.
+    n_seq = n if n and any(p >= 0 for p in trie.parents) else 0
+    anc = _ancestor_matrix(trie) if n_seq else None
     tokens, positions, spans = list(prefixes[0][:shared]), list(range(shared)), []  # spans: (suffix start, suffix end, trie start)
 
     def add_trie(p):
@@ -137,9 +140,9 @@ def packed_candidate_logps(model, prefixes: list[list[int]], trie: Trie | None, 
         s0 = len(tokens)
         tokens += p[shared:]; positions += range(shared, len(p))
         spans.append([s0, len(tokens), None])
-        if n and not tries_last:
+        if n_seq and not tries_last:
             spans[-1][2] = add_trie(p)
-    if n and tries_last:
+    if n_seq and tries_last:
         for span, p in zip(spans, prefixes):
             span[2] = add_trie(p)
     total = len(tokens)
@@ -149,7 +152,7 @@ def packed_candidate_logps(model, prefixes: list[list[int]], trie: Trie | None, 
         ls = e0 - s0
         allowed[s0:e0, :shared] = True
         allowed[s0:e0, s0:e0] = torch.tril(torch.ones(ls, ls, dtype=torch.bool))
-        if n:
+        if n_seq:
             allowed[t0:t0 + n, :shared] = True
             allowed[t0:t0 + n, s0:e0] = True
             allowed[t0:t0 + n, t0:t0 + n] = anc
