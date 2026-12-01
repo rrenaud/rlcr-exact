@@ -42,6 +42,16 @@ class Reprompter:
             self.cache[key] = self.tok(digit_system_prompt(text), add_special_tokens=False).input_ids
         return self.cache[key]
 
+    @property
+    def cut_only(self):
+        """For rollouts generated under the digit prompt already (online): the prompt as is, the same digit cut."""
+        outer = self
+
+        class _CutOnly:
+            __call__ = staticmethod(lambda prompt_ids: list(prompt_ids))
+            cut = staticmethod(outer.cut)
+        return _CutOnly()
+
     def cut(self, completion_ids: list[int]) -> int | None:
         pos = digit_position(completion_ids, self.tok, cache=self.decode_cache)
         if pos is None and "<confidence>" in self.tok.decode(completion_ids):

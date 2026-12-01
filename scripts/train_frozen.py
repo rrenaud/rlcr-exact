@@ -568,8 +568,9 @@ def main():
         # The rows are re-posed under the digit prompt: fresh rollouts would be under RLCR's, and --ref-topk must be a
         # cache built under the digit prompt (ref_topk.py --digit9).
         assert args.model, "--scorer digit9 needs --model"
-        assert not (args.refresh_every or args.gen_dev_every or args.train_questions), \
-            "--scorer digit9 supports cached rollouts only"
+        # Online (Stage B, --refresh-every): the questions are re-posed once and the policy generates under the digit
+        # prompt; rollouts are graded with d -> d/9 (online.digit9_as_rlcr). The online dev eval (gen_dev) is not wired.
+        assert not args.gen_dev_every, "--scorer digit9: use prereg_eval.py --digit9 for dev, not --gen-dev-every"
     args.model = args.model or ("mehuldamani/hotpot-v2-brier-7b-no-split" if args.scorer.startswith("hotpot") or args.scorer == "rlcr11"
                                 else "mehuldamani/big-math-digits-v2-correctness" if args.scorer == "rlcr11-math"
                                 else "mehuldamani/big-math-digits-v2-brier-base-tabc")
@@ -712,8 +713,11 @@ def main():
             log(event="train_questions", path=args.train_questions, questions=len(questions))
         else:
             questions = {q["id"]: q for q in load_questions(args.train) if q["id"] in groups}
+        if reprompt:  # generate under the digit prompt; rows built from these prompts need only the digit cut
+            questions = {k: q | dict(prompt_ids=reprompt(q["prompt_ids"])) for k, q in questions.items()}
+            from rlcr_exact.online import digit9_as_rlcr
         roller = Roller(llm, args.rlcr, k=args.rollouts_per_question, temperature=args.gen_temperature,
-                        max_new=args.gen_max_new, seed=args.seed)
+                        max_new=args.gen_max_new, seed=args.seed, grade_text=digit9_as_rlcr if reprompt else None)
         publisher = AdapterPublisher(f"/dev/shm/{os.environ.get('USER', 'u')}_{os.path.basename(args.out.rstrip('/'))}_{run_name}")
     if args.gen_dev_every:
         dev_base = [json.loads(l) for l in open(args.dev)][: args.dev_limit]  # the cached base greedy rollouts
@@ -803,7 +807,8 @@ def main():
             dropped_fresh = collections.Counter()
             fresh, bad, zero_reward = {}, {}, set()
             for q in qs:
-                rows_q = question_rows(q, token_bytes, args.max_prefix, tail_ok, dropped_fresh, qid=f"{q['id']}#r{refreshes}")
+                rows_q = question_rows(q, token_bytes, args.max_prefix, tail_ok, dropped_fresh, qid=f"{q['id']}#r{refreshes}",
+                                     reprompt=reprompt and reprompt.cut_only)
                 if rows_q:
                     fresh[q["id"]] = rows_q
                     kept = {r.j for r in rows_q}
