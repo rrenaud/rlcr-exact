@@ -31,6 +31,6 @@ Reads as slower, not capped. The cause is unidentified (format or prompt, not gr
 retuned for digit9.
 
 ## Verdict
-digit9 is behind rlcr11 in all three comparisons so far (A exact +0.011 / +0.011 stop-fixed, B exact +0.017, B sampled
+digit9 is behind rlcr11 in all three comparisons so far (A exact +0.018 digit9 / +0.011 digit9-stop, B exact +0.017, B sampled
 +0.049); never ahead. As a portable recipe it would need its own lr. The larger exact-vs-sampled gap under digit9 is
 confounded by the arms' different lr (sampled 1e-4 escapes the collapse later).
