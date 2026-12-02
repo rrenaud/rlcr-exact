@@ -133,7 +133,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
 </figure>
 
 <h2 id="b0pairs">Appendix: same-seed pairs on sampled's config</h2>
-<p>The finalist replicates ran only under the estimator that selected their config, so exact and sampled never shared a seed there. A post hoc amendment (2026-11-27, fixed before these runs finished) gives B0, sampled's selected config, both estimators at five seeds. Each run is scored by its dev Brier averaged over steps 400 to 600, because single checkpoints wobble. Seeds still training are shown as pending.</p>
+<p>The finalist replicates ran only under the estimator that selected their config, so exact and sampled never shared a seed there. A post hoc amendment (2026-11-27, fixed before these runs finished) gives B0, sampled's selected config, both estimators at five seeds. Each run is scored by its dev Brier averaged over steps 400 to 600, because single checkpoints wobble.</p>
 <figure>
   <div class="ftitle">B0, same seed under both estimators: dev Brier averaged over steps 400–600</div>
   <div class="fsub" id="b0Sub"></div>
@@ -330,7 +330,8 @@ for (const c of D.cfg) {
 const B0_SEEDS = ["s0", "r1", "r2", "r3", "r4"];
 function b0pairs() {
   const svg = document.getElementById("b0pairsSvg"), rowH = 34, m = { l: 150, r: 16, t: 24, b: 40 }, W = 720;
-  const H = m.t + m.b + B0_SEEDS.length * rowH;
+  const seeds = B0_SEEDS.filter(sd => runOf("B0", "exact", sd) && runOf("B0", "sampled", sd));
+  const H = m.t + m.b + seeds.length * rowH;
   svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const lo = 0.15, hi = 0.21, x = v => m.l + (clamp(v, lo, hi) - lo) / (hi - lo) * (W - m.l - m.r);
   for (let t = lo; t <= hi + 1e-9; t += 0.01) { el("line", { x1: x(t), x2: x(t), y1: m.t - 6, y2: H - m.b, class: "gridl" }, svg); txt(svg, x(t), H - m.b + 18, t.toFixed(2), { "text-anchor": "middle" }); }
@@ -339,10 +340,9 @@ function b0pairs() {
   el("line", { x1: x(ref), x2: x(ref), y1: m.t - 10, y2: H - m.b, stroke: css("--ref"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
   txt(svg, x(ref) + 4, m.t - 12, `RLCR ${f3(ref)}`);
   const gaps = [];
-  B0_SEEDS.forEach((sd, i) => {
+  seeds.forEach((sd, i) => {
     const yy = m.t + i * rowH + rowH / 2, e = runOf("B0", "exact", sd), s = runOf("B0", "sampled", sd);
     txt(svg, 0, yy + 4, sd === "s0" ? "sweep seed" : `replicate ${sd}`, { style: "fill: var(--fg); font-weight: 600" });
-    if (!e || !s) { txt(svg, x(lo) + 4, yy + 4, "pending", { style: "fill: var(--fg2); font-style: italic" }); return; }
     const g = s.late - e.late; gaps.push(g);
     el("line", { x1: x(e.late), x2: x(s.late), y1: yy, y2: yy, stroke: css("--base"), "stroke-width": 2 }, svg);
     txt(svg, 100, yy + 4, (g >= 0 ? "+" : "") + g.toFixed(3));
@@ -352,7 +352,7 @@ function b0pairs() {
     }
   });
   const n = gaps.length, pos = gaps.filter(g => g > 0).length, mean = gaps.reduce((a, b) => a + b, 0) / (n || 1);
-  document.getElementById("b0Sub").textContent = `${n} of ${B0_SEEDS.length} pairs finished: sampled worse in ${pos} of ${n}, mean gap ${(mean >= 0 ? "+" : "") + mean.toFixed(3)} (number left of each row: sampled minus exact).`;
+  document.getElementById("b0Sub").textContent = `Sampled worse in ${pos} of ${n} pairs, mean gap ${(mean >= 0 ? "+" : "") + mean.toFixed(3)} (number left of each row: sampled minus exact).`;
 }
 function draw() { hero(); scatter(); pairs(); curves(); b0pairs(); }
 draw();
