@@ -3,6 +3,7 @@
 # saving the adapter at the registered steps, then score every saved checkpoint on dev by greedy generation. Test is
 # not touched here. Both parts are resumable: a preempted run (exit 75) is requeued by gpuq and picks up where it was.
 # usage: prereg_run.sh CID ARM    (CID = a config of docs/prereg/configs.json, or CIDrK: its K-th replicate, seed + 1000 K)
+# LR_MULT=k: the config's lr times k (an lr probe off the registered config; the run name records the lr).
 # SCORER=digit9 | digit9-stop: the same run with the single-digit confidence format (TASK hotpot-rlvr-$SCORER), its
 # answer-KL reference under the digit prompt (Stage A: DIGIT9_REF, from ref_topk_digit9.sh; Stage B: computed online from the
 # base under the digit prompt) and the dev eval under the digit prompt. Stage B generates under the digit prompt.
@@ -11,7 +12,7 @@ trap '' USR1  # the trainer and evaluator poll $GPUQ_PREEMPT_FILE; untrapped, SI
 cd /home/rrenaud/rlcr-exact/trie-minimization
 read stage seed lr W F < <(python3 -c "
 import json; c = {c['cid']: c for c in json.load(open('docs/prereg/configs.json'))['configs']}['$base']
-print(c['stage'], c['seed'] + 1000 * $rep, c['lr'], c['W'], c['F'])")
+print(c['stage'], c['seed'] + 1000 * $rep, '%g' % (c['lr'] * float('${LR_MULT:-1}')), c['W'], c['F'])")
 C4=/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf5189
 VLLM=/home/rrenaud/envs/vllm/bin/python
 REF=$C4/ref_topk_train4k TASK=hotpot-rlvr-11 EVAL=
