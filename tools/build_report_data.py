@@ -30,9 +30,9 @@ for d in sorted(glob.glob(f"{a.root}/rlcr-prereg-B/run-*")):
     runs.append(dict(cid=base, arm=arm, seed=seed, run=os.path.basename(d), best=min(ok, key=lambda p: p["brier"])["step"],
                      late=round(sum(late) / len(late), 4), pts=pts))
 runs.sort(key=lambda r: (r["cid"], r["arm"], r["seed"]))
-if a.check:  # originals must reproduce the published block
+if a.check:  # runs already published must reproduce exactly
     for o in old["runs"]:
-        n = next(r for r in runs if r["cid"] == o["cid"] and r["arm"] == o["arm"] and r["seed"] == "s0")
+        n = next(r for r in runs if r["cid"] == o["cid"] and r["arm"] == o["arm"] and r["seed"] == o["seed"])
         assert o["best"] == n["best"] and o["pts"] == n["pts"], (o["cid"], o["arm"])
     print("check ok: originals reproduce the published data")
 new = dict(old, runs=runs)
