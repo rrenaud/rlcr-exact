@@ -34,3 +34,19 @@ retuned for digit9.
 digit9 is behind rlcr11 in all three comparisons so far (A exact +0.018 digit9 / +0.011 digit9-stop, B exact +0.017, B sampled
 +0.049); never ahead. As a portable recipe it would need its own lr. The larger exact-vs-sampled gap under digit9 is
 confounded by the arms' different lr (sampled 1e-4 escapes the collapse later).
+
+## lr probe (2026-12-03): B2 exact s202 at 2x and 4x lr, W 0.0054
+
+| run | late Brier | AUROC | RES | REL | iso-CV Brier | acc | collapse escape (AUROC > 0.7) |
+|---|---|---|---|---|---|---|---|
+| rlcr11 exact (2.4e-4) | 0.167 | 0.834 | 0.089 | 0.007 | 0.166 | 0.538 | ~step 100 |
+| digit9 1x (2.4e-4) | 0.184 | 0.810 | 0.077 | 0.011 | 0.178 | 0.519 | ~300 |
+| digit9 2x (4.8e-4) | 0.211 | 0.718 | 0.052 | 0.013 | 0.203 | 0.519 | ~450 (AUROC exactly 0.50 to step 250) |
+| digit9 4x (9.6e-4) | 0.171 | 0.835 | 0.093 | 0.014 | 0.163 | 0.506 | ~100 |
+
+Paired vs rlcr11 exact: 4x +0.005 [-0.007, +0.016] (tie); 2x +0.044 [+0.032, +0.056].
+The response to lr is not monotonic (1x 0.184, 2x 0.211, 4x 0.171), so one seed per lr cannot show an lr trend. What
+varies is when the run escapes the early single-digit collapse (step ~100, ~300, ~450). Escape timing looks stochastic,
+and late Brier mostly tracks it. 4x ties rlcr11 on Brier/AUROC/RES but costs ~3 points of accuracy (0.506 vs 0.538)
+and has the highest REL. Read: digit9 can match rlcr11, but its collapse is a sticky state that rlcr11 escapes
+reliably (2/2 runs by step ~100-200) and digit9 does not (1/3 runs).
