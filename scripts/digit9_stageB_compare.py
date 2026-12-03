@@ -4,6 +4,10 @@ from sklearn.isotonic import IsotonicRegression
 D = "/data/gpuq-runs/rrenaud"
 RUNS = {"d9 exact": f"{D}/digit9-prereg-B/run-20261201T051134Z-f4ce4fc0e4", "r11 exact": f"{D}/rlcr-prereg-B/run-20261103T222845Z-924698fd06",
         "d9 sampled": f"{D}/digit9-prereg-B/run-20261201T051134Z-517ab6a63f", "r11 sampled": f"{D}/rlcr-prereg-B/run-20261103T222845Z-c337eaf8f4"}
+import os
+# lr probes (B2 exact s202, digit9-stop); included once their prereg_eval reaches step 600
+for _n, _r in [("d9 exact 2xlr", "run-20261202T024229Z-47ca686e45"), ("d9 exact 4xlr", "run-20261202T024229Z-ae740d1928")]:
+    if os.path.exists(f"{D}/digit9-prereg-B/{_r}/prereg_eval/dev_step600.jsonl.gz"): RUNS[_n] = f"{D}/digit9-prereg-B/{_r}"
 def conf(t):
     f = re.findall(r"<confidence>(.*?)</confidence>", t, re.S)
     try: c = float(f[-1].strip())
@@ -51,7 +55,7 @@ def boot(diff):
     bs = [diff[rng.randint(0, len(diff), len(diff))].mean() for _ in range(B)]
     return f"{diff.mean():+.4f} [{np.percentile(bs,2.5):+.4f}, {np.percentile(bs,97.5):+.4f}]"
 print("\npaired per-question late-window Brier diffs (95% bootstrap over questions; seed noise NOT included):")
-for a, b in [("d9 exact", "r11 exact"), ("d9 sampled", "r11 sampled"), ("d9 exact", "d9 sampled"), ("r11 exact", "r11 sampled")]:
+for a, b in [*[(n, m) for n in RUNS if "xlr" in n for m in ("r11 exact", "d9 exact")], ("d9 exact", "r11 exact"), ("d9 sampled", "r11 sampled"), ("d9 exact", "d9 sampled"), ("r11 exact", "r11 sampled")]:
     print(f"  {a} - {b}: {boot(se_late(a) - se_late(b))}")
 dd = (se_late("d9 exact") - se_late("d9 sampled")) - (se_late("r11 exact") - se_late("r11 sampled"))
 print(f"  (exact-sampled gap) d9 - r11: {boot(dd)}")
