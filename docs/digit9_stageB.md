@@ -50,3 +50,6 @@ varies is when the run escapes the early single-digit collapse (step ~100, ~300,
 and late Brier mostly tracks it. 4x ties rlcr11 on Brier/AUROC/RES but costs ~3 points of accuracy (0.506 vs 0.538)
 and has the highest REL. Read: digit9 can match rlcr11, but its collapse is a sticky state that rlcr11 escapes
 reliably (2/2 runs by step ~100-200) and digit9 does not (1/3 runs).
+
+Report page: https://rrenaud.github.io/rlcr-exact/digit9/ (source `docs/digit9_site/index.html`; gh-pages subdir `digit9/`).
+Status 2026-12-04: awaiting the call between closing the line and 2 more seeds at 4x lr (~6.5 GPU-h each, low priority).
