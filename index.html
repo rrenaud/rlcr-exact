@@ -71,7 +71,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
 <p>For the stats nerds, this is Rao-Blackwellization. Write a for the completion up to the confidence (reasoning, answer and analysis). The sampled estimator scores one draw c ~ q(· | a). The exact estimator replaces that score with its conditional expectation given a, E[R(a, c) | a] = Σ q(c | a)·R(a, c). The mean is unchanged, and by the law of total variance the variance can only go down.</p>
 <p>To check that it really helps, and isn't just better tuned, I ran a pre-registered sweep on HotpotQA. Both estimators got the same configs, seeds and selection rule, and the finalists got three seeds each. Short version:</p>
 <ul>
-  <li><strong>The exact signal trains better calibration.</strong> All three exact seeds beat all three sampled seeds on test; the seed-averaged gap is 0.022 Brier (95% interval 0.012 to 0.032).</li>
+  <li><strong>The exact signal trains better calibration.</strong> All three exact seeds beat all three sampled seeds on test; the seed-averaged gap is 0.022 Brier (95% interval 0.012 to 0.032). Even at sampled's own best config, exact wins all five same-seed pairs (dev split; <a href="#turf">figure</a>).</li>
   <li><strong>Calibration can be a cheap add-on to an existing RLVR model.</strong> A rank-4 LoRA on the RLVR model, with its answers held near the start by a KL penalty, matches RLCR (0.185 vs 0.192 test Brier, 3-seed mean; the gap is within noise) in 6.2 GPU-hours on one RTX 4090. Answer correctness is unchanged.</li>
   <li><strong>Recalibrating without training doesn't get you there.</strong> Platt scaling the RLVR model only reaches 0.231 Brier, about the same as always predicting the base rate (0.234); details in the <a href="#platt">appendix</a>.</li>
 </ul>
@@ -108,6 +108,13 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
 <p>Earlier comparisons in this project favored the exact objective, but the exact arm had also been tuned more. So the sweep gave both estimators the same configs, seeds and selection rule.</p>
 <p><strong>Exact wins on test.</strong> In the head-to-head, exact had the lower test Brier at the last checkpoint in 4 of 5 configs. On the finalists, all three exact seeds (0.178 to 0.190) beat all three sampled seeds (0.192 to 0.221). Seed-averaged, sampled is 0.022 worse (95% interval +0.012 to +0.032), and sampled's best config ends 0.017 <em>worse</em> than RLCR.</p>
 <p><strong>Exact is harder to break.</strong> Across all 5 configs, exact's best dev Brier stayed in 0.158 to 0.172. Sampled ranged from 0.178 to 0.249, and in one config it sat at a constant 0.5 confidence for all 600 steps.</p>
+<p><strong>Exact wins on sampled's own turf.</strong> A later amendment ran B0, the config sampled's own selection picked, under both estimators at five seeds. Exact came out ahead in all five same-seed pairs: on error removed (the registered late-window Brier; one-sided sign test p = 0.031), on AUROC, and on how often a late checkpoint beats RLCR. It used more confidence levels in three pairs and tied in two. These are dev-split numbers; the per-seed Brier is in the <a href="#b0pairs">appendix</a>.</p>
+<figure id="turf">
+  <div class="ftitle">B0, same seed under both estimators: four measures at once</div>
+  <div class="fsub">Each arrow runs from a seed's sampled run to the same seed's exact run. Right is better in every panel.</div>
+  <a href="https://rrenaud.github.io/podcast/calibration/" title="Efficient LLM Calibration podcast"><img src="img/b0-four-ways.jpg" width="1500" height="1500" style="display:block;width:100%;height:auto;border-radius:4px" alt="Four panels, one arrow per seed from sampled to exact. Error removed: exact ahead in 5 of 5. AUROC: 5 of 5. Confidence levels used: 3 of 5, 2 ties. Checkpoints beating released RLCR: 5 of 5."></a>
+  <figcaption>B0, sampled's selected config (its best of the 5 swept), dev split, every measure over steps 400–600. <b>Error removed:</b> 1 − Brier / 0.25, the share of the error of always saying 50% that a run removes. <b>AUROC:</b> how well the confidence ranks right answers above wrong ones. <b>Levels used:</b> how many of the 11 confidence strings the run states for at least 1% of answers; a ringed dot is a tie. <b>Checkpoints beating RLCR:</b> the share of the 5 checkpoints with lower dev Brier than released RLCR (“published RLCR” on the cover). Exact is ahead in 5 of 5 pairs on every panel except levels used (3 of 5, 2 ties). The amendment's sign test on the late-window Brier gives one-sided p = 0.031. The image is the cover of the <a href="https://rrenaud.github.io/podcast/calibration/">Efficient LLM Calibration</a> podcast.</figcaption>
+</figure>
 
 <h2>Appendix: the full sweep</h2>
 <p>Every config in the sweep, run once under each estimator with the same seed. The dev view is what the selection rule saw; the test view is the score of that same checkpoint. Hover a point for its step and both scores.</p>
@@ -141,13 +148,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
   <svg id="b0pairsSvg" role="img" aria-label="B0 same-seed pairs: exact vs sampled late-window dev Brier"></svg>
   <figcaption>Dev split, 500 questions; a seed fixes question order, LoRA init and the first step's rollouts. Exploratory: not part of the registered hypotheses.</figcaption>
 </figure>
-<p>The same five pairs on four measures at once. This is also the cover of the <a href="https://rrenaud.github.io/podcast/calibration/">Efficient LLM Calibration</a> podcast.</p>
-<figure>
-  <div class="ftitle">B0, same seed under both estimators: four measures at once</div>
-  <div class="fsub">Each arrow runs from a seed's sampled run to the same seed's exact run. Right is better in every panel.</div>
-  <img src="img/b0-four-ways.jpg" width="1500" height="1500" loading="lazy" style="display:block;width:100%;height:auto;border-radius:4px" alt="Four panels, one arrow per seed from sampled to exact. Error removed: exact ahead in 5 of 5. AUROC: 5 of 5. Confidence levels used: 3 of 5, 2 ties. Checkpoints beating released RLCR: 5 of 5.">
-  <figcaption>B0, sampled's selected config (its best of the 5 swept), dev split, every measure over steps 400–600. <b>Error removed:</b> 1 − Brier / 0.25, the share of the error of always saying 50% that a run removes. <b>AUROC:</b> how well the confidence ranks right answers above wrong ones. <b>Levels used:</b> how many of the 11 confidence strings the run states for at least 1% of answers; a ringed dot is a tie. <b>Checkpoints beating RLCR:</b> the share of the 5 checkpoints with lower dev Brier than released RLCR (“published RLCR” on the cover). Exact is ahead in 5 of 5 pairs on every panel except levels used (3 of 5, 2 ties). The amendment's sign test on the late-window Brier gives one-sided p = 0.031.</figcaption>
-</figure>
+<p>The same five pairs on four measures at once are in <a href="#turf">Lesson 2</a>.</p>
 
 <h2 id="platt">Appendix: the Platt baseline</h2>
 <p>The RLVR model's stated confidence is nearly useless: test Brier 0.596, AUROC 0.52. It says it is sure almost every time, and it is right 45% of the time.</p>
