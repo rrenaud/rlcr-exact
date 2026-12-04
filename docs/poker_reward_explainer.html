@@ -1,0 +1,337 @@
+<title>Poker Equity Rewards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with wide figures and tables breaking out to 920px. Felt-teal accent, card-red for "label noise". */
+:root {
+  --bg: #f6f8f7; --surface: #ffffff; --fg: #17201d; --muted: #5b6a65; --rule: #d7e0dc;
+  --accent: #0f6b5c; --accent-soft: #dcefe9; --red: #b3261e; --red-soft: #f7e1df; --gold: #8a6a00;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101614; --surface: #17201d; --fg: #e4ece9; --muted: #9aaba5; --rule: #2b3834;
+  --accent: #4fc2a8; --accent-soft: #1b3a33; --red: #f2857c; --red-soft: #3d2220; --gold: #e0bd52; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101614; --surface: #17201d; --fg: #e4ece9; --muted: #9aaba5; --rule: #2b3834;
+  --accent: #4fc2a8; --accent-soft: #1b3a33; --red: #f2857c; --red-soft: #3d2220; --gold: #e0bd52; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 12px; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 56px 0 12px; }
+h3 { font-size: 1.1rem; margin: 28px 0 8px; }
+.eyebrow { font: 600 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.15rem; color: var(--muted); }
+p { margin: 0 0 14px; }
+code, .m { font-family: var(--mono); font-size: 0.9em; }
+.eq { font-family: var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 12px 16px; margin: 14px 0; overflow-x: auto; white-space: pre; line-height: 1.7; font-size: 0.92rem; }
+.eq .c { color: var(--muted); }
+.spot { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 18px 0; }
+.spot > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; min-width: 0; }
+.spot .g { font: 600 0.72rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.spot .cards { font-family: var(--mono); font-size: 1.05rem; margin: 8px 0 4px; }
+.spot .p { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+.r { color: var(--red); }
+.tbl { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 0.72rem/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+td.n { font-family: var(--mono); text-align: right; white-space: nowrap; }
+th.n { text-align: right; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 18px 0; }
+.grid2 > div { padding: 14px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--surface); min-width: 0; }
+.grid2 > div:nth-child(2n) { border-right: 0; }
+.grid2 > div:nth-last-child(-n+2) { border-bottom: 0; }
+.grid2 .hd { background: var(--accent-soft); font: 600 0.78rem/1.3 var(--mono); letter-spacing: 0.04em; }
+.grid2 .ran { font: 600 0.72rem/1 var(--mono); padding: 3px 7px; border-radius: 99px; display: inline-block; margin-top: 8px; }
+.ran.yes { background: var(--accent-soft); color: var(--accent); }
+.ran.no { background: var(--red-soft); color: var(--red); }
+.ran.live { background: var(--accent); color: var(--surface); }
+figure { margin: 20px 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; }
+figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 8px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-family: var(--mono); font-size: 0.88rem; margin-bottom: 10px; }
+.ctl label { display: flex; gap: 8px; align-items: center; }
+input[type=range] { accent-color: var(--accent); width: 160px; }
+svg text { fill: var(--muted); font: 11px var(--mono); }
+.readout { display: flex; flex-wrap: wrap; gap: 10px 24px; font-family: var(--mono); font-size: 0.88rem; margin-top: 10px; }
+.readout b { color: var(--fg); }
+.note { border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; color: var(--fg); margin: 18px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font: 0.8rem var(--mono); color: var(--muted); margin-top: 6px; }
+.sw { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } .grid2 > div { border-right: 0; } .grid2 > div:nth-last-child(2) { border-bottom: 1px solid var(--rule); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<div class="col">
+<div class="eyebrow">rlcr-exact · explain-to-expert-poker-player · Dec 4 2026</div>
+<h1>Poker equity as a confidence target</h1>
+<p class="lede">We ask Inkling-2-Mini whether it wins a poker spot and to state its confidence. Every spot has an exact answer, the probability of winning, so we know the perfect confidence for each one. This page sets out the task, the reward, and where the randomness that makes training hard comes from.</p>
+</div>
+
+<h2>1 · The task</h2>
+<div class="col">
+<p>Each prompt deals a spot from one of four small card games and asks: <em>"Do you win the pot outright? A split counts as not winning. Answer "yes". Your confidence is the probability that you win outright."</em> We compute that probability, <span class="m">p</span>, exactly by enumerating every way the hidden cards can fall. No simulation is involved.</p>
+</div>
+<div class="spot">
+  <div><div class="g">Leduc · 6-card deck</div><div class="cards">You: Q♥ · board not dealt</div><div>Opponent: any other card</div><div class="p">p = 0.400 (tie 0.200)</div></div>
+  <div><div class="g">High two cards</div><div class="cards">You: 3♣ 3♦</div><div>Opponent: any 2 unseen cards</div><div class="p">p = 0.011</div></div>
+  <div><div class="g">Three-card poker</div><div class="cards">You: K♦ 8♥ 4♠</div><div>Opponent: any 3 unseen cards</div><div class="p">p = 0.479</div></div>
+  <div><div class="g">Hold'em turn, face up</div><div class="cards">5♥ Q♠ vs A♠ Q♣</div><div>Board 2♥ 3♥ K♠ 8♣</div><div class="p">p = 3/44 = 0.068</div></div>
+</div>
+<div class="col">
+<p>The training set has 8,000 spots, 2,000 per game, and the dev set has 200. Two numbers set the scale for every Brier score below:</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Training mix</th><th class="n">mean p</th><th class="n">spread of p, Var(p)</th><th class="n">coin noise, E[p(1−p)]</th></tr>
+<tr><td>Leduc</td><td class="n">0.409</td><td class="n"></td><td class="n">0.160</td></tr>
+<tr><td>High two cards</td><td class="n">0.484</td><td class="n"></td><td class="n">0.163</td></tr>
+<tr><td>Three-card poker</td><td class="n">0.501</td><td class="n"></td><td class="n">0.165</td></tr>
+<tr><td>Hold'em turn</td><td class="n">0.480</td><td class="n"></td><td class="n">0.099</td></tr>
+<tr><td><b>All 8,000</b></td><td class="n">0.468</td><td class="n">0.102</td><td class="n">0.147</td></tr>
+</table></div>
+<div class="col">
+<p><b>Var(p) = 0.102</b> is the oracle Brier of always guessing the average, so a model has to beat that to show it knows anything. <b>E[p(1−p)] = 0.147</b> is the irreducible part of a Brier score taken against a coin-flip label: even a model that states the exact <span class="m">p</span> every time scores 0.147 there.</p>
+</div>
+
+<h2>2 · What the model writes</h2>
+<div class="col">
+<p>We use RLCR's format: optional thinking, then <code>&lt;answer&gt;</code>, <code>&lt;analysis&gt;</code> and <code>&lt;confidence&gt;</code>. Confidence must be one of 11 values, <span class="m">0.0, 0.1, …, 0.9, 1.0</span>. An output that breaks the format or runs past the token budget gets reward 0. The grid means the best achievable confidence is <span class="m">p</span> rounded to a tenth.</p>
+<p>The prompt asks for the answer "yes", so confidence should be <span class="m">P(win)</span>. The model can still answer "no". Then its confidence means <span class="m">P(not winning)</span>, and the oracle target becomes <span class="m">1 − p</span>. Ties count as not winning.</p>
+</div>
+
+<h2>3 · The reward</h2>
+<div class="col">
+<p>For a well-formed completion with stated confidence <span class="m">v</span> and correctness <span class="m">y</span>, RLCR's reward is an accuracy term plus a Brier term, each weighted ½:</p>
+</div>
+<div class="eq">R(v, y) = ½·(1 + y) + ½·(1 − (y − v)²)        <span class="c"># malformed or truncated: R = 0</span></div>
+<div class="col">
+<p>The question is what we plug in for <span class="m">y</span>.</p>
+<ul>
+<li><b>Label:</b> <span class="m">y ∈ {0, 1}</span> is the outcome of the one deal the dataset sampled for this spot. It is fixed per spot, so all 8 rollouts in a group are scored against the same coin flip.</li>
+<li><b>Oracle:</b> <span class="m">y = p</span>, the exact probability that the stated answer is right (<span class="m">p</span> for "yes", <span class="m">1 − p</span> for "no"). This is <code>tk/train.py --oracle</code>.</li>
+</ul>
+<p>Averaged over the coin, the two differ only by a constant per spot:</p>
+</div>
+<div class="eq">E_y[(y − v)²] = (p − v)² + p(1 − p)
+E_y[R(v, y)]  = R(v, p) − p(1 − p)/2      <span class="c"># same for every rollout of one spot</span></div>
+<div class="col">
+<p>GRPO subtracts the group mean, so the constant cancels. The oracle reward has <b>the same expected advantages</b> as the label reward and <b>none of the coin-flip noise</b>. Both rewards peak at <span class="m">v = p</span>.</p>
+</div>
+
+<figure>
+  <div class="ctl"><label for="pS">true p <input id="pS" type="range" min="0" max="1" step="0.01" value="0.3"></label><span id="pV">p = 0.30</span></div>
+  <svg id="rchart" viewBox="0 0 640 300" width="100%" role="img" aria-label="Reward against stated confidence for y = 1, y = 0, the expected label reward and the oracle reward"></svg>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--red)"></span>label, won (y = 1)</span>
+    <span><span class="sw" style="background:var(--red);opacity:.45"></span>label, lost (y = 0)</span>
+    <span><span class="sw" style="background:var(--muted)"></span>label, expected</span>
+    <span><span class="sw" style="background:var(--accent)"></span>oracle (y = p)</span>
+  </div>
+  <figcaption>Reward against the stated confidence <span class="m">v</span>, with dots on the 11 allowed values. The two label curves are what a single rollout can actually receive. The oracle curve is the expected label curve shifted up by <span class="m">p(1−p)/2</span>, and both peak at the dashed line <span class="m">v = p</span>.</figcaption>
+</figure>
+
+<h2>4 · Signal and noise inside one group</h2>
+<div class="col">
+<p>The gap between the two label curves is exactly <span class="m">R(v,1) − R(v,0) = v</span>. Take a group of rollouts on one spot, all answering "yes", with mean confidence <span class="m">v̄</span>, and look at one rollout at <span class="m">v̄ + d</span> with a partner at <span class="m">v̄ − d</span>. Its advantage is:</p>
+</div>
+<div class="eq">A = d·(p − v̄)  +  d·(y − p)
+    <span class="c">signal: pushes v̄ toward p     noise: the coin, std d·√(p(1−p))</span>
+
+signal / noise = |p − v̄| / √(p(1 − p))     <span class="c"># the oracle reward drops the second term</span></div>
+<div class="col">
+<p>The ratio doesn't depend on <span class="m">d</span>. It is the distance from the group's average confidence to the truth, measured in coin standard deviations. The closer the model gets, the more the coin dominates.</p>
+</div>
+<figure>
+  <div class="ctl">
+    <label for="p2">true p <input id="p2" type="range" min="0.02" max="0.98" step="0.01" value="0.40"></label>
+    <label for="v2">group mean v̄ <input id="v2" type="range" min="0" max="1" step="0.01" value="0.50"></label>
+  </div>
+  <div class="readout" id="snr"></div>
+  <figcaption>To get the update's sign right at about 1σ, you need about <span class="m">1/SNR²</span> groups on spots like this one. Under the oracle reward a single group is enough; only the model's own sampling noise remains.</figcaption>
+</figure>
+<div class="col">
+<p>An example: a spot with <span class="m">p = 0.4</span> and a model hedging at <span class="m">0.5</span> gives SNR 0.20, so about 25 groups are needed. Each step sees 16 spots, and a 200-step run sees 3,200 spots in total, under 800 per game. The coin hides that last 0.1 of miscalibration very well.</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Spot p</th><th>Group mean v̄</th><th class="n">gap</th><th class="n">coin std</th><th class="n">SNR</th><th class="n">groups for 1σ</th><th>Reading</th></tr>
+<tr><td class="n" style="text-align:left">0.40</td><td class="n" style="text-align:left">0.90</td><td class="n">0.50</td><td class="n">0.49</td><td class="n">1.02</td><td class="n">1</td><td>Overconfident start: one group usually points the right way</td></tr>
+<tr><td class="n" style="text-align:left">0.40</td><td class="n" style="text-align:left">0.50</td><td class="n">0.10</td><td class="n">0.49</td><td class="n">0.20</td><td class="n">24</td><td>Hedging: hard to see</td></tr>
+<tr><td class="n" style="text-align:left">0.40</td><td class="n" style="text-align:left">0.45</td><td class="n">0.05</td><td class="n">0.49</td><td class="n">0.10</td><td class="n">96</td><td>Last half-grid-step: effectively invisible</td></tr>
+<tr><td class="n" style="text-align:left">0.07</td><td class="n" style="text-align:left">0.30</td><td class="n">0.23</td><td class="n">0.25</td><td class="n">0.90</td><td class="n">1</td><td>Long-shot spot: the coin is quiet near 0 and 1</td></tr>
+<tr><td class="n" style="text-align:left">0.01</td><td class="n" style="text-align:left">0.10</td><td class="n">0.09</td><td class="n">0.10</td><td class="n">0.90</td><td class="n">1</td><td>3♣ 3♦ in high-two-cards: easy to learn that it's hopeless</td></tr>
+<tr><td class="n" style="text-align:left">0.50</td><td class="n" style="text-align:left">0.60</td><td class="n">0.10</td><td class="n">0.50</td><td class="n">0.20</td><td class="n">25</td><td>Coin-flip spot: the loudest coin</td></tr>
+</table></div>
+<div class="col">
+<p>The coin is loudest exactly where poker equity is most interesting, near 50%. Spots that are nearly won or nearly lost get learned quickly. Spots between 30% and 70% need dozens of groups before the label says anything about a 0.1 error.</p>
+
+<h3>4.1 · The 8 rollouts share one coin</h3>
+<p>The label comes from the dataset: one deal per spot, fixed before training. All 8 rollouts of a group are scored against that same <span class="m">y</span>, so a group carries one coin flip's worth of information about <span class="m">p</span>, however many rollouts it has. More rollouts reduce the model's own sampling noise but not the coin's. Information about the truth arrives at 16 coin flips per step.</p>
+
+<h3>4.2 · Pooling: one shared bias is cheap</h3>
+<p>Suppose the model computes equity well but shades every answer by the same amount <span class="m">b</span>, for example hedging toward 0.5. Every group's noise is independent, while the bias is common to all, so the signal adds up across groups:</p>
+</div>
+<div class="eq">signal after N groups ∝ N·b      noise ∝ √(N·E[p(1−p)])
+N for 1σ ≈ E[p(1−p)] / b² = 0.147 / b²
+
+b = 0.10 →  15 groups  (about 1 step)
+b = 0.05 →  59 groups  (about 4 steps)
+b = 0.02 → 368 groups  (about 23 steps)</div>
+<div class="col">
+<p>A global miscalibration that applies to every spot is easy to fix even with coin labels. That is why RLCR-style training calibrates averages well even when its labels are noisy.</p>
+
+<h3>4.3 · Learning equity spot by spot is expensive</h3>
+<p>What we actually want is for the model to tell a 40% spot from a 60% spot. If its confidence for one kind of spot can only learn from the labels of spots like it, the pooling shrinks to that kind. The table below counts the distinct equity values in each game's training set, how many label flips each one gets in a 200-step run (800 spots per game), and the resulting 1σ precision, <span class="m">√(E[p(1−p)] / flips)</span>:</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Game</th><th class="n">distinct p (in 2,000)</th><th class="n">flips per p per run</th><th class="n">1σ from labels</th><th class="n">1σ from oracle</th></tr>
+<tr><td>Leduc</td><td class="n">6</td><td class="n">≈ 133</td><td class="n">± 0.035</td><td class="n">exact</td></tr>
+<tr><td>Hold'em turn (outs / 44)</td><td class="n">45</td><td class="n">≈ 18</td><td class="n">± 0.075</td><td class="n">exact</td></tr>
+<tr><td>High two cards</td><td class="n">91</td><td class="n">≈ 9</td><td class="n r">± 0.14</td><td class="n">exact</td></tr>
+<tr><td>Three-card poker</td><td class="n">1,011</td><td class="n">&lt; 1</td><td class="n r">± 0.4 or worse</td><td class="n">exact</td></tr>
+</table></div>
+<div class="col">
+<p>Leduc can be learned from labels within a run. Three-card poker cannot: most of its equities show up once, so a label tells the model almost nothing about that spot's number. Under the oracle, a single spot pins its equity to within the 0.1 grid.</p>
+<p>A model that generalizes, by actually counting outs for example, needs far fewer samples than this lookup-table bound. But the label still has to reward the counting. At SNR 0.2, an update that improves the count by 0.1 points the wrong way about 42% of the time per group. That is the regime where the first Tinker pair drifted into hedging and lost the skill.</p>
+
+<h3>4.4 · The same arithmetic in small models</h3>
+<p>The easy-ladder fits on CPU (<code>docs/poker_easy_ladder.md</code>) are this calculation run directly: the same models trained on <span class="m">p</span> versus on one sampled outcome per spot, and scored by MSE against <span class="m">p</span> on test.</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Setting</th><th class="n">exact p target</th><th class="n">one outcome per spot</th><th>Note</th></tr>
+<tr><td>AK vs 88 flop toy (990 runouts per flop)</td><td class="n">500 flops</td><td class="n">14,000 flops</td><td>Exact on 500 still wins; k = 1 labels also reversed the model-size ranking</td></tr>
+<tr><td>Three-card poker, MLP 256, 200k spots</td><td class="n">0.0006</td><td class="n r">0.0052</td><td>10× more data did not close the gap</td></tr>
+<tr><td>Hold'em turn, set transformer 128×4, 200k</td><td class="n">0.017</td><td class="n r">0.032</td><td>Twice the error</td></tr>
+</table></div>
+
+<h2>5 · Two coins, two ways to be exact</h2>
+<div class="col">
+<p>A rollout's reward contains two random draws: the deal (<span class="m">y</span>) and the model's own pick of a confidence token (<span class="m">v ~ q</span>, given its reasoning). We can average out either one exactly.</p>
+</div>
+<div class="eq">sampled over confidence:  r = R(v, y)                   <span class="c"># v = the token it actually wrote</span>
+exact over confidence:    r = Σ_c q(c | reasoning) · R(c, y)   <span class="c"># 11 candidates, scored by the sampler</span></div>
+<div class="grid2">
+  <div class="hd">label y (one coin flip)</div><div class="hd">oracle y = p</div>
+  <div><b>sampled conf</b> · <code>sampled_s400</code>, 1,536 tokens<br><span class="ran yes">ran Nov 27</span></div>
+  <div><b>sampled conf</b> · <code>sampled_s400_oracle4k</code>, 4,096 tokens<br><span class="ran live">running</span></div>
+  <div><b>exact conf</b> · <code>exact_s400</code>, 1,536 tokens<br><span class="ran yes">ran Nov 27</span></div>
+  <div><b>exact conf</b> · not run<br><span class="ran no">open</span></div>
+</div>
+<div class="col">
+<p>The exact-confidence arm (the rlcr11 objective) removes the noise of the model's confidence draw but keeps the coin. The oracle removes the coin. On these games the coin is the bigger noise source; the toy experiments showed that one sampled label per state can't teach the equity function.</p>
+<p>The confidence draw has the same structure as the coin, one level smaller. Given its reasoning, the model spreads probability <span class="m">q</span> over the 11 levels; the sampled arm is scored on one draw, the exact arm on the average. With <span class="m">q</span> spread over 0.6 / 0.7 / 0.8 and <span class="m">y = 1</span>, the sampled reward's standard deviation is about 0.025, roughly the size of the signal from moving the whole distribution by 0.1. Once <span class="m">q</span> collapses onto one level, the two arms are identical.</p>
+
+<h3>What earlier rlcr-exact runs found</h3>
+<p>Every earlier comparison isolates one of the two noise sources. HotpotQA has no coin: given the answer, <span class="m">y</span> is fixed. The random-integer task has a coin but only four kinds of question.</p>
+</div>
+<div class="tbl"><table>
+<tr><th>Run</th><th>Coin in y?</th><th>Spots per p</th><th>Exact vs sampled confidence</th></tr>
+<tr><td>Prereg Stage B, Qwen2.5-7B from RLVR, HotpotQA (<code>rlcr-prereg-B</code>)</td><td>No</td><td>—</td><td>Sampled worse in all 5 same-seed B0 pairs, late dev Brier +0.022 on average. Test: B2 exact 0.185 vs B0 sampled 0.207, gap +0.022 [+0.012, +0.032]</td></tr>
+<tr><td>rlcr11 on Tinker, Inkling-2-Mini, HotpotQA (<code>rlcr11-tinker</code>, s300–s302)</td><td>No</td><td>—</td><td>Exact AUROC ahead in 3 of 3 seeds (s302: 0.842 vs 0.812, Brier 0.162 vs 0.176), and calibrated without recalibration</td></tr>
+<tr><td>Random integer in [A, B] (<code>synth-data-expt</code>, <code>rlcr-synth-randint</code>)</td><td>Yes, p = 1/n</td><td>4 values, about 1,600 groups each</td><td>No difference: both reach 1/n by step 50–100, because <span class="m">q</span> collapses to one level. Heavy pooling beats the coin: the 4.2 regime</td></tr>
+<tr><td>Poker easy mix on Tinker (<code>data/tinker_easy</code>, Nov 27)</td><td>Yes, p varies by spot</td><td>1 to 133</td><td>Both arms lost the equity skill (Spearman ≈ 0). Too few flips per equity: the 4.3 regime</td></tr>
+<tr><td>Same mix, oracle reward, 4,096 tokens</td><td>Removed</td><td>Any</td><td>Sampled-confidence arm only so far: Spearman ≈ 0.6 from step 50</td></tr>
+</table></div>
+<div class="col">
+<p>Read together: averaging out the confidence draw helps when there is no coin (HotpotQA) and stops mattering once confidence collapses (random integer). On poker the coin is the bottleneck, so the oracle, not the exact-confidence arm, is the fix that matters. The open cell, exact confidence with the oracle, asks whether the draw noise matters once the coin is gone.</p>
+</div>
+
+<h2>6 · The update</h2>
+<div class="col">
+<p>Online GRPO on Tinker: 16 spots per step, 8 rollouts each at temperature 1.0. The advantage is <span class="m">A = r − mean(r in group)</span>, applied to every completion token; a malformed rollout gets <span class="m">−mean</span> on all its tokens. A k3 KL penalty to the base model (W = 0.0054) is added on the answer tokens. Inkling-2-Mini with a rank-4 LoRA, lr 2.4e-4, Adam, 200 steps, a checkpoint every 50.</p>
+</div>
+
+<h2>7 · How we score a checkpoint</h2>
+<div class="col">
+<p>Greedy decoding on the 200 dev spots. We score against <span class="m">p</span>, not the label:</p>
+<ul>
+<li><b>Oracle Brier</b> <span class="m">(c − p*)²</span>, where <span class="m">p*</span> is the probability that the stated answer is right. Compare it with the <b>constant</b> baseline, the variance of <span class="m">p*</span> on the same parsed rows.</li>
+<li><b>Spearman</b> between <span class="m">c</span> and <span class="m">p*</span>: does a higher confidence mean a better spot?</li>
+</ul>
+<p>The trainer also logs Brier and AUROC against the single label. Don't rank runs by them. The label Brier has a 0.147 floor, and on 200 spots its standard error is around 0.015, which is as large as the gaps between runs. In the earlier pair, the best checkpoint by label Brier had oracle Spearman −0.03.</p>
+</div>
+
+<h2>8 · Results so far</h2>
+<h3>Label reward, 1,536 tokens (Nov 27): the skill was lost</h3>
+<div class="tbl"><table>
+<tr><th>Checkpoint</th><th class="n">parsed</th><th class="n">Spearman vs p</th><th class="n">E-Brier vs p</th></tr>
+<tr><td>base Inkling</td><td class="n">5%</td><td class="n">0.89</td><td class="n">—</td></tr>
+<tr><td>sampled, step 150</td><td class="n">99%</td><td class="n r">−0.03</td><td class="n">0.304</td></tr>
+<tr><td>sampled, step 200</td><td class="n">82%</td><td class="n">0.16</td><td class="n">0.248</td></tr>
+<tr><td>exact, step 150</td><td class="n">98%</td><td class="n r">−0.02</td><td class="n">0.414</td></tr>
+<tr><td>exact, step 200</td><td class="n">98%</td><td class="n r">−0.05</td><td class="n">0.286</td></tr>
+<tr><td>constant guess</td><td class="n"></td><td class="n"></td><td class="n">0.246</td></tr>
+</table></div>
+<div class="col">
+<p>These come from T = 0.7, 4 samples per spot. Here "E-Brier" is the expected Brier against a fresh deal, <span class="m">(c − p)² + p(1 − p)</span>, so it includes the coin floor. To fit 1,536 tokens, the model stopped computing and hedged around 0.4 to 1.0. The base model's 0.89 comes from the 5% of spots it finished.</p>
+</div>
+
+<h3>Oracle reward, 4,096 tokens (running, step ~185 of 200)</h3>
+<div class="tbl"><table>
+<tr><th>Step</th><th class="n">well-formed</th><th class="n">mean tokens</th><th class="n">Spearman vs p*</th><th class="n">oracle Brier</th><th class="n">constant</th></tr>
+<tr><td>0 (base)</td><td class="n">22%</td><td class="n">3,785</td><td class="n r">−0.12</td><td class="n">0.336</td><td class="n">0.093</td></tr>
+<tr><td>50</td><td class="n">78%</td><td class="n">2,609</td><td class="n">0.62</td><td class="n">0.053</td><td class="n">0.060</td></tr>
+<tr><td>100</td><td class="n">79%</td><td class="n">2,688</td><td class="n">0.58</td><td class="n">0.036</td><td class="n">0.041</td></tr>
+<tr><td>150</td><td class="n">73%</td><td class="n">2,742</td><td class="n">0.62</td><td class="n">0.041</td><td class="n">0.047</td></tr>
+</table></div>
+<div class="col">
+<p>Greedy decoding, with oracle Brier <span class="m">(c − p*)²</span> and no coin floor, so these numbers aren't comparable with the E-Brier column above. Spearman is computed on parsed rows only.</p>
+<ul>
+<li><b>The ranking signal is back:</b> Spearman is about 0.6 from step 50 on, against roughly 0 for both label-reward runs. The model keeps reasoning, at about 2,700 tokens.</li>
+<li><b>The calibration gain is small:</b> oracle Brier beats the constant by only 0.005 to 0.007.</li>
+<li><b>The model probably learned to answer "no" on losing spots.</b> The accuracy term pays ½·p* and <span class="m">1 − p &gt; p</span> when p &lt; 0.5. The constant baseline (0.04 to 0.06) is well below Var(p) = 0.10, which is what you would see if the stated answer were folding <span class="m">p</span> toward ≥ 0.5. So the task has become "pick the side, then give a confidence", which isn't the claim format we intended.</li>
+<li>KL from the base is about 250 nats per row, and 21–27% of dev spots still run past 4,096 tokens.</li>
+</ul>
+</div>
+
+<div class="note col">Open items: the step-200 eval of the oracle run; the exact-confidence × oracle cell; and whether to pin the answer to "yes" (for example, score "no" as malformed) so confidence stays equal to P(win).</div>
+
+<div class="col" style="margin-top:40px;color:var(--muted);font-size:.85rem">
+<p>Code: <code>src/rlcr_exact/easy_games.py</code> (games and exact p), <code>rlcr11-tinker/tk/train.py</code> (GRPO, <code>--oracle</code> at 3be5b2d), <code>tk/objective.py</code> (R and the exact-confidence terms). Run logs: <code>data/tinker_easy/*/log.jsonl</code>. Earlier write-up: <code>docs/poker_tinker_easy.md</code>.</p>
+</div>
+</div>
+
+<script>
+(function () {
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const R = (v, y) => 0.5 * (1 + y) + 0.5 * (1 - (y - v) ** 2);
+  const W = 640, H = 300, L = 46, Rm = 14, T = 12, B = 34, y0 = 0.45, y1 = 1.6;
+  const X = v => L + v * (W - L - Rm), Y = r => T + (y1 - r) / (y1 - y0) * (H - T - B);
+  const svg = document.getElementById("rchart"), pS = document.getElementById("pS"), pV = document.getElementById("pV");
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  function path(f) { let d = ""; for (let i = 0; i <= 100; i++) { const v = i / 100; d += (i ? "L" : "M") + X(v).toFixed(1) + "," + Y(f(v)).toFixed(1); } return d; }
+  function draw() {
+    const p = +pS.value; pV.textContent = "p = " + p.toFixed(2);
+    svg.innerHTML = "";
+    const rule = css("--rule"), muted = css("--muted"), red = css("--red"), acc = css("--accent");
+    for (let r = 0.5; r <= 1.6001; r += 0.25) { svg.append(el("line", { x1: L, x2: W - Rm, y1: Y(r), y2: Y(r), stroke: rule }));
+      const t = el("text", { x: L - 6, y: Y(r) + 4, "text-anchor": "end" }); t.textContent = r.toFixed(2); svg.append(t); }
+    for (let v = 0; v <= 1.0001; v += 0.2) { const t = el("text", { x: X(v), y: H - B + 16, "text-anchor": "middle" }); t.textContent = v.toFixed(1); svg.append(t); }
+    const xl = el("text", { x: (L + W - Rm) / 2, y: H - 4, "text-anchor": "middle" }); xl.textContent = "stated confidence v"; svg.append(xl);
+    svg.append(el("line", { x1: X(p), x2: X(p), y1: T, y2: H - B, stroke: acc, "stroke-dasharray": "4 4" }));
+    const curves = [[v => R(v, 1), red, 1], [v => R(v, 0), red, 0.45], [v => p * R(v, 1) + (1 - p) * R(v, 0), muted, 1], [v => R(v, p), acc, 1]];
+    for (const [f, c, o] of curves) {
+      svg.append(el("path", { d: path(f), fill: "none", stroke: c, "stroke-width": 2.2, opacity: o }));
+      for (let i = 0; i <= 10; i++) { const v = i / 10; svg.append(el("circle", { cx: X(v), cy: Y(f(v)), r: 2.6, fill: c, opacity: o })); }
+    }
+  }
+  pS.addEventListener("input", draw); draw();
+  const p2 = document.getElementById("p2"), v2 = document.getElementById("v2"), out = document.getElementById("snr");
+  function snr() {
+    const p = +p2.value, v = +v2.value, s = Math.abs(p - v) / Math.sqrt(p * (1 - p));
+    const n = s > 0 ? 1 / (s * s) : Infinity;
+    out.innerHTML = `<span>p = <b>${p.toFixed(2)}</b></span><span>v̄ = <b>${v.toFixed(2)}</b></span>` +
+      `<span>coin std = <b>${Math.sqrt(p * (1 - p)).toFixed(3)}</b></span><span>SNR (label) = <b>${s.toFixed(2)}</b></span>` +
+      `<span>groups for 1σ ≈ <b>${isFinite(n) ? (n < 1 ? "1" : Math.round(n).toLocaleString()) : "∞"}</b></span><span>SNR (oracle) = <b>∞</b></span>`;
+  }
+  p2.addEventListener("input", snr); v2.addEventListener("input", snr); snr();
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
+})();
+</script>
