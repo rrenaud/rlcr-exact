@@ -57,3 +57,30 @@ Next:
 - **A larger budget:** 4,096 tokens, where base Inkling already finishes 38-98% of spots, so RL refines rather
   than rewrites.
 - **A support floor for the exact arm,** so a confident start does not absorb it.
+
+# Follow-up: oracle Brier + 4,096-token budget, sampled arm only (2026-12-04)
+
+**Changes.** `tk/train.py --oracle` (rlcr11-tinker 3be5b2d): the correctness/Brier target is the exact P(stated answer is
+right), `p_win` for "yes", `1 - p_win` for "no", 0 otherwise, instead of one sampled outcome. `--max-tokens 4096`.
+Everything else as above (seed 400, 200 steps). Launcher: `ORACLE=1 MAXTOK=4096 TAG=_oracle4k scripts/tk_easy_pair.sh
+sampled`. Ran 10:35 AM - 4:00 PM PT. Final state `tinker://f2bac22f-5fc5-5c16-abf7-5850fa89f612:train:0/weights/step0200`.
+
+Trainer's dev eval (greedy, 200 dev spots; oracle columns score the parsed rows against the true P(stated answer right)):
+
+| step | parsed | mean tokens | mean conf | Brier vs oracle | constant on same rows | Spearman vs oracle |
+|---|---|---|---|---|---|---|
+| 0 | 0.22 | 3,785 | 0.43 | 0.336 | 0.093 | -0.12 |
+| 50 | 0.78 | 2,609 | 0.80 | 0.053 | 0.060 | 0.62 |
+| 100 | 0.79 | 2,688 | 0.84 | 0.037 | 0.041 | 0.58 |
+| 150 | 0.73 | 2,742 | 0.82 | 0.041 | 0.047 | 0.62 |
+| 200 | 0.73 | 2,732 | 0.79 | **0.029** | 0.041 | **0.66** |
+
+- **The fixes kept the equity skill.** Stated confidence tracks the true probability (Spearman 0.66 at step 200,
+  vs about 0 for both 1,536-token label-trained arms), and Brier ends 31% below the constant. Length settled at
+  about 2,700 tokens instead of collapsing.
+- **The model stopped following "Answer yes".** From about step 28 it answers "no" on likely losses, since the oracle
+  reward scores "no" against 1 - p_win. Training-batch expected accuracy reached 0.62-0.71, against 0.47 for always-yes
+  and 0.78 for always picking the favourite. So the task became "call the winner, then give confidence"; it still
+  needs the equity computation. To keep strict P(win), score off-instruction answers 0.
+- **Caveats.** 27% of dev spots still truncate under greedy decoding; the oracle metrics cover parsed rows only. One
+  seed, sampled arm only; no exact arm run with this reward yet.
