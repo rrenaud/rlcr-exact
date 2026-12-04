@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Single-digit exact confidence (digit9) at 1x/2x/4x learning rate vs rlcr11 on HotpotQA Stage B.">
+<title>digit9 lr probe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, verdict first, then table, then two step-curves sharing a legend */
+:root{
+  --bg:#f7f8f6; --surface:#ffffff; --fg:#1d2321; --muted:#5f6b67; --rule:#d9dfdc;
+  --ref:#2b2f2e; --lr1:#9cc3b8; --lr2:#4f9a87; --lr4:#0f5c4c; --band:#e8efec;
+  --good:#1f7a4d; --bad:#b3412e;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1b2220; --fg:#e4ebe8; --muted:#97a5a0; --rule:#2f3a37;
+  --ref:#e4ebe8; --lr1:#4d7a6e; --lr2:#5fb39d; --lr4:#a6ecd8; --band:#1f2a27;
+  --good:#6fd19c; --bad:#f08a76; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1b2220; --fg:#e4ebe8; --muted:#97a5a0; --rule:#2f3a37;
+  --ref:#e4ebe8; --lr1:#4d7a6e; --lr2:#5fb39d; --lr4:#a6ecd8; --band:#1f2a27;
+  --good:#6fd19c; --bad:#f08a76; color-scheme:dark}
+body{margin:0;font-size:15px;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1{font-size:1.75rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:1.05rem;font-weight:600;margin:0 0 8px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.head{display:grid;gap:8px}
+.status{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.pill{padding:2px 8px;border-radius:999px;border:1px solid var(--good);color:var(--good)}
+.verdict{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:8px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--muted);font-size:.8rem}
+td.num{font-family:var(--mono)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+tr.ref td{font-weight:500}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.chart{min-width:0}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted)}
+ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch}
+code{font-family:var(--mono);font-size:.85em}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="head">
+    <div class="eyebrow">trie-minimization · HotpotQA · Stage B · exact arm · seed 202</div>
+    <h1>Does a higher learning rate close digit9's gap to rlcr11?</h1>
+    <div class="status"><span class="pill">both runs finished · exit 0</span> 2x ended Dec 2, 7:12 PM PT · 4x ended Dec 3, 1:09 AM PT</div>
+  </div>
+
+  <section class="verdict">
+    <h2>Answer: maybe at 4x, but one seed per lr can't show it</h2>
+    <p>At 4x lr, digit9 ties rlcr11 on late-window dev Brier: 0.171 vs 0.167, paired gap +0.005 with a 95% CI of −0.007 to +0.016. At 2x lr it is worse than at 1x. Since the response isn't monotonic in lr, lr alone doesn't explain the gap. Late Brier mostly tracks when each run escapes the early collapse onto a single confidence digit, and that timing looks random.</p>
+  </section>
+
+  <section>
+    <h2>Late window (dev steps 400–600, mean of 5 evals)</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>run</th><th>lr</th><th>Brier ↓</th><th>vs rlcr11 (95% CI)</th><th>AUROC</th><th>REL ↓</th><th>accuracy</th><th>escape step</th></tr></thead>
+      <tbody>
+        <tr class="ref"><td><span class="sw" style="background:var(--ref)"></span>rlcr11 exact</td><td class="num">2.4e-4</td><td class="num">0.167</td><td class="num">—</td><td class="num">0.834</td><td class="num">0.007</td><td class="num">0.538</td><td class="num">~100</td></tr>
+        <tr><td><span class="sw" style="background:var(--lr1)"></span>digit9 1x</td><td class="num">2.4e-4</td><td class="num">0.184</td><td class="num">+0.017 [+0.009, +0.025]</td><td class="num">0.810</td><td class="num">0.011</td><td class="num">0.519</td><td class="num">~300</td></tr>
+        <tr><td><span class="sw" style="background:var(--lr2)"></span>digit9 2x</td><td class="num">4.8e-4</td><td class="num">0.211</td><td class="num">+0.044 [+0.032, +0.056]</td><td class="num">0.718</td><td class="num">0.013</td><td class="num">0.519</td><td class="num">~450</td></tr>
+        <tr><td><span class="sw" style="background:var(--lr4)"></span>digit9 4x</td><td class="num">9.6e-4</td><td class="num">0.171</td><td class="num">+0.005 [−0.007, +0.016]</td><td class="num">0.835</td><td class="num">0.014</td><td class="num">0.506</td><td class="num">~100</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">The CIs come from a bootstrap over 500 dev questions and leave out seed noise. Stage B seed SD is about 0.009 Brier. "Escape step" is the first step where dev AUROC stays above 0.7.</p>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>Dev curves over training</h2>
+    <div class="legend" id="legend"></div>
+    <div class="charts">
+      <div class="chart"><div class="eyebrow">Brier (lower is better)</div><svg id="brier" viewBox="0 0 420 260" role="img" aria-label="Dev Brier by step"></svg></div>
+      <div class="chart"><div class="eyebrow">AUROC (higher is better)</div><svg id="auroc" viewBox="0 0 420 260" role="img" aria-label="Dev AUROC by step"></svg></div>
+    </div>
+    <p class="note">The shaded band marks the late window (steps 400–600). At 2x, AUROC stays at exactly 0.50 until step 250: every answer gets the same digit.</p>
+  </section>
+
+  <section>
+    <h2>What it means</h2>
+    <ul>
+      <li>digit9 can match rlcr11. The 4x run equals it on Brier, AUROC (0.835 vs 0.834) and resolution.</li>
+      <li>The early collapse is sticky for digit9. rlcr11 escaped by step ~100–200 in 2 of 2 runs, and digit9 did so in only 1 of 3.</li>
+      <li>4x isn't free. It costs about 3 points of accuracy (0.506 vs 0.538) and has the worst reliability term of the four.</li>
+      <li>A rounding check rules out the 0–9 grid as the cause: rounding rlcr11's confidences to d/9 costs at most 0.002 Brier.</li>
+    </ul>
+  </section>
+
+  <section class="verdict">
+    <h2>Your call</h2>
+    <p>You can close the digit9 line now, or run 2 more seeds at 4x lr (about 6.5 GPU-hours each, low priority) to see whether 4x escapes reliably. If 4x escapes early in both new seeds, digit9 at 4x lr is a portable recipe that matches rlcr11. If it doesn't, close the line.</p>
+    <p class="note">Write-up: <code>docs/digit9_stageB.md</code> (commit c128a35). Runs: gpuq <code>digit9-prereg-B</code>, 2x <code>run-20261202T024229Z-47ca686e45</code>, 4x <code>run-20261202T024229Z-ae740d1928</code>.</p>
+  </section>
+</main>
+
+<script>
+const steps=[50,100,150,200,250,300,350,400,450,500,550,600];
+const S=[
+ {n:"rlcr11 exact",c:"--ref",w:2.2,dash:"5 4",b:[.238,.22,.188,.173,.203,.163,.159,.174,.166,.169,.166,.158],a:[.585,.712,.79,.822,.805,.832,.845,.826,.838,.83,.828,.846]},
+ {n:"digit9 1x",c:"--lr1",w:2,b:[.243,.24,.246,.232,.235,.197,.204,.183,.194,.174,.18,.186],a:[.56,.578,.624,.609,.579,.755,.772,.809,.792,.818,.812,.82]},
+ {n:"digit9 2x",c:"--lr2",w:2,b:[.249,.25,.249,.249,.251,.243,.232,.232,.214,.221,.18,.207],a:[.502,.5,.5,.502,.5,.568,.604,.604,.713,.677,.82,.776]},
+ {n:"digit9 4x",c:"--lr4",w:2.4,b:[.246,.207,.227,.192,.188,.169,.169,.168,.172,.192,.16,.164],a:[.53,.71,.731,.798,.803,.818,.833,.827,.837,.835,.837,.84]},
+];
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function draw(id,key,lo,hi,ticks){
+  const svg=document.getElementById(id),L=44,R=12,T=10,B=30,W=420,H=260;
+  const x=s=>L+(s-50)/(550)*(W-L-R), y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  el("rect",{x:x(400),y:T,width:x(600)-x(400),height:H-T-B,fill:"var(--band)"},svg);
+  ticks.forEach(v=>{el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--rule)","stroke-width":1},svg);
+    const t=el("text",{x:L-6,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"var(--muted)","font-family":"IBM Plex Mono, monospace"},svg);t.textContent=v.toFixed(2)});
+  [100,200,300,400,500,600].forEach(s=>{const t=el("text",{x:x(s),y:H-10,"text-anchor":"middle","font-size":11,fill:"var(--muted)","font-family":"IBM Plex Mono, monospace"},svg);t.textContent=s});
+  S.forEach(r=>{const d=r[key].map((v,i)=>(i?"L":"M")+x(steps[i]).toFixed(1)+","+y(v).toFixed(1)).join("");
+    el("path",{d,fill:"none",stroke:`var(${r.c})`,"stroke-width":r.w,"stroke-dasharray":r.dash||"none","stroke-linejoin":"round"},svg);
+    const last=r[key].length-1;el("circle",{cx:x(600),cy:y(r[key][last]),r:3,fill:`var(${r.c})`},svg)});
+}
+draw("brier","b",.15,.29,[.16,.20,.24,.28]);
+draw("auroc","a",.48,.87,[.5,.6,.7,.8]);
+const lg=document.getElementById("legend");
+S.forEach(r=>{const s=document.createElement("span");s.innerHTML=`<span class="sw" style="background:var(${r.c})"></span>${r.n}`;lg.appendChild(s)});
+</script>
+</body>
+</html>
