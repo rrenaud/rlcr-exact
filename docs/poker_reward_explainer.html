@@ -272,25 +272,26 @@ exact over confidence:    r = Σ_c q(c | reasoning) · R(c, y)   <span class="c"
 <p>These come from T = 0.7, 4 samples per spot. Here "E-Brier" is the expected Brier against a fresh deal, <span class="m">(c − p)² + p(1 − p)</span>, so it includes the coin floor. To fit 1,536 tokens, the model stopped computing and hedged around 0.4 to 1.0. The base model's 0.89 comes from the 5% of spots it finished.</p>
 </div>
 
-<h3>Oracle reward, 4,096 tokens (running, step ~185 of 200)</h3>
+<h3>Oracle reward, 4,096 tokens (finished Dec 4)</h3>
 <div class="tbl"><table>
 <tr><th>Step</th><th class="n">well-formed</th><th class="n">mean tokens</th><th class="n">Spearman vs p*</th><th class="n">oracle Brier</th><th class="n">constant</th></tr>
 <tr><td>0 (base)</td><td class="n">22%</td><td class="n">3,785</td><td class="n r">−0.12</td><td class="n">0.336</td><td class="n">0.093</td></tr>
 <tr><td>50</td><td class="n">78%</td><td class="n">2,609</td><td class="n">0.62</td><td class="n">0.053</td><td class="n">0.060</td></tr>
 <tr><td>100</td><td class="n">79%</td><td class="n">2,688</td><td class="n">0.58</td><td class="n">0.036</td><td class="n">0.041</td></tr>
 <tr><td>150</td><td class="n">73%</td><td class="n">2,742</td><td class="n">0.62</td><td class="n">0.041</td><td class="n">0.047</td></tr>
+<tr><td>200</td><td class="n">73%</td><td class="n">2,732</td><td class="n">0.66</td><td class="n">0.029</td><td class="n">0.041</td></tr>
 </table></div>
 <div class="col">
 <p>Greedy decoding, with oracle Brier <span class="m">(c − p*)²</span> and no coin floor, so these numbers aren't comparable with the E-Brier column above. Spearman is computed on parsed rows only.</p>
 <ul>
 <li><b>The ranking signal is back:</b> Spearman is about 0.6 from step 50 on, against roughly 0 for both label-reward runs. The model keeps reasoning, at about 2,700 tokens.</li>
-<li><b>The calibration gain is small:</b> oracle Brier beats the constant by only 0.005 to 0.007.</li>
+<li><b>The calibration gain is small but growing:</b> oracle Brier beats the constant by 0.005 to 0.007 through step 150 and by 0.012 at step 200.</li>
 <li><b>The model probably learned to answer "no" on losing spots.</b> The accuracy term pays ½·p* and <span class="m">1 − p &gt; p</span> when p &lt; 0.5. The constant baseline (0.04 to 0.06) is well below Var(p) = 0.10, which is what you would see if the stated answer were folding <span class="m">p</span> toward ≥ 0.5. So the task has become "pick the side, then give a confidence", which isn't the claim format we intended.</li>
 <li>KL from the base is about 250 nats per row, and 21–27% of dev spots still run past 4,096 tokens.</li>
 </ul>
 </div>
 
-<div class="note col">Open items: the step-200 eval of the oracle run; the exact-confidence × oracle cell; and whether to pin the answer to "yes" (for example, score "no" as malformed) so confidence stays equal to P(win).</div>
+<div class="note col">Open items: the exact-confidence × oracle cell; and whether to pin the answer to "yes" (for example, score "no" as malformed) so confidence stays equal to P(win).</div>
 
 <div class="col" style="margin-top:40px;color:var(--muted);font-size:.85rem">
 <p>Code: <code>src/rlcr_exact/easy_games.py</code> (games and exact p), <code>rlcr11-tinker/tk/train.py</code> (GRPO, <code>--oracle</code> at 3be5b2d), <code>tk/objective.py</code> (R and the exact-confidence terms). Run logs: <code>data/tinker_easy/*/log.jsonl</code>. Earlier write-up: <code>docs/poker_tinker_easy.md</code>.</p>
