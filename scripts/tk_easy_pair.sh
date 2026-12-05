@@ -3,11 +3,11 @@
 # (data/tinker_easy: g1b, g2, g3, g5; 2000 train rows each; dev 50 each), using rlcr11-tinker's tk/train.py with
 # its chosen hparams (lr 2.4e-4, W 0.0054, 16 x 8, max 1536 tokens). 200 steps per arm.
 # usage: tk_easy_pair.sh exact|sampled [SEED]   (run from anywhere; trainer runs in the rlcr11-tinker worktree)
-# env: ORACLE=1 -> Brier against exact p_win instead of the sampled label; MAXTOK (default 1536); TAG (out-dir suffix)
+# env: DATA (dir with train.jsonl/dev.jsonl, default data/tinker_easy); ORACLE=1 -> Brier against exact p_win instead of the sampled label; MAXTOK (default 1536); TAG (out-dir suffix)
 arm=$1 seed=${2:-400}
 EXTRA=""; [ -n "$ORACLE" ] && EXTRA="--oracle"
 O=$arm\_s$seed${TAG:-}
-D=/home/rrenaud/rlcr-exact/explain-to-expert-poker-player/data/tinker_easy
+D=${DATA:-/home/rrenaud/rlcr-exact/explain-to-expert-poker-player/data/tinker_easy}
 cd /home/rrenaud/rlcr-exact/rlcr11-tinker
 source /home/rrenaud/envs/tinker/bin/activate
 export TINKER_API_KEY=$(cat ~/.tinker_api_key)

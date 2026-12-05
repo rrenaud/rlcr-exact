@@ -88,14 +88,14 @@ def _outcome_row(game, hero, board, villain, pw, pt, o, **extra):
 def sample(game, rng):
     if game == "g1_high":
         h, v = rng.choice(52, 2, replace=False)
-        return _outcome_row(game, [h], [], None, 4 * (h // 4) / 51, 3 / 51, np.sign(h // 4 - v // 4))
+        return _outcome_row(game, [h], [], None, 4 * (h // 4) / 51, 3 / 51, np.sign(h // 4 - v // 4), dealt_villain=[int(v)])
     if game == "g1b_high2":
         d = rng.choice(52, 4, replace=False); h = sorted(d[:2] // 4, reverse=True)
         rest = [c for c in range(52) if c not in d[:2]]
         V = np.array(list(itertools.combinations(rest, 2))) // 4; V = -np.sort(-V, axis=1)
         hv = h[0] * 13 + h[1]; vv = V[:, 0] * 13 + V[:, 1]
         vr = sorted(d[2:] // 4, reverse=True); o = np.sign(hv - (vr[0] * 13 + vr[1]))
-        return _outcome_row(game, d[:2], [], None, (vv < hv).mean(), (vv == hv).mean(), o)
+        return _outcome_row(game, d[:2], [], None, (vv < hv).mean(), (vv == hv).mean(), o, dealt_villain=[int(x) for x in d[2:]])
     if game == "g2_leduc":
         h, b, v = rng.choice(LEDUC, 3, replace=False)
         street = rng.choice(["pre", "board"])
@@ -109,7 +109,7 @@ def sample(game, rng):
             res = [win(h, x, y) for x in rest for y in rest if y != x]
         res = np.array(res)
         return _outcome_row(game, [h], [b] if street == "board" else [], None, (res > 0).mean(), (res == 0).mean(),
-                            win(h, v, b), street=str(street), dealt_board=[int(b)])
+                            win(h, v, b), street=str(street), dealt_board=[int(b)], dealt_villain=[int(v)])
     if game == "g3_three":
         T = _three(); d = rng.choice(52, 6, replace=False)
         h = tuple(sorted(d[:3])); i = T.index[h]
