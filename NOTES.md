@@ -1053,3 +1053,31 @@ fits on every head at once overfit. To help selection, training needs a within-q
 several distinct answers and a loss that ranks the right one above the others). An earlier version labelled a
 candidate by its first sample, which the format gate often zeroes (vote 0.390, best pick 0.469); fixed.
 Write-up: https://claude.ai/artifact/XHsGFkVS6CXejbKy4bLuhU
+
+## Next experiment (TODO): anytime accuracy with a per-question answer trie (2026-12-05)
+
+Design: [docs/anytime_design.md](docs/anytime_design.md). The idea: hang a trie of the question's candidate answers
+(gold plus the group's distinct answers) off each cut point of each rollout, after a forced `</think>\n<answer>`, and
+read acc_t = P(answer forced at cut t is right) exactly. R_any = Σ_t w_t acc_t is expected accuracy under a random
+thinking budget. Early weight charges only for tokens that don't raise accuracy, which pushes toward terse traces.
+It is also a within-question contrast, which the confidence heads lacked (TTS section above: within-question AUROC
+0.54–0.57).
+
+Built (not yet run on GPU): `trie_score.branched_candidate_logps` (all cuts of all rollouts in one forward; equals
+separate scoring in values and LoRA gradients, `tests/test_anytime.py`), `src/rlcr_exact/anytime.py` (candidates,
+cuts, weights, reward, per-token returns), `scripts/anytime_curve.py` (read-only curve), and
+`modal_app.py::anytime_curve`.
+
+TODO:
+- [ ] **AT0, read-only curve** on `/tts/rollouts_k8.jsonl` (RLVR-hotpot, base): `modal run modal_app.py::anytime_curve --extra "--limit 200"`
+      first as a smoke run, then all 1,500 questions. Add the trained adapters with `--runs`.
+      - Check that the end cut's top_em agrees with `correct` ≥ 90%, or the forced branch can't be trusted.
+      - Report acc / top_em / own against budget, the plateau budget against median thinking length, and the
+        within-question separation of acc at 64/128 tokens.
+      - Split out yes/no questions.
+- [ ] AT0 on the released RLCR-hotpot (`mehuldamani/hotpot-v2-brier-7b-no-split`), which needs its own k=8 rollouts
+      (`tts_gen` takes the model as fixed today).
+- [ ] Go/no-go for AT1 (criteria in the design doc).
+- [ ] AT1: Stage B online training with end weight 1 / 0.5 / 0.2, per-token returns from `token_returns`, branch
+      gradient stopped. Report the accuracy-versus-tokens Pareto curve, calibration, and a decorative-reasoning probe.
+- [ ] AT2: a confidence trie after the forced answer at each cut (target acc_t) and a learned early-stop rule.

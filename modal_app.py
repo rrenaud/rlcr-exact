@@ -107,3 +107,12 @@ def tts_score(rollouts: str = "rollouts_k8.jsonl", name: str = "tts-score-k8", r
     /modal-runs/NAME/scores.jsonl."""
     adapters = " ".join(f"{r}={VOL}/runpod-runs/{r}" for r in runs.split(","))
     run.remote(name, f"{VOL}/tts/{rollouts} {adapters}" + (f" --prior {prior}" if prior else ""), "scripts/tts_score.py")
+
+
+@app.local_entrypoint()
+def anytime_curve(rollouts: str = "rollouts_k8.jsonl", name: str = "anytime-curve-k8", runs: str = "", extra: str = ""):
+    """Read-only anytime-accuracy curve (scripts/anytime_curve.py) of /tts/ROLLOUTS under the base model and each
+    RunPod run's adapter (comma-separated run names, optional); writes /modal-runs/NAME/{anytime.jsonl,summary.json}.
+    extra: more script args, e.g. "--limit 200 --budgets 0,32,64,128,256"."""
+    adapters = " ".join(f"{r}={VOL}/runpod-runs/{r}" for r in runs.split(",") if r)
+    run.remote(name, f"{VOL}/tts/{rollouts} {adapters} {extra}", "scripts/anytime_curve.py")

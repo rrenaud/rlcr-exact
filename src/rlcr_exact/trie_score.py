@@ -192,3 +192,72 @@ def packed_candidate_logps(model, prefixes: list[list[int]], trie: Trie | None, 
     if temperature is not None:
         out.append(cand_t)
     return out[0] if len(out) == 1 else tuple(out)
+
+
+def branched_candidate_logps(model, prefixes: list[list[int]], cuts: list[list[int]], suffix: list[int], trie: Trie):
+    """Candidate logps after many cut points of many sequences, in one forward pass.
+
+    For row b and cut c in cuts[b], the branch is prefixes[b][:c] + suffix + candidate: e.g. a rollout truncated
+    after c tokens, a forced "</think>\\n<answer>", then every candidate answer of the question's trie. Each row's
+    tokens run once (their common start, a question's prompt, runs once for all rows); every branch hangs its own
+    copy of suffix and trie off its cut. Layout: [shared][rest_1]..[rest_B][suffix, trie of each branch].
+    Branch tokens attend the row's first c tokens, the branch's suffix causally and, for trie nodes, their
+    ancestors; RoPE positions are c + offset, so every value equals candidate_logps(model, prefix[:c] + suffix, trie)
+    in exact arithmetic. Needs 1 <= c <= len(prefixes[b]). Returns a list of [len(cuts[b]), num_candidates] logps
+    (differentiable).
+    """
+    model = model.get_base_model() if hasattr(model, "get_base_model") else model  # unwrap PEFT
+    device = next(model.parameters()).device
+    dtype = next(p for p in model.parameters() if p.is_floating_point()).dtype
+    shared = 0
+    limit = min(len(p) for p in prefixes) - 1
+    while shared < limit and all(p[shared] == prefixes[0][shared] for p in prefixes):
+        shared += 1
+    tokens, positions, row_start = list(prefixes[0][:shared]), list(range(shared)), []
+    for p in prefixes:
+        row_start.append(len(tokens))
+        tokens += p[shared:]; positions += range(shared, len(p))
+
+    def row_index(b, i):  # where token i of row b sits in the packed sequence
+        return i if i < shared else row_start[b] + i - shared
+    n, s = len(trie.tokens), len(suffix)
+    anc = _ancestor_matrix(trie)
+    branches = []  # (row, cut, branch start)
+    for b, cs in enumerate(cuts):
+        for c in cs:
+            assert 1 <= c <= len(prefixes[b]), (b, c)
+            branches.append((b, c, len(tokens)))
+            tokens += suffix + trie.tokens
+            positions += list(range(c, c + s)) + [c + s + d for d in trie.depths]
+    total = len(tokens)
+    allowed = torch.zeros(total, total, dtype=torch.bool)
+    allowed[:shared, :shared] = torch.tril(torch.ones(shared, shared, dtype=torch.bool))
+    for b, p in enumerate(prefixes):
+        r0, ln = row_start[b], len(p) - shared
+        allowed[r0:r0 + ln, :shared] = True
+        allowed[r0:r0 + ln, r0:r0 + ln] = torch.tril(torch.ones(ln, ln, dtype=torch.bool))
+    for b, c, t0 in branches:
+        seen = torch.tensor([row_index(b, i) for i in range(c)])
+        allowed[t0:t0 + s + n, seen] = True
+        allowed[t0:t0 + s, t0:t0 + s] = torch.tril(torch.ones(s, s, dtype=torch.bool))
+        allowed[t0 + s:t0 + s + n, t0:t0 + s] = True
+        allowed[t0 + s:t0 + s + n, t0 + s:t0 + s + n] = anc
+    mask = torch.zeros(total, total, dtype=dtype)
+    mask.masked_fill_(~allowed, torch.finfo(dtype).min)
+    states = model.model(input_ids=torch.tensor([tokens], device=device), attention_mask=mask[None, None].to(device),
+                         position_ids=torch.tensor([positions], device=device), use_cache=False).last_hidden_state[0]
+    # Per branch, logits where a trie token is predicted: the anchor (last suffix token, or the row's token c - 1
+    # when suffix is empty) for the first token, then each parent node.
+    parent_rows = sorted({p for p in trie.parents if p >= 0})
+    reads = []
+    for b, c, t0 in branches:
+        anchor = t0 + s - 1 if s else row_index(b, c - 1)
+        reads += [anchor] + [t0 + s + p for p in parent_rows]
+    logp = model.lm_head(states[torch.tensor(reads, device=device)]).float().log_softmax(-1)
+    logp = logp.view(len(branches), 1 + len(parent_rows), -1)
+    slot = {-1: 0} | {p: k + 1 for k, p in enumerate(parent_rows)}
+    tok_idx = torch.tensor(trie.tokens, device=device)
+    par_idx = torch.tensor([slot[p] for p in trie.parents], device=device)
+    node_logp = logp[:, par_idx, tok_idx]  # [branches, nodes]
+    cand = torch.stack([node_logp[:, path].sum(-1) for path in trie.leaf_paths], dim=-1)  # [branches, candidates]
+    return list(cand.split([len(cs) for cs in cuts]))
