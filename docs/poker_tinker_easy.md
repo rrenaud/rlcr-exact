@@ -84,3 +84,53 @@ Trainer's dev eval (greedy, 200 dev spots; oracle columns score the parsed rows 
   needs the equity computation. To keep strict P(win), score off-instruction answers 0.
 - **Caveats.** 27% of dev spots still truncate under greedy decoding; the oracle metrics cover parsed rows only. One
   seed, sampled arm only; no exact arm run with this reward yet.
+
+# Time-matched exact arm (2026-12-04)
+
+**Setup.** Exact arm, same reward (`--oracle`), budget (4,096) and seed (400) as the sampled run above, rlcr11 grid.
+`--fast-q` (rlcr11-tinker 3f5e445): q from one sparse target-logprob request per rollout (first token over {0, 1},
+`.`, the ten digits after `0.`; tail taken as 1) instead of 11 full candidate requests; matches the 11-request scorer
+to 2e-4 in probability; scoring costs 3-13 s of a ~100 s step. **Time-matched:** stop at the sampled run's 18,879 s of
+train-step time (evals excluded) and eval at its eval times (4,311 / 8,419 / 13,040 / 18,879 s). Exact reached step
+181 (sampled 200). Ran 4:05-9:25 PM PT; final state `tinker://29bdaa60-5c86-5c52-8d99-b9929d1a3fae:train:0/weights/step0181`.
+Different Tinker load per run (70-200 s/step in both) is not controlled.
+
+**Why rlcr11, not single-digit (rlcr9).** The grid is not the bottleneck: a perfect forecaster rounded to 0.1 loses
+0.0006 Brier vs the oracle, rounded to d/9 0.0009, against the trained model's 0.03. On Tinker the one-digit format
+saves nothing either (rlcr11's q is one request with --fast-q), and digit9 trailed rlcr11 in every HotpotQA comparison.
+For reference, a perfect forecaster's Brier against the sampled outcome is E[p(1-p)] = 0.140 on dev.
+
+## Trainer's evals at matched times (greedy, 200 dev; scores only parsed rows, so rows differ between arms)
+
+| train secs | exact step: parsed / Brier vs oracle / const / Spearman | sampled step: parsed / Brier / const / Spearman |
+|---|---|---|
+| 4,311 | 42: 0.49 / 0.037 / 0.038 / 0.63 | 50: 0.78 / 0.053 / 0.060 / 0.62 |
+| 8,419 | 76: 0.75 / 0.067 / 0.063 / 0.35 | 100: 0.79 / 0.037 / 0.041 / 0.58 |
+| 13,040 | 130: 0.70 / 0.034 / 0.042 / 0.44 | 150: 0.73 / 0.041 / 0.047 / 0.62 |
+| 18,879 | 181: 0.54 / 0.016 / 0.035 / 0.74 | 200: 0.73 / 0.029 / 0.041 / 0.66 |
+
+Greedy decoding truncates a lot (exact 47% at the end), so these compare different subsets.
+
+## Final checkpoints on the same spots (scripts/tm_compare.py; tk_poker_eval, 200 dev x k 4, T 1.0, 4,096 tokens)
+
+| | exact s181 | sampled s200 |
+|---|---|---|
+| finished | 0.92 | 0.97 |
+| mean tokens | 2,890 | 2,510 |
+| answers "no" | 0.60 | 0.67 |
+| mean P(stated answer right) (ceiling 0.79) | **0.742** | 0.716 |
+| picks the favourite | **0.89** | 0.85 |
+| Spearman implied P(win) vs p_win | **0.72** | 0.69 |
+| Brier vs oracle (own finished completions) | 0.049 | 0.059 |
+| constant on the same completions | 0.052 | 0.063 |
+
+Paired over spots (per-spot mean squared error, bootstrap 95% CI over spots):
+- spots both arms finished (200): exact - sampled = **-0.011 [-0.021, -0.002]**
+- full coverage (unfinished = "yes" at 0.5): -0.008 [-0.017, +0.001]
+
+**Reading.** At equal training time, exact ends ahead: it picks the favourite more often and its Brier is 0.011
+lower on the same spots, with the CI just excluding 0; it stays ahead but not significantly when unfinished
+completions count against it. Most of the gain is in the yes/no choice, not the stated confidence: within each arm the
+confidence only beats the constant by about 6% at T 1.0. Exact also learned length later (dev truncation 51% at
+4,311 s vs 22%) and dipped at 8,419 s (Spearman 0.35) before recovering. One seed per arm, so seed noise is not in the
+CI.
