@@ -96,6 +96,16 @@ def rlcr11_candidates(tokenizer) -> Candidates:
                       build_trie(seqs))
 
 
+def rarefact11_candidates(tokenizer) -> Candidates:
+    """The rarefact task (Qwen3, chat format): 0.0, 0.1, ..., 1.0 unspaced, each through `</` `confidence` `>` and
+    the end of turn `<|im_end|>`, as rlcr11 but in the spelling the rarefact prompt shows. Off-list earns 0."""
+    texts = [f"0.{d}" for d in range(10)] + ["1.0"]
+    end = tokenizer.convert_tokens_to_ids("<|im_end|>")
+    seqs = [tokenizer(t + "</confidence>", add_special_tokens=False).input_ids + [end] for t in texts]
+    return Candidates([f"{t}</confidence><|im_end|>" for t in texts], torch.tensor([float(t) for t in texts]),
+                      build_trie(seqs))
+
+
 def rlcr11_math_candidates(tokenizer) -> Candidates:
     """rlcr11 for RLVR-math's newline spelling. The prefix ends at `confidence` (cut_point drops the straddling `>\\n`):
     `>\\n` `0` `.` `7` `\\n` `</` `confidence`, then the close `>` or the merged `>\\n` (the model's usual; RLCR's

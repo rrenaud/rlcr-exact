@@ -27,8 +27,11 @@ class Roller:
     """Generate and grade k rollouts per question with a LoRARequest (None = base)."""
 
     def __init__(self, llm, rlcr_dir, k=8, temperature=0.7, max_new=1536, seed=0):
-        sys.path.insert(0, rlcr_dir)
-        from reward_fns import accuracy_reward, format_reward
+        if rlcr_dir == "rarefact":  # rarefact task: its own format check and grader (rlcr_exact/rarefact.py)
+            from rlcr_exact.rarefact import accuracy_reward, format_reward
+        else:
+            sys.path.insert(0, rlcr_dir)
+            from reward_fns import accuracy_reward, format_reward
         self.accuracy_reward, self.format_reward = accuracy_reward, format_reward
         self.llm, self.k, self.temperature, self.max_new, self.seed, self.calls = llm, k, temperature, max_new, seed, 0
         tok = llm.get_tokenizer()

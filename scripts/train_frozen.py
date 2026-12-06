@@ -46,7 +46,7 @@ from sklearn.metrics import roc_auc_score
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from rlcr_exact.confidence import PRIOR_INSTRUCTION, correctness_target, prior_candidates, exact_objective, format_loss, level_ce, rps_objective, hotpot_candidates, hotpot_stop_candidates, level_matrix, make_candidates, rlcr11_candidates, rlcr11_math_candidates, rlcr_reward, support_floor
+from rlcr_exact.confidence import PRIOR_INSTRUCTION, correctness_target, prior_candidates, exact_objective, format_loss, level_ce, rps_objective, hotpot_candidates, hotpot_stop_candidates, level_matrix, make_candidates, rarefact11_candidates, rlcr11_candidates, rlcr11_math_candidates, rlcr_reward, support_floor
 from rlcr_exact import digit_head as dh
 from rlcr_exact.digit_score import LEVELS, DigitIds, level_logps
 from rlcr_exact.grading import agreement, em_correct, f1_correct, tail_only_failure
@@ -60,6 +60,7 @@ LINEAR_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj"
 # A training row: one cached rollout, cut after "<confidence>". j is the output's index within its question.
 # correct is RLCR's label (exact match for HotpotQA), which training uses; correct_f1 (F1 >= 0.5) is reported.
 STOP_SCORERS = ("hotpot-stop", "rlcr11")  # score through the end token, so tail-fault rows are kept (earn 0 off-list)
+# rarefact11 scores the stop too, but tail-fault rows need tabc's </think>, which its format lacks: they are dropped.
 Row = collections.namedtuple("Row", "qid prefix correct start j correct_f1 agree", defaults=(None,))  # agree: (k, m), grading.agreement
 
 
@@ -108,7 +109,7 @@ def make_scorer(name, tok):
             return level_logps(model, prefixes, ids, greedy, hidden)
         return LEVELS, score, dict(levels=len(LEVELS))
     cands = (hotpot_candidates(tok) if name == "hotpot" else hotpot_stop_candidates(tok) if name == "hotpot-stop"
-             else rlcr11_candidates(tok) if name == "rlcr11" else rlcr11_math_candidates(tok) if name == "rlcr11-math"
+             else rlcr11_candidates(tok) if name == "rlcr11" else rarefact11_candidates(tok) if name == "rarefact11" else rlcr11_math_candidates(tok) if name == "rlcr11-math"
              else make_candidates(tok))
 
     def score(model, prefixes, greedy=False, hidden=False, temperature=None):
@@ -420,7 +421,7 @@ def main():
     ap.add_argument("--format-weight", type=float, default=1.0, help="rps: weight of the format term -log(listed mass + eps)")
     ap.add_argument("--format-eps", type=float, default=0.0,
                     help="rps: eps in the format term (0 = the log; larger softens it toward linear 1 - mass at low mass)")
-    ap.add_argument("--scorer", choices=["digit", "trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math"], default="digit",
+    ap.add_argument("--scorer", choices=["digit", "trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math", "rarefact11"], default="digit",
                     help="hotpot-stop: the hotpot candidates through `confidence>` + end token, and rows whose only fault is the "
                          "tail after </confidence> are kept (needs a reference cache built with ref_topk.py --tail-ok); rlcr11: only "
                          "0.0 .. 1.0 in the spaced spelling, each through the end token, same rows as hotpot-stop; rlcr11-math: "
@@ -528,9 +529,10 @@ def main():
     ap.add_argument("--no-log-q", action="store_true",
                     help="skip q_<run>.jsonl.gz: every training rollout's confidence distribution over the 11 levels at each step (before the update), with its label, expected reward and Var_q[R]")
     args = ap.parse_args()
-    packed = args.scorer in ("trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math")
+    packed = args.scorer in ("trie", "hotpot", "hotpot-stop", "rlcr11", "rlcr11-math", "rarefact11")
     args.model = args.model or ("mehuldamani/hotpot-v2-brier-7b-no-split" if args.scorer.startswith("hotpot") or args.scorer == "rlcr11"
                                 else "mehuldamani/big-math-digits-v2-correctness" if args.scorer == "rlcr11-math"
+                                else "Qwen/Qwen3-8B" if args.scorer == "rarefact11"
                                 else "mehuldamani/big-math-digits-v2-brier-base-tabc")
     random.seed(args.seed); torch.manual_seed(args.seed)
     assert args.pg_reward != "sampled" or (args.objective == "sampled" and args.samples_per_row == 1 and args.answer_pg), \
