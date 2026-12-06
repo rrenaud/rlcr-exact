@@ -1,0 +1,19 @@
+check rlcr rlcr21: exit 0
+{'trie_nodes': 110, 'greedy_matches_vllm': 0.95, 'mass_mean': 0.9528601280848186, 'seconds_per_row': 0.2192} {'greedy_brier': 0.1729, 'greedy_auroc': 0.8227, 'expected_brier': 0.1711, 'level_entropy': 0.9638}
+check rlcr rlcr11: exit 0
+{'trie_nodes': 60, 'greedy_matches_vllm': 0.85, 'mass_mean': 0.7763584593435129, 'seconds_per_row': 0.2141} {'greedy_brier': 0.1834, 'greedy_auroc': 0.7956, 'expected_brier': 0.1713, 'level_entropy': 0.5966}
+check rlvr rlcr21: exit 0
+{'trie_nodes': 110, 'greedy_matches_vllm': 0.9133333333333333, 'mass_mean': 0.4457198720168971, 'seconds_per_row': 0.2113} {'greedy_brier': 0.4284, 'greedy_auroc': 0.5331, 'expected_brier': 0.401, 'level_entropy': 0.999}
+check rlvr rlcr11: exit 0
+{'trie_nodes': 60, 'greedy_matches_vllm': 0.5733333333333334, 'mass_mean': 0.25062260222583554, 'seconds_per_row': 0.2059} {'greedy_brier': 0.4474, 'greedy_auroc': 0.5662, 'expected_brier': 0.3992, 'level_entropy': 0.5652}
+A2 exact rlcr21: exit 0 checkpoints: step2 step4  evals: dev_step2.json dev_step4.json 
+/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/a/train_rlcr21_exact_lr0.00016_W0.016_s102_F0.063.jsonl
+{"event": "data", "train_rows": 30964, "train_problems": 4000, "dropped": {"kept_tail_fault": 7813, "format": 1036}, "dev_rows": 500, "dev_dropped": {"kept_tail_fault": 215, "format": 7}, "test_rows": 0, "candidates": 21, "trie_nodes": 110, "levels": 21, "args": {"model": "mehuldamani/hotpot-v2-correctness-7b", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf518
+0.000	half=0.492	n=498	/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/a/prereg_eval/dev_step2.jsonl.gz
+0.000	half=0.559	n=499	/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/a/prereg_eval/dev_step4.jsonl.gz
+C0 exact rlcr21: exit 0 checkpoints: step1 step2  evals: dev_step1.json dev_step2.json 
+/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/c/train_rlcr21_exact_lr0.00024_W0.0054_s300_tq_pg1exa_bRLCR.jsonl
+{"event": "data", "train_rows": 15997, "train_problems": 2000, "dropped": {"format": 3}, "dev_rows": 500, "dev_dropped": {}, "test_rows": 0, "candidates": 21, "trie_nodes": 110, "levels": 21, "args": {"model": "mehuldamani/hotpot-v2-brier-7b-no-split", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_train.jsonl", "dev": "/data/gpuq-runs/rre
+0.000	half=0.110	n=500	/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/c/prereg_eval/dev_step1.jsonl.gz
+0.000	half=0.094	n=499	/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/c/prereg_eval/dev_step2.jsonl.gz
+SMOKE_DONE

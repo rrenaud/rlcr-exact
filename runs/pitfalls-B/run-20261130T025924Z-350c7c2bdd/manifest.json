@@ -1,0 +1,74 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "scripts/pitfalls_run.sh",
+    "rps",
+    "200",
+    "--pg-reward",
+    "exact",
+    "--format-eps",
+    "0.5",
+    "--eval-every",
+    "50"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact/pitfalls-sustech",
+  "description": "pitfalls-sustech@31de01c online rps (correct target, format eps 0.5), answer reward exact, seed 200 (pair: prereg-B B0 exact; gated on smoke run-20261130T025924Z-496ddf2eda)",
+  "ended_at": "2026-11-30T02:59:52+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4203,
+      "run_id": "run-20261130T025924Z-350c7c2bdd",
+      "timestamp": "2026-11-30T02:59:24+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4210,
+      "run_id": "run-20261130T025924Z-350c7c2bdd",
+      "timestamp": "2026-11-30T02:59:49+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 2, \"service_result\": \"exit-code\"}",
+      "event": "failed",
+      "id": 4211,
+      "run_id": "run-20261130T025924Z-350c7c2bdd",
+      "timestamp": "2026-11-30T02:59:52+00:00"
+    }
+  ],
+  "exit_code": 2,
+  "expected_end": "2026-11-30T10:59:49+00:00",
+  "expected_seconds": 28800.0,
+  "experiment_id": "pitfalls-B",
+  "heartbeat_at": "2026-11-30T02:59:51+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261130T025924Z-496ddf2eda",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "31de01c339adc43f49d67733841b6c0085e4c8af",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/pitfalls-B/run-20261130T025924Z-350c7c2bdd",
+  "run_id": "run-20261130T025924Z-350c7c2bdd",
+  "seq": 1339,
+  "service_result": "exit-code",
+  "started_at": "2026-11-30T02:59:49+00:00",
+  "state": "failed",
+  "submitted_at": "2026-11-30T02:59:24+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261130T025924Z-350c7c2bdd.service",
+  "username": "rrenaud"
+}

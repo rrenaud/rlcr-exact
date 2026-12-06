@@ -1,0 +1,59 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-15T22:53:17+00:00",
+ "requeues": null,
+ "n_missing": 4,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "old/logprob_spans.py",
+  "old/rollout_vllm.py",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "hotpot_new.slim.jsonl.gz",
+   "source": "hotpot_new.jsonl",
+   "rows": 2,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "hotpot_old.slim.jsonl.gz",
+   "source": "hotpot_old.jsonl",
+   "rows": 2,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "math_new.slim.jsonl.gz",
+   "source": "math_new.jsonl",
+   "rows": 32,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  }
+ ],
+ "tier3": [
+  "hotpot_new.jsonl.gz",
+  "hotpot_old.jsonl.gz",
+  "math_new.jsonl.gz"
+ ]
+}

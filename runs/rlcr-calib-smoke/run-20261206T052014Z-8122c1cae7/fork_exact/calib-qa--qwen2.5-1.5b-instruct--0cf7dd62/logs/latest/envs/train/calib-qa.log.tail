@@ -1,0 +1,300 @@
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 100, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 104, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 278, in fork_hook
+    await add_confidence_forks(
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 176, in add_confidence_forks
+    r_off = float(task.format_failure_reward)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/pydantic/main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'TraceTask' object has no attribute 'format_failure_reward'
+21:33:05    INFO [edc047fa/13edd149 agent] Finished rollout in 4m 38s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1557 output=384) timing=(boot=0ms setup=0ms agent=4m 37s finalize=0ms score=2ms teardown=478ms)
+21:33:05    INFO [edc047fa] Finished episode in 4m 38s rollouts=1 failed=0
+21:33:05    INFO [398215cf/52114eec agent] Finished rollout in 4m 38s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1547 output=151) timing=(boot=0ms setup=0ms agent=4m 30s finalize=0ms score=7ms teardown=8.1s)
+21:33:05    INFO [398215cf] Finished episode in 4m 38s rollouts=1 failed=0
+21:33:05    INFO [6beab730] Starting episode env=calib-qa idx=190
+21:33:06    INFO [c0557da8] Starting episode env=calib-qa idx=196
+21:33:06    INFO [69212697/aa58e7bd agent] Finished rollout in 4m 36s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1389 output=128) timing=(boot=0ms setup=0ms agent=4m 35s finalize=0ms score=2ms teardown=926ms)
+21:33:06    INFO [69212697] Finished episode in 4m 36s rollouts=1 failed=0
+21:33:06 WARNING Failed request method=run - AttributeError: 'TraceTask' object has no attribute 'format_failure_reward'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 100, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 104, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 278, in fork_hook
+    await add_confidence_forks(
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 176, in add_confidence_forks
+    r_off = float(task.format_failure_reward)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/pydantic/main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'TraceTask' object has no attribute 'format_failure_reward'
+21:33:06    INFO [13e99efc] Starting episode env=calib-qa idx=191
+21:33:06    INFO [4d25e0ce] Starting episode env=calib-qa idx=192
+21:33:06    INFO [58d777db] Starting episode env=calib-qa idx=192
+21:33:06    INFO [e5de6793] Starting episode env=calib-qa idx=192
+21:33:06    INFO [597690bc] Starting episode env=calib-qa idx=193
+21:33:06    INFO [26a36330] Starting episode env=calib-qa idx=193
+21:33:06 WARNING Failed request method=run - AttributeError: 'TraceTask' object has no attribute 'format_failure_reward'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 100, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 104, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 278, in fork_hook
+    await add_confidence_forks(
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 176, in add_confidence_forks
+    r_off = float(task.format_failure_reward)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/pydantic/main.py", line 1042, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'TraceTask' object has no attribute 'format_failure_reward'
+21:33:06    INFO [724b5c41] Starting episode env=calib-qa idx=194
+21:33:06    INFO [83babaa2] Starting episode env=calib-qa idx=195
+21:33:06    INFO [97baec7c] Starting episode env=calib-qa idx=196
+21:33:06    INFO [96df8965] Starting episode env=calib-qa idx=196
+21:33:06    INFO [ff721e38] Starting episode env=calib-qa idx=196
+21:33:06    INFO [9c2a1efb/43691fd4 agent] Finished rollout in 4m 39s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1557 output=191) timing=(boot=0ms setup=0ms agent=4m 37s finalize=0ms score=2ms teardown=1.4s)
+21:33:06    INFO [9c2a1efb] Finished episode in 4m 39s rollouts=1 failed=0
+21:33:06    INFO [1bd43dca] Starting episode env=calib-qa idx=197
+21:33:06    INFO [7cec2511] Starting episode env=calib-qa idx=197
+21:33:06    INFO [283df8cf] Starting episode env=calib-qa idx=197
+21:33:06    INFO [4009d517] Starting episode env=calib-qa idx=197
+21:33:06    INFO [2468edb9/48288549 agent] Finished rollout in 4m 35s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1294 output=254) timing=(boot=0ms setup=0ms agent=4m 35s finalize=0ms score=8ms teardown=12ms)
+21:33:06    INFO [2468edb9] Finished episode in 4m 35s rollouts=1 failed=0
+21:33:06    INFO [0cf14335/eb0b9700 agent] Cancelled the streamed turn after 5.0s
+21:33:06    INFO [f074e0ee/2c22c4cd agent] Cancelled the streamed turn after 12.2s
+21:33:06    INFO [2c61022c/cedde17a agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [5b363236/1574a447 agent] Cancelled the streamed turn after 4m 36s
+21:33:06    INFO [a3c33012/de520a33 agent] Cancelled the streamed turn after 3.1s
+21:33:06    INFO [e4b0ea37/a2fef3ed agent] Cancelled the streamed turn after 4m 36s
+21:33:06    INFO [e61fff67/45cd21d1 agent] Cancelled the streamed turn after 12.9s
+21:33:06    INFO [e4cc248b/67dda396 agent] Cancelled the streamed turn after 12.3s
+21:33:06    INFO [aa616572/8dbd82a0 agent] Cancelled the streamed turn after 10.7s
+21:33:06    INFO [0b45d24f/5a7ec7a3 agent] Cancelled the streamed turn after 12.9s
+21:33:06    INFO [64aab3d7/d0f739f6 agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [34052ed1/f29b7a95 agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [4d25e0ce/4764e777 agent] Cancelled the streamed turn after 176ms
+21:33:06    INFO [bba82312/ef32df3f agent] Cancelled the streamed turn after 12.3s
+21:33:06    INFO [973ca714/e9a13bed agent] Cancelled the streamed turn after 5.0s
+21:33:06    INFO [dc923ffa/a77e964e agent] Cancelled the streamed turn after 12.9s
+21:33:06    INFO [0b782920/9d41218c agent] Cancelled the streamed turn after 12.9s
+21:33:06    INFO [13e99efc/35d2f924 agent] Cancelled the streamed turn after 176ms
+21:33:06    INFO [6beab730/5c199116 agent] Cancelled the streamed turn after 176ms
+21:33:06    INFO [6c86671f/cfce8827 agent] Cancelled the streamed turn after 7.4s
+21:33:06    INFO [a4570ff5/57028010 agent] Cancelled the streamed turn after 44.8s
+21:33:06    INFO [5e60bca3/b3050476 agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [c2c1dfb6/25ef5172 agent] Cancelled the streamed turn after 7.4s
+21:33:06    INFO [2a637894/2df6a13c agent] Cancelled the streamed turn after 47.5s
+21:33:06    INFO [73da9224/df8e3b18 agent] Cancelled the streamed turn after 4.6s
+21:33:06    INFO [58a5ff52/9b68f511 agent] Cancelled the streamed turn after 12.9s
+21:33:06    INFO [55635faf/51c211b4 agent] Cancelled the streamed turn after 44.8s
+21:33:06    INFO [ece48f66/276dd061 agent] Cancelled the streamed turn after 7.5s
+21:33:06    INFO [6bf715a6/f5be23cf agent] Cancelled the streamed turn after 47.5s
+21:33:06    INFO [993e3f18/6b31e0fd agent] Cancelled the streamed turn after 12.3s
+21:33:06    INFO [42859c06/da0ae910 agent] Cancelled the streamed turn after 5.1s
+21:33:06    INFO [ae63dc3c/f726d929 agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [55ac9fbd/625d99db agent] Cancelled the streamed turn after 12.9s
+21:33:06    INFO [c60ff263/05606972 agent] Cancelled the streamed turn after 6.0s
+21:33:06    INFO [e612df6d/d9a080a7 agent] Cancelled the streamed turn after 6.0s
+21:33:06    INFO [7e15f44c/5ab1fc85 agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [d9a8b93e/3a7d97ab agent] Cancelled the streamed turn after 3.1s
+21:33:06    INFO [da79506c/1537bd96 agent] Cancelled the streamed turn after 6.0s
+21:33:06    INFO [45dc3893/af679cdd agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [391b4cf9/9e776f72 agent] Cancelled the streamed turn after 2.1s
+21:33:06    INFO [50d6ed25/fff9db7d agent] Cancelled the streamed turn after 47.5s
+21:33:06    INFO [55e0855c/d5e43a84 agent] Cancelled the streamed turn after 48.0s
+21:33:06    INFO [34a68526/e02b6718 agent] Cancelled the streamed turn after 4.6s
+21:33:06    INFO [2f72b4e3/f8af378e agent] Cancelled the streamed turn after 3.1s
+21:33:06    INFO [15c9673c/56e72322 agent] Cancelled the streamed turn after 6.0s
+21:33:06    INFO [64e8f8d4/6009b7c2 agent] Cancelled the streamed turn after 6.0s
+21:33:06    INFO [4c688ff7/10d06f07 agent] Cancelled the streamed turn after 8.9s
+21:33:06    INFO [49ce2113/ac1fd601 agent] Cancelled the streamed turn after 6.1s
+21:33:06    INFO Stopped env worker taskset=calib-qa address=ipc:///tmp/prl-env-pool-6tcc419s/1
+21:33:06    INFO Stopped interception server url=http://127.0.0.1:38333
+21:33:06    INFO Stopped interception server url=http://127.0.0.1:44839
+21:33:06    INFO Stopped interception server url=http://127.0.0.1:41775
+21:33:06    INFO Stopped interception server url=http://127.0.0.1:45537
+Task exception was never retrieved
+future: <Task finished name='Task-4120' coro=<EnvWorker._handle() done, defined at /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py:444> exception=KeyboardInterrupt()>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 100, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 104, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 284, in fork_hook
+    special_ids=brancher.special_ids,
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 264, in special_ids
+    return set(getattr(self.tokenizer(), "all_special_ids", []) or [])
+                       ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 252, in tokenizer
+    self._tokenizer = load_tokenizer(self.renderer_model)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1372, in load_tokenizer
+    tok = _load_tokenizer_via_auto(load_name_or_path, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1324, in _load_tokenizer_via_auto
+    return AutoTokenizer.from_pretrained(model_name_or_path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 955, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1681, in from_pretrained
+    for template in list_repo_templates(
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 150, in list_repo_templates
+    for entry in hf_api().list_repo_tree(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3989, in list_repo_tree
+    for page, _ in self._iter_repo_tree_pages(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 4024, in _iter_repo_tree_pages
+    for page, finished in _paginate_pages(
+                          ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 41, in _paginate_pages
+    r = http_backoff("GET", path, params=params, headers=headers, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 637, in http_backoff
+    return next(
+           ^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 545, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 797, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 980, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1008, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1043, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1076, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 245, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 242, in handle_request
+    raise exc from None
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 224, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_sync/connection.py", line 96, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 125, in handle_request
+    raise exc
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 97, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 167, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 200, in _receive_event
+    data = self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpcore2/_backends/sync.py", line 127, in read
+    return self._sock.recv(max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/ssl.py", line 1244, in recv
+    return self.read(buflen)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/ssl.py", line 1117, in read
+    return self._sslobj.read(len)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 81, in on_sigterm
+    raise KeyboardInterrupt
+KeyboardInterrupt
+21:33:07    INFO The sample server stopped; stopping the env worker pool
+21:33:11 WARNING Timed out draining env worker requests pending=2
+21:33:11    INFO Stopped env worker taskset=calib-qa address=ipc:///tmp/prl-env-pool-6tcc419s/0
+21:33:11    INFO Stopped interception server url=http://127.0.0.1:44191
+21:33:11    INFO Stopped interception server url=http://127.0.0.1:46513
+21:33:11    INFO Stopped interception server url=http://127.0.0.1:33313
+21:33:11    INFO Stopped interception server url=http://127.0.0.1:43841
+21:33:16    INFO Stopped env worker pool address=tcp://127.0.0.1:46489

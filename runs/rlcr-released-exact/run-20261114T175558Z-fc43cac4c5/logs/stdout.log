@@ -1,0 +1,160 @@
+(MainProcess pid=3823306) INFO 11-14 09:56:04 [api_utils.py:286] non-default args: {'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': '/scratch/hf/hub/models--mehuldamani--big-math-digits-v2-correctness/snapshots/ca5c682ad57a9ed7dfa13eec0ddbf76d0534152b'}
+(MainProcess pid=3823306) INFO 11-14 09:56:04 [model.py:699] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=3823306) INFO 11-14 09:56:04 [model.py:2109] Using max model len 8192
+(MainProcess pid=3823306) INFO 11-14 09:56:04 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=3823306) INFO 11-14 09:56:04 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=3823461) INFO 11-14 09:56:05 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/scratch/hf/hub/models--mehuldamani--big-math-digits-v2-correctness/snapshots/ca5c682ad57a9ed7dfa13eec0ddbf76d0534152b', speculative_config=None, tokenizer='/scratch/hf/hub/models--mehuldamani--big-math-digits-v2-correctness/snapshots/ca5c682ad57a9ed7dfa13eec0ddbf76d0534152b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/scratch/hf/hub/models--mehuldamani--big-math-digits-v2-correctness/snapshots/ca5c682ad57a9ed7dfa13eec0ddbf76d0534152b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=3823461) INFO 11-14 09:56:06 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_1345a09c392d4e02ad18972b44f7f158 backend=nccl
+(EngineCore pid=3823461) INFO 11-14 09:56:06 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3823461) INFO 11-14 09:56:06 [gpu_worker.py:479] Using V2 Model Runner
+(EngineCore pid=3823461) INFO 11-14 09:56:06 [model_runner.py:375] Loading model from scratch...
+(EngineCore pid=3823461) INFO 11-14 09:56:07 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3823461) INFO 11-14 09:56:07 [flash_attn.py:1167] Using FlashAttention version 2
+(EngineCore pid=3823461) INFO 11-14 09:56:07 [weight_utils.py:1063] Filesystem type for checkpoints: XFS. Checkpoint size: 14.19 GiB. Available RAM: 82.62 GiB.
+(EngineCore pid=3823461) INFO 11-14 09:56:07 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3823461) INFO 11-14 09:56:08 [default_loader.py:484] Loading weights took 1.08 seconds
+(EngineCore pid=3823461) INFO 11-14 09:56:09 [model_runner.py:407] Model loading took 14.32 GiB memory and 2.701447 seconds
+(EngineCore pid=3823461) INFO 11-14 09:56:09 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3823461) INFO 11-14 09:56:09 [torch_utils.py:286] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=3823461) INFO 11-14 09:56:09 [utils.py:343] Using LBNHC KV cache layout.
+(EngineCore pid=3823461) INFO 11-14 09:56:10 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=29
+(EngineCore pid=3823461) INFO 11-14 09:56:10 [decorators.py:312] Directly load AOT compilation from path /home/rrenaud/.cache/vllm/torch_compile_cache/torch_aot_compile/e40d654d723a88ac9350ca4323f50a094f397e1adabe63a7f4a87ca942b94f9e/rank_0_0/model
+(EngineCore pid=3823461) INFO 11-14 09:56:10 [monitor.py:53] torch.compile took 0.09 s in total
+(EngineCore pid=3823461) INFO 11-14 09:56:10 [monitor.py:81] Initial profiling/warmup run took 0.05 s
+(EngineCore pid=3823461) INFO 11-14 09:56:14 [model_runner.py:1087] Graph capturing finished in 3 secs, took 0.33 GiB
+(EngineCore pid=3823461) INFO 11-14 09:56:15 [gpu_worker.py:692] Available KV cache memory: 4.02 GiB
+(EngineCore pid=3823461) INFO 11-14 09:56:15 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8500 is equivalent to --gpu-memory-utilization=0.8330 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8670. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=3823461) INFO 11-14 09:56:15 [kv_cache_utils.py:2464] GPU KV cache size: 75,264 tokens, Maximum concurrency for 8,192 tokens per request: 9.19x
+(EngineCore pid=3823461) INFO 11-14 09:56:15 [kernel_warmup.py:172] JIT kernel warmup starting.
+(EngineCore pid=3823461) INFO 11-14 09:56:15 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=3823461) INFO 11-14 09:56:19 [model_runner.py:1087] Graph capturing finished in 4 secs, took 0.24 GiB
+(EngineCore pid=3823461) INFO 11-14 09:56:19 [gpu_worker.py:892] CUDA graph pool memory: 0.24 GiB (actual), 0.4 GiB (estimated), difference: 0.16 GiB (68.0%).
+(EngineCore pid=3823461) INFO 11-14 09:56:19 [gpu_worker.py:955] Free memory on device (23.21/23.6 GiB) on startup. Desired GPU memory utilization is (0.85, 20.06 GiB). Actual usage is 14.59 GiB for consumed memory (weights + non-torch), 1.45 GiB for peak activation, and 0.24 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=3903427687` (3.64 GiB) to fit into requested memory, or `--kv-cache-memory=7289630208` (6.79 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.02 GiB.
+(EngineCore pid=3823461) INFO 11-14 09:56:19 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3823461) INFO 11-14 09:56:19 [core.py:373] init engine (profile, create kv cache, warmup model) took 10.47 s (compilation: 0.09 s)
+(EngineCore pid=3823461) INFO 11-14 09:56:19 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=3823306) INFO 11-14 09:56:20 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+{"event": "done", "rows": 1000, "stopped_at_confidence": 940}
+(MainProcess pid=3823306) INFO 11-14 09:59:04 [utils.py:638] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3823461) INFO 11-14 09:59:04 [core.py:1409] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3823461) INFO 11-14 09:59:04 [core.py:1558] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3823461) INFO 11-14 09:59:04 [core.py:1589] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3823461) INFO 11-14 09:59:04 [core.py:1422] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=3823306) WARNING 11-14 09:59:05 [core_client.py:809] [shutdown] MPClient: engine core exited unexpectedly; starting cleanup
+(MainProcess pid=3823306) INFO 11-14 09:59:05 [core_client.py:762] [shutdown] MPClient: start timeout=default
+(MainProcess pid=3823306) INFO 11-14 09:59:05 [core_client.py:764] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=3823306) INFO 11-14 09:59:05 [core_client.py:766] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=3823306) INFO 11-14 09:59:05 [core_client.py:767] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=3823306) INFO 11-14 09:59:05 [core_client.py:769] [shutdown] MPClient: complete
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+{"event": "start", "model": "mehuldamani/hotpot-v2-brier-7b-no-split", "questions": 500, "rows": 499, "forms": [[" ", " </", 486], ["", "</", 13]], "kept_forms": 2, "candidates": 228, "trie_nodes": 461, "coverage": 1.0}
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 8218.37it/s]
+{"event": "progress", "done": 4, "of": 499, "seconds": 1.2}
+{"event": "progress", "done": 204, "of": 499, "seconds": 54.1}
+{"event": "progress", "done": 404, "of": 499, "seconds": 107.3}
+{"event": "done", "rows": 499, "seconds": 132.3}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+{"event": "start", "model": "mehuldamani/hotpot-v2-correctness-7b", "questions": 500, "rows": 500, "forms": [[" ", " </", 500]], "kept_forms": 1, "candidates": 114, "trie_nodes": 231, "coverage": 1.0}
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 14395.32it/s]
+{"event": "progress", "done": 4, "of": 500, "seconds": 0.9}
+{"event": "progress", "done": 204, "of": 500, "seconds": 42.4}
+{"event": "progress", "done": 404, "of": 500, "seconds": 84.8}
+{"event": "done", "rows": 500, "seconds": 105.0}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+{"event": "start", "model": "mehuldamani/big-math-digits-v2-brier-base-tabc", "questions": 1000, "rows": 989, "forms": [["", "</", 989]], "kept_forms": 1, "candidates": 114, "trie_nodes": 230, "coverage": 1.0}
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 29426.71it/s]
+{"event": "progress", "done": 4, "of": 989, "seconds": 0.7}
+{"event": "progress", "done": 204, "of": 989, "seconds": 28.4}
+{"event": "progress", "done": 404, "of": 989, "seconds": 56.5}
+{"event": "progress", "done": 604, "of": 989, "seconds": 83.9}
+{"event": "progress", "done": 804, "of": 989, "seconds": 111.7}
+{"event": "done", "rows": 989, "seconds": 137.2}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+{"event": "start", "model": "mehuldamani/big-math-digits-v2-correctness", "questions": 1000, "rows": 733, "forms": [[">\n", "\n</", 674], [">", "</", 59]], "kept_forms": 2, "candidates": 228, "trie_nodes": 576, "coverage": 1.0}
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 28391.39it/s]
+{"event": "progress", "done": 4, "of": 733, "seconds": 1.0}
+{"event": "progress", "done": 204, "of": 733, "seconds": 42.3}
+{"event": "progress", "done": 404, "of": 733, "seconds": 83.3}
+{"event": "progress", "done": 604, "of": 733, "seconds": 124.3}
+{"event": "done", "rows": 733, "seconds": 150.2}
+labels: correct; log loss clipped at 0.001; sampled = expectation over q (AUROC: mean of 200 draws)
+
+rlcr_hotpot: mehuldamani/hotpot-v2-brier-7b-no-split  n=499  accuracy=0.435  coverage=1.000
+  q at T=1: listed mass 0.9998 (p01 0.999), mean Var_q 0.00225, mean sd_q 0.046, mean top p 0.609
+    readout     Brier  logloss   AUROC
+    written    0.1955   0.5731  0.7784
+    exact      0.1949   0.5729  0.7846
+    argmax     0.1968   0.5764  0.7763
+    sampled    0.1971   0.5783  0.7764
+    sampled - exact: brier +0.0022 [+0.0022, +0.0023]  logloss +0.0054 [+0.0049, +0.0060]  auroc -0.0082 [-0.0168, +0.0052]
+    written - exact: brier +0.0006 [-0.0014, +0.0027]  logloss +0.0002 [-0.0048, +0.0054]  auroc -0.0063 [-0.0135, +0.0006]
+  q at T=0.7: listed mass 1.0000 (p01 1.000), mean Var_q 0.00153, mean sd_q 0.037, mean top p 0.706
+    readout     Brier  logloss   AUROC
+    written    0.1955   0.5731  0.7784
+    exact      0.1948   0.5725  0.7841
+    argmax     0.1972   0.5773  0.7744
+    sampled    0.1963   0.5761  0.7777
+    sampled - exact: brier +0.0015 [+0.0015, +0.0016]  logloss +0.0036 [+0.0032, +0.0041]  auroc -0.0064 [-0.0127, +0.0060]
+    written - exact: brier +0.0007 [-0.0011, +0.0026]  logloss +0.0006 [-0.0038, +0.0052]  auroc -0.0058 [-0.0130, +0.0013]
+
+rlvr_hotpot: mehuldamani/hotpot-v2-correctness-7b  n=500  accuracy=0.450  coverage=1.000
+  q at T=1: listed mass 0.9941 (p01 0.965), mean Var_q 0.00253, mean sd_q 0.043, mean top p 0.616
+    readout     Brier  logloss   AUROC
+    written    0.5023   2.6159  0.5424
+    exact      0.4900   1.8753  0.5369
+    argmax     0.5053   2.7164  0.5449
+    sampled    0.4925   2.4632  0.5399
+    sampled - exact: brier +0.0025 [+0.0022, +0.0029]  logloss +0.5879 [+0.5228, +0.6533]  auroc +0.0030 [-0.0657, +0.0187]
+    written - exact: brier +0.0123 [+0.0097, +0.0148]  logloss +0.7406 [+0.6335, +0.8522]  auroc +0.0055 [-0.0160, +0.0286]
+  q at T=0.7: listed mass 0.9994 (p01 0.994), mean Var_q 0.00157, mean sd_q 0.033, mean top p 0.700
+    readout     Brier  logloss   AUROC
+    written    0.5023   2.6159  0.5424
+    exact      0.4942   2.0201  0.5376
+    argmax     0.5036   2.6524  0.5498
+    sampled    0.4958   2.5039  0.5425
+    sampled - exact: brier +0.0016 [+0.0013, +0.0018]  logloss +0.4838 [+0.4235, +0.5436]  auroc +0.0049 [-0.0327, +0.0311]
+    written - exact: brier +0.0081 [+0.0058, +0.0101]  logloss +0.5958 [+0.5046, +0.6869]  auroc +0.0049 [-0.0162, +0.0273]
+
+rlcr_math: mehuldamani/big-math-digits-v2-brier-base-tabc  n=989  accuracy=0.692  coverage=1.000
+  q at T=1: listed mass 1.0000 (p01 1.000), mean Var_q 0.00005, mean sd_q 0.001, mean top p 0.997
+    readout     Brier  logloss   AUROC
+    written    0.1820   0.5462  0.7220
+    exact      0.1819   0.5460  0.7366
+    argmax     0.1820   0.5462  0.7220
+    sampled    0.1820   0.5461  0.7220
+    sampled - exact: brier +0.0000 [+0.0000, +0.0001]  logloss +0.0001 [+0.0000, +0.0002]  auroc -0.0145 [-0.0302, -0.0005]
+    written - exact: brier +0.0001 [-0.0001, +0.0004]  logloss +0.0002 [-0.0003, +0.0008]  auroc -0.0146 [-0.0302, -0.0006]
+  q at T=0.7: listed mass 1.0000 (p01 1.000), mean Var_q 0.00003, mean sd_q 0.001, mean top p 0.998
+    readout     Brier  logloss   AUROC
+    written    0.1820   0.5462  0.7220
+    exact      0.1820   0.5461  0.7191
+    argmax     0.1820   0.5462  0.7220
+    sampled    0.1820   0.5462  0.7220
+    sampled - exact: brier +0.0000 [+0.0000, +0.0001]  logloss +0.0001 [+0.0000, +0.0001]  auroc +0.0029 [+0.0001, +0.0072]
+    written - exact: brier +0.0001 [-0.0001, +0.0003]  logloss +0.0001 [-0.0003, +0.0006]  auroc +0.0029 [-0.0005, +0.0060]
+
+rlvr_math: mehuldamani/big-math-digits-v2-correctness  n=733  accuracy=0.700  coverage=1.000
+  q at T=1: listed mass 0.8572 (p01 0.499), mean Var_q 0.00020, mean sd_q 0.004, mean top p 0.982
+    readout     Brier  logloss   AUROC
+    written    0.2951   1.9540  0.5282
+    exact      0.2947   1.9190  0.6273
+    argmax     0.2949   1.9577  0.5270
+    sampled    0.2949   1.9529  0.5258
+    sampled - exact: brier +0.0002 [+0.0001, +0.0005]  logloss +0.0339 [+0.0186, +0.0512]  auroc -0.1014 [-0.1313, -0.0507]
+    written - exact: brier +0.0003 [-0.0003, +0.0011]  logloss +0.0350 [+0.0153, +0.0593]  auroc -0.0991 [-0.1359, -0.0557]
+  q at T=0.7: listed mass 0.8961 (p01 0.500), mean Var_q 0.00014, mean sd_q 0.002, mean top p 0.988
+    readout     Brier  logloss   AUROC
+    written    0.2951   1.9540  0.5282
+    exact      0.2949   1.9338  0.6256
+    argmax     0.2953   1.9588  0.5260
+    sampled    0.2950   1.9561  0.5252
+    sampled - exact: brier +0.0001 [+0.0000, +0.0004]  logloss +0.0223 [+0.0105, +0.0363]  auroc -0.1003 [-0.1395, -0.0612]
+    written - exact: brier +0.0002 [-0.0004, +0.0009]  logloss +0.0202 [+0.0054, +0.0394]  auroc -0.0974 [-0.1341, -0.0542]

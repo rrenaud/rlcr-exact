@@ -47,12 +47,11 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from rlcr_exact.confidence import PRIOR_INSTRUCTION, correctness_target, prior_candidates, exact_objective, format_loss, level_ce, rps_objective, hotpot_candidates, hotpot_stop_candidates, level_matrix, make_candidates, rlcr11_candidates, rlcr11_math_candidates, rlcr_reward, support_floor
+from rlcr_exact import digit_head as dh
 from rlcr_exact.digit_score import LEVELS, DigitIds, level_logps
 from rlcr_exact.grading import agreement, em_correct, f1_correct, tail_only_failure
 from rlcr_exact.trie_score import packed_candidate_logps
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rlcr-reward-conf-weighted-tt-scaling"))
-from logprob_spans import cut_point, make_token_bytes
+from rlcr_exact.logprob_spans import cut_point, make_token_bytes
 
 
 # Every linear layer of a Qwen2 block, as "all-linear" selects; peft refuses a string with layers_to_transform.
@@ -199,7 +198,7 @@ KL_CHUNK = 512  # completion positions per KL chunk; each chunk is recomputed in
 
 def _chunk_kl(lm_head, h_cur, h_ref):
     cur = lm_head(h_cur).float().log_softmax(-1)
-    ref = lm_head(h_ref).float().log_softmax(-1)
+    ref = dh.unwrap(lm_head)(h_ref).float().log_softmax(-1)
     return (cur.exp() * (cur - ref)).sum()
 
 
@@ -441,6 +440,9 @@ def main():
                          "temperature): the answer tokens' log-probs in --answer-pg, the confidence q that the exact objective "
                          "averages over and the sampled arm draws from and scores. The KL penalty and dev metrics stay "
                          "untempered. Default: untempered")
+    ap.add_argument("--digit-head-lr-mult", type=float, default=0.0,
+                    help="also train the lm_head rows of the digits 0-9 (a delta, rlcr_exact/digit_head.py) at lr times this; "
+                         "0 = off. Offline runs only (vLLM generation would not see the delta)")
     ap.add_argument("--lora-r", type=int, default=4)
     ap.add_argument("--lora-first-layer", type=int, default=14, help="adapt only layers >= this one (Qwen2.5-7B has 28)")
     ap.add_argument("--problems-per-step", type=int, default=4, help="problems per update (x their rollouts each)")
@@ -556,6 +558,8 @@ def main():
         run_name += f"_g{args.rollouts_per_question}"
     if args.train_questions:
         run_name += "_tq"
+    if args.digit_head_lr_mult:
+        run_name += f"_hd{args.digit_head_lr_mult:g}"
     if args.init_adapter:
         run_name += "_cont"
     if args.samples_per_row > 1:
@@ -623,16 +627,27 @@ def main():
         model = get_peft_model(model, LoraConfig(r=args.lora_r, lora_alpha=args.lora_r, lora_dropout=0.0,
                                                  target_modules=LINEAR_MODULES, layers_to_transform=layers))
     stop_backward_at_first_adapter(model)
+    head = None
+    if args.digit_head_lr_mult:
+        assert not (args.refresh_every or args.gen_dev_every or args.answer_pg), \
+            "--digit-head-lr-mult is offline only: vLLM rollouts would not see the delta"
+        head = dh.install(model, dh.digit_ids(tok))
+        loaded = bool(adapter_dir) and head.load(adapter_dir)
+        log(event="digit_head", ids=head.ids.tolist(), lr_mult=args.digit_head_lr_mult, loaded=loaded)
     model.train()
-    opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    lora_params = [p for p in model.parameters() if p.requires_grad and (head is None or p is not head.delta)]
+    opt_groups = [dict(params=lora_params, mult=1.0)] + ([dict(params=[head.delta], mult=args.digit_head_lr_mult)] if head else [])
+    opt = torch.optim.Adam([g | dict(lr=args.lr * g["mult"]) for g in opt_groups], lr=args.lr)
     opt_path = os.path.join(adapter_dir or "", "optimizer.pt")
     if adapter_dir and os.path.exists(opt_path):
         opt.load_state_dict(torch.load(opt_path))
         for g in opt.param_groups:
-            g["lr"] = args.lr
+            g["lr"] = args.lr * g.get("mult", 1.0)
     def save(path):  # adapter + Adam state, so a run can be continued (--init-adapter path)
         model.save_pretrained(path)
         torch.save(opt.state_dict(), os.path.join(path, "optimizer.pt"))
+        if head is not None:
+            head.save(path)
     if args.prior_head:  # the pre-answer head: its own trie, scored on one extra row per question (prompt + tag)
         prior_c = prior_candidates(tok, args.prior_tag)
         prior_ids = tok(PRIOR_INSTRUCTION + f"<{args.prior_tag}>", add_special_tokens=False).input_ids
@@ -742,7 +757,7 @@ def main():
         t_step = time.time()
         if args.warmup_steps:
             for g in opt.param_groups:
-                g["lr"] = args.lr * min(1.0, step / args.warmup_steps)
+                g["lr"] = args.lr * g.get("mult", 1.0) * min(1.0, step / args.warmup_steps)
         if len(order) < args.problems_per_step:
             order += random.sample(group_ids, len(group_ids))
         if args.refresh_every and (step - 1) % args.refresh_every == 0:
@@ -999,7 +1014,9 @@ def main():
                 fresh_c, fresh_g, fresh_y, fresh_p = [], [], [], []
             log(event="train", step=step, seconds=round(time.time() - t0, 1), compute_s=round(compute_s + time.time() - t_step, 1), rows=n_rows, lr=opt.param_groups[0]["lr"], floor_beta=floor_weight(args, step),
                 adam_fraction=adam_fraction(opt), peak_gb=round(torch.cuda.max_memory_allocated() / 2 ** 30, 2),
-                **{k: round(v, 4) for k, v in stats.items()}, **levels_log)
+                **{k: round(v, 4) for k, v in stats.items()}, **levels_log,
+                **({"digit_head_norm": round(head.delta.norm().item(), 5),
+                    "digit_head_row_norms": [round(x, 5) for x in head.delta.norm(dim=1).tolist()]} if head else {}))
             torch.cuda.reset_peak_memory_stats()  # peak_gb: the largest allocation since the last train record
         compute_s += time.time() - t_step
         if step in save_steps:

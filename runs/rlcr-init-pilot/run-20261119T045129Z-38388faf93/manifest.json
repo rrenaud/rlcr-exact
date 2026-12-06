@@ -1,0 +1,90 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "scripts/pilot_rlcr_init.sh",
+    "2.2e-05",
+    "0.0067",
+    "900"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "pilot RLCR-start exact lr 2.2e-05 W 0.0067 s900 (center 3e-5/0.01)",
+  "ended_at": "2026-11-20T10:31:26+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 2707,
+      "run_id": "run-20261119T045129Z-38388faf93",
+      "timestamp": "2026-11-19T04:51:29+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 2746,
+      "run_id": "run-20261119T045129Z-38388faf93",
+      "timestamp": "2026-11-19T23:34:41+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261120T004632Z-c6deeabc3e\", \"uid\": 1000}",
+      "event": "preemption_requested",
+      "id": 2748,
+      "run_id": "run-20261119T045129Z-38388faf93",
+      "timestamp": "2026-11-20T00:46:32+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 1, \"unit\": \"gpuq-run-20261119T045129Z-38388faf93-r1.service\"}",
+      "event": "requeued",
+      "id": 2749,
+      "run_id": "run-20261119T045129Z-38388faf93",
+      "timestamp": "2026-11-20T00:46:54+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 2761,
+      "run_id": "run-20261119T045129Z-38388faf93",
+      "timestamp": "2026-11-20T09:33:20+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 2762,
+      "run_id": "run-20261119T045129Z-38388faf93",
+      "timestamp": "2026-11-20T10:31:26+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-11-20T11:23:20+00:00",
+  "expected_seconds": 6600.0,
+  "experiment_id": "rlcr-init-pilot",
+  "heartbeat_at": "2026-11-20T10:31:25+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "b13c90dcf3429b8229ccbdf99e52d15157e11ff4",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 1,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-init-pilot/run-20261119T045129Z-38388faf93",
+  "run_id": "run-20261119T045129Z-38388faf93",
+  "seq": 866,
+  "service_result": "success",
+  "started_at": "2026-11-20T09:33:20+00:00",
+  "state": "completed",
+  "submitted_at": "2026-11-19T04:51:29+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261119T045129Z-38388faf93-r1.service",
+  "username": "rrenaud"
+}

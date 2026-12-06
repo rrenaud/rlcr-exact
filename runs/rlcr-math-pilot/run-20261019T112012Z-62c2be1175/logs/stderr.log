@@ -1,0 +1,80 @@
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/339 [00:00<00:25, 13.42it/s]
+Loading weights:   9%|▉         | 30/339 [00:00<00:02, 142.53it/s]
+Loading weights:  19%|█▉        | 66/339 [00:00<00:01, 223.86it/s]
+Loading weights:  30%|███       | 102/339 [00:00<00:00, 264.68it/s]
+Loading weights:  41%|████      | 138/339 [00:00<00:00, 292.66it/s]
+Loading weights:  51%|█████▏    | 174/339 [00:00<00:00, 310.39it/s]
+Loading weights:  61%|██████▏   | 208/339 [00:00<00:00, 318.87it/s]
+Loading weights:  72%|███████▏  | 245/339 [00:00<00:00, 331.60it/s]
+Loading weights:  86%|████████▌ | 292/339 [00:00<00:00, 372.19it/s]
+Loading weights:  97%|█████████▋| 330/339 [00:01<00:00, 361.83it/s]
+Loading weights: 100%|██████████| 339/339 [00:01<00:00, 309.14it/s]
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/scripts/train_frozen.py", line 501, in <module>
+    main()
+    ~~~~^^
+  File "/home/rrenaud/rlcr-exact/scripts/train_frozen.py", line 481, in main
+    (sum(t for _, t in terms) / n_rows).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_tensor.py", line 630, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/autograd/__init__.py", line 364, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/autograd/graph.py", line 865, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/utils/checkpoint.py", line 1173, in unpack_hook
+    _run_fn_with_dynamo_disabled(frame.recompute_fn, *args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/utils/checkpoint.py", line 1139, in _run_fn_with_dynamo_disabled
+    return fn(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/utils/checkpoint.py", line 1591, in recompute_fn
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 313, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 47, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ~~~~~~~~~~~~^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/peft/tuners/lora/layer.py", line 1102, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.12 GiB. GPU 0 has a total capacity of 23.60 GiB of which 651.94 MiB is free. Including non-PyTorch memory, this process has 22.95 GiB memory in use. Of the allocated memory 22.35 GiB is allocated by PyTorch, and 133.30 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

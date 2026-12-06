@@ -3,6 +3,8 @@
 # saving the adapter at the registered steps, then score every saved checkpoint on dev by greedy generation. Test is
 # not touched here. Both parts are resumable: a preempted run (exit 75) is requeued by gpuq and picks up where it was.
 # usage: prereg_run.sh CID ARM    (CID = a config of docs/prereg/configs.json, or CIDrK: its K-th replicate, seed + 1000 K)
+# HEAD_LR_MULT=k (Stage A only): also train the lm_head digit rows at lr x k (train_frozen.py --digit-head-lr-mult;
+# not a registered run; prereg_eval patches the rows into vLLM per checkpoint).
 # Stage C configs (docs/prereg_rlcr_init/configs.json) run Stage B's recipe from released RLCR-hotpot (docs/prereg_rlcr_init.md).
 cid=$1 arm=$2 base=${1%%r*} rep=0; [ "$base" != "$1" ] && rep=${1#*r}
 trap '' USR1  # the trainer and evaluator poll $GPUQ_PREEMPT_FILE; untrapped, SIGUSR1 would end this shell
@@ -22,6 +24,7 @@ if [ "$stage" = A ]; then  # offline: one pass over the 4k cached questions (4 p
   [ "${PREREG_SMOKE:-0}" = 1 ] && steps=2,4 n=4
   bash scripts/run_frozen.sh $arm $lr $seed --answer-kl $W --support-floor $F --steps $n --skip-initial-eval \
     --eval-every 100000 --save-steps $steps --train $C4/rollouts_hotpot_fresh_train4k.jsonl --ref-topk $C4/ref_topk_train4k \
+    $([ -n "${HEAD_LR_MULT:-}" ] && echo --digit-head-lr-mult $HEAD_LR_MULT) \
     || exit $?
 else  # online (B, C): 16 questions x 8 fresh rollouts per step from the same 4k questions
   steps=$(seq -s, 50 50 600) n=600

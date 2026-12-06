@@ -1,0 +1,75 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "TASK=math-rlvr",
+    "MATH_C=/data/gpuq-runs/rrenaud/rlcr-math-pilot/run-20261019T104921Z-8611e96354/verify_open",
+    "/bin/bash",
+    "scripts/run_frozen.sh",
+    "exact",
+    "0.00037",
+    "0",
+    "--answer-kl",
+    "0.02",
+    "--support-floor",
+    "0.053",
+    "--ref-topk",
+    "/data/gpuq-runs/rrenaud/rlcr-math-pilot/run-20261019T104921Z-8611e96354/verify_open/ref_topk_train",
+    "--grad-decomp-every",
+    "25"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "math pilot verify_open: exact, rlcr11-math, lr 3.7e-4 W 0.02 F 0.053, seed 0",
+  "ended_at": "2026-10-19T14:22:57+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 703,
+      "run_id": "run-20261019T112012Z-62c2be1175",
+      "timestamp": "2026-10-19T11:20:12+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 716,
+      "run_id": "run-20261019T112012Z-62c2be1175",
+      "timestamp": "2026-10-19T14:17:04+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 1, \"service_result\": \"exit-code\"}",
+      "event": "failed",
+      "id": 717,
+      "run_id": "run-20261019T112012Z-62c2be1175",
+      "timestamp": "2026-10-19T14:22:57+00:00"
+    }
+  ],
+  "exit_code": 1,
+  "expected_end": "2026-10-19T16:17:04+00:00",
+  "expected_seconds": 7200.0,
+  "experiment_id": "rlcr-math-pilot",
+  "heartbeat_at": "2026-10-19T14:22:55+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "provenance": {
+    "git_revision_at_start": "203378b3258b3c9445facb8133e6fd64f60ae4df",
+    "kernel": "7.3.0-rc3-dmabuf-mapfence-20261008",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-math-pilot/run-20261019T112012Z-62c2be1175",
+  "run_id": "run-20261019T112012Z-62c2be1175",
+  "seq": 231,
+  "service_result": "exit-code",
+  "started_at": "2026-10-19T14:17:04+00:00",
+  "state": "failed",
+  "submitted_at": "2026-10-19T11:20:12+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261019T112012Z-62c2be1175.service",
+  "username": "rrenaud"
+}

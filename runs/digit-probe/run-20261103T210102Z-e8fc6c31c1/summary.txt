@@ -1,0 +1,28 @@
+== probe_rlcr_digit.jsonl: 2000 rollouts, EM accuracy 0.488, truncated 0.001
+   written confidence: digit 0.999, none 0.001; stops right after </confidence> 0.997
+   read position found 0.999; digit mass mean 0.932, median 1.000, <0.5 on 0.066
+   sampled read token: '2' 0.182, '7' 0.155, '5' 0.154, '4' 0.145, '3' 0.109, '8' 0.103
+   mean prob at read:  '2' 0.175, '4' 0.148, '5' 0.145, '7' 0.134, '3' 0.109, '6' 0.096, '8' 0.080, ' ' 0.068
+   E_q[d/9] (renormalised over digits): Brier 0.192  AUROC 0.783  mean 0.532 (right 0.648 / wrong 0.421)  n 1998  entropy 0.82 nats
+   written confidence:                  Brier 0.197  AUROC 0.770  mean 0.532 (right 0.647 / wrong 0.422)  n 1998
+== probe_rlcr_rlcr.jsonl: 2000 rollouts, EM accuracy 0.497, truncated 0.000
+   written confidence: float 0.999, none 0.001, other 0.001; stops right after </confidence> 0.999
+   read position found 1.000; digit mass mean 0.948, median 1.000, <0.5 on 0.055
+   sampled read token: '0' 1.000
+   mean prob at read:  '0' 0.948, ' ' 0.052, '1' 0.000, ' .' 0.000, '3' 0.000, '2' 0.000, '<|endoftext|>' 0.000, '7' 0.000
+   E_q[d/9] (renormalised over digits): Brier 0.497  AUROC 0.591  mean 0.000 (right 0.000 / wrong 0.000)  n 1999  entropy 0.00 nats
+   written confidence:                  Brier 0.187  AUROC 0.789  mean 0.507 (right 0.623 / wrong 0.392)  n 1998
+== probe_rlvr_digit.jsonl: 2000 rollouts, EM accuracy 0.465, truncated 0.051
+   written confidence: digit 0.992, other 0.005, none 0.003; stops right after </confidence> 0.583
+   read position found 0.997; digit mass mean 0.992, median 1.000, <0.5 on 0.008
+   sampled read token: '9' 0.498, '8' 0.238, '7' 0.164, '6' 0.038, '5' 0.027, '4' 0.016
+   mean prob at read:  '9' 0.507, '8' 0.235, '7' 0.158, '6' 0.037, '5' 0.025, '4' 0.015, '3' 0.008, ' ' 0.006
+   E_q[d/9] (renormalised over digits): Brier 0.427  AUROC 0.597  mean 0.896 (right 0.921 / wrong 0.874)  n 1993  entropy 0.74 nats
+   written confidence:                  Brier 0.427  AUROC 0.586  mean 0.893 (right 0.921 / wrong 0.869)  n 1984
+== probe_rlvr_rlcr.jsonl: 2000 rollouts, EM accuracy 0.469, truncated 0.053
+   written confidence: float 0.922, digit 0.064, other 0.012, none 0.002; stops right after </confidence> 0.578
+   read position found 0.998; digit mass mean 0.990, median 1.000, <0.5 on 0.010
+   sampled read token: '0' 0.734, '1' 0.258, ' confidence' 0.004, ' tags' 0.001, ' .' 0.001, ' <' 0.001
+   mean prob at read:  '0' 0.738, '1' 0.253, ' confidence' 0.004, ' ' 0.004, ' tags' 0.001, ' The' 0.001, '<|endoftext|>' 0.000, 'uttgart' 0.000
+   E_q[d/9] (renormalised over digits): Brier 0.440  AUROC 0.603  mean 0.028 (right 0.034 / wrong 0.023)  n 1989  entropy 0.30 nats
+   written confidence:                  Brier 0.447  AUROC 0.582  mean 0.871 (right 0.881 / wrong 0.862)  n 1972

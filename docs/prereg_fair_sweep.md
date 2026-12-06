@@ -131,3 +131,16 @@ phase (`prereg_eval.py --split test` for the selected checkpoints, `prereg_refs.
 - 2026-11-13, descriptive addition. The report adds, per replicated config, the 3-seed mean test Brier at each
   seed's best-dev checkpoint with a bootstrap interval over questions against RLCR, and the seed-averaged
   sampled-minus-exact gap per stage. These intervals exclude seed variance.
+- 2026-11-27, same-seed Stage B pairs on sampled's config (decided after the replicate results; written before any
+  of the runs below finished). The replicates ran only under the arm that selected their config (B2r1/r2 exact,
+  B0r1/r2 sampled), so exact and sampled shared no seed there. B0, sampled's selected config, gets both arms at seeds
+  + 1000 .. + 4000: B0r1, B0r2 exact and B0r3, B0r4 under both arms, same recipe and evaluation. B0 then has 5
+  same-seed pairs (a seed fixes question order, LoRA init and the first step's rollouts). Four unpaired r3/r4
+  replicates and two B2r1/r2 sampled runs queued the same day were cancelled before starting.
+  Analysis, fixed now: the per-run score is dev Brier averaged over the checkpoints at steps 400, 450, 500, 550, 600
+  (single checkpoints wobble: on the 3 + 3 existing frontier replicates this cuts the seed SD of the gap from 0.011
+  to 0.0045; it was proposed before this was measured, but chosen after). Reported: (1) the B0 same-seed paired gap
+  (sampled minus exact), sign test over the 5 pairs, one-sided, smallest p 0.031; (2) frontier B2 exact vs B0 sampled,
+  every exact run against every sampled run (Mann-Whitney, one-sided) and Welch t; (3) the same at the last
+  checkpoint and the best-dev checkpoint. Brier is also shown as the fraction of the RLVR start's dev Brier
+  (0.523) removed, a fixed rescaling that changes no test. All of this is post hoc relative to H1-H3.

@@ -1,0 +1,46 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-25T20:55:09+00:00",
+ "requeues": null,
+ "n_missing": 0,
+ "tier1": [
+  "exact_paper500.jsonl",
+  "exact_rlcr1000.jsonl",
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "rollouts_paper500.slim.jsonl.gz",
+   "source": "rollouts_paper500.jsonl",
+   "rows": 3,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "rollouts_rlcr1000.slim.jsonl.gz",
+   "source": "rollouts_rlcr1000.jsonl",
+   "rows": 3,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  }
+ ],
+ "tier3": [
+  "rollouts_paper500.jsonl.gz",
+  "rollouts_rlcr1000.jsonl.gz"
+ ]
+}

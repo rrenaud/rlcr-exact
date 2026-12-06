@@ -5,6 +5,10 @@ One vLLM load serves every checkpoint (each a LoRARequest). Each (split, checkpo
 OUT/prereg_eval/<split>_<tag>.json (metrics) and .jsonl.gz (completions) and is skipped if its json exists, so a
 preempted job ($GPUQ_PREEMPT_FILE, checked between items; exit 75) resumes where it stopped.
 
+A checkpoint with a digit_head.pt (train_frozen.py --digit-head-lr-mult) has its digit-row delta added to vLLM's
+lm_head weight in place for that item, and the rows restored after (rlcr_exact/digit_head.py; bf16 rounding of the
+patched rows is the only difference from the trainer's float delta).
+
 Metrics (gen_metrics, plus the pre-registered conventions): a completion's confidence is its last <confidence> parsed
 into [0, 1]; a missing or unparseable one scores as 0 (brier, auroc, ece over all questions). The label is RLCR's
 correctness reward (format-gated). brier_parsed / auroc_parsed are over parsed completions only (secondary).
@@ -12,6 +16,7 @@ correctness reward (format-gated). brier_parsed / auroc_parsed are over parsed c
 usage (vLLM env):
   prereg_eval.py --split dev --run-dir RUN_DIR [--steps 50,100,...]      # every checkpoints/*/stepN, or the listed ones
   prereg_eval.py --split test --run-dir RUN_DIR --steps 300,1000          # only where the selection rule points
+  prereg_eval.py --split dev2 --run-dir RUN_DIR --steps 400,450,500,550,600  # held-out dev half (Stage B amendment)
   prereg_eval.py --split dev --model M --regens 3 --out DIR               # reference panel: no adapter
 """
 import argparse, glob, gzip, json, os, random, re, sys
@@ -23,10 +28,13 @@ from sklearn.metrics import roc_auc_score
 from vllm import LLM
 from vllm.lora.request import LoRARequest
 
+from rlcr_exact import digit_head
 from rlcr_exact.online import Roller, _confidence, gen_metrics, load_questions
 
 CACHE = "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137"  # prompts (identical in every cache)
-SPLIT_N = {"dev": 500, "test": 500}  # dev: the first 500 fresh-dev questions (the trainer's --dev-limit 500)
+SPLIT = {"dev": ("dev", 0, 500), "dev2": ("dev", 500, 1000), "test": ("test", 0, 500)}  # name: (cache file, rows)
+# dev: the first 500 fresh-dev questions (the trainer's --dev-limit 500, used for selection); dev2: the other 500,
+# never scored before the 2026-11-27 amendment (no selection used them); test: the paper's 500 HotpotQA test questions
 RLVR = "mehuldamani/hotpot-v2-correctness-7b"
 
 
@@ -53,7 +61,7 @@ def preempted():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=SPLIT_N, required=True)
+    ap.add_argument("--split", choices=SPLIT, required=True)
     ap.add_argument("--run-dir", help="a training run: evaluate its checkpoints/*/stepN adapters")
     ap.add_argument("--steps", default="", help="comma-separated checkpoint steps (default: all found)")
     ap.add_argument("--model", default=RLVR)
@@ -61,6 +69,7 @@ def main():
     ap.add_argument("--out", help="output dir (default: --run-dir)")
     ap.add_argument("--rlcr", default="/home/rrenaud/rlcr_platt/RLCR")
     ap.add_argument("--max-new", type=int, default=1536)
+    ap.add_argument("--limit", type=int, help="score only the first N questions of the split (smoke test; use --out)")
     args = ap.parse_args()
     out = os.path.join(args.out or args.run_dir, "prereg_eval")
     os.makedirs(out, exist_ok=True)
@@ -80,12 +89,19 @@ def main():
     if not todo:
         return
 
-    qs = load_questions(os.path.join(CACHE, f"rollouts_hotpot_fresh_{args.split}.jsonl"))[: SPLIT_N[args.split]]
+    name, lo, hi = SPLIT[args.split]
+    path = os.path.join(CACHE, f"rollouts_hotpot_fresh_{name}.jsonl")
+    qs = load_questions(path)[lo:hi][: args.limit]
+    assert args.limit or len(qs) == hi - lo, f"{path}: {len(qs)} questions in rows {lo}:{hi}"
     ids = [q["id"] for q in qs]
-    base = {q["id"]: q for q in map(json.loads, open(os.path.join(CACHE, f"rollouts_hotpot_fresh_{args.split}.jsonl")))}
+    base = {q["id"]: q for q in map(json.loads, open(path))}
     llm = LLM(model=args.model, enable_lora=True, max_lora_rank=8, max_loras=1, max_model_len=4096 + args.max_new,
               gpu_memory_utilization=0.85, enable_prefix_caching=True, seed=0)
     roller = Roller(llm, args.rlcr, k=1, max_new=args.max_new)
+    head_w, head_orig = None, {}
+    if any(lora and os.path.exists(os.path.join(lora.lora_path, digit_head.FILE)) for _, lora in todo):
+        vmodel = llm.apply_model(lambda m: m)[0]  # in-process (shared_vllm sets it): the module itself
+        head_w = {n.replace(".base_layer", ""): p.data for n, p in vmodel.named_parameters()}["lm_head.weight"]
     for tag, lora in todo:
         if preempted():
             print("preempted between items", flush=True)
@@ -96,9 +112,12 @@ def main():
             # Greedy decoding is deterministic for a fixed batch; a regeneration in a fresh job differs through vLLM's
             # batch composition. A reshuffled question order reproduces that noise inside one process.
             order = random.Random(int(tag.rsplit("regen", 1)[1])).sample(qs, len(qs))
+        if head_w is not None:
+            head_orig = digit_head.patch_rows(head_w, lora.lora_path if lora else None, head_orig)
         res = sorted(roller(order, lora, greedy=True), key=lambda q: ids.index(q["id"]))
         m = score(res, base) | dict(split=args.split, tag=tag, model=args.model,
-                                     adapter=lora.lora_path if lora else None)
+                                     adapter=lora.lora_path if lora else None,
+                                     digit_head=bool(lora) and os.path.exists(os.path.join(lora.lora_path, digit_head.FILE)))
         with gzip.open(os.path.join(out, f"{args.split}_{tag}.jsonl.gz"), "wt") as f:
             for q in res:
                 f.write(json.dumps({k: q[k] for k in ("id", "outputs", "correct", "format_ok", "truncated")}) + "\n")

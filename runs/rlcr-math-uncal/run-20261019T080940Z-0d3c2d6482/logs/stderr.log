@@ -1,0 +1,48 @@
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:00,  5.57it/s]
+Loading weights:   5%|▍         | 16/339 [00:00<00:07, 40.94it/s]
+Loading weights:   8%|▊         | 28/339 [00:00<00:05, 52.23it/s]
+Loading weights:  12%|█▏        | 40/339 [00:00<00:04, 66.20it/s]
+Loading weights:  16%|█▌        | 53/339 [00:00<00:03, 79.51it/s]
+Loading weights:  19%|█▊        | 63/339 [00:01<00:03, 81.45it/s]
+Loading weights:  23%|██▎       | 77/339 [00:01<00:02, 92.24it/s]
+Loading weights:  26%|██▋       | 89/339 [00:01<00:02, 95.12it/s]
+Loading weights:  33%|███▎      | 113/339 [00:01<00:01, 131.38it/s]
+Loading weights:  38%|███▊      | 128/339 [00:01<00:01, 130.12it/s]
+Loading weights:  42%|████▏     | 142/339 [00:01<00:01, 130.90it/s]
+Loading weights:  46%|████▌     | 156/339 [00:01<00:01, 123.28it/s]
+Loading weights:  50%|████▉     | 169/339 [00:01<00:01, 113.55it/s]
+Loading weights:  54%|█████▍    | 184/339 [00:01<00:01, 113.00it/s]
+Loading weights:  58%|█████▊    | 196/339 [00:02<00:01, 107.84it/s]
+Loading weights:  68%|██████▊   | 232/339 [00:02<00:00, 165.04it/s]
+Loading weights:  83%|████████▎ | 281/339 [00:02<00:00, 244.94it/s]
+Loading weights:  94%|█████████▍| 318/339 [00:02<00:00, 277.87it/s]
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 138.29it/s]
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/scripts/score_analysis.py", line 77, in <module>
+    logps, hs = packed_candidate_logps(model, [p for _, p in part], trie, hidden=True)
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/scripts/../src/rlcr_exact/trie_score.py", line 155, in packed_candidate_logps
+    states = model.model(input_ids=torch.tensor([tokens], device=device), attention_mask=mask[None, None].to(device),
+                                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Could not infer dtype of NoneType
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/339 [00:00<00:22, 14.75it/s]
+Loading weights:  15%|█▌        | 52/339 [00:00<00:01, 259.86it/s]
+Loading weights:  28%|██▊       | 96/339 [00:00<00:00, 334.90it/s]
+Loading weights:  41%|████      | 138/339 [00:00<00:00, 356.20it/s]
+Loading weights:  55%|█████▍    | 185/339 [00:00<00:00, 385.69it/s]
+Loading weights:  68%|██████▊   | 231/339 [00:00<00:00, 401.29it/s]
+Loading weights:  83%|████████▎ | 280/339 [00:00<00:00, 425.27it/s]
+Loading weights:  96%|█████████▌| 324/339 [00:00<00:00, 420.20it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 377.52it/s]
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/scripts/score_analysis.py", line 77, in <module>
+    logps, hs = packed_candidate_logps(model, [p for _, p in part], trie, hidden=True)
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/scripts/../src/rlcr_exact/trie_score.py", line 155, in packed_candidate_logps
+    states = model.model(input_ids=torch.tensor([tokens], device=device), attention_mask=mask[None, None].to(device),
+                                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Could not infer dtype of NoneType

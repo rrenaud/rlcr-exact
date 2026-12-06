@@ -23,8 +23,6 @@ pip install -q transformers peft scikit-learn scipy hf_transfer modal || finish 
 get() { mkdir -p "$(dirname "$2")"; modal volume get --force $V "$1" "$2"; }
 get /code/jobs/$RUN_NAME.env /root/job.env && . /root/job.env || finish "setup: job file"  # CODE_TGZ, SCRIPT, ARGS
 mkdir -p $R && get /code/$CODE_TGZ /root/code.tgz && tar xzf /root/code.tgz -C $R || finish "setup: code"
-mkdir -p $R/rlcr-reward-conf-weighted-tt-scaling
-get /code/logprob_spans.py $R/rlcr-reward-conf-weighted-tt-scaling/logprob_spans.py || finish "setup: logprob_spans"
 C=rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137
 for s in train dev test; do get /gpuq-runs/$C/rollouts_hotpot_fresh_$s.jsonl $G/$C/rollouts_hotpot_fresh_$s.jsonl || finish "setup: $s"; done
 REF=rlcr-hotpot-rlvr-frozen/run-20261018T050522Z-eeac77918e/ref_topk_train

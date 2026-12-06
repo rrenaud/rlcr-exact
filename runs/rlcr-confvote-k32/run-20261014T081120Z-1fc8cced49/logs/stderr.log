@@ -1,0 +1,336 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:03,  5.32it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:09,  4.85it/s]
+Loading weights:   5%|▌         | 17/339 [00:00<00:07, 45.79it/s]
+Loading weights:   9%|▉         | 30/339 [00:00<00:04, 68.73it/s]
+Loading weights:  15%|█▌        | 51/339 [00:00<00:02, 103.78it/s]
+Loading weights:  19%|█▉        | 65/339 [00:00<00:02, 111.86it/s]
+Loading weights:  23%|██▎       | 78/339 [00:00<00:02, 111.23it/s]
+Loading weights:  29%|██▊       | 97/339 [00:01<00:01, 133.06it/s]
+Loading weights:  37%|███▋      | 125/339 [00:01<00:01, 171.31it/s]
+Loading weights:  42%|████▏     | 143/339 [00:01<00:01, 163.35it/s]
+Loading weights:  47%|████▋     | 160/339 [00:01<00:01, 160.98it/s]
+Loading weights:  62%|██████▏   | 210/339 [00:01<00:00, 254.33it/s]
+Loading weights:  70%|██████▉   | 237/339 [00:01<00:00, 240.36it/s]
+Loading weights:  77%|███████▋  | 262/339 [00:01<00:00, 203.36it/s]
+Loading weights:  84%|████████▍ | 284/339 [00:01<00:00, 179.86it/s]
+Loading weights:  90%|████████▉ | 304/339 [00:02<00:00, 175.09it/s]
+Loading weights:  95%|█████████▌| 323/339 [00:02<00:00, 161.92it/s]
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 142.74it/s]
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/rlcr-reward-conf-weighted-tt-scaling/sample_k.py", line 50, in <module>
+    gen = model.generate(b, attention_mask=torch.ones_like(b), do_sample=True, temperature=0.7, top_p=1.0,
+          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         max_new_tokens=MAX_NEW, eos_token_id=STOP,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         pad_token_id=tok.eos_token_id)[:, ids.shape[1]:]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/generation/utils.py", line 2535, in generate
+    result = decoding_method(
+        self,
+    ...<5 lines>...
+        **model_kwargs,
+    )
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/generation/utils.py", line 2728, in _sample
+    outputs = self._prefill(
+        input_ids,
+    ...<2 lines>...
+        is_first_iteration=not generation_config.is_assistant,
+    )
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/generation/utils.py", line 3776, in _prefill
+    return self(**model_inputs, return_dict=True)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/utils/generic.py", line 843, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 476, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/utils/generic.py", line 917, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/utils/output_capturing.py", line 253, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 411, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 313, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 47, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.89 GiB. GPU 0 has a total capacity of 23.60 GiB of which 749.94 MiB is free. Including non-PyTorch memory, this process has 22.86 GiB memory in use. Of the allocated memory 19.63 GiB is allocated by PyTorch, and 2.77 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:09,  4.89it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:08,  4.92it/s]
+Loading weights:   4%|▍         | 15/339 [00:00<00:08, 40.13it/s]
+Loading weights:   9%|▉         | 30/339 [00:00<00:04, 69.19it/s]
+Loading weights:  15%|█▌        | 52/339 [00:00<00:02, 105.42it/s]
+Loading weights:  19%|█▉        | 65/339 [00:00<00:02, 109.03it/s]
+Loading weights:  23%|██▎       | 78/339 [00:00<00:02, 109.08it/s]
+Loading weights:  29%|██▉       | 100/339 [00:01<00:01, 132.14it/s]
+Loading weights:  34%|███▎      | 114/339 [00:01<00:01, 123.18it/s]
+Loading weights:  39%|███▉      | 132/339 [00:01<00:01, 137.52it/s]
+Loading weights:  43%|████▎     | 147/339 [00:01<00:01, 134.44it/s]
+Loading weights:  47%|████▋     | 161/339 [00:01<00:01, 102.61it/s]
+Loading weights:  51%|█████     | 173/339 [00:01<00:01, 93.82it/s] 
+Loading weights:  55%|█████▍    | 185/339 [00:01<00:01, 97.33it/s]
+Loading weights:  58%|█████▊    | 198/339 [00:02<00:01, 103.15it/s]
+Loading weights:  64%|██████▍   | 218/339 [00:02<00:01, 120.14it/s]
+Loading weights:  68%|██████▊   | 232/339 [00:02<00:00, 122.64it/s]
+Loading weights:  72%|███████▏  | 245/339 [00:02<00:00, 97.17it/s] 
+Loading weights:  76%|███████▌  | 256/339 [00:02<00:00, 88.83it/s]
+Loading weights:  78%|███████▊  | 266/339 [00:02<00:01, 66.14it/s]
+Loading weights:  81%|████████  | 274/339 [00:03<00:01, 54.66it/s]
+Loading weights:  83%|████████▎ | 282/339 [00:03<00:00, 58.53it/s]
+Loading weights:  86%|████████▋ | 293/339 [00:03<00:00, 57.87it/s]
+Loading weights:  88%|████████▊ | 300/339 [00:03<00:00, 58.84it/s]
+Loading weights:  92%|█████████▏| 311/339 [00:03<00:00, 69.44it/s]
+Loading weights:  97%|█████████▋| 328/339 [00:03<00:00, 76.31it/s]
+Loading weights: 100%|██████████| 339/339 [00:03<00:00, 85.67it/s]
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:02,  1.19it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.14it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:02<00:00,  1.48it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:02<00:00,  1.94it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:02<00:00,  1.63it/s]
+
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 13.63it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:03, 14.19it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 14.63it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:02, 14.95it/s]
+Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:02, 15.72it/s]
+Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 16.26it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:00<00:02, 16.80it/s]
+Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:00<00:02, 17.28it/s]
+Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:01<00:01, 19.40it/s]
+Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:01, 21.76it/s]
+Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:01<00:01, 23.72it/s]
+Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:01<00:00, 25.79it/s]
+Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 27.52it/s]
+Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:01<00:00, 29.24it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:01<00:00, 30.70it/s]
+Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 32.00it/s]
+Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:02<00:00, 33.37it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 24.13it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 34.83it/s]
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 13.36it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:03, 13.96it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 14.53it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:00<00:02, 14.91it/s]
+Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:00<00:02, 15.76it/s]
+Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 16.34it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:00<00:02, 16.89it/s]
+Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:00<00:02, 17.41it/s]
+Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:01<00:01, 20.48it/s]
+Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:01<00:01, 22.77it/s]
+Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:01<00:01, 24.66it/s]
+Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:01<00:00, 26.81it/s]
+Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 28.24it/s]
+Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:01<00:00, 29.73it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:01<00:00, 30.98it/s]
+Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 32.30it/s]
+Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:02<00:00, 33.62it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 24.52it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:00, 34.97it/s]
+Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:00<00:00, 35.04it/s]
+Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:00<00:00, 37.55it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:00<00:00, 39.57it/s]
+Capturing CUDA graphs (FULL):  66%|██████▌   | 23/35 [00:00<00:00, 41.57it/s]
+Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:00<00:00, 39.45it/s]
+Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:00<00:00, 43.28it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:00<00:00, 41.02it/s]
+
+Rendering prompts:   0%|          | 0/20 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 20/20 [00:00<00:00, 357.35it/s]
+
+Processed prompts:   0%|          | 0/640 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts:   5%|▌         | 32/640 [00:19<06:13,  1.63it/s, est. speed input: 2968.25 toks/s, output: 343.30 toks/s]
+Processed prompts:  10%|█         | 64/640 [00:21<02:47,  3.43it/s, est. speed input: 4853.41 toks/s, output: 624.24 toks/s]
+Processed prompts:  15%|█▌        | 96/640 [00:22<01:29,  6.11it/s, est. speed input: 7449.52 toks/s, output: 945.38 toks/s]
+Processed prompts:  20%|██        | 128/640 [00:22<00:56,  9.13it/s, est. speed input: 9501.36 toks/s, output: 1178.66 toks/s]
+Processed prompts:  25%|██▌       | 160/640 [00:25<00:44, 10.75it/s, est. speed input: 11740.00 toks/s, output: 1389.86 toks/s]
+Processed prompts:  30%|███       | 192/640 [00:25<00:28, 15.59it/s, est. speed input: 13894.28 toks/s, output: 1662.40 toks/s]
+Processed prompts:  35%|███▌      | 224/640 [00:28<00:32, 12.89it/s, est. speed input: 14279.17 toks/s, output: 1779.69 toks/s]
+Processed prompts:  40%|████      | 256/640 [00:35<00:47,  8.13it/s, est. speed input: 13079.44 toks/s, output: 1624.67 toks/s]
+Processed prompts:  45%|████▌     | 288/640 [00:36<00:31, 11.31it/s, est. speed input: 14721.82 toks/s, output: 1888.36 toks/s]
+Processed prompts:  50%|█████     | 320/640 [00:44<00:46,  6.93it/s, est. speed input: 13343.86 toks/s, output: 1695.83 toks/s]
+Processed prompts:  55%|█████▌    | 352/640 [00:45<00:31,  9.28it/s, est. speed input: 14320.01 toks/s, output: 1865.47 toks/s]
+Processed prompts:  60%|██████    | 384/640 [00:46<00:22, 11.57it/s, est. speed input: 15166.91 toks/s, output: 1984.44 toks/s]
+Processed prompts:  65%|██████▌   | 416/640 [00:48<00:17, 13.01it/s, est. speed input: 15852.78 toks/s, output: 2075.04 toks/s]
+Processed prompts:  70%|███████   | 448/640 [00:50<00:13, 14.58it/s, est. speed input: 16291.86 toks/s, output: 2189.81 toks/s]
+Processed prompts:  75%|███████▌  | 480/640 [00:50<00:08, 19.91it/s, est. speed input: 17613.44 toks/s, output: 2355.53 toks/s]
+Processed prompts:  80%|████████  | 512/640 [00:50<00:04, 27.45it/s, est. speed input: 18486.42 toks/s, output: 2503.96 toks/s]
+Processed prompts:  85%|████████▌ | 544/640 [00:51<00:02, 32.21it/s, est. speed input: 19521.53 toks/s, output: 2671.49 toks/s]
+Processed prompts:  95%|█████████▌| 608/640 [00:51<00:00, 51.94it/s, est. speed input: 21831.52 toks/s, output: 2997.10 toks/s]
+Processed prompts: 100%|██████████| 640/640 [00:53<00:00, 30.96it/s, est. speed input: 22099.82 toks/s, output: 3041.48 toks/s]
+Processed prompts: 100%|██████████| 640/640 [00:53<00:00, 30.96it/s, est. speed input: 22099.82 toks/s, output: 3041.48 toks/s]
+Processed prompts: 100%|██████████| 640/640 [00:53<00:00, 11.92it/s, est. speed input: 22099.82 toks/s, output: 3041.48 toks/s]
+Terminated                 $VPY sample_k_vllm.py $RLCR hotpot 20 "$GPUQ_RUN_DIR/hotpot_k32_vllm.jsonl" 32 4096 0.85
+Process EngineCore:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 1437, in run_engine_core
+    raise e
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 1395, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 1151, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        vllm_config,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        internal_dp_balancing,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/core.py", line 140, in __init__
+    self.model_executor = executor_class(vllm_config)
+                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/executor/abstract.py", line 113, in __init__
+    self._init_executor()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/executor/uniproc_executor.py", line 69, in _init_executor
+    self.driver_worker.init_device()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/worker/worker_base.py", line 343, in init_device
+    self.worker.init_device()  # type: ignore
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/worker/gpu_worker.py", line 490, in init_device
+    self.requested_memory = request_memory(init_snapshot, self.cache_config)
+                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/worker/utils.py", line 548, in request_memory
+    raise ValueError(
+    ...<7 lines>...
+    )
+ValueError: Free memory on device cuda:0 (2.6/23.6 GiB) on startup is less than desired GPU memory utilization (0.85, 20.06 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/rlcr-reward-conf-weighted-tt-scaling/sample_k_vllm.py", line 26, in <module>
+    llm = LLM(model=model_name, gpu_memory_utilization=UTIL, max_model_len=8192, seed=0)
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/entrypoints/llm.py", line 344, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/llm_engine.py", line 185, in from_engine_args
+    return cls(
+        vllm_config=vllm_config,
+    ...<4 lines>...
+        multiprocess_mode=enable_multiprocessing,
+    )
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/llm_engine.py", line 111, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        multiprocess_mode=multiprocess_mode,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 126, in make_client
+    return SyncMPClient(
+        vllm_config,
+    ...<2 lines>...
+        renderer=renderer,
+    )
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 917, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        asyncio_mode=False,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 674, in __init__
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, log_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py", line 1268, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/vllm/lib/python3.13/site-packages/vllm/v1/engine/utils.py", line 1348, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

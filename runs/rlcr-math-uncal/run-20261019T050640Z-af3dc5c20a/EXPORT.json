@@ -1,0 +1,65 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-19T05:40:28+00:00",
+ "requeues": null,
+ "n_missing": 8,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "rollouts_Qwen2.5-7B_dev.slim.jsonl.gz",
+   "source": "rollouts_Qwen2.5-7B_dev.jsonl",
+   "rows": 300,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "rollouts_Qwen2.5-7B_train.slim.jsonl.gz",
+   "source": "rollouts_Qwen2.5-7B_train.jsonl",
+   "rows": 100,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "rollouts_big-math-digits-v2-correctness_dev.slim.jsonl.gz",
+   "source": "rollouts_big-math-digits-v2-correctness_dev.jsonl",
+   "rows": 300,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "rollouts_big-math-digits-v2-correctness_train.slim.jsonl.gz",
+   "source": "rollouts_big-math-digits-v2-correctness_train.jsonl",
+   "rows": 100,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  }
+ ],
+ "tier3": []
+}

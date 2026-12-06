@@ -1,0 +1,125 @@
+W1204 22:42:16.345000 4111106 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1204 22:42:16.346000 4111106 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1204 22:42:16.346000 4111106 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1204 22:42:16.458000 4111106 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1204 22:42:16.477000 4111106 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m22:42:20[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-sweep-smoke/run-20261205T063857Z-91777f181b/s0-smoke/exact/rlcr-hotpot--qwen2.5-1.5b-instruct--54c475c8)[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rlcr-hotpot[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m22:42:20[0m [1m   INFO[0m [1m[22mLoading train environments (rlcr-hotpot)[0m[0m
+[2m22:42:23[0m [1m   INFO[0m [1m[22mEnv rlcr-hotpot ready in 2.6s (num_tasks=20000)[0m[0m
+[2m22:42:23[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 2.7s[0m[0m
+[2m22:42:23[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m22:42:53[0m [1m   INFO[0m [1m[22mWaiting for inference server at http://localhost:8000 to start up (30s elapsed)[0m[0m
+[2m22:43:04[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 41.1s[0m[0m
+[2m22:43:04[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem')[0m[0m
+[2m22:43:04[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m22:43:04[0m [1m   INFO[0m [1m[22mDerived initial max inflight 3 - 120.8K KV cache tokens / 32.8K tokens per episode[0m[0m
+[2m22:43:04[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m22:43:05[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=3)[0m[0m
+[2m22:43:05[0m [1m   INFO[0m [1m[22mFroze 1,720,714 startup objects; full garbage collection every 50 steps[0m[0m
+[2m22:43:15[0m [1m   INFO[0m [1m[22mStep 1 collecting for 55.1s | Train batch 0/16 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m22:43:19[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (1 zero-output batch equivalents), by drop reason: zero advantage=16[0m[0m
+[2m22:43:25[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 5s | Train batch 0/16 (0.0%) (+4 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m22:43:26[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 32 finalized units (2 zero-output batch equivalents), by drop reason: zero advantage=32[0m[0m
+[2m22:43:35[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 15s | Train batch 0/16 (0.0%) (+4 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m22:43:36[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 48 finalized units (3 zero-output batch equivalents), by drop reason: zero advantage=48[0m[0m
+[2m22:43:42[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 64 finalized units (4 zero-output batch equivalents), by drop reason: zero advantage=64[0m[0m
+[2m22:43:43[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 80 finalized units (5 zero-output batch equivalents), by drop reason: zero advantage=80[0m[0m
+[2m22:43:45[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 96 finalized units (6 zero-output batch equivalents), by drop reason: zero advantage=96[0m[0m
+[2m22:43:45[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 25s | Train batch 0/16 (0.0%) (+8 buffered); 19 inflight episodes (train=19, eval=0)[0m[0m
+[2m22:43:46[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 112 finalized units (7 zero-output batch equivalents), by drop reason: zero advantage=112[0m[0m
+[2m22:43:48[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 128 finalized units (8 zero-output batch equivalents), by drop reason: zero advantage=128[0m[0m
+[2m22:43:48[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 144 finalized units (9 zero-output batch equivalents), by drop reason: zero advantage=144[0m[0m
+[2m22:43:50[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 160 finalized units (10 zero-output batch equivalents), by drop reason: zero advantage=160[0m[0m
+[2m22:43:50[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 176 finalized units (11 zero-output batch equivalents), by drop reason: zero advantage=176[0m[0m
+[2m22:43:51[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 192 finalized units (12 zero-output batch equivalents), by drop reason: zero advantage=192[0m[0m
+[2m22:43:53[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 208 finalized units (13 zero-output batch equivalents), by drop reason: zero advantage=208[0m[0m
+[2m22:43:53[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 224 finalized units (14 zero-output batch equivalents), by drop reason: zero advantage=224[0m[0m
+[2m22:43:54[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 240 finalized units (15 zero-output batch equivalents), by drop reason: zero advantage=240[0m[0m
+[2m22:43:55[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 256 finalized units (16 zero-output batch equivalents), by drop reason: zero advantage=256[0m[0m
+[2m22:43:55[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 35s | Train batch 0/16 (0.0%) (+15 buffered); 35 inflight episodes (train=35, eval=0)[0m[0m
+[2m22:43:56[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 272 finalized units (17 zero-output batch equivalents), by drop reason: zero advantage=272[0m[0m
+[2m22:43:57[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 288 finalized units (18 zero-output batch equivalents), by drop reason: zero advantage=288[0m[0m
+[2m22:43:58[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 304 finalized units (19 zero-output batch equivalents), by drop reason: zero advantage=304[0m[0m
+[2m22:43:58[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 320 finalized units (20 zero-output batch equivalents), by drop reason: zero advantage=320[0m[0m
+[2m22:44:00[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 336 finalized units (21 zero-output batch equivalents), by drop reason: zero advantage=336[0m[0m
+[2m22:44:00[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 352 finalized units (22 zero-output batch equivalents), by drop reason: zero advantage=352[0m[0m
+[2m22:44:01[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 368 finalized units (23 zero-output batch equivalents), by drop reason: zero advantage=368[0m[0m
+[2m22:44:02[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 384 finalized units (24 zero-output batch equivalents), by drop reason: zero advantage=384[0m[0m
+[2m22:44:02[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 400 finalized units (25 zero-output batch equivalents), by drop reason: zero advantage=400[0m[0m
+[2m22:44:03[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 416 finalized units (26 zero-output batch equivalents), by drop reason: zero advantage=416[0m[0m
+[2m22:44:03[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 432 finalized units (27 zero-output batch equivalents), by drop reason: zero advantage=432[0m[0m
+[2m22:44:04[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 448 finalized units (28 zero-output batch equivalents), by drop reason: zero advantage=448[0m[0m
+[2m22:44:05[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 45s | Train batch 0/16 (0.0%) (+32 buffered); 51 inflight episodes (train=51, eval=0)[0m[0m
+[2m22:44:05[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 464 finalized units (29 zero-output batch equivalents), by drop reason: zero advantage=464[0m[0m
+[2m22:44:06[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 480 finalized units (30 zero-output batch equivalents), by drop reason: zero advantage=480[0m[0m
+[2m22:44:07[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 496 finalized units (31 zero-output batch equivalents), by drop reason: zero advantage=496[0m[0m
+[2m22:44:07[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 512 finalized units (32 zero-output batch equivalents), by drop reason: zero advantage=512[0m[0m
+[2m22:44:08[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 528 finalized units (33 zero-output batch equivalents), by drop reason: zero advantage=528[0m[0m
+[2m22:44:09[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 544 finalized units (34 zero-output batch equivalents), by drop reason: zero advantage=544[0m[0m
+[2m22:44:09[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 560 finalized units (35 zero-output batch equivalents), by drop reason: zero advantage=560[0m[0m
+[2m22:44:10[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 576 finalized units (36 zero-output batch equivalents), by drop reason: zero advantage=576[0m[0m
+[2m22:44:11[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 592 finalized units (37 zero-output batch equivalents), by drop reason: zero advantage=592[0m[0m
+[2m22:44:11[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 608 finalized units (38 zero-output batch equivalents), by drop reason: zero advantage=608[0m[0m
+[2m22:44:12[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 624 finalized units (39 zero-output batch equivalents), by drop reason: zero advantage=624[0m[0m
+[2m22:44:12[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 640 finalized units (40 zero-output batch equivalents), by drop reason: zero advantage=640[0m[0m
+[2m22:44:13[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 656 finalized units (41 zero-output batch equivalents), by drop reason: zero advantage=656[0m[0m
+[2m22:44:14[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 672 finalized units (42 zero-output batch equivalents), by drop reason: zero advantage=672[0m[0m
+[2m22:44:15[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 688 finalized units (43 zero-output batch equivalents), by drop reason: zero advantage=688[0m[0m
+[2m22:44:15[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 704 finalized units (44 zero-output batch equivalents), by drop reason: zero advantage=704[0m[0m
+[2m22:44:15[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 55s | Train batch 0/16 (0.0%) (+37 buffered); 67 inflight episodes (train=67, eval=0)[0m[0m
+[2m22:44:15[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 720 finalized units (45 zero-output batch equivalents), by drop reason: zero advantage=720[0m[0m
+[2m22:44:16[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 736 finalized units (46 zero-output batch equivalents), by drop reason: zero advantage=736[0m[0m
+[2m22:44:16[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 752 finalized units (47 zero-output batch equivalents), by drop reason: zero advantage=752[0m[0m
+[2m22:44:17[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 768 finalized units (48 zero-output batch equivalents), by drop reason: zero advantage=768[0m[0m
+[2m22:44:18[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 784 finalized units (49 zero-output batch equivalents), by drop reason: zero advantage=784[0m[0m
+[2m22:44:18[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 800 finalized units (50 zero-output batch equivalents), by drop reason: zero advantage=800[0m[0m
+[2m22:44:19[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 816 finalized units (51 zero-output batch equivalents), by drop reason: zero advantage=816[0m[0m
+[2m22:44:20[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 832 finalized units (52 zero-output batch equivalents), by drop reason: zero advantage=832[0m[0m
+[2m22:44:20[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 848 finalized units (53 zero-output batch equivalents), by drop reason: zero advantage=848[0m[0m
+[2m22:44:20[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 864 finalized units (54 zero-output batch equivalents), by drop reason: zero advantage=864[0m[0m
+[2m22:44:21[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 880 finalized units (55 zero-output batch equivalents), by drop reason: zero advantage=880[0m[0m
+[2m22:44:22[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 896 finalized units (56 zero-output batch equivalents), by drop reason: zero advantage=896[0m[0m
+[2m22:44:22[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 912 finalized units (57 zero-output batch equivalents), by drop reason: zero advantage=912[0m[0m
+[2m22:44:23[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 928 finalized units (58 zero-output batch equivalents), by drop reason: zero advantage=928[0m[0m
+[2m22:44:23[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 944 finalized units (59 zero-output batch equivalents), by drop reason: zero advantage=944[0m[0m
+[2m22:44:24[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 960 finalized units (60 zero-output batch equivalents), by drop reason: zero advantage=960[0m[0m
+[2m22:44:24[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 976 finalized units (61 zero-output batch equivalents), by drop reason: zero advantage=976[0m[0m
+[2m22:44:25[0m [1m   INFO[0m [1m[22mStep 1 collecting for 2m 5s | Train batch 0/16 (0.0%) (+39 buffered); 83 inflight episodes (train=83, eval=0)[0m[0m
+[2m22:44:26[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 992 finalized units (62 zero-output batch equivalents), by drop reason: zero advantage=992[0m[0m
+[2m22:44:26[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1008 finalized units (63 zero-output batch equivalents), by drop reason: zero advantage=1008[0m[0m
+[2m22:44:27[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1024 finalized units (64 zero-output batch equivalents), by drop reason: zero advantage=1024[0m[0m
+[2m22:44:27[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1040 finalized units (65 zero-output batch equivalents), by drop reason: zero advantage=1040[0m[0m
+[2m22:44:28[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1056 finalized units (66 zero-output batch equivalents), by drop reason: zero advantage=1056[0m[0m
+[2m22:44:28[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1072 finalized units (67 zero-output batch equivalents), by drop reason: zero advantage=1072[0m[0m
+[2m22:44:29[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1088 finalized units (68 zero-output batch equivalents), by drop reason: zero advantage=1088[0m[0m
+[2m22:44:29[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1104 finalized units (69 zero-output batch equivalents), by drop reason: zero advantage=1104[0m[0m
+[2m22:44:30[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1120 finalized units (70 zero-output batch equivalents), by drop reason: zero advantage=1120[0m[0m
+[2m22:44:30[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1136 finalized units (71 zero-output batch equivalents), by drop reason: zero advantage=1136[0m[0m
+[2m22:44:31[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1152 finalized units (72 zero-output batch equivalents), by drop reason: zero advantage=1152[0m[0m
+[2m22:44:31[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1168 finalized units (73 zero-output batch equivalents), by drop reason: zero advantage=1168[0m[0m
+[2m22:44:31[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1184 finalized units (74 zero-output batch equivalents), by drop reason: zero advantage=1184[0m[0m
+[2m22:44:32[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1200 finalized units (75 zero-output batch equivalents), by drop reason: zero advantage=1200[0m[0m
+[2m22:44:33[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1216 finalized units (76 zero-output batch equivalents), by drop reason: zero advantage=1216[0m[0m
+[2m22:44:34[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1232 finalized units (77 zero-output batch equivalents), by drop reason: zero advantage=1232[0m[0m
+[2m22:44:35[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1248 finalized units (78 zero-output batch equivalents), by drop reason: zero advantage=1248[0m[0m
+[2m22:44:35[0m [1m   INFO[0m [1m[22mStep 1 collecting for 2m 15s | Train batch 0/16 (0.0%) (+43 buffered); 223 inflight episodes (train=223, eval=0)[0m[0m
+[2m22:44:36[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1264 finalized units (79 zero-output batch equivalents), by drop reason: zero advantage=1264[0m[0m
+[2m22:44:37[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1280 finalized units (80 zero-output batch equivalents), by drop reason: zero advantage=1280[0m[0m
+[2m22:44:38[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1296 finalized units (81 zero-output batch equivalents), by drop reason: zero advantage=1296[0m[0m
+[2m22:44:38[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1312 finalized units (82 zero-output batch equivalents), by drop reason: zero advantage=1312[0m[0m
+[2m22:44:39[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1328 finalized units (83 zero-output batch equivalents), by drop reason: zero advantage=1328[0m[0m
+[2m22:44:40[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1344 finalized units (84 zero-output batch equivalents), by drop reason: zero advantage=1344[0m[0m
+[2m22:44:41[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1360 finalized units (85 zero-output batch equivalents), by drop reason: zero advantage=1360[0m[0m
+[2m22:44:43[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1376 finalized units (86 zero-output batch equivalents), by drop reason: zero advantage=1376[0m[0m
+[2m22:44:43[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1392 finalized units (87 zero-output batch equivalents), by drop reason: zero advantage=1392[0m[0m
+[2m22:44:44[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1408 finalized units (88 zero-output batch equivalents), by drop reason: zero advantage=1408[0m[0m
+[2m22:44:44[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1424 finalized units (89 zero-output batch equivalents), by drop reason: zero advantage=1424[0m[0m
+[2m22:44:44[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1440 finalized units (90 zero-output batch equivalents), by drop reason: zero advantage=1440[0m[0m
+[2m22:44:45[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 1456 finalized units (91 zero-output batch equivalents), by drop reason: zero advantage=1456[0m[0m

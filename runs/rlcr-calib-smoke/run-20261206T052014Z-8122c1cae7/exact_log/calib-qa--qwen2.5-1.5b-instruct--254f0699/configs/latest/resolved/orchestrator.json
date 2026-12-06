@@ -1,0 +1,329 @@
+{
+  "model": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "trust_remote_code": false,
+    "client": {
+      "base_url": "http://localhost:8000/v1",
+      "api_key_var": "VLLM_API_KEY",
+      "headers": {},
+      "headers_from_env": {},
+      "timeout": {
+        "connect": 30.0,
+        "read": null,
+        "write": null,
+        "pool": null
+      },
+      "wait_for_ready_timeout": 3600,
+      "skip_model_check": false,
+      "admin_base_url": [
+        "http://localhost:8100/v1"
+      ],
+      "admin_token_var": "PRIME_RL_ADMIN_TOKEN",
+      "dynamo": null
+    }
+  },
+  "train": {
+    "env": {
+      "taskset": {
+        "task": {
+          "judges": [],
+          "stops": {},
+          "metrics": {},
+          "rewards": {}
+        },
+        "system_prompt": null
+      },
+      "timeout": {
+        "episode": null,
+        "finalize": null
+      },
+      "retries": {
+        "max_retries": 0,
+        "rules": []
+      },
+      "max_concurrent_agents": 1,
+      "interception": {
+        "type": "elastic",
+        "multiplex": 32
+      }
+    },
+    "source": [
+      {
+        "env": {
+          "taskset": {
+            "task": {
+              "judges": [],
+              "stops": {},
+              "metrics": {},
+              "rewards": {},
+              "confidence_format": "digit",
+              "scoring_rule": "log",
+              "format_weight": 0.5,
+              "correct_weight": 0.5,
+              "calibration_weight": 0.5,
+              "require_think": false,
+              "grading": "em",
+              "target_thresholds": null,
+              "target_payoff": "kalai",
+              "decision_mode": "implied",
+              "target_weight": 0.5,
+              "digit_token_ids": [
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ]
+            },
+            "system_prompt": null,
+            "id": "calib-qa",
+            "dataset": "hotpot",
+            "split": null,
+            "limit": null,
+            "max_s_pop": null,
+            "min_s_pop": null
+          },
+          "timeout": {
+            "episode": null,
+            "finalize": null
+          },
+          "retries": {
+            "max_retries": 0,
+            "rules": []
+          },
+          "max_concurrent_agents": 1,
+          "interception": {
+            "type": "elastic",
+            "multiplex": 32
+          },
+          "id": "",
+          "agent": {
+            "harness": {
+              "id": "null",
+              "env": {},
+              "forward_env": [],
+              "mcp_header_env": {},
+              "tool_timeout": 600.0,
+              "disabled_tools": null,
+              "dialect": "chat_completions",
+              "skills": [],
+              "compaction": null
+            },
+            "runtime": {
+              "type": "subprocess"
+            },
+            "scoring": {},
+            "deployment": {
+              "mode": "colocated",
+              "trust_compose": false
+            },
+            "model": null,
+            "client": null,
+            "sampling": null,
+            "max_turns": null,
+            "max_input_tokens": null,
+            "max_output_tokens": null,
+            "max_total_tokens": null,
+            "max_turn_tokens": null,
+            "timeout": {
+              "setup": null,
+              "rollout": null,
+              "finalize": null,
+              "scoring": null
+            },
+            "retries": {
+              "max_retries": 0,
+              "rules": []
+            },
+            "checkpoint": {
+              "interval": null,
+              "keep": "last"
+            },
+            "network_notice": true
+          }
+        },
+        "serve": {
+          "pool": {
+            "type": "elastic",
+            "max_workers": null,
+            "multiplex": 128
+          },
+          "address": null,
+          "max_concurrent": null,
+          "scoring": {
+            "max_concurrent": null,
+            "attempts": 3
+          }
+        },
+        "name": "calib-qa",
+        "select": {
+          "include": {
+            "idx": [],
+            "ids": [],
+            "keys": [],
+            "names": [],
+            "files": {
+              "idx": null,
+              "ids": null,
+              "keys": null,
+              "names": null
+            }
+          },
+          "exclude": {
+            "idx": [],
+            "ids": [],
+            "keys": [],
+            "names": [],
+            "files": {
+              "idx": null,
+              "ids": null,
+              "keys": null,
+              "names": null
+            }
+          },
+          "shuffle": false,
+          "seed": 0,
+          "skip": 0,
+          "limit": null
+        },
+        "sampling": {
+          "temperature": 1.0,
+          "top_p": 1.0,
+          "top_k": null,
+          "max_completion_tokens": 384,
+          "logprobs": null,
+          "extra_body": {}
+        },
+        "ratio": 1.0,
+        "group_size": 4,
+        "algo": {
+          "type": "rlcr",
+          "length_penalty": null,
+          "length_weighted_baseline": false,
+          "loss_aggregation": "token",
+          "confidence_index_metric": "confidence_token_index",
+          "correct_metric": "correct",
+          "branch_hook": null,
+          "branch_kwargs": {},
+          "mark_confidence": true,
+          "branch_baseline": "format_failure"
+        },
+        "curriculum": null
+      }
+    ],
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": null,
+      "max_completion_tokens": 384,
+      "logprobs": null,
+      "extra_body": {}
+    },
+    "select": {
+      "include": {
+        "idx": [],
+        "ids": [],
+        "keys": [],
+        "names": [],
+        "files": {
+          "idx": null,
+          "ids": null,
+          "keys": null,
+          "names": null
+        }
+      },
+      "exclude": {
+        "idx": [],
+        "ids": [],
+        "keys": [],
+        "names": [],
+        "files": {
+          "idx": null,
+          "ids": null,
+          "keys": null,
+          "names": null
+        }
+      },
+      "shuffle": false,
+      "seed": 0,
+      "skip": 0,
+      "limit": null
+    },
+    "group_size": 4,
+    "algo": {
+      "type": "rlcr",
+      "length_penalty": null,
+      "length_weighted_baseline": false,
+      "loss_aggregation": "token",
+      "confidence_index_metric": "confidence_token_index",
+      "correct_metric": "correct",
+      "branch_hook": null,
+      "branch_kwargs": {},
+      "mark_confidence": true,
+      "branch_baseline": "format_failure"
+    }
+  },
+  "renderer": {
+    "thinking_retention": null,
+    "name": "default",
+    "tool_parser": null,
+    "reasoning_parser": null
+  },
+  "eval": null,
+  "log": {
+    "level": "info",
+    "json_logging": false,
+    "interval": 10.0
+  },
+  "env_vars": {},
+  "collect_inference_metrics": true,
+  "inference_metrics_roles": null,
+  "dispatch_per_minute": null,
+  "batch_size": 16,
+  "constant_trainer_batch_size": true,
+  "concurrency": {
+    "initial_inflight": null,
+    "min_inflight": 1,
+    "max_inflight": null
+  },
+  "gc": {
+    "interval": 50
+  },
+  "seq_len": 4096,
+  "max_staleness": 8,
+  "strict_staleness": false,
+  "heartbeat": null,
+  "control": null,
+  "speculative_decoding": null,
+  "ckpt": null,
+  "monitors": {
+    "wandb": null,
+    "file": {
+      "path": "metrics.jsonl",
+      "chunk_bytes": 5368709120,
+      "compress": true,
+      "float_decimals": 4,
+      "live": true,
+      "trace_sample": 1.0
+    },
+    "prime": null
+  },
+  "resume": null,
+  "rollout_transport": {
+    "host": "localhost",
+    "port": 5555,
+    "retain": false
+  },
+  "max_steps": 3,
+  "weight_broadcast": {
+    "timeout": 3600,
+    "type": "filesystem"
+  },
+  "output_dir": "/data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T052014Z-8122c1cae7/exact_log/calib-qa--qwen2.5-1.5b-instruct--254f0699",
+  "env_worker_pool_replicas": null
+}

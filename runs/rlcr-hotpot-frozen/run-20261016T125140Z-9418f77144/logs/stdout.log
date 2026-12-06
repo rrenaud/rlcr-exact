@@ -1,0 +1,58 @@
+{"event": "data", "train_rows": 15997, "train_problems": 2000, "dropped": {"format": 3}, "dev_rows": 500, "dev_dropped": {}, "test_rows": 499, "candidates": 62, "trie_nodes": 133, "args": {"model": "mehuldamani/hotpot-v2-brier-7b-no-split", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_dev.jsonl", "test": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_test.jsonl", "objective": "sampled", "scorer": "hotpot", "micro_batch": null, "eval_batch": 1, "lr": 0.001, "lora_r": 4, "lora_first_layer": 14, "problems_per_step": 4, "steps": 500, "eval_every": 100, "dev_limit": 500, "drift_rows": 200, "answer_kl": 1.0, "ref_topk": "/data/gpuq-runs/rrenaud/rlcr-hotpot-frozen/run-20261016T011428Z-e9054eafab/ref_topk_train", "max_prefix": 4608, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-hotpot-frozen/run-20261016T125140Z-9418f77144"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 500.0, "accuracy": 0.514, "accuracy_f1": 0.634, "mass": 0.9983, "greedy_off_list": 0.0, "greedy_mean": 0.5268, "greedy_sd": 0.2248, "greedy_brier": 0.1848, "greedy_ece": 0.0388, "greedy_auroc": 0.7941, "greedy_brier_f1": 0.1748, "greedy_ece_f1": 0.1074, "greedy_auroc_f1": 0.8227, "expected_mean": 0.53, "expected_sd": 0.2221, "expected_brier": 0.186, "expected_ece": 0.0414, "expected_auroc": 0.7938, "expected_brier_f1": 0.1737, "expected_ece_f1": 0.1076, "expected_auroc_f1": 0.8254, "answer_kl": 0.1606, "answer_kl_max": 0.7345, "answer_kl_token": 0.0007}
+{"event": "train", "step": 10, "seconds": 97.7, "rows": 32, "answer_kl": 0.5853, "expected_reward": 1.0776, "mass": 0.9988}
+{"event": "train", "step": 20, "seconds": 197.3, "rows": 32, "answer_kl": 0.4052, "expected_reward": 1.0115, "mass": 1.0}
+{"event": "train", "step": 30, "seconds": 297.8, "rows": 32, "answer_kl": 0.2651, "expected_reward": 1.3267, "mass": 1.0}
+{"event": "train", "step": 40, "seconds": 401.7, "rows": 32, "answer_kl": 0.2904, "expected_reward": 1.1141, "mass": 1.0}
+{"event": "train", "step": 50, "seconds": 502.8, "rows": 32, "answer_kl": 0.1962, "expected_reward": 1.1267, "mass": 1.0}
+{"event": "train", "step": 60, "seconds": 600.9, "rows": 32, "answer_kl": 0.1877, "expected_reward": 1.194, "mass": 1.0}
+{"event": "train", "step": 70, "seconds": 700.9, "rows": 32, "answer_kl": 0.2255, "expected_reward": 1.2251, "mass": 0.9996}
+{"event": "train", "step": 80, "seconds": 803.6, "rows": 32, "answer_kl": 0.2014, "expected_reward": 1.1228, "mass": 0.9988}
+{"event": "train", "step": 90, "seconds": 903.2, "rows": 32, "answer_kl": 0.1749, "expected_reward": 1.1753, "mass": 1.0}
+{"event": "train", "step": 100, "seconds": 1004.0, "rows": 32, "answer_kl": 0.1845, "expected_reward": 1.1429, "mass": 1.0}
+{"event": "eval", "step": 100, "split": "dev", "rows": 500.0, "accuracy": 0.514, "accuracy_f1": 0.634, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.4736, "greedy_sd": 0.2175, "greedy_brier": 0.1964, "greedy_ece": 0.0404, "greedy_auroc": 0.761, "greedy_brier_f1": 0.198, "greedy_ece_f1": 0.1604, "greedy_auroc_f1": 0.7946, "expected_mean": 0.4726, "expected_sd": 0.2124, "expected_brier": 0.1943, "expected_ece": 0.0438, "expected_auroc": 0.7887, "expected_brier_f1": 0.1966, "expected_ece_f1": 0.1621, "expected_auroc_f1": 0.8206, "answer_kl": 0.2715, "answer_kl_max": 1.2596, "answer_kl_token": 0.0011}
+{"event": "train", "step": 110, "seconds": 1333.9, "rows": 32, "answer_kl": 0.3683, "expected_reward": 1.198, "mass": 1.0}
+{"event": "train", "step": 120, "seconds": 1433.2, "rows": 32, "answer_kl": 1.2617, "expected_reward": 1.0537, "mass": 0.9996}
+{"event": "train", "step": 130, "seconds": 1532.6, "rows": 32, "answer_kl": 1.7185, "expected_reward": 1.1138, "mass": 1.0}
+{"event": "train", "step": 140, "seconds": 1633.2, "rows": 32, "answer_kl": 1.9394, "expected_reward": 1.2823, "mass": 1.0}
+{"event": "train", "step": 150, "seconds": 1733.3, "rows": 32, "answer_kl": 1.5073, "expected_reward": 1.0841, "mass": 1.0}
+{"event": "train", "step": 160, "seconds": 1832.1, "rows": 32, "answer_kl": 3.2941, "expected_reward": 1.2798, "mass": 0.9999}
+{"event": "train", "step": 170, "seconds": 1931.8, "rows": 32, "answer_kl": 2.1385, "expected_reward": 1.1062, "mass": 1.0}
+{"event": "train", "step": 180, "seconds": 2031.7, "rows": 32, "answer_kl": 2.4734, "expected_reward": 1.0907, "mass": 1.0}
+{"event": "train", "step": 190, "seconds": 2133.8, "rows": 32, "answer_kl": 2.077, "expected_reward": 1.2762, "mass": 0.9999}
+{"event": "train", "step": 200, "seconds": 2234.5, "rows": 32, "answer_kl": 2.2356, "expected_reward": 1.2091, "mass": 0.9996}
+{"event": "eval", "step": 200, "split": "dev", "rows": 500.0, "accuracy": 0.514, "accuracy_f1": 0.634, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.5804, "greedy_sd": 0.2511, "greedy_brier": 0.1895, "greedy_ece": 0.0664, "greedy_auroc": 0.7785, "greedy_brier_f1": 0.1655, "greedy_ece_f1": 0.0568, "greedy_auroc_f1": 0.8047, "expected_mean": 0.5802, "expected_sd": 0.2481, "expected_brier": 0.1874, "expected_ece": 0.0733, "expected_auroc": 0.7943, "expected_brier_f1": 0.1628, "expected_ece_f1": 0.0685, "expected_auroc_f1": 0.824, "answer_kl": 2.2312, "answer_kl_max": 15.1384, "answer_kl_token": 0.0093}
+{"event": "train", "step": 210, "seconds": 2562.1, "rows": 32, "answer_kl": 1.7306, "expected_reward": 0.9787, "mass": 1.0}
+{"event": "train", "step": 220, "seconds": 2660.7, "rows": 32, "answer_kl": 1.563, "expected_reward": 1.2527, "mass": 1.0}
+{"event": "train", "step": 230, "seconds": 2762.9, "rows": 32, "answer_kl": 1.5639, "expected_reward": 1.1391, "mass": 1.0}
+{"event": "train", "step": 240, "seconds": 2864.5, "rows": 32, "answer_kl": 1.5099, "expected_reward": 1.2381, "mass": 1.0}
+{"event": "train", "step": 250, "seconds": 2966.4, "rows": 32, "answer_kl": 1.3406, "expected_reward": 1.123, "mass": 1.0}
+{"event": "train", "step": 260, "seconds": 3065.1, "rows": 32, "answer_kl": 1.6647, "expected_reward": 1.2154, "mass": 1.0}
+{"event": "train", "step": 270, "seconds": 3165.6, "rows": 32, "answer_kl": 1.9442, "expected_reward": 1.3255, "mass": 1.0}
+{"event": "train", "step": 280, "seconds": 3270.0, "rows": 32, "answer_kl": 2.278, "expected_reward": 1.2248, "mass": 1.0}
+{"event": "train", "step": 290, "seconds": 3369.6, "rows": 32, "answer_kl": 3.0648, "expected_reward": 1.1822, "mass": 1.0}
+{"event": "train", "step": 300, "seconds": 3468.1, "rows": 32, "answer_kl": 4.3617, "expected_reward": 1.3443, "mass": 1.0}
+{"event": "eval", "step": 300, "split": "dev", "rows": 500.0, "accuracy": 0.514, "accuracy_f1": 0.634, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.5542, "greedy_sd": 0.2368, "greedy_brier": 0.1952, "greedy_ece": 0.0402, "greedy_auroc": 0.7595, "greedy_brier_f1": 0.1776, "greedy_ece_f1": 0.0818, "greedy_auroc_f1": 0.79, "expected_mean": 0.5535, "expected_sd": 0.2365, "expected_brier": 0.1929, "expected_ece": 0.0491, "expected_auroc": 0.7899, "expected_brier_f1": 0.1756, "expected_ece_f1": 0.083, "expected_auroc_f1": 0.8204, "answer_kl": 3.0538, "answer_kl_max": 14.9178, "answer_kl_token": 0.0127}
+{"event": "train", "step": 310, "seconds": 3794.1, "rows": 32, "answer_kl": 2.6529, "expected_reward": 1.1271, "mass": 1.0}
+{"event": "train", "step": 320, "seconds": 3893.6, "rows": 32, "answer_kl": 1.8563, "expected_reward": 1.424, "mass": 1.0}
+{"event": "train", "step": 330, "seconds": 3992.2, "rows": 32, "answer_kl": 2.5006, "expected_reward": 1.1919, "mass": 1.0}
+{"event": "train", "step": 340, "seconds": 4093.6, "rows": 32, "answer_kl": 2.5281, "expected_reward": 1.1695, "mass": 1.0}
+{"event": "train", "step": 350, "seconds": 4195.1, "rows": 32, "answer_kl": 1.8663, "expected_reward": 1.3026, "mass": 1.0}
+{"event": "train", "step": 360, "seconds": 4296.3, "rows": 32, "answer_kl": 2.1516, "expected_reward": 1.1285, "mass": 1.0}
+{"event": "train", "step": 370, "seconds": 4396.7, "rows": 32, "answer_kl": 2.5878, "expected_reward": 1.0577, "mass": 1.0}
+{"event": "train", "step": 380, "seconds": 4496.4, "rows": 32, "answer_kl": 2.0301, "expected_reward": 0.7973, "mass": 1.0}
+{"event": "train", "step": 390, "seconds": 4594.9, "rows": 32, "answer_kl": 2.4841, "expected_reward": 1.0487, "mass": 1.0}
+{"event": "train", "step": 400, "seconds": 4693.0, "rows": 32, "answer_kl": 5.4307, "expected_reward": 1.2226, "mass": 1.0}
+{"event": "eval", "step": 400, "split": "dev", "rows": 500.0, "accuracy": 0.514, "accuracy_f1": 0.634, "mass": 0.9999, "greedy_off_list": 0.0, "greedy_mean": 0.534, "greedy_sd": 0.2423, "greedy_brier": 0.1935, "greedy_ece": 0.0328, "greedy_auroc": 0.7611, "greedy_brier_f1": 0.1787, "greedy_ece_f1": 0.102, "greedy_auroc_f1": 0.7976, "expected_mean": 0.5342, "expected_sd": 0.2381, "expected_brier": 0.1919, "expected_ece": 0.0405, "expected_auroc": 0.7884, "expected_brier_f1": 0.1765, "expected_ece_f1": 0.1015, "expected_auroc_f1": 0.8193, "answer_kl": 2.5515, "answer_kl_max": 22.4697, "answer_kl_token": 0.0106}
+{"event": "train", "step": 410, "seconds": 5020.5, "rows": 32, "answer_kl": 2.1417, "expected_reward": 1.2163, "mass": 0.9998}
+{"event": "train", "step": 420, "seconds": 5118.0, "rows": 32, "answer_kl": 6.254, "expected_reward": 1.2857, "mass": 1.0}
+{"event": "train", "step": 430, "seconds": 5218.1, "rows": 32, "answer_kl": 3.9088, "expected_reward": 1.1282, "mass": 1.0}
+{"event": "train", "step": 440, "seconds": 5316.6, "rows": 32, "answer_kl": 2.1794, "expected_reward": 1.2708, "mass": 1.0}
+{"event": "train", "step": 450, "seconds": 5415.9, "rows": 32, "answer_kl": 1.6449, "expected_reward": 1.1182, "mass": 1.0}
+{"event": "train", "step": 460, "seconds": 5514.8, "rows": 32, "answer_kl": 2.4486, "expected_reward": 0.9586, "mass": 1.0}
+{"event": "train", "step": 470, "seconds": 5612.9, "rows": 32, "answer_kl": 1.566, "expected_reward": 1.1673, "mass": 1.0}
+{"event": "train", "step": 480, "seconds": 5715.1, "rows": 32, "answer_kl": 2.3222, "expected_reward": 1.3319, "mass": 1.0}
+{"event": "train", "step": 490, "seconds": 5818.2, "rows": 32, "answer_kl": 1.6099, "expected_reward": 1.0656, "mass": 1.0}
+{"event": "train", "step": 500, "seconds": 5913.7, "rows": 32, "answer_kl": 2.3036, "expected_reward": 1.4323, "mass": 1.0}
+{"event": "eval", "step": 500, "split": "dev", "rows": 500.0, "accuracy": 0.514, "accuracy_f1": 0.634, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.5168, "greedy_sd": 0.19, "greedy_brier": 0.1944, "greedy_ece": 0.0656, "greedy_auroc": 0.7757, "greedy_brier_f1": 0.1872, "greedy_ece_f1": 0.1236, "greedy_auroc_f1": 0.8063, "expected_mean": 0.5175, "expected_sd": 0.1874, "expected_brier": 0.1935, "expected_ece": 0.0732, "expected_auroc": 0.7913, "expected_brier_f1": 0.1859, "expected_ece_f1": 0.1243, "expected_auroc_f1": 0.8234, "answer_kl": 3.6894, "answer_kl_max": 30.5622, "answer_kl_token": 0.0153}
+{"event": "eval", "step": 500, "split": "test", "rows": 499.0, "accuracy": 0.4349, "accuracy_f1": 0.5671, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.5032, "greedy_sd": 0.192, "greedy_brier": 0.1999, "greedy_ece": 0.0711, "greedy_auroc": 0.7651, "greedy_brier_f1": 0.1971, "greedy_ece_f1": 0.0792, "greedy_auroc_f1": 0.7703, "expected_mean": 0.505, "expected_sd": 0.1888, "expected_brier": 0.1984, "expected_ece": 0.0892, "expected_auroc": 0.7819, "expected_brier_f1": 0.1951, "expected_ece_f1": 0.0843, "expected_auroc_f1": 0.7846}

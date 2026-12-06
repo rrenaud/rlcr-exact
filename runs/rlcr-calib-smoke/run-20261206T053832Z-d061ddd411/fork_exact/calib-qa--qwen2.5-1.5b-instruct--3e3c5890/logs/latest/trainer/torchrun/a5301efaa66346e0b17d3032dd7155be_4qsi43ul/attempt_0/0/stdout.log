@@ -1,0 +1,37 @@
+[2m21:38:51[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T053832Z-d061ddd411/fork_exact/calib-qa--qwen2.5-1.5b-instruct--3e3c5890)[0m[0m
+[2m21:38:51[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m21:38:51[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m21:38:51[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T053832Z-d061ddd411/fork_exact/calib-qa--qwen2.5-1.5b-instruct--3e3c5890)[0m[0m
+[2m21:38:51[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[2m21:38:51[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[2m21:38:51[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[2m21:38:51[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='optimizer' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=32.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mLoading model Qwen/Qwen2.5-1.5B-Instruct using Qwen2ForCausalLM to meta device[0m[0m
+[2m21:38:52[0m [33m[1mWARNING[0m [33m[1m[22mSkipping runtime model fusions because LoRA targets the unfused projections[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mInjecting chunked LM head with chunk size 8192[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mLoRA enabled: 9,232,384 adapter params on 196 modules (1,552,946,688 total)[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mApplied full activation checkpointing to 28 layers (freq=1)[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mCompiled 28 layers (fullgraph=False, mode=None)[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mBuilding 1-D device mesh with ['dp_shard'], [1][0m[0m
+[2m21:38:52[0m [33m[1mWARNING[0m [33m[1m[22mModel uses tied word embeddings, so skipping the last-layer no-reshard optimization.[0m[0m
+[2m21:38:52[0m [1m   INFO[0m [1m[22mLoading weights using HF DCP from /scratch/hf/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mInitializing loss function (type='ipo' eps=0.3 max_importance_ratio=10000.0 adv_tau=1.0)[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mInitializing optimizer (lr=5e-05 weight_decay=0.0 max_norm=1.0 type='adamw' betas1=0.9 betas2=0.999 eps=1e-08)[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mWrapping optimizer with CPUOffloadOptimizer for optimizer state CPU offloading[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mInitializing scheduler (type='constant' start_step=0)[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem')[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mInitializing data loader (fake=None num_workers=1 pad_to_seq_len=False)[0m[0m
+[2m21:38:53[0m [33m[1mWARNING[0m [33m[1m[22mPeak FLOPS undefined for `NVIDIA GeForce RTX 4090`. Falling back to A100 (312 TFLOPS)[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mStarting training loop (max_steps=3)[0m[0m
+[2m21:38:53[0m [1m   INFO[0m [1m[22mBroadcasting startup policy weights (v0) to inference engines[0m[0m
+[2m21:39:07[0m [1m   INFO[0m [1m[22mWarming up the trainer[0m[0m
+[2m21:39:13[0m [1m   INFO[0m [1m[22mWarmed up the trainer in 6.1s (peak memory 16.2 GiB)[0m[0m
+[2m21:40:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |  1m 10s | Loss 0.0018 | Entropy 1.1867 | Mismatch KL 0.0004 | Grad. Norm 0.1449 | LR 5.00e-05 | Throughput 4205 tokens/s | MFU 9.5% | MFU 6DN 12.6% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[2m21:40:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   41.6s | Loss 0.0013 | Entropy 1.1824 | Mismatch KL 0.0062 | Grad. Norm 0.1222 | LR 5.00e-05 | Throughput 4231 tokens/s | MFU 9.7% | MFU 6DN 12.6% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[2m21:41:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   41.1s | Loss 0.0002 | Entropy 1.0942 | Mismatch KL 0.0163 | Grad. Norm 0.1634 | LR 5.00e-05 | Throughput 5416 tokens/s | MFU 12.4% | MFU 6DN 16.2% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[2m21:41:27[0m [1m   INFO[0m [1m[22mPeak memory: 16.8 GiB[0m[0m
+[2m21:41:27[0m [32m[1mSUCCESS[0m [32m[1m[22mRL trainer finished at step 3[0m[0m
+[2m21:41:27[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T053832Z-d061ddd411/fork_exact/calib-qa--qwen2.5-1.5b-instruct--3e3c5890/monitors/file/metrics.jsonl[0m[0m

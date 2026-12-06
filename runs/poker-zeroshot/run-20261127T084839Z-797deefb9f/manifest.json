@@ -1,0 +1,74 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "scripts/poker_zeroshot.sh",
+    "data/poker_v1_claim/dev.jsonl"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact/explain-to-expert-poker-player",
+  "description": "poker equity zero-shot, claim format, dev 500 x k8: Qwen2.5-7B base, RLVR, released RLCR",
+  "ended_at": "2026-11-27T09:11:33+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4061,
+      "run_id": "run-20261127T084839Z-797deefb9f",
+      "timestamp": "2026-11-27T08:48:39+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4063,
+      "run_id": "run-20261127T084839Z-797deefb9f",
+      "timestamp": "2026-11-27T08:48:39+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"stop\", \"reason\": \"gpuq preempt\", \"uid\": 1002}",
+      "event": "preemption_requested",
+      "id": 4070,
+      "run_id": "run-20261127T084839Z-797deefb9f",
+      "timestamp": "2026-11-27T09:11:32+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": -10, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 4071,
+      "run_id": "run-20261127T084839Z-797deefb9f",
+      "timestamp": "2026-11-27T09:11:33+00:00"
+    }
+  ],
+  "exit_code": -10,
+  "expected_end": "2026-11-27T10:03:39+00:00",
+  "expected_seconds": 4500.0,
+  "experiment_id": "poker-zeroshot",
+  "heartbeat_at": "2026-11-27T09:11:32+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 2,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "a2a5778d6ee16337379c04011b0e25c15460a991",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/poker-zeroshot/run-20261127T084839Z-797deefb9f",
+  "run_id": "run-20261127T084839Z-797deefb9f",
+  "seq": 1292,
+  "service_result": "exit-code",
+  "started_at": "2026-11-27T08:48:39+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-11-27T08:48:39+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261127T084839Z-797deefb9f.service",
+  "username": "rrenaud"
+}

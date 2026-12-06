@@ -1,0 +1,77 @@
+{
+ "rows": 300,
+ "trie": {
+  "candidates": 228,
+  "trie_nodes": 686
+ },
+ "digit": {
+  "levels": 12
+ },
+ "level_prob_abs_diff": {
+  "mean": 2.0318468159530312e-05,
+  "p99": 0.0007495181052945554,
+  "max": 0.02711566537618637
+ },
+ "mass": {
+  "trie": 0.9999837279319763,
+  "digit": 1.0,
+  "digit_minus_trie_max": 3.0040740966796875e-05
+ },
+ "greedy_agree": {
+  "trie_vs_digit": 1.0,
+  "trie_vs_vllm": 1.0,
+  "digit_vs_vllm": 1.0
+ },
+ "disagreements": [],
+ "seconds_per_row": {
+  "trie": 0.2128,
+  "digit_batched": 0.1774,
+  "digit_batch1": 0.1087,
+  "digit_batch": 8
+ },
+ "peak_gb": {
+  "trie": 14.77,
+  "digit_batched": 17.63,
+  "digit_batch1": 14.62
+ },
+ "eval_trie": {
+  "rows": 300.0,
+  "accuracy": 0.69,
+  "mass": 1.0,
+  "greedy_off_list": 0.0,
+  "greedy_mean": 0.6963,
+  "greedy_brier": 0.173,
+  "greedy_ece": 0.0677,
+  "greedy_auroc": 0.7332,
+  "expected_mean": 0.6964,
+  "expected_brier": 0.1732,
+  "expected_ece": 0.0712,
+  "expected_auroc": 0.7236
+ },
+ "eval_digit": {
+  "rows": 300.0,
+  "accuracy": 0.69,
+  "mass": 1.0,
+  "greedy_off_list": 0.0,
+  "greedy_mean": 0.6963,
+  "greedy_brier": 0.173,
+  "greedy_ece": 0.0677,
+  "greedy_auroc": 0.7332,
+  "expected_mean": 0.6964,
+  "expected_brier": 0.1732,
+  "expected_ece": 0.0846,
+  "expected_auroc": 0.7385
+ }
+}
+{"event": "data", "train_rows": 15889, "train_problems": 2000, "dropped": {"format": 111}, "dev_rows": 16, "dev_dropped": {"format": 15}, "test_rows": 0, "candidates": 228, "trie_nodes": 686, "args": {"model": "mehuldamani/big-math-digits-v2-brier-base-tabc", "train": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_dev.jsonl", "test": null, "objective": "exact", "scorer": "trie", "micro_batch": 1, "eval_batch": 1, "lr": 1e-05, "lora_r": 16, "lora_first_layer": 0, "problems_per_step": 1, "steps": 3, "eval_every": 3, "dev_limit": 16, "max_prefix": 4608, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-math-frozen/run-20261015T230740Z-ce6e92f8f6"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.1125, "expected_auroc": 0.4375}
+{"event": "eval", "step": 3, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.05, "expected_auroc": 0.4375}
+{"event": "data", "train_rows": 15889, "train_problems": 2000, "dropped": {"format": 111}, "dev_rows": 16, "dev_dropped": {"format": 15}, "test_rows": 0, "candidates": 228, "trie_nodes": 686, "args": {"model": "mehuldamani/big-math-digits-v2-brier-base-tabc", "train": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_dev.jsonl", "test": null, "objective": "sampled", "scorer": "trie", "micro_batch": 1, "eval_batch": 1, "lr": 1e-05, "lora_r": 16, "lora_first_layer": 0, "problems_per_step": 1, "steps": 3, "eval_every": 3, "dev_limit": 16, "max_prefix": 4608, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-math-frozen/run-20261015T230740Z-ce6e92f8f6"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.1125, "expected_auroc": 0.4375}
+{"event": "eval", "step": 3, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.1125, "expected_auroc": 0.4792}
+{"event": "data", "train_rows": 15889, "train_problems": 2000, "dropped": {"format": 111}, "dev_rows": 16, "dev_dropped": {"format": 15}, "test_rows": 0, "levels": 12, "args": {"model": "mehuldamani/big-math-digits-v2-brier-base-tabc", "train": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_dev.jsonl", "test": null, "objective": "exact", "scorer": "digit", "micro_batch": 4, "eval_batch": 8, "lr": 1e-05, "lora_r": 16, "lora_first_layer": 0, "problems_per_step": 1, "steps": 3, "eval_every": 3, "dev_limit": 16, "max_prefix": 4608, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-math-frozen/run-20261015T230740Z-ce6e92f8f6"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.0625, "expected_auroc": 0.4792}
+{"event": "eval", "step": 3, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.025, "expected_auroc": 0.4479}
+{"event": "data", "train_rows": 15889, "train_problems": 2000, "dropped": {"format": 111}, "dev_rows": 16, "dev_dropped": {"format": 15}, "test_rows": 0, "levels": 12, "args": {"model": "mehuldamani/big-math-digits-v2-brier-base-tabc", "train": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-math-cache/run-20261015T212410Z-d16f220bfe/rollouts_math_fresh_dev.jsonl", "test": null, "objective": "sampled", "scorer": "digit", "micro_batch": 4, "eval_batch": 8, "lr": 1e-05, "lora_r": 16, "lora_first_layer": 0, "problems_per_step": 1, "steps": 3, "eval_every": 3, "dev_limit": 16, "max_prefix": 4608, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-math-frozen/run-20261015T230740Z-ce6e92f8f6"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.0625, "expected_auroc": 0.4792}
+{"event": "eval", "step": 3, "split": "dev", "rows": 16.0, "accuracy": 0.75, "mass": 1.0, "greedy_off_list": 0.0, "greedy_mean": 0.7625, "greedy_brier": 0.1987, "greedy_ece": 0.0625, "greedy_auroc": 0.4792, "expected_mean": 0.7625, "expected_brier": 0.1988, "expected_ece": 0.0875, "expected_auroc": 0.4583}

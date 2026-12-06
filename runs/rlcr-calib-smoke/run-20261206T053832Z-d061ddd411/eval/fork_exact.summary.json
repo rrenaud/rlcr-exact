@@ -1,0 +1,129 @@
+{
+ "labels": {
+  "smoke": "fork_exact"
+ },
+ "meta": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "/data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T053832Z-d061ddd411/fork_exact/calib-qa--qwen2.5-1.5b-instruct--3e3c5890/broadcasts/step_3",
+  "taskset": "calib-qa",
+  "taskset_kwargs": {
+   "dataset": "hotpot",
+   "split": "test",
+   "task": {
+    "confidence_format": "decimal",
+    "scoring_rule": "log",
+    "target_thresholds": [
+     0.25,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  "n_questions": 16,
+  "n": 2,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 1024,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T053832Z-d061ddd411/eval/fork_exact.jsonl",
+  "generate_seconds": 57.7,
+  "argv": [
+   "--adapter",
+   "/data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T053832Z-d061ddd411/fork_exact/calib-qa--qwen2.5-1.5b-instruct--3e3c5890",
+   "--taskset",
+   "calib-qa",
+   "--taskset-kwargs",
+   "{\"dataset\": \"hotpot\", \"split\": \"test\", \"task\": {\"confidence_format\": \"decimal\", \"scoring_rule\": \"log\", \"target_thresholds\": [0.25, 0.5, 0.75]}}",
+   "--limit",
+   "16",
+   "--n",
+   "2",
+   "--temperature",
+   "1",
+   "--label",
+   "smoke=fork_exact",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-calib-smoke/run-20261206T053832Z-d061ddd411/eval/fork_exact.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 32,
+  "n_calib": 11,
+  "accuracy": 0.03125,
+  "format_rate": 0.34375,
+  "brier": 0.41363636363636364,
+  "log_loss": 2.2556948845927347,
+  "ece": 0.5181818181818182,
+  "ece_adaptive": 0.5181818181818182,
+  "auroc": 0.15,
+  "mean_confidence": 0.4272727272727272,
+  "overconfidence": 0.3363636363636363,
+  "accuracy_calib": 0.09090909090909091,
+  "target_n": 32,
+  "target_utility": 0.1015625,
+  "target_accuracy": 0.03125,
+  "target_abstention_gain": 0.0703125,
+  "target_oracle": 0.5546875,
+  "target_captured": 0.13432835820895522,
+  "target_pass_rate": 0.21875,
+  "target_oracle_pass_rate": 0.96875,
+  "target_kalai_utility": -1.46875,
+  "target_realized": 0.1015625,
+  "target_realized_gain": 0.0703125,
+  "target_realized_pass_rate": 0.21875,
+  "target_realized_kalai": -1.46875,
+  "reliability": [
+   {
+    "bin": 0,
+    "lo": 0.0,
+    "hi": 0.1,
+    "count": 4,
+    "confidence": 0.0,
+    "accuracy": 0.25
+   },
+   {
+    "bin": 3,
+    "lo": 0.3,
+    "hi": 0.4,
+    "count": 1,
+    "confidence": 0.3,
+    "accuracy": 0.0
+   },
+   {
+    "bin": 5,
+    "lo": 0.5,
+    "hi": 0.6,
+    "count": 1,
+    "confidence": 0.5,
+    "accuracy": 0.0
+   },
+   {
+    "bin": 6,
+    "lo": 0.6,
+    "hi": 0.7,
+    "count": 2,
+    "confidence": 0.6,
+    "accuracy": 0.0
+   },
+   {
+    "bin": 7,
+    "lo": 0.7,
+    "hi": 0.8,
+    "count": 1,
+    "confidence": 0.7,
+    "accuracy": 0.0
+   },
+   {
+    "bin": 9,
+    "lo": 0.9,
+    "hi": 1.0,
+    "count": 2,
+    "confidence": 1.0,
+    "accuracy": 0.0
+   }
+  ],
+  "reward": 0.2471585945493438,
+  "truncated_rate": 0.0
+ }
+}

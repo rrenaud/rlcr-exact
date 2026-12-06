@@ -1,0 +1,31 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-12-02T05:00:12+00:00",
+ "requeues": 0,
+ "n_missing": 1,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "train_head.slim.jsonl.gz",
+   "source": "train_head.jsonl",
+   "rows": 20,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  }
+ ],
+ "tier3": [
+  "train_head.jsonl.gz"
+ ]
+}

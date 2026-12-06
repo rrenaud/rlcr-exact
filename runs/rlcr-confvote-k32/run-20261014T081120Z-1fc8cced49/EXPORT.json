@@ -1,0 +1,39 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-14T09:12:04+00:00",
+ "requeues": null,
+ "n_missing": 0,
+ "tier1": [
+  "hotpot_k32_vllm_curves.json",
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "hotpot_k32_vllm.slim.jsonl.gz",
+   "source": "hotpot_k32_vllm.jsonl",
+   "rows": 20,
+   "dropped": [
+    "outputs",
+    "problem"
+   ]
+  },
+  {
+   "file": "math_k32.slim.jsonl.gz",
+   "source": "math_k32.jsonl",
+   "rows": 3,
+   "dropped": [
+    "outputs",
+    "problem"
+   ]
+  }
+ ],
+ "tier3": [
+  "hotpot_k32_vllm.jsonl.gz",
+  "math_k32.jsonl.gz"
+ ]
+}

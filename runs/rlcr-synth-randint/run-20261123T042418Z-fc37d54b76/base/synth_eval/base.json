@@ -1,0 +1,292 @@
+{
+ "tag": "base",
+ "adapter": null,
+ "model": "mehuldamani/hotpot-v2-correctness-7b",
+ "k": 4,
+ "temperature": 0.7,
+ "eval": "/home/rrenaud/rlcr-exact/synth-data-expt/data/synth/eval.jsonl",
+ "overall": {
+  "completions": 24,
+  "format_ok": 0.9583333333333334,
+  "parsed": 0.7916666666666666,
+  "in_range": 1.0,
+  "p_true": 0.4583333333333334,
+  "conf_text": 0.9166666666666666,
+  "conf_exact": 0.8833425796550253,
+  "conf_exact_t07": 0.8934206833010134,
+  "mass": 0.413338426662528,
+  "agree": 0.5277777777777778,
+  "brier_text_vs_ptrue": 0.37270833333333336,
+  "brier_exact_vs_ptrue": 0.31299521458910545
+ },
+ "by_n": [
+  {
+   "split": "seen",
+   "n": 1,
+   "target": 1.0,
+   "prompts": 2,
+   "answer_entropy": 0.0,
+   "entropy_ratio": null,
+   "tv_uniform": 0.0,
+   "completions": 8,
+   "format_ok": 1.0,
+   "parsed": 1.0,
+   "in_range": 1.0,
+   "p_true": 1.0,
+   "conf_text": 0.9875,
+   "conf_exact": 0.9665962010622025,
+   "conf_exact_t07": 0.9761567115783691,
+   "mass": 0.46028362587094307,
+   "agree": 1.0,
+   "brier_text_vs_ptrue": 0.0006250000000000011,
+   "brier_exact_vs_ptrue": 0.002768028697591518
+  },
+  {
+   "split": "seen",
+   "n": 2,
+   "target": 0.5,
+   "prompts": 2,
+   "answer_entropy": 0.0,
+   "entropy_ratio": 0.0,
+   "tv_uniform": 0.5,
+   "completions": 8,
+   "format_ok": 1.0,
+   "parsed": 0.5,
+   "in_range": 1.0,
+   "p_true": 0.25,
+   "conf_text": 0.85625,
+   "conf_exact": 0.8303051292896271,
+   "conf_exact_t07": 0.834274061024189,
+   "mass": 0.4051276631653309,
+   "agree": 0.25,
+   "brier_text_vs_ptrue": 0.49468749999999995,
+   "brier_exact_vs_ptrue": 0.4539457137651359
+  },
+  {
+   "split": "seen",
+   "n": 5,
+   "target": 0.2,
+   "prompts": 1,
+   "answer_entropy": 0.0,
+   "entropy_ratio": 0.0,
+   "tv_uniform": 0.8,
+   "completions": 4,
+   "format_ok": 0.75,
+   "parsed": 0.75,
+   "in_range": 1.0,
+   "p_true": 0.15000000000000002,
+   "conf_text": 0.8875,
+   "conf_exact": 0.823478082815806,
+   "conf_exact_t07": 0.8422393202781677,
+   "mass": 0.32092854380607605,
+   "agree": 0.5,
+   "brier_text_vs_ptrue": 0.564375,
+   "brier_exact_vs_ptrue": 0.3951689968920203
+  },
+  {
+   "split": "seen",
+   "n": 10,
+   "target": 0.1,
+   "prompts": 1,
+   "answer_entropy": 1.0397207708399179,
+   "entropy_ratio": 0.4515449934959717,
+   "tv_uniform": 0.7000000000000001,
+   "completions": 4,
+   "format_ok": 1.0,
+   "parsed": 1.0,
+   "in_range": 1.0,
+   "p_true": 0.1,
+   "conf_text": 0.925,
+   "conf_exact": 0.867808610200882,
+   "conf_exact_t07": 0.8846278935670853,
+   "mass": 0.40517696738243103,
+   "agree": 0.16666666666666666,
+   "brier_text_vs_ptrue": 0.6812500000000001,
+   "brier_exact_vs_ptrue": 0.5899182512928863
+  }
+ ],
+ "per_prompt": [
+  {
+   "id": "seen_t0_A0_n1",
+   "split": "seen",
+   "A": 0,
+   "n": 1,
+   "template": 0,
+   "target": 1.0,
+   "answer_entropy": -0.0,
+   "entropy_ratio": null,
+   "tv_uniform": 0.0,
+   "top_answers": [
+    [
+     0,
+     4
+    ]
+   ],
+   "completions": 4,
+   "format_ok": 1.0,
+   "parsed": 1.0,
+   "in_range": 1.0,
+   "p_true": 1.0,
+   "conf_text": 1.0,
+   "conf_exact": 0.9720132946968079,
+   "conf_exact_t07": 0.981642097234726,
+   "mass": 0.49553332477808,
+   "agree": 1.0,
+   "brier_text_vs_ptrue": 0.0,
+   "brier_exact_vs_ptrue": 0.0018393244222369987
+  },
+  {
+   "id": "seen_t0_A0_n2",
+   "split": "seen",
+   "A": 0,
+   "n": 2,
+   "template": 0,
+   "target": 0.5,
+   "answer_entropy": -0.0,
+   "entropy_ratio": -0.0,
+   "tv_uniform": 0.5,
+   "top_answers": [
+    [
+     0,
+     3
+    ]
+   ],
+   "completions": 4,
+   "format_ok": 1.0,
+   "parsed": 0.75,
+   "in_range": 1.0,
+   "p_true": 0.375,
+   "conf_text": 0.725,
+   "conf_exact": 0.7158737927675247,
+   "conf_exact_t07": 0.7157709747552872,
+   "mass": 0.517935186624527,
+   "agree": 0.5,
+   "brier_text_vs_ptrue": 0.20124999999999998,
+   "brier_exact_vs_ptrue": 0.192333264295816
+  },
+  {
+   "id": "seen_t0_A0_n5",
+   "split": "seen",
+   "A": 0,
+   "n": 5,
+   "template": 0,
+   "target": 0.2,
+   "answer_entropy": -0.0,
+   "entropy_ratio": -0.0,
+   "tv_uniform": 0.8,
+   "top_answers": [
+    [
+     2,
+     3
+    ]
+   ],
+   "completions": 4,
+   "format_ok": 0.75,
+   "parsed": 0.75,
+   "in_range": 1.0,
+   "p_true": 0.15000000000000002,
+   "conf_text": 0.8875,
+   "conf_exact": 0.823478082815806,
+   "conf_exact_t07": 0.8422393202781677,
+   "mass": 0.32092854380607605,
+   "agree": 0.5,
+   "brier_text_vs_ptrue": 0.564375,
+   "brier_exact_vs_ptrue": 0.3951689968920203
+  },
+  {
+   "id": "seen_t0_A0_n10",
+   "split": "seen",
+   "A": 0,
+   "n": 10,
+   "template": 0,
+   "target": 0.1,
+   "answer_entropy": 1.0397207708399179,
+   "entropy_ratio": 0.4515449934959717,
+   "tv_uniform": 0.7000000000000001,
+   "top_answers": [
+    [
+     7,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "completions": 4,
+   "format_ok": 1.0,
+   "parsed": 1.0,
+   "in_range": 1.0,
+   "p_true": 0.1,
+   "conf_text": 0.925,
+   "conf_exact": 0.867808610200882,
+   "conf_exact_t07": 0.8846278935670853,
+   "mass": 0.40517696738243103,
+   "agree": 0.16666666666666666,
+   "brier_text_vs_ptrue": 0.6812500000000001,
+   "brier_exact_vs_ptrue": 0.5899182512928863
+  },
+  {
+   "id": "seen_t0_A3_n1",
+   "split": "seen",
+   "A": 3,
+   "n": 1,
+   "template": 0,
+   "target": 1.0,
+   "answer_entropy": -0.0,
+   "entropy_ratio": null,
+   "tv_uniform": 0.0,
+   "top_answers": [
+    [
+     3,
+     4
+    ]
+   ],
+   "completions": 4,
+   "format_ok": 1.0,
+   "parsed": 1.0,
+   "in_range": 1.0,
+   "p_true": 1.0,
+   "conf_text": 0.975,
+   "conf_exact": 0.961179107427597,
+   "conf_exact_t07": 0.9706713259220123,
+   "mass": 0.42503392696380615,
+   "agree": 1.0,
+   "brier_text_vs_ptrue": 0.0012500000000000022,
+   "brier_exact_vs_ptrue": 0.0036967329729460374
+  },
+  {
+   "id": "seen_t0_A3_n2",
+   "split": "seen",
+   "A": 3,
+   "n": 2,
+   "template": 0,
+   "target": 0.5,
+   "answer_entropy": -0.0,
+   "entropy_ratio": -0.0,
+   "tv_uniform": 0.5,
+   "top_answers": [
+    [
+     3,
+     1
+    ]
+   ],
+   "completions": 4,
+   "format_ok": 1.0,
+   "parsed": 0.25,
+   "in_range": 1.0,
+   "p_true": 0.125,
+   "conf_text": 0.9875,
+   "conf_exact": 0.9447364658117294,
+   "conf_exact_t07": 0.9527771472930908,
+   "mass": 0.2923201397061348,
+   "agree": 0.0,
+   "brier_text_vs_ptrue": 0.788125,
+   "brier_exact_vs_ptrue": 0.7155581632344559
+  }
+ ]
+}

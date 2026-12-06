@@ -1,0 +1,60 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-19T08:05:38+00:00",
+ "requeues": null,
+ "n_missing": 6,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "prompt_summary.json",
+  "scored_dev.candidates.json",
+  "scored_train.candidates.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "regen_dev.slim.jsonl.gz",
+   "source": "regen_dev.jsonl",
+   "rows": 2673,
+   "dropped": [
+    "gen",
+    "gen_ids",
+    "prompt",
+    "prompt_ids"
+   ]
+  },
+  {
+   "file": "regen_train.slim.jsonl.gz",
+   "source": "regen_train.jsonl",
+   "rows": 3510,
+   "dropped": [
+    "gen",
+    "gen_ids",
+    "prompt",
+    "prompt_ids"
+   ]
+  },
+  {
+   "file": "scored_dev.slim.jsonl.gz",
+   "source": "scored_dev.jsonl",
+   "rows": 2673,
+   "dropped": [
+    "gen",
+    "prompt"
+   ]
+  },
+  {
+   "file": "scored_train.slim.jsonl.gz",
+   "source": "scored_train.jsonl",
+   "rows": 3510,
+   "dropped": [
+    "gen",
+    "prompt"
+   ]
+  }
+ ],
+ "tier3": []
+}

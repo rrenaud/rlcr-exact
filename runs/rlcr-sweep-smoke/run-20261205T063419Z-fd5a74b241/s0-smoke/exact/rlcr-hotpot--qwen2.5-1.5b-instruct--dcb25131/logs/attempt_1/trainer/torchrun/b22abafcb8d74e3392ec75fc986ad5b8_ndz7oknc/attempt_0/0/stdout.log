@@ -1,0 +1,27 @@
+[2m22:37:37[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-sweep-smoke/run-20261205T063419Z-fd5a74b241/s0-smoke/exact/rlcr-hotpot--qwen2.5-1.5b-instruct--dcb25131)[0m[0m
+[2m22:37:37[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m22:37:37[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m22:37:37[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-sweep-smoke/run-20261205T063419Z-fd5a74b241/s0-smoke/exact/rlcr-hotpot--qwen2.5-1.5b-instruct--dcb25131)[0m[0m
+[2m22:37:37[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[2m22:37:37[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[2m22:37:37[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[2m22:37:37[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[2m22:37:38[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='optimizer' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=32.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[2m22:37:38[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[2m22:37:38[0m [31m[1m  ERROR[0m [31m[1m[22mFatal error in train[0m[0m
+[33m[1mTraceback (most recent call last):[0m
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/rl/[0m[32m[1mtrain.py[0m", line [33m1052[0m, in [35m<module>[0m
+    [1mmain[0m[1m([0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/rl/[0m[32m[1mtrain.py[0m", line [33m1048[0m, in [35mmain[0m
+    [1mtrain[0m[1m([0m[1mcli[0m[1m([0m[1mTrainerConfig[0m[1m)[0m[1m)[0m
+> File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/utils/[0m[32m[1mutils.py[0m", line [33m58[0m, in [35msync_wrapper[0m
+    [1mret[0m [35m[1m=[0m [1mfunc[0m[1m([0m[35m[1m*[0m[1margs[0m[1m,[0m [35m[1m**[0m[1mkwargs[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/rl/[0m[32m[1mtrain.py[0m", line [33m248[0m, in [35mtrain[0m
+    [1mmodel[0m [35m[1m=[0m [1msetup_model[0m[1m([0m[1mconfig[0m[35m[1m.[0m[1mmodel[0m[1m,[0m [1mparallel_dims[0m[1m,[0m [1mloading_from_ckpt_later[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/[0m[32m[1mmodel.py[0m", line [33m1109[0m, in [35msetup_model[0m
+    [1mmodel[0m [35m[1m=[0m [1mget_model[0m[1m([0m[1mconfig[0m[1m,[0m [1mdtype[0m[35m[1m=[0m[1mDTYPE_MAP[0m[1m[[0m[1mconfig[0m[35m[1m.[0m[1moptimization_dtype[0m[1m][0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/[0m[32m[1mmodel.py[0m", line [33m430[0m, in [35mget_model[0m
+    [35m[1mraise[0m [1mValueError[0m[1m([0m
+[31m[1mValueError[0m:[1m 'qwen2' has no PrimeRL model implementation. The trainer only supports the architectures in prime_rl.trainer.models.[0m
