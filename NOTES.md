@@ -1054,3 +1054,59 @@ fits on every head at once overfit. To help selection, training needs a within-q
 several distinct answers and a loss that ranks the right one above the others). An earlier version labelled a
 candidate by its first sample, which the format gate often zeroes (vote 0.390, best pick 0.469); fixed.
 Write-up: https://claude.ai/artifact/XHsGFkVS6CXejbKy4bLuhU
+
+## Beast: AMD Radeon Pro W7900 (gfx1100, 48 GB, ROCm) bring-up (2026-12-06)
+
+Beast is the second GPU host (gpuq queue separate from Prune's; run dirs at `~/gpuq-runs/EXP/RUN`, not
+`/data/gpuq-runs/rrenaud/`). No system ROCm or docker: every ROCm runtime comes from pip wheels.
+
+**Environments**
+- `~/envs/pytorch` (-> `pytorch-rocm`): torch 2.9.1+rocm6.4, transformers 5.3. Added `peft` 0.22 and `pytest`.
+  Training/scoring env.
+- `~/envs/vllm-rocm` (new, uv): `vllm==0.34.0+rocm100` from `https://wheels.vllm.ai/rocm/` (torch 2.13+rocm10,
+  `rocm-sdk-*` wheels for gfx1100, triton 3.8). Install: `uv pip install "vllm==0.34.0+rocm100" --extra-index-url
+  https://wheels.vllm.ai/rocm/ --index-strategy unsafe-best-match`.
+- Not here yet: the RLCR checkout (`~/rlcr_platt/RLCR`: `test_grading` and the RLCR system prompts/graders need it),
+  the Prune rollout caches, `/scratch/hf`. Every existing payload script hard-codes Prune paths
+  (`/data/gpuq-runs/...`, `HF_HUB_CACHE=/scratch/hf/hub`); on Beast use `HF_HOME=~/.cache/huggingface`.
+- `expandable_segments` is unsupported on ROCm 6.4 (warning only).
+
+**Smoke (gpuq `rlcr-rocm-smoke`)** `scripts/smoke_rocm.sh`, `scripts/smoke_rocm_7b.py`
+- CPU suite 47/48 (test_grading needs the RLCR checkout). Same suite with `torch.set_default_device("cuda")`:
+  every numerics test passes (trie vs full sequence, LoRA grads, greedy vs generate, packed layouts, digit);
+  4 failures are harness artifacts of the forced default device (`.numpy()` on cuda, a module-level CPU tensor).
+- bf16 matmul 84 TFLOPS, fp32 18.6 (4090: ~165 bf16).
+- 7B math checkpoint (`big-math-digits-v2-brier-base-tabc`), bf16: loads in 3.5 s (14.2 GB). Packed trie
+  vs per-candidate full sequences on 4 prefixes: same greedy pick, expected confidence within 0.0014, probs
+  within 0.014. LoRA r=16 all-linear + grad checkpointing through the packed scorer: 7.5 s/step for 4 rows of
+  ~400 tokens, peak 23 GB.
+
+**vLLM throughput (gpuq `rlcr-rocm-vllm`)** `scripts/bench_vllm_rocm.{py,sh}`: probe_vllm's shape (32
+big-math train prompts x 16, T=0.7, max 4096), 7B math checkpoint. 4090 / vLLM 0.31 / Qwen2.5-7B: 2560 tok/s.
+
+| config | tok/s |
+|---|---|
+| defaults (TRITON_ATTN, max_num_seqs 256, torch.compile + full cudagraphs) | 2099 |
+| max_num_seqs 512 | **2223** |
+| max_num_seqs 512, max_num_batched_tokens 16384 | 2223 |
+| max_num_seqs 512, ROCM_ATTN | 2042 |
+| ROCM_AITER_FA / ROCM_AITER_UNIFIED_ATTN | refused: "compute capability not supported" (MI-only) |
+| PyTorch TunableOp (hipBLASLt tuning) | cancelled: ~2 shapes/min, ~200 shapes; tuning file at `~/.cache/vllm/tunableop_w7900_0.csv` |
+
+So: pass `max_num_seqs=512` (the default is 256 on <70 GB cards), keep TRITON_ATTN (upstream already prefers
+it on gfx1100). ~87% of the 4090. Engine start ~50 s (torch.compile cache in `~/.cache/vllm`). vLLM 0.34 shut down
+cleanly here, but keep the kill-children + `os._exit` pattern.
+
+**Experimental flash attention (training env).** Without `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`, SDPA on
+gfx1100 has only the math kernel (materializes L^2 scores). `scripts/sdpa_probe.py`, Qwen-7B shapes, fwd+bwd:
+
+| L | math | flash (causal) | efficient (causal) | efficient (float mask, = trie_score) |
+|---|---|---|---|---|
+| 512 | 1.8 ms | 0.83 | 0.85 | 0.92 |
+| 2048 | 24 ms / 1.8 GB | 8.8 | 8.6 | 17.1 |
+| 4096 | 78 ms / 7.2 GB | 29.7 / 57 MB | 30.2 / 29 MB | 55.8 / 29 MB |
+
+Flash does not take an arbitrary mask; the trie's float mask goes to the efficient kernel. Outputs agree with
+math to 0.016 (bf16). 7B smoke with the flag: packed scoring 2.23 -> 1.38 s, LoRA step 7.5 -> 6.0 s, peak 23 ->
+18.8 GB, HF generate 131 -> 161 tok/s; same greedy picks, expected confidence packed vs full within 0.0034
+(unpaired with the run above). Paired correctness check: `scripts/check_flash_rocm.py` (result below).
