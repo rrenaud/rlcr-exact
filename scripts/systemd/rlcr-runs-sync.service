@@ -1,0 +1,9 @@
+[Unit]
+Description=Export finished gpuq runs into rlcr-exact runs/ and push to origin/main
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/rrenaud/rlcr-exact/scripts/runs_sync.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min
