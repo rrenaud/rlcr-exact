@@ -5,6 +5,10 @@ One vLLM load serves every checkpoint (each a LoRARequest). Each (split, checkpo
 OUT/prereg_eval/<split>_<tag>.json (metrics) and .jsonl.gz (completions) and is skipped if its json exists, so a
 preempted job ($GPUQ_PREEMPT_FILE, checked between items; exit 75) resumes where it stopped.
 
+A checkpoint with a digit_head.pt (train_frozen.py --digit-head-lr-mult) has its digit-row delta added to vLLM's
+lm_head weight in place for that item, and the rows restored after (rlcr_exact/digit_head.py; bf16 rounding of the
+patched rows is the only difference from the trainer's float delta).
+
 Metrics (gen_metrics, plus the pre-registered conventions): a completion's confidence is its last <confidence> parsed
 into [0, 1]; a missing or unparseable one scores as 0 (brier, auroc, ece over all questions). The label is RLCR's
 correctness reward (format-gated). brier_parsed / auroc_parsed are over parsed completions only (secondary).
@@ -23,6 +27,7 @@ from sklearn.metrics import roc_auc_score
 from vllm import LLM
 from vllm.lora.request import LoRARequest
 
+from rlcr_exact import digit_head
 from rlcr_exact.online import Roller, _confidence, gen_metrics, load_questions
 
 CACHE = "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137"  # prompts (identical in every cache)
@@ -86,6 +91,10 @@ def main():
     llm = LLM(model=args.model, enable_lora=True, max_lora_rank=8, max_loras=1, max_model_len=4096 + args.max_new,
               gpu_memory_utilization=0.85, enable_prefix_caching=True, seed=0)
     roller = Roller(llm, args.rlcr, k=1, max_new=args.max_new)
+    head_w, head_orig = None, {}
+    if any(lora and os.path.exists(os.path.join(lora.lora_path, digit_head.FILE)) for _, lora in todo):
+        vmodel = llm.apply_model(lambda m: m)[0]  # in-process (shared_vllm sets it): the module itself
+        head_w = {n.replace(".base_layer", ""): p.data for n, p in vmodel.named_parameters()}["lm_head.weight"]
     for tag, lora in todo:
         if preempted():
             print("preempted between items", flush=True)
@@ -96,9 +105,12 @@ def main():
             # Greedy decoding is deterministic for a fixed batch; a regeneration in a fresh job differs through vLLM's
             # batch composition. A reshuffled question order reproduces that noise inside one process.
             order = random.Random(int(tag.rsplit("regen", 1)[1])).sample(qs, len(qs))
+        if head_w is not None:
+            head_orig = digit_head.patch_rows(head_w, lora.lora_path if lora else None, head_orig)
         res = sorted(roller(order, lora, greedy=True), key=lambda q: ids.index(q["id"]))
         m = score(res, base) | dict(split=args.split, tag=tag, model=args.model,
-                                     adapter=lora.lora_path if lora else None)
+                                     adapter=lora.lora_path if lora else None,
+                                     digit_head=bool(lora) and os.path.exists(os.path.join(lora.lora_path, digit_head.FILE)))
         with gzip.open(os.path.join(out, f"{args.split}_{tag}.jsonl.gz"), "wt") as f:
             for q in res:
                 f.write(json.dumps({k: q[k] for k in ("id", "outputs", "correct", "format_ok", "truncated")}) + "\n")
