@@ -1135,3 +1135,32 @@ gfx1100 package: the family package carries the AOTriton kernel images, and with
 - Paired 7B check (`check_flash_rocm.py`): fast kernels vs fp32 grad rel err 0.0605, math-bf16 0.0603; expected
   confidence error 0.0009 vs 0.0027; greedy picks all agree. Math is bitwise deterministic run to run in 2.13.
 So train in `~/envs/train-rocm`; `~/envs/pytorch` only with the math kernel.
+
+## Do Prune runs continue on Beast? Mid-run continuation check (2026-12-06)
+
+Sanity check for the whole stack (data, scorer, LoRA, Adam state, kernels, libraries) on new hardware: take a
+finished Prune run's saved stepN checkpoint (adapter + Adam state), continue it on Beast with the run's own logged
+args and the same question order, and pair the per-row q records with Prune's. Step N+1 is the same weights on both
+machines (pure hardware/library noise); later steps show trajectory drift. Branch `rocm-continuation` (worktree
+`~/rlcr-continue`, at the prereg rev 8760804; the trainer is identical at 5d40391):
+- `train_frozen.py --start-step N` (with `--init-adapter .../stepN`): replays the question order (the python RNG
+  is used only for it) and the seen set. Torch RNG (sampled draws) and vLLM sampling are not replayed.
+- `continue_run.py` rebuilds the command from the exported run's `data` event args; `continue_beast.sh` sets Beast
+  paths (`RLCR_DATA=~/prune-data/gpuq-runs/rrenaud`, a copy of the caches/checkpoints it needs);
+  `compare_continuation.py` pairs q records on (step, qid, j) and lists the train windows side by side.
+- Beast needed: the RLCR checkout (`~/rlcr_platt/RLCR`, rsync from Prune), math-verify 0.9.0 /
+  latex2sympy2_extended 1.11.0 (Prune's versions; test_grading now passes), a shim for `logprob_spans` at that rev.
+
+**Stage A exact** (prereg A2r1, `3e9453e9de`, 500 -> 600; gpuq `run-20261206T222445Z-ebba813180`): replayed order
+identical at every step (3095/3095 rows paired). Step 501 (same adapter): mean |dE[conf]| 0.0048, max 0.011, max
+|dp| 0.031. It stays there for 100 steps (mean |dE| 0.003-0.005, no growth). Train windows match to ~3 decimals
+(step 600: expected reward 1.138|1.139, fresh Brier 0.162|0.162, AUROC 0.859|0.859); answer_kl is the noisiest
+(0.142|0.157). The exact objective is deterministic given the weights, so Beast reproduces Prune's trajectory.
+
+**Stage A sampled** (prereg A3r2, `ef8e0a05f7`, lr 6.2e-4, 500 -> 600; `run-20261206T222445Z-e8200d324f`): step
+501 matches (mean |dE| 0.0026); then the unreplayed sampled draws move it off the path (per-row mean |dE| up to 0.17
+around 550-560, back to 0.02 by 600: the two runs wander, they do not drift apart). Windows stay on Prune's level
+(step 600: reward 1.023|1.018, Brier 0.230|0.226, AUROC 0.763|0.755), differences the size of the run's own
+window-to-window noise.
+
+Beast speed: 11.1-11.5 s/step vs Prune's 5.0 (2.2x), about the bf16 matmul ratio (84 vs ~165 TFLOPS).
