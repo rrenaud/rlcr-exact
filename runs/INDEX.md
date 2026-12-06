@@ -366,3 +366,7 @@
 | 2026-12-06 | rlcr-calib-smoke | run-20261206T052014Z-8122c1cae7 | smoke: sampled/brier, trainer-exact/log, fork-exact/log/decimal, fork-sampled_k, eval w/ confidence targets (uncommitted working tree on 108fabf) | cancelled | — |
 | 2026-12-06 | rlcr-calib-smoke | run-20261206T053832Z-d061ddd411 | smoke rerun after TraceTask fix: fork_exact (log/decimal), fork_sampled_k, eval | ok | — |
 | 2026-12-06 | bitwise-conf-stageB | run-20261206T052913Z-cd72dcd7a3 | bits4 Stage B exact B2 + support floor F=0.02 (deviation), 150-step screen, dev eval @50/100/150 @1282ca6 | ok | step150 0.237 / 0.623 |
+| 2026-12-06 | rlcr-rarefact | run-20261206T185018Z-09a3fc2176 | smoke: base Qwen3-8B rarefact rollouts cache (16 q each) | failed | — |
+| 2026-12-06 | rlcr-rarefact | run-20261206T185233Z-e9d8effffe | smoke 2: base Qwen3-8B rarefact rollouts cache (16 q each), in-process vLLM | ok | — |
+| 2026-12-06 | rlcr-rarefact | run-20261206T185441Z-171b79511f | smoke: online exact arm, 2 steps x 16q x 8, rarefact Qwen3-8B, + test gen eval (16 q) | ok | — |
+| 2026-12-06 | rlcr-rarefact | run-20261206T185441Z-2d725b9d04 | base Qwen3-8B rarefact rollouts cache: dev 1000 greedy, train 64x8, flat tests greedy | ok | — |
