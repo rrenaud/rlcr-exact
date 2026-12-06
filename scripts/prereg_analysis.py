@@ -29,7 +29,7 @@ def load_runs(root, stages="AB"):
     for stage in stages:
         for d in sorted(glob.glob(os.path.join(root, f"rlcr-prereg-{stage}", "run-*"))):
             m = json.load(open(os.path.join(d, "manifest.json")))
-            hit = re.match(r"prereg@(\S+) (\S+) (exact|sampled)$", m["description"])
+            hit = re.match(r"prereg@(\S+) (\S+) (exact|sampled)(?: \[.*\])?$", m["description"])  # optional [note] on a requeued rerun
             if not hit:
                 continue
             ck = {}
