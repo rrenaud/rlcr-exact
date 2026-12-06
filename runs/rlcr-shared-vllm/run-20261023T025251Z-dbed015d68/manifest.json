@@ -1,0 +1,92 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "TASK=hotpot-rlvr-11",
+    "PY=/home/rrenaud/envs/vllm/bin/python",
+    "/bin/bash",
+    "scripts/run_frozen.sh",
+    "exact",
+    "0.0001",
+    "1",
+    "--steps",
+    "300",
+    "--eval-every",
+    "100",
+    "--skip-initial-eval",
+    "--backend",
+    "vllm",
+    "--refresh-every",
+    "1",
+    "--gen-dev-every",
+    "50",
+    "--answer-pg",
+    "1",
+    "--pg-balance",
+    "rlcr",
+    "--pg-reward",
+    "exact",
+    "--grad-decomp-every",
+    "20",
+    "--answer-kl",
+    "0.02",
+    "--problems-per-step",
+    "16",
+    "--init-adapter",
+    "/data/gpuq-runs/rrenaud/rlcr-shared-vllm/run-20261023T020929Z-5065b72a41/checkpoints/rlcr11_exact_lr0.0001_W0.02_s1_pg1exa_bRLCR"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "Stage B continue run-20261023T020929Z-5065b72a41 (16x8 W0.02 lr1e-4 seed 1) for 300 more steps (600 total), then gen check",
+  "ended_at": "2026-10-23T13:34:10+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 1033,
+      "run_id": "run-20261023T025251Z-dbed015d68",
+      "timestamp": "2026-10-23T02:52:51+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 1037,
+      "run_id": "run-20261023T025251Z-dbed015d68",
+      "timestamp": "2026-10-23T09:47:19+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 1038,
+      "run_id": "run-20261023T025251Z-dbed015d68",
+      "timestamp": "2026-10-23T13:34:10+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-10-23T14:02:19+00:00",
+  "expected_seconds": 15300.0,
+  "experiment_id": "rlcr-shared-vllm",
+  "heartbeat_at": "2026-10-23T13:34:08+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261023T020929Z-5065b72a41",
+  "pinned": 0,
+  "provenance": {
+    "git_revision_at_start": "fae8154b637861a7f342900c96589ae5e011f09a",
+    "kernel": "7.3.0-rc3-dmabuf-mapfence-20261008",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-shared-vllm/run-20261023T025251Z-dbed015d68",
+  "run_id": "run-20261023T025251Z-dbed015d68",
+  "seq": 339,
+  "service_result": "success",
+  "started_at": "2026-10-23T09:47:19+00:00",
+  "state": "completed",
+  "submitted_at": "2026-10-23T02:52:51+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261023T025251Z-dbed015d68.service",
+  "username": "rrenaud"
+}

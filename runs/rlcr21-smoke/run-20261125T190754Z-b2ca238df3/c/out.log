@@ -1,0 +1,288 @@
+{"event": "data", "train_rows": 15997, "train_problems": 2000, "dropped": {"format": 3}, "dev_rows": 500, "dev_dropped": {}, "test_rows": 0, "candidates": 21, "trie_nodes": 110, "levels": 21, "args": {"model": "mehuldamani/hotpot-v2-brier-7b-no-split", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_dev.jsonl", "test": null, "objective": "exact", "rps_prior": 1.0, "warm_ce": 0.0, "warm_steps": 50, "target": "correct", "label_frac": 0.0, "prior_head": 0.0, "prior_tag": "expected_accuracy", "format_weight": 1.0, "format_eps": 0.0, "scorer": "rlcr21", "part_tokens": 2500, "micro_batch": null, "eval_batch": 1, "lr": 0.00024, "warmup_steps": 0, "policy_temperature": null, "lora_r": 4, "lora_first_layer": 14, "problems_per_step": 16, "steps": 2, "init_adapter": null, "save_every": 0, "save_steps": "1,2", "resume_every": 25, "eval_every": 100000, "skip_initial_eval": true, "dev_limit": 500, "drift_rows": 200, "answer_kl": 0.0054, "samples_per_row": 1, "floor_decay_from": null, "support_floor": 0.0, "grad_decomp_every": 0, "sampled_prepass": false, "train_questions": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf5189/rollouts_hotpot_fresh_train4k.jsonl", "ref_topk": null, "max_prefix": 4608, "train_problems": null, "train_band": null, "conf_weight": 1.0, "seed": 300, "backend": "vllm", "vllm_kv_gb": 2.0, "vllm_eager": false, "refresh_every": 1, "gen_dev_every": 0, "rollouts_per_question": 8, "gen_temperature": 0.7, "gen_max_new": 1536, "ref_k": 64, "rlcr": "/home/rrenaud/rlcr_platt/RLCR", "answer_pg": 1.0, "pg_balance": "rlcr", "pg_reward": "exact", "out": "/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/c", "no_log_q": false}}
+(MainProcess pid=1566216) INFO 11-25 15:41:45 [api_utils.py:286] non-default args: {'seed': 300, 'max_model_len': 6144, 'enable_prefix_caching': True, 'kv_cache_memory_bytes': 2147483648, 'disable_log_stats': True, 'enable_lora': True, 'max_loras': 2, 'max_lora_rank': 8, 'model': '/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6'}
+(MainProcess pid=1566216) WARNING 11-25 15:41:45 [arg_utils.py:1910] The global random seed is set to 300. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=1566216) INFO 11-25 15:41:45 [model.py:699] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1566216) INFO 11-25 15:41:45 [model.py:2109] Using max model len 6144
+(MainProcess pid=1566216) INFO 11-25 15:41:45 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1566216) INFO 11-25 15:41:45 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1566216) INFO 11-25 15:41:47 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6', speculative_config=None, tokenizer='/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=6144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=300, served_model_name=/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=1566216) INFO 11-25 15:41:47 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_f665a01ecebb4dc49d306dd331649fc7 backend=nccl
+(MainProcess pid=1566216) INFO 11-25 15:41:47 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=1566216) INFO 11-25 15:41:47 [gpu_worker.py:479] Using V2 Model Runner
+(MainProcess pid=1566216) INFO 11-25 15:41:48 [model_runner.py:375] Loading model from scratch...
+(MainProcess pid=1566216) INFO 11-25 15:41:48 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(MainProcess pid=1566216) INFO 11-25 15:41:48 [flash_attn.py:1167] Using FlashAttention version 2
+(MainProcess pid=1566216) INFO 11-25 15:41:48 [weight_utils.py:1063] Filesystem type for checkpoints: XFS. Checkpoint size: 14.19 GiB. Available RAM: 75.52 GiB.
+(MainProcess pid=1566216) INFO 11-25 15:41:48 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:01,  2.22it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:00<00:00,  2.77it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:01<00:00,  3.18it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:01<00:00,  3.67it/s]
+
+(MainProcess pid=1566216) INFO 11-25 15:41:49 [default_loader.py:484] Loading weights took 1.09 seconds
+(MainProcess pid=1566216) INFO 11-25 15:41:49 [punica_selector.py:20] Using PunicaWrapperGPU.
+(MainProcess pid=1566216) INFO 11-25 15:41:50 [model_runner.py:407] Model loading took 14.29 GiB memory and 2.863694 seconds
+(MainProcess pid=1566216) INFO 11-25 15:41:50 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=1566216) INFO 11-25 15:41:50 [torch_utils.py:286] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=1566216) INFO 11-25 15:41:50 [utils.py:343] Using LBNHC KV cache layout.
+(MainProcess pid=1566216) INFO 11-25 15:41:51 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=29
+(MainProcess pid=1566216) INFO 11-25 15:41:51 [decorators.py:312] Directly load AOT compilation from path /home/rrenaud/.cache/vllm/torch_compile_cache/torch_aot_compile/fc24ad9221295e0ff5b406f53971ab6fca857082e2cfee67bdcf9ac6563aa436/rank_0_0/model
+(MainProcess pid=1566216) INFO 11-25 15:41:51 [monitor.py:53] torch.compile took 0.09 s in total
+(MainProcess pid=1566216) WARNING 11-25 15:41:51 [utils.py:276] Using default LoRA kernel configs
+(MainProcess pid=1566216) INFO 11-25 15:41:51 [monitor.py:81] Initial profiling/warmup run took 0.10 s
+(MainProcess pid=1566216) INFO 11-25 15:41:52 [gpu_worker.py:603] Initial free memory 23.21 GiB, reserved 2.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(MainProcess pid=1566216) INFO 11-25 15:41:52 [kv_cache_utils.py:2464] GPU KV cache size: 37,440 tokens, Maximum concurrency for 6,144 tokens per request: 6.09x
+(MainProcess pid=1566216) INFO 11-25 15:41:52 [kernel_warmup.py:172] JIT kernel warmup starting.
+(MainProcess pid=1566216) INFO 11-25 15:41:52 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/102 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   2%|▏         | 2/102 [00:00<00:08, 12.24it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 4/102 [00:00<00:07, 12.72it/s]
+Capturing CUDA graphs (PIECEWISE):   6%|▌         | 6/102 [00:00<00:07, 12.88it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 8/102 [00:00<00:07, 12.96it/s]
+Capturing CUDA graphs (PIECEWISE):  10%|▉         | 10/102 [00:00<00:06, 13.16it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 12/102 [00:00<00:06, 13.32it/s]
+Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 14/102 [00:01<00:06, 13.45it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 16/102 [00:01<00:06, 13.56it/s]
+Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 18/102 [00:01<00:05, 14.05it/s]
+Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 20/102 [00:01<00:05, 14.38it/s]
+Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 22/102 [00:01<00:05, 14.56it/s]
+Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 24/102 [00:01<00:05, 14.76it/s]
+Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 26/102 [00:01<00:05, 15.02it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 28/102 [00:01<00:04, 15.24it/s]
+Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 30/102 [00:02<00:04, 15.44it/s]
+Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 32/102 [00:02<00:04, 15.67it/s]
+Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 35/102 [00:02<00:03, 18.00it/s]
+Capturing CUDA graphs (PIECEWISE):  36%|███▋      | 37/102 [00:02<00:03, 18.35it/s]
+Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 40/102 [00:02<00:03, 19.48it/s]
+Capturing CUDA graphs (PIECEWISE):  42%|████▏     | 43/102 [00:02<00:02, 20.75it/s]
+Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 46/102 [00:02<00:02, 21.16it/s]
+Capturing CUDA graphs (PIECEWISE):  48%|████▊     | 49/102 [00:02<00:02, 22.08it/s]
+Capturing CUDA graphs (PIECEWISE):  51%|█████     | 52/102 [00:03<00:02, 22.63it/s]
+Capturing CUDA graphs (PIECEWISE):  54%|█████▍    | 55/102 [00:03<00:01, 23.52it/s]
+Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 58/102 [00:03<00:01, 23.68it/s]
+Capturing CUDA graphs (PIECEWISE):  60%|█████▉    | 61/102 [00:03<00:01, 24.34it/s]
+Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 64/102 [00:03<00:01, 23.98it/s]
+Capturing CUDA graphs (PIECEWISE):  66%|██████▌   | 67/102 [00:03<00:01, 24.83it/s]
+Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 70/102 [00:03<00:01, 23.34it/s]
+Capturing CUDA graphs (PIECEWISE):  72%|███████▏  | 73/102 [00:03<00:01, 24.45it/s]
+Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 76/102 [00:04<00:01, 24.85it/s]
+Capturing CUDA graphs (PIECEWISE):  77%|███████▋  | 79/102 [00:04<00:00, 25.91it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 82/102 [00:04<00:00, 26.13it/s]
+Capturing CUDA graphs (PIECEWISE):  83%|████████▎ | 85/102 [00:04<00:00, 26.92it/s]
+Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 88/102 [00:04<00:00, 26.87it/s]
+Capturing CUDA graphs (PIECEWISE):  89%|████████▉ | 91/102 [00:04<00:00, 27.53it/s]
+Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 94/102 [00:04<00:00, 27.75it/s]
+Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 98/102 [00:04<00:00, 28.42it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 102/102 [00:05<00:00, 28.22it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 102/102 [00:05<00:00, 20.37it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/70 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   4%|▍         | 3/70 [00:00<00:02, 28.55it/s]
+Capturing CUDA graphs (FULL):   9%|▊         | 6/70 [00:00<00:02, 27.84it/s]
+Capturing CUDA graphs (FULL):  14%|█▍        | 10/70 [00:00<00:02, 28.38it/s]
+Capturing CUDA graphs (FULL):  20%|██        | 14/70 [00:00<00:01, 28.70it/s]
+Capturing CUDA graphs (FULL):  26%|██▌       | 18/70 [00:00<00:01, 29.06it/s]
+Capturing CUDA graphs (FULL):  31%|███▏      | 22/70 [00:00<00:01, 30.27it/s]
+Capturing CUDA graphs (FULL):  37%|███▋      | 26/70 [00:00<00:01, 31.08it/s]
+Capturing CUDA graphs (FULL):  43%|████▎     | 30/70 [00:00<00:01, 31.58it/s]
+Capturing CUDA graphs (FULL):  49%|████▊     | 34/70 [00:01<00:01, 32.15it/s]
+Capturing CUDA graphs (FULL):  54%|█████▍    | 38/70 [00:01<00:00, 33.24it/s]
+Capturing CUDA graphs (FULL):  60%|██████    | 42/70 [00:01<00:00, 34.19it/s]
+Capturing CUDA graphs (FULL):  66%|██████▌   | 46/70 [00:01<00:00, 35.03it/s]
+Capturing CUDA graphs (FULL):  71%|███████▏  | 50/70 [00:01<00:00, 35.95it/s]
+Capturing CUDA graphs (FULL):  77%|███████▋  | 54/70 [00:01<00:00, 36.44it/s]
+Capturing CUDA graphs (FULL):  83%|████████▎ | 58/70 [00:01<00:00, 37.07it/s]
+Capturing CUDA graphs (FULL):  90%|█████████ | 63/70 [00:01<00:00, 38.69it/s]
+Capturing CUDA graphs (FULL):  97%|█████████▋| 68/70 [00:01<00:00, 39.29it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 70/70 [00:02<00:00, 34.27it/s]
+(MainProcess pid=1566216) INFO 11-25 15:42:00 [model_runner.py:1087] Graph capturing finished in 8 secs, took 1.03 GiB
+(MainProcess pid=1566216) INFO 11-25 15:42:01 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=1566216) INFO 11-25 15:42:01 [core.py:373] init engine (profile, create kv cache, warmup model) took 10.83 s (compilation: 0.09 s)
+(MainProcess pid=1566216) INFO 11-25 15:42:01 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+{"event": "backend", "backend": "vllm", "gpu_used_gb": 18.0}
+{"event": "train_questions", "path": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf5189/rollouts_hotpot_fresh_train4k.jsonl", "questions": 4000}
+(MainProcess pid=1566216) WARNING 11-25 15:42:02 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(MainProcess pid=1566216) WARNING 11-25 15:42:14 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _bmm_outer_product_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+{"event": "refresh", "step": 1, "refresh": 1, "adapter_version": 0, "questions": 16, "groups": 16, "rows": 128, "gen_s": 11.6, "ref_s": 7.0, "dropped": {}, "outputs": 128, "accuracy": 0.5625, "em": 0.5625, "format_ok": 1.0, "truncated": 0.0, "mean_tokens": 241.1, "per_q": {"5abbfb605542993f40c73c39": [0, 0.0], "5a8ae8bb55429951533613a9": [8, 8.0], "5a8a2fce5542992d82986ee9": [8, 8.0], "5ae7ae3e554299540e5a563d": [8, 8.0], "5a7106c15542994082a3e4d8": [8, 8.0], "5ab53b48554299488d4d9919": [8, 8.0], "5a8a3caa5542996c9b8d5e6c": [8, 8.0], "5ab7f1655542991d322237d2": [0, 0.0], "5ae0bbd455429906c02dab0f": [0, 0.0], "5ae40fcb55429970de88d8d2": [8, 8.0], "5a8f77dd5542992414482ad6": [8, 8.0], "5aba759955429901930fa7db": [0, 0.0], "5abae1b95542996606241659": [0, 0.0], "5a7d2a875542995ed0d16618": [0, 0.0], "5a7cffd055429907fabef0a0": [8, 8.0], "5a7b1f3a554299042af8f6e9": [0, 0.0]}, "mixed": 0}
+/home/rrenaud/envs/vllm/lib/python3.13/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in mehuldamani/hotpot-v2-brier-7b-no-split - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"event": "checkpoint", "step": 1, "compute_s": 46.4, "attempt": "1"}
+(MainProcess pid=1566216) WARNING 11-25 15:42:49 [input_processor.py:256] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.
+(MainProcess pid=1566216) WARNING 11-25 15:42:58 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _lora_shrink_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(MainProcess pid=1566216) WARNING 11-25 15:42:58 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _lora_expand_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+{"event": "refresh", "step": 2, "refresh": 2, "adapter_version": 1, "questions": 16, "groups": 16, "rows": 128, "gen_s": 14.5, "ref_s": 7.4, "dropped": {}, "outputs": 128, "accuracy": 0.7344, "em": 0.7344, "format_ok": 1.0, "truncated": 0.0, "mean_tokens": 243.9, "per_q": {"5a8fc50b55429933b8a20456": [8, 8.0], "5a89bfde5542992e4fca83b7": [6, 6.0], "5a8b656e5542997f31a41d08": [8, 8.0], "5aba73395542994dbf019916": [0, 0.0], "5a7bbc5d55429927d897c020": [8, 8.0], "5abeb0f55542990832d3a0b3": [0, 0.0], "5a8357fb5542996488c2e41d": [8, 8.0], "5ae29ff65542992decbdcd5f": [8, 8.0], "5a792d7d554299029c4b5f1d": [8, 8.0], "5ae40a0655429970de88d8a2": [8, 8.0], "5ae2c9de5542992decbdcda3": [8, 8.0], "5ae8455b5542997ec2727789": [8, 8.0], "5ab5f706554299110f21999c": [8, 8.0], "5ade2ca55542997c77aded9b": [0, 0.0], "5ab6e324554299710c8d1f98": [8, 8.0], "5ae530ed5542990ba0bbb1f9": [0, 0.0]}, "mixed": 1}
+{"event": "checkpoint", "step": 2, "compute_s": 97.2, "attempt": "1"}
+{"event": "eval", "step": 2, "split": "dev", "rows": 500.0, "accuracy": 0.514, "accuracy_f1": 0.634, "mass": 0.9907, "level_min_median": 0.0, "greedy_off_list": 0.0, "greedy_mean": 0.5257, "greedy_sd": 0.226, "greedy_mean_correct": 0.6375, "greedy_mean_wrong": 0.4074, "greedy_brier": 0.186, "greedy_ece": 0.0341, "greedy_auroc": 0.7906, "greedy_brier_f1": 0.176, "greedy_ece_f1": 0.1083, "greedy_auroc_f1": 0.8195, "expected_mean": 0.5296, "expected_sd": 0.2227, "expected_mean_correct": 0.6403, "expected_mean_wrong": 0.4125, "expected_brier": 0.1858, "expected_ece": 0.038, "expected_auroc": 0.7942, "expected_brier_f1": 0.1738, "expected_ece_f1": 0.1073, "expected_auroc_f1": 0.8255, "level_entropy": 0.9469, "spread_cost": 0.0004, "grad_obj_level": 0.0065, "grad_floor_level": 0.6559, "grad_ratio_level": 103.1102, "grad_cos_level": -0.0558, "level_entropy_correct": 0.9223, "spread_cost_correct": 0.0007, "grad_obj_level_correct": 0.0061, "grad_floor_level_correct": 0.6659, "grad_ratio_level_correct": 104.1597, "grad_cos_level_correct": -0.051, "level_entropy_wrong": 0.973, "spread_cost_wrong": 0.0001, "grad_obj_level_wrong": 0.007, "grad_floor_level_wrong": 0.6371, "grad_ratio_level_wrong": 99.9427, "grad_cos_level_wrong": -0.0575, "level_entropy_median": 0.9614, "answer_kl": 0.1698, "answer_kl_max": 1.3724, "answer_kl_token": 0.0007, "level_p": [1e-05, 0.00277, 0.04105, 0.02112, 0.04269, 0.06079, 0.11264, 0.01337, 0.06907, 0.00152, 0.13239, 0.00235, 0.11234, 0.00548, 0.12757, 0.05578, 0.16437, 0.01388, 0.02025, 0.00055, 1e-05], "level_p_correct": [0.0, 0.00036, 0.00696, 0.00548, 0.01026, 0.01901, 0.05592, 0.00582, 0.04757, 0.00087, 0.12307, 0.00268, 0.14415, 0.00702, 0.17595, 0.07886, 0.26032, 0.02218, 0.03274, 0.00079, 1e-05], "level_p_wrong": [1e-05, 0.00533, 0.0771, 0.03766, 0.07699, 0.10498, 0.17263, 0.02136, 0.09182, 0.00222, 0.14224, 0.002, 0.07869, 0.00385, 0.07641, 0.03137, 0.06289, 0.00511, 0.00704, 0.00031, 0.0]}
+/home/rrenaud/envs/vllm/lib/python3.13/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in mehuldamani/hotpot-v2-brier-7b-no-split - will assume that the vocabulary was not modified.
+  warnings.warn(
+2 items, 2 to do
+(MainProcess pid=1570494) INFO 11-25 15:47:30 [api_utils.py:286] non-default args: {'max_model_len': 5632, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'enable_lora': True, 'max_lora_rank': 8, 'model': '/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6'}
+(MainProcess pid=1570494) WARNING 11-25 15:47:30 [arg_utils.py:1910] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=1570494) INFO 11-25 15:47:30 [model.py:699] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=1570494) INFO 11-25 15:47:30 [model.py:2109] Using max model len 5632
+(MainProcess pid=1570494) INFO 11-25 15:47:30 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1570494) INFO 11-25 15:47:30 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1570494) INFO 11-25 15:47:31 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6', speculative_config=None, tokenizer='/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=5632, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/scratch/hf/hub/models--mehuldamani--hotpot-v2-brier-7b-no-split/snapshots/f8f97c3a773213d63f40ca4cec1a7f845e9631c6, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=1570494) INFO 11-25 15:47:32 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_8fd8548b751840549cebcd7f2133889b backend=nccl
+(MainProcess pid=1570494) INFO 11-25 15:47:32 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(MainProcess pid=1570494) INFO 11-25 15:47:32 [gpu_worker.py:479] Using V2 Model Runner
+(MainProcess pid=1570494) INFO 11-25 15:47:32 [model_runner.py:375] Loading model from scratch...
+(MainProcess pid=1570494) INFO 11-25 15:47:33 [cuda.py:526] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(MainProcess pid=1570494) INFO 11-25 15:47:33 [flash_attn.py:1167] Using FlashAttention version 2
+(MainProcess pid=1570494) INFO 11-25 15:47:33 [weight_utils.py:1063] Filesystem type for checkpoints: XFS. Checkpoint size: 14.19 GiB. Available RAM: 75.34 GiB.
+(MainProcess pid=1570494) INFO 11-25 15:47:33 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:00,  3.31it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:00<00:00,  3.31it/s]
+
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:00<00:00,  3.55it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:00<00:00,  4.27it/s]
+
+(MainProcess pid=1570494) INFO 11-25 15:47:34 [default_loader.py:484] Loading weights took 0.94 seconds
+(MainProcess pid=1570494) INFO 11-25 15:47:34 [punica_selector.py:20] Using PunicaWrapperGPU.
+(MainProcess pid=1570494) INFO 11-25 15:47:34 [model_runner.py:407] Model loading took 14.25 GiB memory and 2.420979 seconds
+(MainProcess pid=1570494) INFO 11-25 15:47:34 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(MainProcess pid=1570494) INFO 11-25 15:47:34 [torch_utils.py:286] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(MainProcess pid=1570494) INFO 11-25 15:47:34 [utils.py:343] Using LBNHC KV cache layout.
+(MainProcess pid=1570494) INFO 11-25 15:47:35 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=29
+(MainProcess pid=1570494) INFO 11-25 15:47:35 [decorators.py:312] Directly load AOT compilation from path /home/rrenaud/.cache/vllm/torch_compile_cache/torch_aot_compile/29a4db009f13eadf4482d2ae024cf465e2c4f51abbabe8dbc7038bc995bceea9/rank_0_0/model
+(MainProcess pid=1570494) INFO 11-25 15:47:35 [monitor.py:53] torch.compile took 0.12 s in total
+(MainProcess pid=1570494) WARNING 11-25 15:47:35 [utils.py:276] Using default LoRA kernel configs
+[rank0]:[W1125 15:47:35.871584853 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20905984, total: 25336807424).
+[rank0]:[W1125 15:47:36.252912349 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20905984, total: 25336807424).
+[rank0]:[W1125 15:47:36.629533093 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20905984, total: 25336807424).
+(MainProcess pid=1570494) INFO 11-25 15:47:36 [monitor.py:81] Initial profiling/warmup run took 1.22 s
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/102 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   2%|▏         | 2/102 [00:00<00:08, 12.43it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 4/102 [00:00<00:07, 12.83it/s]
+Capturing CUDA graphs (PIECEWISE):   6%|▌         | 6/102 [00:00<00:07, 12.88it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 8/102 [00:00<00:07, 12.93it/s]
+Capturing CUDA graphs (PIECEWISE):  10%|▉         | 10/102 [00:00<00:07, 13.12it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 12/102 [00:00<00:06, 13.06it/s]
+Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 14/102 [00:01<00:06, 13.25it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 16/102 [00:01<00:06, 13.42it/s]
+Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 18/102 [00:01<00:06, 13.94it/s]
+Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 20/102 [00:01<00:05, 14.30it/s]
+Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 22/102 [00:01<00:05, 14.60it/s]
+Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 24/102 [00:01<00:05, 14.82it/s]
+Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 26/102 [00:01<00:05, 15.06it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 28/102 [00:01<00:04, 15.28it/s]
+Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 30/102 [00:02<00:04, 15.48it/s]
+Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 32/102 [00:02<00:04, 15.72it/s]
+Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 35/102 [00:02<00:03, 17.97it/s]
+Capturing CUDA graphs (PIECEWISE):  36%|███▋      | 37/102 [00:02<00:03, 16.69it/s]
+Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 40/102 [00:02<00:03, 18.24it/s]
+Capturing CUDA graphs (PIECEWISE):  42%|████▏     | 43/102 [00:02<00:02, 19.79it/s]
+Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 46/102 [00:02<00:02, 20.28it/s]
+Capturing CUDA graphs (PIECEWISE):  48%|████▊     | 49/102 [00:03<00:02, 21.35it/s]
+Capturing CUDA graphs (PIECEWISE):  51%|█████     | 52/102 [00:03<00:02, 22.09it/s]
+Capturing CUDA graphs (PIECEWISE):  54%|█████▍    | 55/102 [00:03<00:02, 23.10it/s]
+Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 58/102 [00:03<00:01, 23.16it/s]
+Capturing CUDA graphs (PIECEWISE):  60%|█████▉    | 61/102 [00:03<00:01, 23.94it/s]
+Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 64/102 [00:03<00:01, 23.96it/s]
+Capturing CUDA graphs (PIECEWISE):  66%|██████▌   | 67/102 [00:03<00:01, 24.81it/s]
+Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 70/102 [00:03<00:01, 23.20it/s]
+Capturing CUDA graphs (PIECEWISE):  72%|███████▏  | 73/102 [00:04<00:01, 24.32it/s]
+Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 76/102 [00:04<00:01, 24.78it/s]
+Capturing CUDA graphs (PIECEWISE):  77%|███████▋  | 79/102 [00:04<00:00, 25.80it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 82/102 [00:04<00:00, 26.03it/s]
+Capturing CUDA graphs (PIECEWISE):  83%|████████▎ | 85/102 [00:04<00:00, 26.81it/s]
+Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 88/102 [00:04<00:00, 26.86it/s]
+Capturing CUDA graphs (PIECEWISE):  89%|████████▉ | 91/102 [00:04<00:00, 27.47it/s]
+Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 94/102 [00:04<00:00, 27.66it/s]
+Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 98/102 [00:04<00:00, 28.22it/s]
+Capturing CUDA graphs (PIECEWISE):  99%|█████████▉| 101/102 [00:05<00:00, 28.18it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 102/102 [00:05<00:00, 20.08it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 28.60it/s]
+(MainProcess pid=1570494) INFO 11-25 15:47:44 [model_runner.py:1087] Graph capturing finished in 6 secs, took 0.68 GiB
+(MainProcess pid=1570494) INFO 11-25 15:47:44 [gpu_worker.py:692] Available KV cache memory: 3.69 GiB
+(MainProcess pid=1570494) INFO 11-25 15:47:44 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8500 is equivalent to --gpu-memory-utilization=0.8169 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8831. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(MainProcess pid=1570494) INFO 11-25 15:47:44 [kv_cache_utils.py:2464] GPU KV cache size: 69,024 tokens, Maximum concurrency for 5,632 tokens per request: 12.26x
+(MainProcess pid=1570494) INFO 11-25 15:47:44 [kernel_warmup.py:172] JIT kernel warmup starting.
+(MainProcess pid=1570494) INFO 11-25 15:47:44 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/102 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   2%|▏         | 2/102 [00:00<00:07, 12.66it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 4/102 [00:00<00:07, 12.70it/s]
+Capturing CUDA graphs (PIECEWISE):   6%|▌         | 6/102 [00:00<00:07, 12.93it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 8/102 [00:00<00:07, 13.06it/s]
+Capturing CUDA graphs (PIECEWISE):  10%|▉         | 10/102 [00:00<00:06, 13.30it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 12/102 [00:00<00:06, 13.48it/s]
+Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 14/102 [00:01<00:06, 13.63it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 16/102 [00:01<00:06, 13.75it/s]
+Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 18/102 [00:01<00:05, 14.27it/s]
+Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 20/102 [00:01<00:05, 14.63it/s]
+Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 22/102 [00:01<00:05, 14.92it/s]
+Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 24/102 [00:01<00:05, 15.06it/s]
+Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 26/102 [00:01<00:04, 15.32it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 28/102 [00:01<00:04, 15.54it/s]
+Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 30/102 [00:02<00:04, 15.75it/s]
+Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 32/102 [00:02<00:04, 15.99it/s]
+Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 35/102 [00:02<00:03, 18.02it/s]
+Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 38/102 [00:02<00:03, 19.27it/s]
+Capturing CUDA graphs (PIECEWISE):  40%|████      | 41/102 [00:02<00:02, 20.66it/s]
+Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 44/102 [00:02<00:02, 21.26it/s]
+Capturing CUDA graphs (PIECEWISE):  46%|████▌     | 47/102 [00:02<00:02, 22.16it/s]
+Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 50/102 [00:02<00:02, 22.60it/s]
+Capturing CUDA graphs (PIECEWISE):  52%|█████▏    | 53/102 [00:03<00:02, 23.69it/s]
+Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 56/102 [00:03<00:01, 23.96it/s]
+Capturing CUDA graphs (PIECEWISE):  58%|█████▊    | 59/102 [00:03<00:01, 24.71it/s]
+Capturing CUDA graphs (PIECEWISE):  61%|██████    | 62/102 [00:03<00:01, 24.68it/s]
+Capturing CUDA graphs (PIECEWISE):  64%|██████▎   | 65/102 [00:03<00:01, 25.34it/s]
+Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 68/102 [00:03<00:01, 25.51it/s]
+Capturing CUDA graphs (PIECEWISE):  70%|██████▉   | 71/102 [00:03<00:01, 26.25it/s]
+Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 74/102 [00:03<00:01, 26.28it/s]
+Capturing CUDA graphs (PIECEWISE):  75%|███████▌  | 77/102 [00:04<00:00, 27.00it/s]
+Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 80/102 [00:04<00:00, 27.06it/s]
+Capturing CUDA graphs (PIECEWISE):  81%|████████▏ | 83/102 [00:04<00:00, 27.72it/s]
+Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 86/102 [00:04<00:00, 27.65it/s]
+Capturing CUDA graphs (PIECEWISE):  87%|████████▋ | 89/102 [00:04<00:00, 27.65it/s]
+Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 92/102 [00:04<00:00, 27.76it/s]
+Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 96/102 [00:04<00:00, 28.62it/s]
+Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 100/102 [00:04<00:00, 29.13it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 102/102 [00:04<00:00, 20.96it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/70 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   6%|▌         | 4/70 [00:00<00:02, 28.64it/s]
+Capturing CUDA graphs (FULL):  11%|█▏        | 8/70 [00:00<00:02, 28.69it/s]
+Capturing CUDA graphs (FULL):  17%|█▋        | 12/70 [00:00<00:02, 28.94it/s]
+Capturing CUDA graphs (FULL):  23%|██▎       | 16/70 [00:00<00:01, 29.13it/s]
+Capturing CUDA graphs (FULL):  29%|██▊       | 20/70 [00:00<00:01, 30.28it/s]
+Capturing CUDA graphs (FULL):  34%|███▍      | 24/70 [00:00<00:01, 31.22it/s]
+Capturing CUDA graphs (FULL):  40%|████      | 28/70 [00:00<00:01, 31.88it/s]
+Capturing CUDA graphs (FULL):  46%|████▌     | 32/70 [00:01<00:01, 32.27it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 36/70 [00:01<00:01, 33.26it/s]
+Capturing CUDA graphs (FULL):  57%|█████▋    | 40/70 [00:01<00:00, 34.15it/s]
+Capturing CUDA graphs (FULL):  63%|██████▎   | 44/70 [00:01<00:00, 34.90it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 48/70 [00:01<00:00, 35.74it/s]
+Capturing CUDA graphs (FULL):  74%|███████▍  | 52/70 [00:01<00:00, 36.00it/s]
+Capturing CUDA graphs (FULL):  80%|████████  | 56/70 [00:01<00:00, 36.53it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 60/70 [00:01<00:00, 37.24it/s]
+Capturing CUDA graphs (FULL):  93%|█████████▎| 65/70 [00:01<00:00, 39.14it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 70/70 [00:02<00:00, 39.79it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 70/70 [00:02<00:00, 34.53it/s]
+(MainProcess pid=1570494) INFO 11-25 15:47:52 [model_runner.py:1087] Graph capturing finished in 8 secs, took 0.46 GiB
+(MainProcess pid=1570494) INFO 11-25 15:47:52 [gpu_worker.py:892] CUDA graph pool memory: 0.46 GiB (actual), 0.78 GiB (estimated), difference: 0.32 GiB (70.7%).
+(MainProcess pid=1570494) INFO 11-25 15:47:52 [gpu_worker.py:955] Free memory on device (23.21/23.6 GiB) on startup. Desired GPU memory utilization is (0.85, 20.06 GiB). Actual usage is 14.56 GiB for consumed memory (weights + non-torch), 1.81 GiB for peak activation, and 0.46 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=3310982247` (3.08 GiB) to fit into requested memory, or `--kv-cache-memory=6697184768` (6.24 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.69 GiB.
+(MainProcess pid=1570494) INFO 11-25 15:47:52 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=1570494) INFO 11-25 15:47:53 [core.py:373] init engine (profile, create kv cache, warmup model) took 18.21 s (compilation: 0.12 s)
+(MainProcess pid=1570494) INFO 11-25 15:47:53 [hf.py:646] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=1570494) WARNING 11-25 15:47:53 [input_processor.py:256] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.
+(MainProcess pid=1570494) WARNING 11-25 15:48:05 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _lora_shrink_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(MainProcess pid=1570494) WARNING 11-25 15:48:05 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _lora_expand_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+{"em": 0.502, "format_ok": 1.0, "truncated": 0.0, "accuracy": 0.502, "mean_tokens": 254.764, "answer_changed": 0.306, "right_to_wrong": 0.048, "wrong_to_right": 0.12, "conf_parsed": 1.0, "mean_conf": 0.5193, "questions": 500, "brier_parsed": 0.1843, "auroc_parsed": 0.7953, "brier": 0.184255, "auroc": 0.7953167250676011, "ece": 0.04790000000000005, "mean_conf_all": 0.5193, "split": "dev", "tag": "step1", "model": "mehuldamani/hotpot-v2-brier-7b-no-split", "adapter": "/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/c/checkpoints/rlcr21_exact_lr0.00024_W0.0054_s300_tq_pg1exa_bRLCR/step1"}
+{"em": 0.514, "format_ok": 0.998, "truncated": 0.002, "accuracy": 0.514, "mean_tokens": 254.74, "answer_changed": 0.314, "right_to_wrong": 0.044, "wrong_to_right": 0.128, "conf_parsed": 0.998, "mean_conf": 0.5193, "questions": 500, "brier_parsed": 0.1854, "auroc_parsed": 0.7887, "brier": 0.185075, "auroc": 0.7895229860210404, "ece": 0.045699999999999914, "mean_conf_all": 0.5183, "split": "dev", "tag": "step2", "model": "mehuldamani/hotpot-v2-brier-7b-no-split", "adapter": "/data/gpuq-runs/rrenaud/rlcr21-smoke/run-20261125T190754Z-b2ca238df3/c/checkpoints/rlcr21_exact_lr0.00024_W0.0054_s300_tq_pg1exa_bRLCR/step2"}

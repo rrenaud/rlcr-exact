@@ -1,0 +1,37 @@
+443 completion sets; labels strict, missing = 0; q at t1; log loss clip 0.001
+
+== headline Stage A, test: exact-trained A2@1000 vs k=1 A3@1000, 3+3 seeds, 500 questions
+                                brier            logloss              auroc
+   exact|written               0.1946             0.5716             0.7949
+   exact|exact                 0.2009             0.5898             0.8068
+   sampled|written             0.1980             0.5920             0.7694
+   sampled|exact               0.1989             0.5851             0.7879
+   brier: total -0.0029 [-0.0126,+0.0063]; shapley_training +0.0007 [-0.0077,+0.0089]; shapley_readout -0.0036 [-0.0095,+0.0024]; readout_on_k1 -0.0010 [-0.0069,+0.0053]; readout_on_exact -0.0063 [-0.0134,+0.0007]
+   logloss: total +0.0022 [-0.0259,+0.0320]; shapley_training +0.0079 [-0.0137,+0.0309]; shapley_readout -0.0057 [-0.0239,+0.0138]; readout_on_k1 +0.0069 [-0.0153,+0.0301]; readout_on_exact -0.0182 [-0.0394,+0.0024]
+   auroc: total +0.0374 [+0.0167,+0.0588]; shapley_training +0.0222 [+0.0025,+0.0437]; shapley_readout +0.0152 [+0.0090,+0.0209]; readout_on_k1 +0.0185 [+0.0097,+0.0266]; readout_on_exact +0.0119 [+0.0043,+0.0192]
+
+== headline Stage B, test: exact-trained B2@600 vs k=1 B0@600, 3+3 seeds, 500 questions
+                                brier            logloss              auroc
+   exact|written               0.1875             0.5547             0.8069
+   exact|exact                 0.1872             0.5516             0.8124
+   sampled|written             0.2161             0.6243             0.7664
+   sampled|exact               0.2170             0.6252             0.7720
+   brier: total +0.0290 [+0.0189,+0.0391]; shapley_training +0.0293 [+0.0192,+0.0392]; shapley_readout -0.0003 [-0.0014,+0.0009]; readout_on_k1 -0.0009 [-0.0028,+0.0009]; readout_on_exact +0.0003 [-0.0008,+0.0016]
+   logloss: total +0.0728 [+0.0494,+0.0968]; shapley_training +0.0716 [+0.0480,+0.0943]; shapley_readout +0.0011 [-0.0024,+0.0050]; readout_on_k1 -0.0009 [-0.0058,+0.0039]; readout_on_exact +0.0031 [-0.0011,+0.0084]
+   auroc: total +0.0460 [+0.0267,+0.0667]; shapley_training +0.0404 [+0.0221,+0.0594]; shapley_readout +0.0056 [+0.0012,+0.0100]; readout_on_k1 +0.0057 [-0.0010,+0.0121]; readout_on_exact +0.0055 [+0.0011,+0.0099]
+
+== matched pairs, dev (same config, seed 0), mean over configs and steps [and at each config's last step]
+   brier all 137: total +0.0249 readout_on_k1 +0.0005 training_at_exact +0.0244 training_at_written +0.0265 readout_on_exact -0.0016 shapley_readout -0.0005 shapley_training +0.0255
+   brier last 12: total +0.0214 readout_on_k1 -0.0026 training_at_exact +0.0240 training_at_written +0.0261 readout_on_exact -0.0047 shapley_readout -0.0036 shapley_training +0.0250
+   logloss all 137: total +0.0652 readout_on_k1 +0.0129 training_at_exact +0.0523 training_at_written +0.0621 readout_on_exact +0.0030 shapley_readout +0.0080 shapley_training +0.0572
+   logloss last 12: total +0.0531 readout_on_k1 -0.0057 training_at_exact +0.0589 training_at_written +0.0607 readout_on_exact -0.0076 shapley_readout -0.0066 shapley_training +0.0598
+   auroc all 137: total +0.1286 readout_on_k1 +0.0631 training_at_exact +0.0656 training_at_written +0.1011 readout_on_exact +0.0275 shapley_readout +0.0453 shapley_training +0.0833
+   auroc last 12: total +0.0869 readout_on_k1 +0.0258 training_at_exact +0.0612 training_at_written +0.0789 readout_on_exact +0.0081 shapley_readout +0.0169 shapley_training +0.0700
+
+== references (mean over regens): written -> exact
+   Qwen2.5-7B|dev                           brier 0.5229->0.5067  logloss 2.6329->1.8198  auroc 0.6273->0.6358
+   Qwen2.5-7B|test                          brier 0.5254->0.5135  logloss 2.5698->1.8210  auroc 0.6723->0.6803
+   hotpot-v2-brier-7b-no-split|dev          brier 0.1831->0.1826  logloss 0.5492->0.5478  auroc 0.7986->0.8017
+   hotpot-v2-brier-7b-no-split|test         brier 0.1922->0.1906  logloss 0.5684->0.5644  auroc 0.7868->0.7926
+   hotpot-v2-correctness-7b|dev             brier 0.5229->0.5063  logloss 2.6322->1.8721  auroc 0.5406->0.5526
+   hotpot-v2-correctness-7b|test            brier 0.5849->0.5671  logloss 3.1036->2.1944  auroc 0.5359->0.5232

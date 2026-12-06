@@ -1,0 +1,53 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-19T09:13:23+00:00",
+ "requeues": null,
+ "n_missing": 6,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "rollouts_math_fresh_dev.slim.jsonl.gz",
+   "source": "rollouts_math_fresh_dev.jsonl",
+   "rows": 1000,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "rollouts_math_fresh_test.slim.jsonl.gz",
+   "source": "rollouts_math_fresh_test.jsonl",
+   "rows": 1000,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "rollouts_math_fresh_train.slim.jsonl.gz",
+   "source": "rollouts_math_fresh_train.jsonl",
+   "rows": 2000,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  }
+ ],
+ "tier3": []
+}

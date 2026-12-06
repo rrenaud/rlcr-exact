@@ -1,0 +1,40 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-19T21:39:43+00:00",
+ "requeues": null,
+ "n_missing": 1,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "train_rlcr11-math_sampled_lr0.00037_W0.02_s0_F0.053.jsonl",
+  "gen_eval_math/gen_eval_math.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "gen_eval_math/gen_math_dev.slim.jsonl.gz",
+   "source": "gen_eval_math/gen_math_dev.jsonl",
+   "rows": 1000,
+   "dropped": [
+    "prompt",
+    "text"
+   ]
+  },
+  {
+   "file": "gen_eval_math/gen_math_test.slim.jsonl.gz",
+   "source": "gen_eval_math/gen_math_test.jsonl",
+   "rows": 1000,
+   "dropped": [
+    "prompt",
+    "text"
+   ]
+  }
+ ],
+ "tier3": [
+  "gen_eval_math/gen_math_dev.jsonl.gz",
+  "gen_eval_math/gen_math_test.jsonl.gz"
+ ]
+}

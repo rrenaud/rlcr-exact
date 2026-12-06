@@ -1,0 +1,12 @@
+A0 exact: exit 0 checkpoints: step2 step4  evals: dev_step2.json dev_step4.json 
+{"event": "checkpoint", "step": 2, "compute_s": 10.1, "attempt": "1"}
+{"event": "checkpoint", "step": 4, "compute_s": 20.2, "attempt": "1"}
+B0 sampled: exit 0 checkpoints: step1 step2  evals: dev_step1.json dev_step2.json 
+{"event": "checkpoint", "step": 1, "compute_s": 59.1, "attempt": "1"}
+{"event": "checkpoint", "step": 2, "compute_s": 123.7, "attempt": "1"}
+2 items, 0 to do
+ref: exit 0
+dev_hotpot-v2-brier-7b-no-split_regen0.json {'accuracy': 0.504, 'em': 0.504, 'format_ok': 1.0, 'brier': 0.18629, 'auroc': 0.7908346134152586, 'ece': 0.03880000000000004, 'conf_parsed': 1.0, 'answer_changed': 0.32}
+dev_hotpot-v2-brier-7b-no-split_regen1.json {'accuracy': 0.522, 'em': 0.522, 'format_ok': 1.0, 'brier': 0.18461000000000002, 'auroc': 0.7891357668446112, 'ece': 0.06059999999999997, 'conf_parsed': 1.0, 'answer_changed': 0.298}
+dev_step2.json {'accuracy': 0.532, 'em': 0.532, 'format_ok': 0.996, 'brier': 0.412275, 'auroc': 0.5542863569179359, 'ece': 0.4069, 'conf_parsed': 0.996, 'answer_changed': 0.054}
+dev_step4.json {'accuracy': 0.536, 'em': 0.536, 'format_ok': 0.996, 'brier': 0.39856, 'auroc': 0.5629985846628924, 'ece': 0.38759999999999994, 'conf_parsed': 0.996, 'answer_changed': 0.086}

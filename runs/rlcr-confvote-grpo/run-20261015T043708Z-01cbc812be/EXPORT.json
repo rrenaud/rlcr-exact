@@ -1,0 +1,64 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-15T04:43:56+00:00",
+ "requeues": null,
+ "n_missing": 5,
+ "tier1": [
+  "config.json",
+  "eval_1.txt",
+  "eval_1_curves.json",
+  "manifest.json",
+  "outcome.json",
+  "scored_0.jsonl",
+  "scored_1.jsonl",
+  "step_stderr.log",
+  "train.jsonl",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "eval_1.slim.jsonl.gz",
+   "source": "eval_1.jsonl",
+   "rows": 8,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "roll_0.slim.jsonl.gz",
+   "source": "roll_0.jsonl",
+   "rows": 4,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "roll_1.slim.jsonl.gz",
+   "source": "roll_1.jsonl",
+   "rows": 4,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  }
+ ],
+ "tier3": [
+  "eval_1.jsonl.gz",
+  "roll_0.jsonl.gz",
+  "roll_1.jsonl.gz"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "scripts/pitfalls_run.sh",
+    "sampled",
+    "200",
+    "--warm-ce",
+    "1",
+    "--warm-steps",
+    "50"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact/pitfalls-sustech",
+  "description": "pitfalls-sustech@31de01c sampled warm-ce 1x50 seed 200 (pair: prereg-B B0 sampled)",
+  "ended_at": "2026-11-27T19:54:28+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 4099,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T10:23:32+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4101,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T10:23:33+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261127T111140Z-9d0258f4f2\", \"uid\": 1002}",
+      "event": "preemption_requested",
+      "id": 4109,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T11:11:40+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 1, \"unit\": \"gpuq-run-20261127T102332Z-502fa088a1-r1.service\"}",
+      "event": "requeued",
+      "id": 4110,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T11:12:20+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4113,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T11:13:17+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261127T111811Z-0b26a0ff91\", \"uid\": 1002}",
+      "event": "preemption_requested",
+      "id": 4115,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T11:18:11+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 2, \"unit\": \"gpuq-run-20261127T102332Z-502fa088a1-r2.service\"}",
+      "event": "requeued",
+      "id": 4116,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T11:18:47+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4142,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T12:24:44+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261127T122515Z-259cbe1b96\", \"uid\": 1002}",
+      "event": "preemption_requested",
+      "id": 4144,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T12:25:15+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 3, \"unit\": \"gpuq-run-20261127T102332Z-502fa088a1-r3.service\"}",
+      "event": "requeued",
+      "id": 4146,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T12:26:06+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4151,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T14:04:05+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4152,
+      "run_id": "run-20261127T102332Z-502fa088a1",
+      "timestamp": "2026-11-27T19:54:28+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-11-27T21:04:05+00:00",
+  "expected_seconds": 25200.0,
+  "experiment_id": "pitfalls-B",
+  "heartbeat_at": "2026-11-27T19:54:25+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261127T095517Z-3cde7e454a",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "31de01c339adc43f49d67733841b6c0085e4c8af",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 3,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/pitfalls-B/run-20261127T102332Z-502fa088a1",
+  "run_id": "run-20261127T102332Z-502fa088a1",
+  "seq": 1304,
+  "service_result": "success",
+  "started_at": "2026-11-27T14:04:05+00:00",
+  "state": "completed",
+  "submitted_at": "2026-11-27T10:23:32+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261127T102332Z-502fa088a1-r3.service",
+  "username": "rrenaud"
+}

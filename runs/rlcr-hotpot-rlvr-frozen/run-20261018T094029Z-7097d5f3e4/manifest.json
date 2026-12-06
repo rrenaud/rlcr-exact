@@ -1,0 +1,76 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "TASK=hotpot-rlvr-11",
+    "/bin/bash",
+    "scripts/run_frozen.sh",
+    "sampled",
+    "0.00037",
+    "0",
+    "--answer-kl",
+    "0.02",
+    "--support-floor",
+    "0.053",
+    "--samples-per-row",
+    "16",
+    "--ref-topk",
+    "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-frozen/run-20261018T050522Z-eeac77918e/ref_topk_train",
+    "--grad-decomp-every",
+    "25"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "rlcr11 sampled k=16 draws/row, exact-leader config lr 3.7e-4 W 0.02 F 0.053 (dose-response k=1..exact), 500 steps, gen check",
+  "ended_at": "2026-10-18T13:25:40+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 545,
+      "run_id": "run-20261018T094029Z-7097d5f3e4",
+      "timestamp": "2026-10-18T09:40:29+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 552,
+      "run_id": "run-20261018T094029Z-7097d5f3e4",
+      "timestamp": "2026-10-18T12:10:51+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 553,
+      "run_id": "run-20261018T094029Z-7097d5f3e4",
+      "timestamp": "2026-10-18T13:25:40+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-10-18T13:20:51+00:00",
+  "expected_seconds": 4200.0,
+  "experiment_id": "rlcr-hotpot-rlvr-frozen",
+  "heartbeat_at": "2026-10-18T13:25:38+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "provenance": {
+    "git_revision_at_start": "26883f5b43fb8d81abd27962b5532a7dfe487ec4",
+    "kernel": "7.3.0-rc3-dmabuf-mapfence-20261008",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-frozen/run-20261018T094029Z-7097d5f3e4",
+  "run_id": "run-20261018T094029Z-7097d5f3e4",
+  "seq": 180,
+  "service_result": "success",
+  "started_at": "2026-10-18T12:10:51+00:00",
+  "state": "completed",
+  "submitted_at": "2026-10-18T09:40:29+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261018T094029Z-7097d5f3e4.service",
+  "username": "rrenaud"
+}

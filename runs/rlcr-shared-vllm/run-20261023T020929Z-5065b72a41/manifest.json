@@ -1,0 +1,91 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "TASK=hotpot-rlvr-11",
+    "GEN_EVAL=0",
+    "PY=/home/rrenaud/envs/vllm/bin/python",
+    "/bin/bash",
+    "scripts/run_frozen.sh",
+    "exact",
+    "0.0001",
+    "1",
+    "--steps",
+    "300",
+    "--eval-every",
+    "100",
+    "--skip-initial-eval",
+    "--backend",
+    "vllm",
+    "--refresh-every",
+    "1",
+    "--gen-dev-every",
+    "50",
+    "--answer-pg",
+    "1",
+    "--pg-balance",
+    "rlcr",
+    "--pg-reward",
+    "exact",
+    "--grad-decomp-every",
+    "20",
+    "--answer-kl",
+    "0.02",
+    "--problems-per-step",
+    "16"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "Stage B: kappa=1 W0.02 F0 exact lr 1e-4, 16x8 per step, 300 steps, seed 1 (repeat of e83b1212b9, SNR logging fixed)",
+  "ended_at": "2026-10-23T06:02:02+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 1029,
+      "run_id": "run-20261023T020929Z-5065b72a41",
+      "timestamp": "2026-10-23T02:09:29+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 1031,
+      "run_id": "run-20261023T020929Z-5065b72a41",
+      "timestamp": "2026-10-23T02:16:09+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 1034,
+      "run_id": "run-20261023T020929Z-5065b72a41",
+      "timestamp": "2026-10-23T06:02:02+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-10-23T06:06:09+00:00",
+  "expected_seconds": 13800.0,
+  "experiment_id": "rlcr-shared-vllm",
+  "heartbeat_at": "2026-10-23T06:02:01+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "provenance": {
+    "git_revision_at_start": "fbfa7463613a0d8d56c2f4fcf3e659a6d59668b9",
+    "kernel": "7.3.0-rc3-dmabuf-mapfence-20261008",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-shared-vllm/run-20261023T020929Z-5065b72a41",
+  "run_id": "run-20261023T020929Z-5065b72a41",
+  "seq": 337,
+  "service_result": "success",
+  "started_at": "2026-10-23T02:16:09+00:00",
+  "state": "completed",
+  "submitted_at": "2026-10-23T02:09:29+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261023T020929Z-5065b72a41.service",
+  "username": "rrenaud"
+}

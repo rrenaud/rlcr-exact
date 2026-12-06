@@ -1,0 +1,257 @@
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<00:47,  7.14it/s]
+Loading weights:  19%|█▉        | 65/338 [00:00<00:00, 324.89it/s]
+Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 380.13it/s]
+Loading weights:  50%|█████     | 170/338 [00:00<00:00, 449.85it/s]
+Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 436.77it/s]
+Loading weights:  79%|███████▉  | 268/338 [00:00<00:00, 452.25it/s]
+Loading weights:  96%|█████████▋| 326/338 [00:00<00:00, 489.88it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 427.26it/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.
+
+  0%|          | 0/10 [00:00<?, ?it/s]
+ 10%|█         | 1/10 [00:31<04:45, 31.73s/it]
+                                              
+
+ 10%|█         | 1/10 [00:31<04:45, 31.73s/it]
+ 20%|██        | 2/10 [00:49<03:10, 23.76s/it]
+                                              
+
+ 20%|██        | 2/10 [00:49<03:10, 23.76s/it]
+ 30%|███       | 3/10 [01:16<02:56, 25.28s/it]
+                                              
+
+ 30%|███       | 3/10 [01:16<02:56, 25.28s/it]
+ 40%|████      | 4/10 [02:09<03:35, 35.95s/it]
+                                              
+
+ 40%|████      | 4/10 [02:09<03:35, 35.95s/it]
+ 50%|█████     | 5/10 [02:52<03:12, 38.48s/it]
+                                              
+
+ 50%|█████     | 5/10 [02:52<03:12, 38.48s/it]
+ 60%|██████    | 6/10 [03:10<02:06, 31.65s/it]
+                                              
+
+ 60%|██████    | 6/10 [03:10<02:06, 31.65s/it]
+ 70%|███████   | 7/10 [03:34<01:27, 29.02s/it]
+                                              
+
+ 70%|███████   | 7/10 [03:34<01:27, 29.02s/it]
+ 80%|████████  | 8/10 [04:09<01:02, 31.00s/it]
+                                              
+
+ 80%|████████  | 8/10 [04:09<01:02, 31.00s/it]
+ 90%|█████████ | 9/10 [04:37<00:30, 30.06s/it]
+                                              
+
+ 90%|█████████ | 9/10 [04:37<00:30, 30.06s/it]
+100%|██████████| 10/10 [05:16<00:00, 32.72s/it]
+                                               
+
+100%|██████████| 10/10 [05:16<00:00, 32.72s/it]
+                                               
+
+100%|██████████| 10/10 [05:16<00:00, 32.72s/it]
+100%|██████████| 10/10 [05:16<00:00, 31.62s/it]
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   1%|▏         | 5/338 [00:00<00:06, 49.13it/s]
+Loading weights:  21%|██        | 71/338 [00:00<00:00, 403.78it/s]
+Loading weights:  40%|███▉      | 134/338 [00:00<00:00, 504.03it/s]
+Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 535.10it/s]
+Loading weights:  78%|███████▊  | 265/338 [00:00<00:00, 587.83it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 578.86it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 540.59it/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.
+
+  0%|          | 0/10 [00:00<?, ?it/s]
+ 10%|█         | 1/10 [00:46<06:55, 46.19s/it]
+                                              
+
+ 10%|█         | 1/10 [00:46<06:55, 46.19s/it]
+ 20%|██        | 2/10 [00:52<03:01, 22.65s/it]
+                                              
+
+ 20%|██        | 2/10 [00:52<03:01, 22.65s/it]Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/trie-minimization/portable/examples/trl_hotpot_smoke.py", line 60, in <module>
+    trainer.train()
+    ~~~~~~~~~~~~~^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/trainer.py", line 1424, in train
+    return inner_training_loop(
+        args=args,
+    ...<2 lines>...
+        ignore_keys_for_eval=ignore_keys_for_eval,
+    )
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/trainer.py", line 1506, in _inner_training_loop
+    self._run_epoch(
+    ~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<9 lines>...
+        steps_trained_in_current_epoch=steps_trained_in_current_epoch,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/trainer.py", line 1734, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py", line 1581, in training_step
+    output = super().training_step(model, inputs, num_items_in_batch)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/trainer.py", line 1900, in training_step
+    inputs = self._prepare_inputs(inputs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/trl/extras/profiling.py", line 211, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py", line 1610, in _prepare_inputs
+    generation_batch = self._generate_and_score_completions(generation_batch)
+  File "/home/rrenaud/rlcr-exact/trie-minimization/portable/examples/../trl_digit_confidence.py", line 97, in _generate_and_score_completions
+    out = super()._generate_and_score_completions(inputs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py", line 2542, in _generate_and_score_completions
+    ) = self._generate(prompts)
+        ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py", line 2317, in _generate
+    completion_ids, logprobs, sampling_mask = self._generate_single_turn(
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        prompt_ids, images, multimodal_fields, num_generations
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py", line 1943, in _generate_single_turn
+    prompt_completion_ids = unwrapped_model.generate(
+        **generate_inputs, generation_config=self.generation_config
+    )
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/peft/peft_model.py", line 1012, in generate
+    return self.get_base_model().generate(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/generation/utils.py", line 2535, in generate
+    result = decoding_method(
+        self,
+    ...<5 lines>...
+        **model_kwargs,
+    )
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/generation/utils.py", line 2728, in _sample
+    outputs = self._prefill(
+        input_ids,
+    ...<2 lines>...
+        is_first_iteration=not generation_config.is_assistant,
+    )
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/generation/utils.py", line 3776, in _prefill
+    return self(**model_inputs, return_dict=True)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/trl/trainer/utils.py", line 1646, in _fused_forward
+    return original_forward(*args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/utils/generic.py", line 843, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 476, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/utils/generic.py", line 917, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/utils/output_capturing.py", line 253, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 411, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 313, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 47, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ~~~~~~~~~~~~^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/envs/trl/lib/python3.13/site-packages/peft/tuners/lora/layer.py", line 1102, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.32 GiB. GPU 0 has a total capacity of 23.60 GiB of which 2.15 GiB is free. Including non-PyTorch memory, this process has 21.43 GiB memory in use. Of the allocated memory 17.93 GiB is allocated by PyTorch, and 3.04 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   5%|▍         | 16/338 [00:00<00:02, 155.30it/s]
+Loading weights:  26%|██▌       | 87/338 [00:00<00:00, 437.26it/s]
+Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 548.48it/s]
+Loading weights:  65%|██████▌   | 221/338 [00:00<00:00, 570.13it/s]
+Loading weights:  86%|████████▌ | 291/338 [00:00<00:00, 586.72it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 565.59it/s]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None}.
+
+  0%|          | 0/10 [00:00<?, ?it/s]
+ 10%|█         | 1/10 [00:29<04:24, 29.34s/it]
+                                              
+
+ 10%|█         | 1/10 [00:29<04:24, 29.34s/it]
+ 20%|██        | 2/10 [00:46<02:56, 22.01s/it]
+                                              
+
+ 20%|██        | 2/10 [00:46<02:56, 22.01s/it]
+ 30%|███       | 3/10 [01:19<03:10, 27.17s/it]
+                                              
+
+ 30%|███       | 3/10 [01:19<03:10, 27.17s/it]
+ 40%|████      | 4/10 [01:51<02:54, 29.16s/it]
+                                              
+
+ 40%|████      | 4/10 [01:51<02:54, 29.16s/it]
+ 50%|█████     | 5/10 [02:11<02:09, 25.85s/it]
+                                              
+
+ 50%|█████     | 5/10 [02:11<02:09, 25.85s/it]
+ 60%|██████    | 6/10 [02:37<01:43, 25.92s/it]
+                                              
+
+ 60%|██████    | 6/10 [02:37<01:43, 25.92s/it]
+ 70%|███████   | 7/10 [02:53<01:07, 22.61s/it]
+                                              
+
+ 70%|███████   | 7/10 [02:53<01:07, 22.61s/it]
+ 80%|████████  | 8/10 [03:22<00:49, 24.64s/it]
+                                              
+
+ 80%|████████  | 8/10 [03:22<00:49, 24.64s/it]
+ 90%|█████████ | 9/10 [03:51<00:26, 26.01s/it]
+                                              
+
+ 90%|█████████ | 9/10 [03:51<00:26, 26.01s/it]
+100%|██████████| 10/10 [04:31<00:00, 30.40s/it]
+                                               
+
+100%|██████████| 10/10 [04:31<00:00, 30.40s/it]
+                                               
+
+100%|██████████| 10/10 [04:31<00:00, 30.40s/it]
+100%|██████████| 10/10 [04:31<00:00, 27.18s/it]

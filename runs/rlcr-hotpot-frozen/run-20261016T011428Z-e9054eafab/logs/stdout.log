@@ -1,0 +1,51 @@
+{"event": "progress", "rows": 1000, "of": 15997, "seconds": 188.7}
+{"event": "progress", "rows": 2000, "of": 15997, "seconds": 383.1}
+{"event": "progress", "rows": 3000, "of": 15997, "seconds": 569.7}
+{"event": "progress", "rows": 4000, "of": 15997, "seconds": 762.3}
+{"event": "progress", "rows": 5000, "of": 15997, "seconds": 956.1}
+{"event": "progress", "rows": 6000, "of": 15997, "seconds": 1152.3}
+{"event": "progress", "rows": 7000, "of": 15997, "seconds": 1345.0}
+{"event": "progress", "rows": 8000, "of": 15997, "seconds": 1532.2}
+{"event": "progress", "rows": 9000, "of": 15997, "seconds": 1723.9}
+{"event": "progress", "rows": 10000, "of": 15997, "seconds": 1916.9}
+{"event": "progress", "rows": 11000, "of": 15997, "seconds": 2115.2}
+{"event": "progress", "rows": 12000, "of": 15997, "seconds": 2312.7}
+{"event": "progress", "rows": 13000, "of": 15997, "seconds": 2510.1}
+{"event": "progress", "rows": 14000, "of": 15997, "seconds": 2703.3}
+{"event": "progress", "rows": 15000, "of": 15997, "seconds": 2895.5}
+{"event": "done", "rows": 15997, "positions": 3982979, "out": "/data/gpuq-runs/rrenaud/rlcr-hotpot-frozen/run-20261016T011428Z-e9054eafab/ref_topk_train"}
+{
+ "scorer": "hotpot",
+ "model": "mehuldamani/hotpot-v2-brier-7b-no-split",
+ "rows": 499,
+ "candidates": 62,
+ "trie_nodes": 133,
+ "greedy_matches_vllm": 0.9559118236472945,
+ "mass_mean": 0.9985341381931114,
+ "mass_min": 0.9530022740364075,
+ "seconds_per_row": 0.2033,
+ "eval": {
+  "rows": 499.0,
+  "accuracy": 0.4349,
+  "mass": 0.9985,
+  "greedy_off_list": 0.0,
+  "greedy_mean": 0.5163,
+  "greedy_sd": 0.2264,
+  "greedy_brier": 0.1954,
+  "greedy_ece": 0.0815,
+  "greedy_auroc": 0.7781,
+  "expected_mean": 0.5223,
+  "expected_sd": 0.2229,
+  "expected_brier": 0.1949,
+  "expected_ece": 0.09,
+  "expected_auroc": 0.7843
+ }
+}
+{"event": "data", "train_rows": 15997, "train_problems": 2000, "dropped": {"format": 3}, "dev_rows": 32, "dev_dropped": {}, "test_rows": 499, "candidates": 62, "trie_nodes": 133, "args": {"model": "mehuldamani/hotpot-v2-brier-7b-no-split", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_dev.jsonl", "test": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_test.jsonl", "objective": "exact", "scorer": "hotpot", "micro_batch": 1, "eval_batch": 1, "lr": 0.0003, "lora_r": 4, "lora_first_layer": 14, "problems_per_step": 4, "steps": 3, "eval_every": 3, "dev_limit": 32, "drift_rows": 16, "answer_kl": 1.0, "ref_topk": "/data/gpuq-runs/rrenaud/rlcr-hotpot-frozen/run-20261016T011428Z-e9054eafab/ref_topk_train", "max_prefix": 4608, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-hotpot-frozen/run-20261016T011428Z-e9054eafab"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 32.0, "accuracy": 0.4375, "mass": 0.9992, "greedy_off_list": 0.0, "greedy_mean": 0.5453, "greedy_sd": 0.223, "greedy_brier": 0.1502, "greedy_ece": 0.1609, "greedy_auroc": 0.9127, "expected_mean": 0.5553, "expected_sd": 0.218, "expected_brier": 0.1569, "expected_ece": 0.1802, "expected_auroc": 0.9008, "answer_kl": 0.198, "answer_kl_max": 0.4315, "answer_kl_token": 0.0008}
+{"event": "eval", "step": 3, "split": "dev", "rows": 32.0, "accuracy": 0.4375, "mass": 0.9992, "greedy_off_list": 0.0, "greedy_mean": 0.5453, "greedy_sd": 0.223, "greedy_brier": 0.1502, "greedy_ece": 0.1609, "greedy_auroc": 0.9127, "expected_mean": 0.5546, "expected_sd": 0.218, "expected_brier": 0.1569, "expected_ece": 0.18, "expected_auroc": 0.9008, "answer_kl": 0.2071, "answer_kl_max": 0.4455, "answer_kl_token": 0.0008}
+{"event": "eval", "step": 3, "split": "test", "rows": 499.0, "accuracy": 0.4349, "mass": 0.9985, "greedy_off_list": 0.0, "greedy_mean": 0.5158, "greedy_sd": 0.2274, "greedy_brier": 0.1952, "greedy_ece": 0.081, "greedy_auroc": 0.7786, "expected_mean": 0.5215, "expected_sd": 0.2236, "expected_brier": 0.1947, "expected_ece": 0.0892, "expected_auroc": 0.7849}
+{"event": "data", "train_rows": 15997, "train_problems": 2000, "dropped": {"format": 3}, "dev_rows": 32, "dev_dropped": {}, "test_rows": 499, "candidates": 62, "trie_nodes": 133, "args": {"model": "mehuldamani/hotpot-v2-brier-7b-no-split", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_dev.jsonl", "test": "/data/gpuq-runs/rrenaud/rlcr-hotpot-cache/run-20261016T003439Z-bc13159a85/rollouts_hotpot_fresh_test.jsonl", "objective": "sampled", "scorer": "hotpot", "micro_batch": 1, "eval_batch": 1, "lr": 0.0003, "lora_r": 4, "lora_first_layer": 14, "problems_per_step": 4, "steps": 3, "eval_every": 3, "dev_limit": 32, "drift_rows": 16, "answer_kl": 1.0, "ref_topk": "/data/gpuq-runs/rrenaud/rlcr-hotpot-frozen/run-20261016T011428Z-e9054eafab/ref_topk_train", "max_prefix": 4608, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-hotpot-frozen/run-20261016T011428Z-e9054eafab"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 32.0, "accuracy": 0.4375, "mass": 0.9992, "greedy_off_list": 0.0, "greedy_mean": 0.5453, "greedy_sd": 0.223, "greedy_brier": 0.1502, "greedy_ece": 0.1609, "greedy_auroc": 0.9127, "expected_mean": 0.5553, "expected_sd": 0.218, "expected_brier": 0.1569, "expected_ece": 0.1802, "expected_auroc": 0.9008, "answer_kl": 0.198, "answer_kl_max": 0.4315, "answer_kl_token": 0.0008}
+{"event": "eval", "step": 3, "split": "dev", "rows": 32.0, "accuracy": 0.4375, "mass": 0.9994, "greedy_off_list": 0.0, "greedy_mean": 0.5453, "greedy_sd": 0.223, "greedy_brier": 0.1502, "greedy_ece": 0.1609, "greedy_auroc": 0.9127, "expected_mean": 0.5554, "expected_sd": 0.2182, "expected_brier": 0.157, "expected_ece": 0.1803, "expected_auroc": 0.9008, "answer_kl": 0.2081, "answer_kl_max": 0.4359, "answer_kl_token": 0.0008}
+{"event": "eval", "step": 3, "split": "test", "rows": 499.0, "accuracy": 0.4349, "mass": 0.9988, "greedy_off_list": 0.0, "greedy_mean": 0.5156, "greedy_sd": 0.228, "greedy_brier": 0.1944, "greedy_ece": 0.0808, "greedy_auroc": 0.7797, "expected_mean": 0.5222, "expected_sd": 0.2242, "expected_brier": 0.1948, "expected_ece": 0.0899, "expected_auroc": 0.7849}

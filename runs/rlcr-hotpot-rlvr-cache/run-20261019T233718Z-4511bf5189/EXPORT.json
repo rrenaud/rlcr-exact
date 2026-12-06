@@ -1,0 +1,41 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-10-20T11:53:30+00:00",
+ "requeues": null,
+ "n_missing": 4,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "rollouts_hotpot_fresh_train2.slim.jsonl.gz",
+   "source": "rollouts_hotpot_fresh_train2.jsonl",
+   "rows": 2000,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  },
+  {
+   "file": "rollouts_hotpot_fresh_train4k.slim.jsonl.gz",
+   "source": "rollouts_hotpot_fresh_train4k.jsonl",
+   "rows": 4000,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "problem",
+    "prompt_ids",
+    "sampled_logprobs"
+   ]
+  }
+ ],
+ "tier3": []
+}

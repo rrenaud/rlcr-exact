@@ -1,0 +1,157 @@
+W1127 01:12:20.651000 2868741 /home/rrenaud/envs/pytorch-cuda/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py:1676] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1127 01:12:20.651000 2868741 /home/rrenaud/envs/pytorch-cuda/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py:1676] [0/8]    function: 'flex_attention' (/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/attention/flex_attention.py:1396)
+W1127 01:12:20.651000 2868741 /home/rrenaud/envs/pytorch-cuda/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py:1676] [0/8]    last reason: 0/3: GLOBAL_STATE changed: grad_mode 
+W1127 01:12:20.651000 2868741 /home/rrenaud/envs/pytorch-cuda/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py:1676] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1127 01:12:20.651000 2868741 /home/rrenaud/envs/pytorch-cuda/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py:1676] [0/8] To diagnose recompilation issues, see https://pytorch.org/docs/main/compile/programming_model.recompilation.html
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 363, in <module>
+    check(dev) if a.mode == "check" else bench(a, dev)
+                                         ~~~~~^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 335, in bench
+    fn(groups); torch.cuda.synchronize(); ts.append(time.time() - t0)
+    ~~^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 328, in <lambda>
+    fn = {"packed": lambda g: run_packed(model, g, trie, values, a.W, dev),
+                              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 211, in run_packed
+    loss, r = packed_group_loss(model, pack_group(grp, trie, dev), trie, values, n_total, W)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 187, in packed_group_loss
+    h = model(pk["ids"], pk["pos"], attn)[0]
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 111, in forward
+    x = x + l["o"](attn(q, k, v).transpose(1, 2).reshape(B, N, self.D), adapter)
+                   ~~~~^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 186, in <lambda>
+    attn = lambda q, k, v: flex(q, k, v, bm)
+                           ~~~~^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/rlcr11-tinker/tk/ideal_gpu.py", line 147, in flex
+    return _flex(q, k, v, block_mask=block_mask)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 953, in compile_wrapper
+    return fn(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/attention/flex_attention.py", line 1665, in flex_attention
+    out, lse, max_scores = flex_fn(
+                           ~~~~~~~^
+        query,
+        ^^^^^^
+    ...<5 lines>...
+        kernel_options,
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 953, in compile_wrapper
+    return fn(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/nn/attention/flex_attention.py", line 1644, in _flex_attention_hop_wrapper
+    def _flex_attention_hop_wrapper(*args, **kwargs):
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+    return fn(*args, **kwargs)
+  File "<eval_with_key>.237", line 19, in forward
+    flex_attention = torch.ops.higher_order.flex_attention(l_args_0_, l_args_1_, l_args_2_, score_mod_0, (11264, 11264, l_args_4_2_, l_args_4_3_, l_args_4_4_, l_args_4_5_, l_args_4_6_, l_args_4_7_, l_args_4_8_, l_args_4_9_, 128, 128, mask_fn_0), 0.125, {'BACKEND': 'AUTO', 'PRESCALE_QK': False, 'ROWS_GUARANTEED_SAFE': False, 'BLOCKS_ARE_CONTIGUOUS': False, 'WRITE_DQ': True, 'OUTPUT_LOGSUMEXP': True, 'OUTPUT_MAX': False}, (), (l_args_4_12_closure_0_cell_contents,));  l_args_0_ = l_args_1_ = l_args_2_ = score_mod_0 = l_args_4_2_ = l_args_4_3_ = l_args_4_4_ = l_args_4_5_ = l_args_4_6_ = l_args_4_7_ = l_args_4_8_ = l_args_4_9_ = mask_fn_0 = l_args_4_12_closure_0_cell_contents = None
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 97, in __call__
+    return super().__call__(
+           ~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<7 lines>...
+        mask_mod_other_buffers,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_ops.py", line 510, in __call__
+    return self.dispatch(dispatch_key_set.highestPriorityTypeId(), *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_ops.py", line 360, in dispatch
+    return kernel(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 807, in flex_attention_autograd
+    out, logsumexp, max_scores = FlexAttentionAutogradOp.apply(
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<8 lines>...
+        *score_mod_other_buffers,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/autograd/function.py", line 583, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 659, in forward
+    out, logsumexp, max_scores = flex_attention(
+                                 ~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<7 lines>...
+        mask_mod_other_buffers,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 97, in __call__
+    return super().__call__(
+           ~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<7 lines>...
+        mask_mod_other_buffers,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_ops.py", line 505, in __call__
+    return torch.overrides.handle_torch_function(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, flat_args, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/overrides.py", line 1740, in handle_torch_function
+    result = mode.__torch_function__(public_api, types, args, kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_dynamo/_trace_wrapped_higher_order_op.py", line 147, in __torch_function__
+    return func(*args, **(kwargs or {}))
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 97, in __call__
+    return super().__call__(
+           ~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<7 lines>...
+        mask_mod_other_buffers,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_ops.py", line 510, in __call__
+    return self.dispatch(dispatch_key_set.highestPriorityTypeId(), *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_ops.py", line 499, in dispatch
+    return kernel(*args, **kwargs)
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 282, in sdpa_dense
+    out, lse, max_scores = math_attention(
+                           ~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<7 lines>...
+        mask_mod_other_buffers,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 238, in math_attention
+    _, post_mod_scores = _math_attention_inner(
+                         ~~~~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<7 lines>...
+        mask_mod_other_buffers,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_higher_order_ops/flex_attention.py", line 193, in _math_attention_inner
+    post_mod_scores = torch.where(
+        mask_mod(b, h, m, n, *mask_mod_other_buffers),
+        score_mod(scores, b, h, m, n, *score_mod_other_buffers),
+        torch.tensor(-float("inf"), dtype=working_precision, device=scores.device),
+    )
+  File "/home/rrenaud/envs/pytorch/lib/python3.13/site-packages/torch/_dynamo/_trace_wrapped_higher_order_op.py", line 147, in __torch_function__
+    return func(*args, **(kwargs or {}))
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.56 GiB. GPU 0 has a total capacity of 23.60 GiB of which 7.21 GiB is free. Including non-PyTorch memory, this process has 16.37 GiB memory in use. Of the allocated memory 8.33 GiB is allocated by PyTorch, and 7.58 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,78 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "TASK=hotpot-rlvr",
+    "/bin/bash",
+    "scripts/run_frozen.sh",
+    "exact",
+    "0.00037",
+    "0",
+    "--answer-kl",
+    "0.035",
+    "--support-floor",
+    "0.024",
+    "--warmup-steps",
+    "17",
+    "--decay-frac",
+    "0.23",
+    "--ref-topk",
+    "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-frozen/run-20261016T144115Z-73d8ea5b8b/ref_topk_train",
+    "--grad-decomp-every",
+    "25"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "Stage A sweep: hotpot-rlvr, exact, lr 0.00037, seed 0, 500 steps --answer-kl 0.035 --support-floor 0.024 --warmup-steps 17 --decay-frac 0.23 --ref-topk /data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-frozen/run-20261016T144115Z-73d8ea5b8b/ref_topk_train --grad-decomp-every 25",
+  "ended_at": "2026-10-17T09:36:45+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 405,
+      "run_id": "run-20261017T082158Z-eaa23b9a94",
+      "timestamp": "2026-10-17T08:21:58+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 406,
+      "run_id": "run-20261017T082158Z-eaa23b9a94",
+      "timestamp": "2026-10-17T08:21:58+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 407,
+      "run_id": "run-20261017T082158Z-eaa23b9a94",
+      "timestamp": "2026-10-17T09:36:45+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-10-17T10:21:58+00:00",
+  "expected_seconds": 7200.0,
+  "experiment_id": "rlcr-hotpot-rlvr-frozen",
+  "heartbeat_at": "2026-10-17T09:36:43+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "provenance": {
+    "git_revision_at_start": "39130ee9822f045a1d94cad4f489c38f6f568bef",
+    "kernel": "7.3.0-rc3-dmabuf-mapfence-20261008",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-frozen/run-20261017T082158Z-eaa23b9a94",
+  "run_id": "run-20261017T082158Z-eaa23b9a94",
+  "seq": 132,
+  "service_result": "success",
+  "started_at": "2026-10-17T08:21:58+00:00",
+  "state": "completed",
+  "submitted_at": "2026-10-17T08:21:58+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261017T082158Z-eaa23b9a94.service",
+  "username": "rrenaud"
+}

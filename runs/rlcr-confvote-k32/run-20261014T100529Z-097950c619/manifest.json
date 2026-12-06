@@ -1,0 +1,63 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "SKIP_HOTPOT=1",
+    "/bin/bash",
+    "/home/rrenaud/rlcr-exact/rlcr-reward-conf-weighted-tt-scaling/run_full.sh"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact/rlcr-reward-conf-weighted-tt-scaling",
+  "description": "k=32 vLLM sampling, RLCR 7B math, 500 test questions (retry: engine-core memory leak between stages)",
+  "ended_at": "2026-10-14T11:18:00+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 32,
+      "run_id": "run-20261014T100529Z-097950c619",
+      "timestamp": "2026-10-14T10:05:29+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 34,
+      "run_id": "run-20261014T100529Z-097950c619",
+      "timestamp": "2026-10-14T10:16:35+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 35,
+      "run_id": "run-20261014T100529Z-097950c619",
+      "timestamp": "2026-10-14T11:18:00+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-10-14T11:31:35+00:00",
+  "expected_seconds": 4500.0,
+  "experiment_id": "rlcr-confvote-k32",
+  "heartbeat_at": "2026-10-14T11:17:58+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261014T091301Z-1473ae0534",
+  "pinned": 0,
+  "provenance": {
+    "git_revision_at_start": null,
+    "kernel": "7.3.0-rc3-dmabuf-mapfence-20261008",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-confvote-k32/run-20261014T100529Z-097950c619",
+  "run_id": "run-20261014T100529Z-097950c619",
+  "seq": 11,
+  "service_result": "success",
+  "started_at": "2026-10-14T10:16:35+00:00",
+  "state": "completed",
+  "submitted_at": "2026-10-14T10:05:29+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261014T100529Z-097950c619.service",
+  "username": "rrenaud"
+}

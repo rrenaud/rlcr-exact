@@ -1,0 +1,51 @@
+{
+ "scorer": "hotpot-stop",
+ "model": "mehuldamani/hotpot-v2-correctness-7b",
+ "rows": 500,
+ "candidates": 164,
+ "trie_nodes": 499,
+ "greedy_matches_vllm": 0.898,
+ "mass_mean": 0.5128876600286056,
+ "mass_min": 0.08997198939323425,
+ "tail_fault_rows": 94,
+ "mass_mean_tail_fault": 0.2060523755016162,
+ "seconds_per_row": 0.259,
+ "eval": {
+  "rows": 500.0,
+  "accuracy": 0.532,
+  "accuracy_f1": 0.636,
+  "mass": 0.4552,
+  "level_min_median": 0.0,
+  "greedy_off_list": 0.22,
+  "greedy_mean": 0.96,
+  "greedy_sd": 0.0578,
+  "greedy_mean_correct": 0.9655,
+  "greedy_mean_wrong": 0.954,
+  "greedy_brier": 0.4403,
+  "greedy_ece": 0.4395,
+  "greedy_auroc": 0.541,
+  "greedy_brier_f1": 0.3398,
+  "greedy_ece_f1": 0.3292,
+  "greedy_auroc_f1": 0.5404,
+  "expected_mean": 0.9443,
+  "expected_sd": 0.0608,
+  "expected_mean_correct": 0.9517,
+  "expected_mean_wrong": 0.9359,
+  "expected_brier": 0.4148,
+  "expected_ece": 0.4123,
+  "expected_auroc": 0.579,
+  "expected_brier_f1": 0.3231,
+  "expected_ece_f1": 0.3083,
+  "expected_auroc_f1": 0.5733
+ }
+}
+{"event": "data", "train_rows": 15447, "train_problems": 2000, "dropped": {"kept_tail_fault": 3915, "format": 553}, "dev_rows": 32, "dev_dropped": {"kept_tail_fault": 215, "format": 7}, "test_rows": 497, "candidates": 164, "trie_nodes": 499, "args": {"model": "mehuldamani/hotpot-v2-correctness-7b", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137/rollouts_hotpot_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137/rollouts_hotpot_fresh_dev.jsonl", "test": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137/rollouts_hotpot_fresh_test.jsonl", "objective": "exact", "scorer": "hotpot-stop", "micro_batch": null, "eval_batch": 1, "lr": 0.0003, "warmup_steps": 0, "decay_frac": 0.0, "lora_r": 4, "lora_first_layer": 14, "problems_per_step": 4, "steps": 10, "init_adapter": null, "save_every": 0, "eval_every": 10, "dev_limit": 32, "drift_rows": 16, "answer_kl": 0.02, "samples_per_row": 1, "floor_decay_from": null, "support_floor": 0.05, "grad_decomp_every": 0, "ref_topk": null, "max_prefix": 4608, "train_problems": null, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-frozen/run-20261017T194040Z-9d28d609aa"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 32.0, "accuracy": 0.5, "accuracy_f1": 0.6562, "mass": 0.42, "level_min_median": 0.0, "greedy_off_list": 0.2812, "greedy_mean": 0.937, "greedy_sd": 0.0679, "greedy_mean_correct": 0.9667, "greedy_mean_wrong": 0.9179, "greedy_brier": 0.5173, "greedy_ece": 0.5457, "greedy_auroc": 0.6429, "greedy_brier_f1": 0.4042, "greedy_ece_f1": 0.4152, "greedy_auroc_f1": 0.6288, "expected_mean": 0.9359, "expected_sd": 0.0627, "expected_mean_correct": 0.9701, "expected_mean_wrong": 0.9017, "expected_brier": 0.4097, "expected_ece": 0.4359, "expected_auroc": 0.7578, "expected_brier_f1": 0.2769, "expected_ece_f1": 0.2797, "expected_auroc_f1": 0.7706, "answer_kl": 0.1143, "answer_kl_max": 0.2578, "answer_kl_token": 0.0007}
+{"event": "train", "step": 10, "seconds": 173.4, "rows": 32, "lr": 0.0003, "floor_beta": 0.05, "adam_fraction": 0.2646, "support_floor": 3.1006, "answer_kl": 1.2114, "expected_reward": 0.9515, "mass": 0.9954}
+{"event": "eval", "step": 10, "split": "dev", "rows": 32.0, "accuracy": 0.5, "accuracy_f1": 0.6562, "mass": 0.996, "level_min_median": 0.0191, "greedy_off_list": 0.0, "greedy_mean": 0.4938, "greedy_sd": 0.0348, "greedy_mean_correct": 0.4875, "greedy_mean_wrong": 0.5, "greedy_brier": 0.2575, "greedy_ece": 0.0375, "greedy_auroc": 0.4688, "greedy_brier_f1": 0.2575, "greedy_ece_f1": 0.1625, "greedy_auroc_f1": 0.4762, "expected_mean": 0.4903, "expected_sd": 0.0189, "expected_mean_correct": 0.4846, "expected_mean_wrong": 0.4961, "expected_brier": 0.2562, "expected_ece": 0.0097, "expected_auroc": 0.3438, "expected_brier_f1": 0.2522, "expected_ece_f1": 0.1659, "expected_auroc_f1": 0.5455, "answer_kl": 0.5951, "answer_kl_max": 1.1336, "answer_kl_token": 0.0035}
+{"event": "eval", "step": 10, "split": "test", "rows": 497.0, "accuracy": 0.4507, "accuracy_f1": 0.5915, "mass": 0.9956, "level_min_median": 0.0211, "greedy_off_list": 0.0, "greedy_mean": 0.4899, "greedy_sd": 0.0757, "greedy_mean_correct": 0.4906, "greedy_mean_wrong": 0.4894, "greedy_brier": 0.2542, "greedy_ece": 0.0646, "greedy_auroc": 0.4954, "greedy_brier_f1": 0.2578, "greedy_ece_f1": 0.1145, "greedy_auroc_f1": 0.4927, "expected_mean": 0.4869, "expected_sd": 0.0252, "expected_mean_correct": 0.487, "expected_mean_wrong": 0.4868, "expected_brier": 0.2494, "expected_ece": 0.0405, "expected_auroc": 0.5074, "expected_brier_f1": 0.2528, "expected_ece_f1": 0.1055, "expected_auroc_f1": 0.5122}
+{"event": "data", "train_rows": 15447, "train_problems": 2000, "dropped": {"kept_tail_fault": 3915, "format": 553}, "dev_rows": 32, "dev_dropped": {"kept_tail_fault": 215, "format": 7}, "test_rows": 497, "candidates": 164, "trie_nodes": 499, "args": {"model": "mehuldamani/hotpot-v2-correctness-7b", "train": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137/rollouts_hotpot_fresh_train.jsonl", "dev": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137/rollouts_hotpot_fresh_dev.jsonl", "test": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137/rollouts_hotpot_fresh_test.jsonl", "objective": "sampled", "scorer": "hotpot-stop", "micro_batch": null, "eval_batch": 1, "lr": 0.0003, "warmup_steps": 0, "decay_frac": 0.0, "lora_r": 4, "lora_first_layer": 14, "problems_per_step": 4, "steps": 10, "init_adapter": null, "save_every": 0, "eval_every": 10, "dev_limit": 32, "drift_rows": 16, "answer_kl": 0.02, "samples_per_row": 1, "floor_decay_from": null, "support_floor": 0.05, "grad_decomp_every": 0, "ref_topk": null, "max_prefix": 4608, "train_problems": null, "seed": 0, "out": "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-frozen/run-20261017T194040Z-9d28d609aa"}}
+{"event": "eval", "step": 0, "split": "dev", "rows": 32.0, "accuracy": 0.5, "accuracy_f1": 0.6562, "mass": 0.42, "level_min_median": 0.0, "greedy_off_list": 0.2812, "greedy_mean": 0.937, "greedy_sd": 0.0679, "greedy_mean_correct": 0.9667, "greedy_mean_wrong": 0.9179, "greedy_brier": 0.5173, "greedy_ece": 0.5457, "greedy_auroc": 0.6429, "greedy_brier_f1": 0.4042, "greedy_ece_f1": 0.4152, "greedy_auroc_f1": 0.6288, "expected_mean": 0.9359, "expected_sd": 0.0627, "expected_mean_correct": 0.9701, "expected_mean_wrong": 0.9017, "expected_brier": 0.4097, "expected_ece": 0.4359, "expected_auroc": 0.7578, "expected_brier_f1": 0.2769, "expected_ece_f1": 0.2797, "expected_auroc_f1": 0.7706, "answer_kl": 0.1143, "answer_kl_max": 0.2578, "answer_kl_token": 0.0007}
+{"event": "train", "step": 10, "seconds": 218.6, "rows": 32, "lr": 0.0003, "floor_beta": 0.05, "adam_fraction": 0.2608, "support_floor": 3.0105, "answer_kl": 1.2221, "expected_reward": 0.9395, "mass": 0.9963}
+{"event": "eval", "step": 10, "split": "dev", "rows": 32.0, "accuracy": 0.5, "accuracy_f1": 0.6562, "mass": 0.9969, "level_min_median": 0.0206, "greedy_off_list": 0.0, "greedy_mean": 0.45, "greedy_sd": 0.1323, "greedy_mean_correct": 0.4, "greedy_mean_wrong": 0.5, "greedy_brier": 0.32, "greedy_ece": 0.175, "greedy_auroc": 0.375, "greedy_brier_f1": 0.32, "greedy_ece_f1": 0.2062, "greedy_auroc_f1": 0.4048, "expected_mean": 0.5287, "expected_sd": 0.0381, "expected_mean_correct": 0.5335, "expected_mean_wrong": 0.5239, "expected_brier": 0.2475, "expected_ece": 0.0447, "expected_auroc": 0.5781, "expected_brier_f1": 0.2329, "expected_ece_f1": 0.1276, "expected_auroc_f1": 0.6797, "answer_kl": 0.5925, "answer_kl_max": 1.1114, "answer_kl_token": 0.0035}
+{"event": "eval", "step": 10, "split": "test", "rows": 497.0, "accuracy": 0.4507, "accuracy_f1": 0.5915, "mass": 0.9966, "level_min_median": 0.0223, "greedy_off_list": 0.0, "greedy_mean": 0.4028, "greedy_sd": 0.1713, "greedy_mean_correct": 0.4058, "greedy_mean_wrong": 0.4004, "greedy_brier": 0.2765, "greedy_ece": 0.1203, "greedy_auroc": 0.503, "greedy_brier_f1": 0.3047, "greedy_ece_f1": 0.1948, "greedy_auroc_f1": 0.5023, "expected_mean": 0.5296, "expected_sd": 0.0493, "expected_mean_correct": 0.5309, "expected_mean_wrong": 0.5285, "expected_brier": 0.2551, "expected_ece": 0.0802, "expected_auroc": 0.5092, "expected_brier_f1": 0.2469, "expected_ece_f1": 0.062, "expected_auroc_f1": 0.5052}

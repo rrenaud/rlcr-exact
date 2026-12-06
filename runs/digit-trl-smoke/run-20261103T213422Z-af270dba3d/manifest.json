@@ -1,0 +1,82 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "HF_HOME=/home/rrenaud/.cache/huggingface",
+    "HF_HUB_CACHE=/scratch/hf/hub",
+    "HF_HUB_OFFLINE=1",
+    "/home/rrenaud/envs/trl/bin/python",
+    "/home/rrenaud/rlcr-exact/trie-minimization/portable/examples/trl_hotpot_smoke.py",
+    "--out",
+    "/data/gpuq-runs/rrenaud/digit-trl-smoke/exact_old_b8",
+    "--exact",
+    "1",
+    "--steps-per-generation",
+    "2",
+    "--batch",
+    "8",
+    "--generations",
+    "8",
+    "--max-steps",
+    "10"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact/trie-minimization",
+  "description": "TRL exact reusing old-policy pass (steps_per_generation 2), batch 8 to fit",
+  "ended_at": "2026-11-03T21:37:55+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 2058,
+      "run_id": "run-20261103T213422Z-af270dba3d",
+      "timestamp": "2026-11-03T21:34:22+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 2061,
+      "run_id": "run-20261103T213422Z-af270dba3d",
+      "timestamp": "2026-11-03T21:34:46+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 2066,
+      "run_id": "run-20261103T213422Z-af270dba3d",
+      "timestamp": "2026-11-03T21:37:55+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-11-03T21:44:46+00:00",
+  "expected_seconds": 600.0,
+  "experiment_id": "digit-trl-smoke",
+  "heartbeat_at": "2026-11-03T21:37:54+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261103T211248Z-f406f7d242",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "b8209a028931f1af01bc20f65e3b38fd3b5dbd04",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/digit-trl-smoke/run-20261103T213422Z-af270dba3d",
+  "run_id": "run-20261103T213422Z-af270dba3d",
+  "seq": 677,
+  "service_result": "success",
+  "started_at": "2026-11-03T21:34:46+00:00",
+  "state": "completed",
+  "submitted_at": "2026-11-03T21:34:22+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261103T213422Z-af270dba3d.service",
+  "username": "rrenaud"
+}
