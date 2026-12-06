@@ -704,7 +704,9 @@ def main():
         fresh, refreshes = {}, 0
     if ref_topk and not args.refresh_every:
         m = ref_topk.meta
-        assert (m["rollouts"], m["max_prefix"], m["model"]) == (os.path.abspath(args.train), args.max_prefix, args.model), \
+        data = os.environ.get("RLCR_DATA", "/data/gpuq-runs/rrenaud")  # a copied cache keeps its provenance path
+        assert (m["rollouts"].replace("/data/gpuq-runs/rrenaud", data), m["max_prefix"], m["model"]) == \
+            (os.path.abspath(args.train), args.max_prefix, args.model), \
             f"--ref-topk was built for {m['rollouts']} (max_prefix {m['max_prefix']}, {m['model']})"
         assert all((r.qid, r.j) in ref_topk.index for r in train), "--ref-topk is missing training rows"
 
