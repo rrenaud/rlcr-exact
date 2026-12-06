@@ -31,7 +31,7 @@ from vllm.lora.request import LoRARequest
 from rlcr_exact import digit_head
 from rlcr_exact.online import Roller, _confidence, gen_metrics, load_questions
 
-CACHE = "/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137"  # prompts (identical in every cache)
+CACHE = os.environ.get("RLCR_DATA", "/data/gpuq-runs/rrenaud") + "/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137"  # prompts (identical in every cache)
 SPLIT = {"dev": ("dev", 0, 500), "dev2": ("dev", 500, 1000), "test": ("test", 0, 500)}  # name: (cache file, rows)
 # dev: the first 500 fresh-dev questions (the trainer's --dev-limit 500, used for selection); dev2: the other 500,
 # never scored before the 2026-11-27 amendment (no selection used them); test: the paper's 500 HotpotQA test questions

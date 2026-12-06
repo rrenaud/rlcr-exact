@@ -449,6 +449,10 @@ def main():
     ap.add_argument("--steps", type=int, default=500)
     ap.add_argument("--init-adapter", default=None,
                     help="continue from a saved adapter dir (and its optimizer.pt, if there) instead of a fresh LoRA")
+    ap.add_argument("--start-step", type=int, default=0,
+                    help="with --init-adapter pointing at another run's stepN checkpoint (adapter + optimizer.pt) and the same "
+                         "seed/data: continue that run at step N+1, replaying its question order (the only use of the python "
+                         "RNG) and seen set. Torch/vLLM sampling is not replayed. For checking a run continues elsewhere.")
     ap.add_argument("--save-every", type=int, default=0,
                     help="also save adapter + optimizer state every N steps, to checkpoints/RUN/stepN")
     ap.add_argument("--save-steps", default="",
@@ -753,6 +757,20 @@ def main():
         py, npy, cpu, cuda = st["rng"]
         random.setstate(py); np.random.set_state(npy); torch.set_rng_state(cpu); torch.cuda.set_rng_state_all(cuda)
         log(event="resumed", step=start, attempt=os.environ.get("GPUQ_ATTEMPT"))
+    elif args.start_step:
+        assert args.init_adapter, "--start-step continues another run's checkpoint: give --init-adapter"
+        for s in range(1, args.start_step + 1):  # the step loop's order bookkeeping, without the compute
+            if len(order) < args.problems_per_step:
+                order += random.sample(group_ids, len(group_ids))
+            if args.refresh_every and (s - 1) % args.refresh_every == 0:
+                while len(order) < args.refresh_every * args.problems_per_step:
+                    order += random.sample(group_ids, len(group_ids))
+                refreshes += 1
+            for g in order[: args.problems_per_step]:
+                seen.add((groups[g][0].qid if g in groups else g).split("#")[0])
+            del order[: args.problems_per_step]
+        start = args.start_step
+        log(event="start_step", step=start, next_questions=order[: args.problems_per_step])
     for step in range(start + 1, args.steps + 1):
         t_step = time.time()
         if args.warmup_steps:

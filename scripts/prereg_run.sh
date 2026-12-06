@@ -13,11 +13,11 @@ cfg=docs/prereg/configs.json; [ "${base:0:1}" = C ] && cfg=docs/prereg_rlcr_init
 read stage seed lr W F < <(python3 -c "
 import json; c = {c['cid']: c for c in json.load(open('$cfg'))['configs']}['$base']
 print(c['stage'], c['seed'] + 1000 * $rep, c['lr'], c['W'], c['F'])")
-C4=/data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf5189
-VLLM=/home/rrenaud/envs/vllm/bin/python
+C4=${RLCR_DATA:-/data/gpuq-runs/rrenaud}/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf5189
+VLLM=${VLLM_PY:-/home/rrenaud/envs/vllm/bin/python}
 model=mehuldamani/hotpot-v2-correctness-7b task=hotpot-rlvr-11
 [ "$stage" = C ] && model=mehuldamani/hotpot-v2-brier-7b-no-split task=hotpot-rlcr-11
-export TASK=$task NO_TEST=1 GEN_EVAL=0 HF_HOME=/home/rrenaud/.cache/huggingface HF_HUB_CACHE=/scratch/hf/hub HF_HUB_OFFLINE=1
+export TASK=$task NO_TEST=1 GEN_EVAL=0 HF_HOME=/home/rrenaud/.cache/huggingface HF_HUB_CACHE=${HF_HUB_CACHE:-/scratch/hf/hub} HF_HUB_OFFLINE=1
 # PREREG_SMOKE=1: the same commands at a few steps (plumbing check; not a registered run)
 if [ "$stage" = A ]; then  # offline: one pass over the 4k cached questions (4 per step x 1000 steps)
   steps=$(seq -s, 50 50 100),$(seq -s, 200 100 1000) n=1000
