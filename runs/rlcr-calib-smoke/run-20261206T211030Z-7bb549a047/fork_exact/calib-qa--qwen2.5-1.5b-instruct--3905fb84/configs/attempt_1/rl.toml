@@ -1,0 +1,121 @@
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/base.toml
+# RLCR HotpotQA, exact vs sampled confidence reward. Compose with one arm:
+#   uv run rl @ configs/base.toml @ configs/exact.toml      (or sampled.toml: the rlcr custom loss)
+#   uv run rl @ configs/base.toml @ configs/fork_exact.toml (or fork_sampled_k.toml: stock IPO loss)
+# The arm files own [trainer.loss]; everything else here is shared.
+
+max_steps = 300
+seq_len = 4096
+
+[model]
+name = "Qwen/Qwen2.5-1.5B-Instruct"
+
+[trainer.model.lora]
+rank = 8
+
+[trainer.optim]
+lr = 5e-5
+
+[orchestrator]
+batch_size = 128          # 16 questions x 8 rollouts, as in rlcr-exact Stage B
+# Tokens sampled more than one policy version ago are masked (prime-rl's default is 8). Every arm uses
+# the same bound. It also keeps fork-exact's per-token ratios close to the sequence ratio on
+# multi-token confidence menus (docs/plan.html, "Staleness").
+max_staleness = 1
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "rlcr"             # GRPO, group-mean baseline, no std scaling; marks the confidence token
+
+[orchestrator.train.sampling]
+max_completion_tokens = 1024
+temperature = 1.0
+
+[[orchestrator.train.source]]
+name = "rlcr-hotpot"
+env.taskset.id = "rlcr-hotpot"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+# Qwen2.5-1.5B-Instruct answers without RLCR's <think> block, so under the strict format every
+# rollout scores 0 and every group is dropped (zero advantage). Answer, analysis and confidence
+# are still required in order.
+env.taskset.task.require_think = false
+
+[inference.vllm]
+enable_lora = true
+
+# LoRA runs broadcast adapters through the filesystem; keep every 50th so step 50, 100, ... can be
+# evaluated (eval_calibration.py --adapter <run>/broadcasts/step_N). Patched-in field.
+[weight_broadcast]
+type = "filesystem"
+keep_interval = 50
+
+[orchestrator.renderer]
+name = "default"          # Qwen2.5 has no dedicated renderer; use the model's chat template
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/fork_exact.toml
+# Confidence forks, exact arm: rlcr-exact's objective, expressed in the orchestrator and trained with
+# prime-rl's stock IPO loss (no custom loss, no candidate_token_ids). Compose after base.toml:
+#   uv run rl @ configs/base.toml @ configs/fork_exact.toml
+# Each rollout is cut after its <confidence> tag; one branch per menu entry c is forced and prefill-scored,
+# with advantage mu(c) (R(c) - b) on its tokens. See src/rlcr_prime/fork.py. Not with trie.toml.
+
+[trainer.loss]
+type = "ipo"
+
+[orchestrator.train.algo]
+mark_confidence = false   # no custom loss decodes the 100 + 10y + A mark
+branch_hook = "rlcr_prime.fork.fork_hook"
+branch_kwargs = { mode = "exact" }
+branch_baseline = "format_failure"   # b = R_off: the menu's gradient is exactly grad E[R]
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/env/calib_log_decimal.toml
+# Environment: calib-qa on HotpotQA, log score (Rewarding Doubt's rule), RLCR decimal confidence (0.0-1.0; fork arms only: the trainer-side exact loss needs one token).
+# Compose after base.toml and an arm: rl @ base.toml @ <arm>.toml @ env/calib_log_decimal.toml
+# For the trainer-side exact arm (exact.toml) also set [trainer.loss.kwargs] scoring_rule to match.
+[[orchestrator.train.source]]
+name = "calib-qa"
+env.taskset.id = "calib-qa"
+env.taskset.dataset = "hotpot"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.taskset.task.confidence_format = "decimal"
+env.taskset.task.scoring_rule = "log"
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/smoke.toml
+# Tiny end-to-end check: a few steps, small batches, short completions.
+max_steps = 3
+
+[orchestrator]
+batch_size = 16
+
+[orchestrator.train]
+group_size = 4
+
+[orchestrator.train.sampling]
+max_completion_tokens = 384
+
+# Keep every broadcast, so smoke_all.sh can check the patched keep_interval (step_1 would be deleted).
+[weight_broadcast]
+keep_interval = 1
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/single_gpu.toml
+# One GPU shared by vLLM and the trainer (the 24 GB RTX 4090 on prune, or beast's W7900).
+# Compose last: uv run rl @ configs/base.toml @ configs/exact.toml @ configs/single_gpu.toml
+# LoRA (base.toml), activation checkpointing and optimizer offload keep the trainer small;
+# vLLM takes a fixed slice for the 1.5B weights plus KV cache.
+
+# The dashboard daemon detaches (new session), which would escape gpuq's process tree.
+dashboard = false
+
+[deployment]
+type = "single_node"
+gpus_per_node = 1
+num_train_gpus = 1
+num_infer_gpus = 1
+colocate = true
+
+[inference.vllm]
+gpu_memory_utilization = 0.35

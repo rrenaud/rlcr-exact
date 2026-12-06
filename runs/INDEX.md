@@ -371,3 +371,5 @@
 | 2026-12-06 | rlcr-rarefact | run-20261206T185441Z-171b79511f | smoke: online exact arm, 2 steps x 16q x 8, rarefact Qwen3-8B, + test gen eval (16 q) | ok | — |
 | 2026-12-06 | rlcr-rarefact | run-20261206T185441Z-2d725b9d04 | base Qwen3-8B rarefact rollouts cache: dev 1000 greedy, train 64x8, flat tests greedy | ok | — |
 | 2026-12-06 | rlcr-rarefact | run-20261206T190014Z-93675a72cc | online exact s0, 600 steps x 16q x 8, lr 1e-4 W 0.02, Qwen3-8B rarefact train; gen-dev /50; flat-test gen eval | ok | — |
+| 2026-12-06 | rlcr-rarefact | run-20261206T191034Z-b4f9ed4153 | online sampled s0, 600 steps x 16q x 8, lr 1e-4 W 0.02, Qwen3-8B rarefact train; gen-dev /50; flat-test gen eval | ok | — |
+| 2026-12-06 | rlcr-calib-smoke | run-20261206T211030Z-7bb549a047 | smoke: staleness 1 + broadcast keep_interval, sampled/exact_log/fork_exact | ok | — |
