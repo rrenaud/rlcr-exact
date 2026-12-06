@@ -1122,3 +1122,16 @@ float mask worse). Same probe under torch 2.13+rocm10 (`~/envs/vllm-rocm`, gpuq
 torch 2.9 keep the math kernel (the default) for anything that backprops; inference-only use of the flag is
 acceptable. Flash/efficient for training needs torch >= 2.13+rocm10 (rerun check_flash_rocm.py there before
 relying on it).
+
+**Training env with fast attention: `~/envs/train-rocm`** (`scripts/setup_rocm_envs.sh`; 2026-12-06). torch 2.13+rocm10,
+transformers 5.22.2, peft 0.22 from the same wheel index as vLLM. It needs `amd-torch-device-gfx110x` besides the
+gfx1100 package: the family package carries the AOTriton kernel images, and without it SDPA raises
+`hipErrorInvalidValue` (20 GPU tests failed). In 2.13 flash/efficient SDPA are on by default (no flag).
+`scripts/check_train_rocm.sh` (gpuq `run-20261206T215503Z-0940798d9f`):
+- GPU test suite: 59 pass, the same 4 forced-default-device artifacts fail, with and without the flag.
+- SDPA fwd+bwd at 4096 (Qwen-7B shapes): flash causal 19.4 ms, efficient float-mask (trie) 45 ms, math 219 ms
+  (math is 2.8x slower than in torch 2.9; irrelevant while SDPA picks the fast kernels). dq/dk/dv rel err vs fp32
+  0.44% on every path (math-bf16: 0.40%).
+- Paired 7B check (`check_flash_rocm.py`): fast kernels vs fp32 grad rel err 0.0605, math-bf16 0.0603; expected
+  confidence error 0.0009 vs 0.0027; greedy picks all agree. Math is bitwise deterministic run to run in 2.13.
+So train in `~/envs/train-rocm`; `~/envs/pytorch` only with the math kernel.
