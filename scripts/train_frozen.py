@@ -636,8 +636,8 @@ def main():
         log(event="digit_head", ids=head.ids.tolist(), lr_mult=args.digit_head_lr_mult, loaded=loaded)
     model.train()
     lora_params = [p for p in model.parameters() if p.requires_grad and (head is None or p is not head.delta)]
-    groups = [dict(params=lora_params, mult=1.0)] + ([dict(params=[head.delta], mult=args.digit_head_lr_mult)] if head else [])
-    opt = torch.optim.Adam([g | dict(lr=args.lr * g["mult"]) for g in groups], lr=args.lr)
+    opt_groups = [dict(params=lora_params, mult=1.0)] + ([dict(params=[head.delta], mult=args.digit_head_lr_mult)] if head else [])
+    opt = torch.optim.Adam([g | dict(lr=args.lr * g["mult"]) for g in opt_groups], lr=args.lr)
     opt_path = os.path.join(adapter_dir or "", "optimizer.pt")
     if adapter_dir and os.path.exists(opt_path):
         opt.load_state_dict(torch.load(opt_path))
