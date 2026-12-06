@@ -39,12 +39,13 @@ def run(model, kern, tag):
     torch.manual_seed(1)
     pm = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, init_lora_weights="gaussian",
                                           target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+    pm.train()  # HF applies gradient checkpointing only in train mode (Qwen2 has no dropout)
     with sdpa_kernel(KERNELS[kern]):
         for ps in groups:
             lp = packed_candidate_logps(pm, ps, cands.trie)
             (-(lp.float().softmax(-1) * values).sum()).backward()
     out["grad"] = torch.cat([p.grad.float().flatten() for n, p in pm.named_parameters() if p.requires_grad]).cpu()
-    pm.unload() if hasattr(pm, "unload") else None
+    pm.unload(); model.eval(); torch.cuda.empty_cache()
     print(tag, "done", flush=True)
     return out
 

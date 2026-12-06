@@ -1109,4 +1109,16 @@ gfx1100 has only the math kernel (materializes L^2 scores). `scripts/sdpa_probe.
 Flash does not take an arbitrary mask; the trie's float mask goes to the efficient kernel. Outputs agree with
 math to 0.016 (bf16). 7B smoke with the flag: packed scoring 2.23 -> 1.38 s, LoRA step 7.5 -> 6.0 s, peak 23 ->
 18.8 GB, HF generate 131 -> 161 tok/s; same greedy picks, expected confidence packed vs full within 0.0034
-(unpaired with the run above). Paired correctness check: `scripts/check_flash_rocm.py` (result below).
+(unpaired with the run above).
+
+**Do not use the experimental SDPA backward with torch 2.9.1+rocm6.4 (`~/envs/pytorch`): dq is wrong.**
+Paired check `scripts/check_flash_rocm.py` (gpuq `run-20261206T214428Z-96bb906299`; 16 prefixes, same LoRA init,
+vs an fp32-math reference): math-bf16 LoRA grads cos 1.00 / rel err 0.055 (math run twice: 0.038);
+experimental cos **0.79** / rel err **0.73**. Forward is slightly worse but usable (expected conf 0.008 vs 0.003,
+greedy agrees). `scripts/sdpa_grad_probe.py` localizes it: out, dk, dv within 0.3-0.4% of fp32 on every path,
+but dq is off 41-79% relative on every experimental path (flash causal = efficient causal, same AOTriton kernel;
+float mask worse). Same probe under torch 2.13+rocm10 (`~/envs/vllm-rocm`, gpuq
+`run-20261206T214938Z-c876e989e6`): dq 0.44%, matching math-bf16 (0.40%), all paths and L up to 4096. So: with
+torch 2.9 keep the math kernel (the default) for anything that backprops; inference-only use of the flag is
+acceptable. Flash/efficient for training needs torch >= 2.13+rocm10 (rerun check_flash_rocm.py there before
+relying on it).
