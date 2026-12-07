@@ -1,0 +1,269 @@
+W1207 01:17:26.936000 2486081 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 01:17:26.937000 2486081 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 01:17:26.937000 2486081 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 01:17:27.088000 2486081 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 01:17:27.112000 2486081 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m01:17:32[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5)[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for calib-qa[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m01:17:32[0m [1m   INFO[0m [1m[22mLoading train environments (calib-qa)[0m[0m
+[2m01:17:36[0m [1m   INFO[0m [1m[22mEnv calib-qa ready in 2.9s (num_tasks=20000)[0m[0m
+[2m01:17:36[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 3.1s[0m[0m
+[2m01:17:36[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m01:18:01[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 25.1s[0m[0m
+[2m01:18:01[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m01:18:01[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m01:18:01[0m [1m   INFO[0m [1m[22mDerived initial max inflight 3 - 120.8K KV cache tokens / 32.8K tokens per episode[0m[0m
+[2m01:18:01[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m01:18:01[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=300)[0m[0m
+[2m01:18:02[0m [1m   INFO[0m [1m[22mFroze 1,721,767 startup objects; full garbage collection every 50 steps[0m[0m
+[2m01:18:12[0m [1m   INFO[0m [1m[22mStep 1 collecting for 39.8s | Train batch 0/128 (0.0%) (+4 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m01:18:22[0m [1m   INFO[0m [1m[22mStep 1 collecting for 49.8s | Train batch 8/128 (6.2%) (+7 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m01:18:32[0m [1m   INFO[0m [1m[22mStep 1 collecting for 59.8s | Train batch 24/128 (18.8%) (+1 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m01:18:42[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 9s | Train batch 24/128 (18.8%) (+7 buffered); 18 inflight episodes (train=18, eval=0)[0m[0m
+[2m01:18:52[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 19s | Train batch 40/128 (31.2%) (+10 buffered); 34 inflight episodes (train=34, eval=0)[0m[0m
+[2m01:19:02[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 29s | Train batch 48/128 (37.5%) (+10 buffered); 50 inflight episodes (train=50, eval=0)[0m[0m
+[2m01:19:12[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 39s | Train batch 72/128 (56.2%) (+7 buffered); 66 inflight episodes (train=66, eval=0)[0m[0m
+[2m01:19:22[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 49s | Train batch 80/128 (62.5%) (+13 buffered); 82 inflight episodes (train=82, eval=0)[0m[0m
+[2m01:19:32[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 59s | Train batch 96/128 (75.0%) (+12 buffered); 102 inflight episodes (train=102, eval=0)[0m[0m
+[2m01:19:42[0m [1m   INFO[0m [1m[22mStep 1 collecting for 2m 9s | Train batch 112/128 (87.5%) (+14 buffered); 115 inflight episodes (train=115, eval=0)[0m[0m
+[2m01:19:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |  1m 48s | Reward 0.3465 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.8% | Timeout 0.0%[0m[0m
+[2m01:19:52[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1.8s | Train batch 8/128 (6.2%) (+4 buffered); 142 inflight episodes (train=142, eval=0)[0m[0m
+[2m01:20:02[0m [1m   INFO[0m [1m[22mStep 2 collecting for 11.8s | Train batch 16/128 (12.5%) (+14 buffered); 165 inflight episodes (train=165, eval=0)[0m[0m
+[2m01:20:12[0m [1m   INFO[0m [1m[22mStep 2 collecting for 21.8s | Train batch 32/128 (25.0%) (+17 buffered); 187 inflight episodes (train=187, eval=0)[0m[0m
+[2m01:20:22[0m [1m   INFO[0m [1m[22mStep 2 collecting for 31.8s | Train batch 64/128 (50.0%) (+24 buffered); 210 inflight episodes (train=210, eval=0)[0m[0m
+[2m01:20:32[0m [1m   INFO[0m [1m[22mStep 2 collecting for 41.8s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:20:42[0m [1m   INFO[0m [1m[22mStep 2 collecting for 51.8s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:20:52[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 1s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:21:02[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 11s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:21:12[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 21s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:21:22[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 31s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:21:32[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 41s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:21:42[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 51s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:21:52[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 1s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:22:02[0m [1m   INFO[0m [1m[22mIncreased concurrency 3 -> 237 (climb) - turnover=12.3 queued=0.00[0m[0m
+[2m01:22:02[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 11s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:22:12[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 21s | Train batch 72/128 (56.2%) (+20 buffered); 237 inflight episodes (train=237, eval=0)[0m[0m
+[2m01:22:18[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5e85fe6f-deac-49fe-a6b6-eb579dd0dbb2 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:22:18[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group a6f17431-58e0-47f3-8bb5-cf68083caf25 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:22:18[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group a6f17431-58e0-47f3-8bb5-cf68083caf25 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:22:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 2fd06d2a-a48f-49ef-8d22-712a02cafa88 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:22:22[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 31s | Train batch 79/128 (61.7%) (+35 buffered); 257 inflight episodes (train=257, eval=0)[0m[0m
+[2m01:22:25[0m [33m[1mWARNING[0m [33m[1m[22mTrace failed in group 92319d8f-2981-402d-90ca-581116763b5c (calib-qa) — ProviderError: Request timed out.[0m[0m
+[2m01:22:25[0m [33m[1mWARNING[0m [33m[1m[22mEpisode failed in group 92319d8f-2981-402d-90ca-581116763b5c (calib-qa)[0m[0m
+[2m01:22:25[0m [33m[1mWARNING[0m [33m[1m[22mTrace failed in group 92319d8f-2981-402d-90ca-581116763b5c (calib-qa) — ProviderError: Request timed out.[0m[0m
+[2m01:22:25[0m [33m[1mWARNING[0m [33m[1m[22mEpisode failed in group 92319d8f-2981-402d-90ca-581116763b5c (calib-qa)[0m[0m
+[2m01:22:27[0m [33m[1mWARNING[0m [33m[1m[22mTrace failed in group ed2917ff-912d-4a8c-a60b-bfa64e48060e (calib-qa) — ProviderError: Request timed out.[0m[0m
+[2m01:22:27[0m [33m[1mWARNING[0m [33m[1m[22mEpisode failed in group ed2917ff-912d-4a8c-a60b-bfa64e48060e (calib-qa)[0m[0m
+[2m01:22:32[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 41s | Train batch 122/128 (95.3%) (+19 buffered); 288 inflight episodes (train=288, eval=0)[0m[0m
+[2m01:22:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |  2m 42s | Reward 0.3680 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.8% | Timeout 0.0%[0m[0m
+[2m01:22:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 5 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:22:42[0m [1m   INFO[0m [1m[22mStep 3 collecting for 9.2s | Train batch 28/128 (21.9%) (+25 buffered); 322 inflight episodes (train=322, eval=0)[0m[0m
+[2m01:22:52[0m [1m   INFO[0m [1m[22mStep 3 collecting for 19.2s | Train batch 44/128 (34.4%) (+42 buffered); 358 inflight episodes (train=358, eval=0)[0m[0m
+[2m01:22:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 6 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:23:02[0m [1m   INFO[0m [1m[22mStep 3 collecting for 29.2s | Train batch 118/128 (92.2%) (+29 buffered); 456 inflight episodes (train=456, eval=0)[0m[0m
+[2m01:23:12[0m [1m   INFO[0m [1m[22mStep 3 shipping for 6.3s | Train batch 6/128 (4.7%) (+28 buffered); 456 inflight episodes (train=456, eval=0)[0m[0m
+[2m01:23:22[0m [1m   INFO[0m [1m[22mStep 3 shipping for 16.3s | Train batch 6/128 (4.7%) (+28 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:23:27[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v2 (currently v1)[0m[0m
+[2m01:23:27[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 20.6s for policy updates, at least as long as its 12.4s active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m01:23:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   33.0s | Reward 0.5366 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.8% | Timeout 0.0%[0m[0m
+[2m01:23:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 6 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:23:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:23:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:23:27[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v2)[0m[0m
+[2m01:23:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 5.7s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:23:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 15.7s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:23:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 25.7s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:24:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 35.7s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:24:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 45.7s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:24:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 55.7s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:24:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 5s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:24:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 15s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:24:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 25s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:25:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 35s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:25:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 45s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:25:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 55s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:25:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 2m 5s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:25:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 2m 15s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:25:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 2m 25s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:26:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 2m 35s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:26:03[0m [1m   INFO[0m [1m[22mIncreased concurrency 237 -> 500 (climb) - turnover=13.0 queued=0.00[0m[0m
+[2m01:26:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 2m 45s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:26:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 2m 55s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:26:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 3m 5s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:26:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 3m 15s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:26:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 3m 25s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:27:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 3m 35s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:27:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 3m 45s | Train batch 0/128 (0.0%) (+32 buffered); 480 inflight episodes (train=480, eval=0)[0m[0m
+[2m01:27:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group d3f4dac6-af12-4b81-a083-dfc7f4292745 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:27:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group d3f4dac6-af12-4b81-a083-dfc7f4292745 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:27:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 2ff955e2-d67f-4ffa-89e4-5aafdce81da4 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:27:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 3m 55s | Train batch 0/128 (0.0%) (+38 buffered); 498 inflight episodes (train=498, eval=0)[0m[0m
+[2m01:27:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:24[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group d7af0e19-e19a-47db-9260-dbb0617a359d (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:27:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 6 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:32[0m [33m[1mWARNING[0m [33m[1m[22mTrace failed in group 9338af3f-d1af-4ecd-87c8-b55c771c6e3d (calib-qa) — ProviderError: Request timed out.[0m[0m
+[2m01:27:32[0m [33m[1mWARNING[0m [33m[1m[22mEpisode failed in group 9338af3f-d1af-4ecd-87c8-b55c771c6e3d (calib-qa)[0m[0m
+[2m01:27:32[0m [33m[1mWARNING[0m [33m[1m[22mTrace failed in group 9338af3f-d1af-4ecd-87c8-b55c771c6e3d (calib-qa) — ProviderError: Request timed out.[0m[0m
+[2m01:27:32[0m [33m[1mWARNING[0m [33m[1m[22mEpisode failed in group 9338af3f-d1af-4ecd-87c8-b55c771c6e3d (calib-qa)[0m[0m
+[2m01:27:32[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 4m 5s | Train batch 0/128 (0.0%) (+53 buffered); 527 inflight episodes (train=527, eval=0)[0m[0m
+[2m01:27:33[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:41[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 132 finalized units (1 zero-output batch equivalents), by drop reason: stale=132[0m[0m
+[2m01:27:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 4m 15s | Train batch 0/128 (0.0%) (+24 buffered); 579 inflight episodes (train=579, eval=0)[0m[0m
+[2m01:27:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 5 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:27:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 4m 25s | Train batch 64/128 (50.0%) (+35 buffered); 659 inflight episodes (train=659, eval=0)[0m[0m
+[2m01:28:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 4m 35s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:28:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 4m 45s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:28:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 4m 55s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:28:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 5m 5s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:28:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 5m 15s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:28:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 5m 25s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:29:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 5m 35s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:29:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 5m 45s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:29:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 5m 55s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:29:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 6m 5s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:29:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 6m 15s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:29:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 6m 25s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:30:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 6m 35s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:30:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 6m 45s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:30:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 6m 55s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:30:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 7m 5s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:30:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 7m 15s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:30:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 7m 25s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:31:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 7m 35s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:31:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 7m 45s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:31:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 7m 55s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:31:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 8m 5s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:31:42[0m [1m   INFO[0m [1m[22mStep 4 collecting for 8m 15s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:31:52[0m [1m   INFO[0m [1m[22mStep 4 collecting for 8m 25s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:32:02[0m [1m   INFO[0m [1m[22mStep 4 collecting for 8m 35s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:32:12[0m [1m   INFO[0m [1m[22mStep 4 collecting for 8m 45s | Train batch 64/128 (50.0%) (+35 buffered); 709 inflight episodes (train=709, eval=0)[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 4e7c274f-a2a1-431c-97e7-1e26c0d970a9 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 4973fd6a-029c-4405-8365-81cc9af233d0 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 1fedf1db-5626-404c-85cc-562eb2b14e7d (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 4973fd6a-029c-4405-8365-81cc9af233d0 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 6158ca45-b008-4933-a686-195ad522e829 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 72af8f05-c874-4591-8229-60892840eb43 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5824406d-9674-4ef0-95fe-a1a87f5a4969 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 3e30155e-e6dd-4d91-8ccc-25ea414338fe (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 72af8f05-c874-4591-8229-60892840eb43 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 02953d8d-4d29-477f-92cd-568f9ebc31e7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 02953d8d-4d29-477f-92cd-568f9ebc31e7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 02953d8d-4d29-477f-92cd-568f9ebc31e7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:19[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 02953d8d-4d29-477f-92cd-568f9ebc31e7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:20[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 4973fd6a-029c-4405-8365-81cc9af233d0 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:20[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5824406d-9674-4ef0-95fe-a1a87f5a4969 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:20[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 3e30155e-e6dd-4d91-8ccc-25ea414338fe (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:20[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 8b2d41ba-9156-40b2-82d2-1eac0b651ff7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:20[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c1f2eeef-f69e-4044-a11d-f23685c5c891 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:20[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 42cb3f0c-46ce-4f1c-96c7-d7ffa6b17017 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 1d2e244f-ba69-4cd3-84df-551e113c001f (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 1d2e244f-ba69-4cd3-84df-551e113c001f (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 84985832-a2fa-48f5-a584-58840004659a (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c1f2eeef-f69e-4044-a11d-f23685c5c891 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c06f2e94-81b8-4588-bfb2-868edaedb698 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 8b2d41ba-9156-40b2-82d2-1eac0b651ff7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 6673000d-c8eb-427e-aa25-2d17f5d95d6c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c06f2e94-81b8-4588-bfb2-868edaedb698 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 42cb3f0c-46ce-4f1c-96c7-d7ffa6b17017 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5260fe6e-857d-4df3-9d46-2f3ac63f88a7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 7cd209fc-6911-4f85-93ac-3ccf4726ff9c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group ccadda14-ccd3-45a2-b814-5ab1cd6b11c6 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 6673000d-c8eb-427e-aa25-2d17f5d95d6c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 6673000d-c8eb-427e-aa25-2d17f5d95d6c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group ccadda14-ccd3-45a2-b814-5ab1cd6b11c6 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 1d2e244f-ba69-4cd3-84df-551e113c001f (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c06f2e94-81b8-4588-bfb2-868edaedb698 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 6673000d-c8eb-427e-aa25-2d17f5d95d6c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 1d2e244f-ba69-4cd3-84df-551e113c001f (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 1d2e244f-ba69-4cd3-84df-551e113c001f (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group ccadda14-ccd3-45a2-b814-5ab1cd6b11c6 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c06f2e94-81b8-4588-bfb2-868edaedb698 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group e9923ade-c303-4785-a504-257f8579df75 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 86f6ea3b-ad3a-4956-bd95-b6de72986774 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 8b2d41ba-9156-40b2-82d2-1eac0b651ff7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 41603d9f-33e9-49c1-adfe-4040f70acc5c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 41603d9f-33e9-49c1-adfe-4040f70acc5c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5260fe6e-857d-4df3-9d46-2f3ac63f88a7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5fbf384d-c0b8-4813-a221-ab8bc5883fea (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group ccadda14-ccd3-45a2-b814-5ab1cd6b11c6 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group ccadda14-ccd3-45a2-b814-5ab1cd6b11c6 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 41603d9f-33e9-49c1-adfe-4040f70acc5c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 8b2d41ba-9156-40b2-82d2-1eac0b651ff7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c06f2e94-81b8-4588-bfb2-868edaedb698 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 86f6ea3b-ad3a-4956-bd95-b6de72986774 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c1f2eeef-f69e-4044-a11d-f23685c5c891 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c06f2e94-81b8-4588-bfb2-868edaedb698 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 86f6ea3b-ad3a-4956-bd95-b6de72986774 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5260fe6e-857d-4df3-9d46-2f3ac63f88a7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group ccadda14-ccd3-45a2-b814-5ab1cd6b11c6 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5260fe6e-857d-4df3-9d46-2f3ac63f88a7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 6673000d-c8eb-427e-aa25-2d17f5d95d6c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5260fe6e-857d-4df3-9d46-2f3ac63f88a7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 84985832-a2fa-48f5-a584-58840004659a (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group e9923ade-c303-4785-a504-257f8579df75 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c1f2eeef-f69e-4044-a11d-f23685c5c891 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 5260fe6e-857d-4df3-9d46-2f3ac63f88a7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group e9923ade-c303-4785-a504-257f8579df75 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 6673000d-c8eb-427e-aa25-2d17f5d95d6c (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 1d2e244f-ba69-4cd3-84df-551e113c001f (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 42cb3f0c-46ce-4f1c-96c7-d7ffa6b17017 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group c06f2e94-81b8-4588-bfb2-868edaedb698 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group 8b2d41ba-9156-40b2-82d2-1eac0b651ff7 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:21[0m [33m[1mWARNING[0m [33m[1m[22mEnvironment request failed in group e9923ade-c303-4785-a504-257f8579df75 (calib-qa): RuntimeError('APITimeoutError: Request timed out.')[0m[0m
+[2m01:32:22[0m [1m   INFO[0m [1m[22mStep 4 collecting for 8m 55s | Train batch 77/128 (60.2%) (+93 buffered); 715 inflight episodes (train=715, eval=0)[0m[0m
+[2m01:32:26[0m [33m[1mWARNING[0m [33m[1m[22mTrace failed in group 1b161405-3585-4438-9fa4-ef795f048103 (calib-qa) — ProviderError: Request timed out.[0m[0m
+[2m01:32:26[0m [33m[1mWARNING[0m [33m[1m[22mEpisode failed in group 1b161405-3585-4438-9fa4-ef795f048103 (calib-qa)[0m[0m
+[2m01:32:32[0m [1m   INFO[0m [1m[22mStep 4 collecting for 9m 5s | Train batch 108/128 (84.4%) (+84 buffered); 749 inflight episodes (train=749, eval=0)[0m[0m
+[2m01:32:37[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 176/304 episodes (57.9%): stale=138, errored=35, cancelled=0, no_signal=3. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m01:32:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |  9m 30s | Reward 0.7273 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:32:42[0m [1m   INFO[0m [1m[22mStep 5 collecting for 5.7s | Train batch 22/128 (17.2%) (+102 buffered); 824 inflight episodes (train=824, eval=0)[0m[0m
+[2m01:32:45[0m [1m   INFO[0m [1m[22mIncreased concurrency 500 -> 824 (climb) - turnover=13.5 queued=0.00[0m[0m
+[2m01:32:45[0m [1m   INFO[0m [1m[22mConcurrency fast climb ended at 824 (elasticity -2.15)[0m[0m
+[2m01:32:45[0m [1m   INFO[0m [1m[22mDecreased concurrency 824 -> 524 (fast climb ended) - turnover=13.5 queued=0.00[0m[0m
+[2m01:32:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m01:32:48[0m [33m[1mWARNING[0m [33m[1m[22mTrace failed in group a6b9d5a1-78d7-4149-8d3f-ee5ca7a22d79 (calib-qa) — ProviderError: Request timed out.[0m[0m
+[2m01:32:48[0m [33m[1mWARNING[0m [33m[1m[22mEpisode failed in group a6b9d5a1-78d7-4149-8d3f-ee5ca7a22d79 (calib-qa)[0m[0m
+[2m01:32:52[0m [1m   INFO[0m [1m[22mStep 5 collecting for 15.7s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:33:02[0m [1m   INFO[0m [1m[22mStep 5 collecting for 25.7s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:33:12[0m [1m   INFO[0m [1m[22mStep 5 collecting for 35.7s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:33:22[0m [1m   INFO[0m [1m[22mStep 5 collecting for 45.7s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:33:32[0m [1m   INFO[0m [1m[22mStep 5 collecting for 55.7s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:33:42[0m [1m   INFO[0m [1m[22mStep 5 collecting for 1m 5s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:33:52[0m [1m   INFO[0m [1m[22mStep 5 collecting for 1m 15s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:34:02[0m [1m   INFO[0m [1m[22mStep 5 collecting for 1m 25s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:34:12[0m [1m   INFO[0m [1m[22mStep 5 collecting for 1m 35s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:34:22[0m [1m   INFO[0m [1m[22mStep 5 collecting for 1m 45s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:34:32[0m [1m   INFO[0m [1m[22mStep 5 collecting for 1m 55s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:34:42[0m [1m   INFO[0m [1m[22mStep 5 collecting for 2m 5s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:34:52[0m [1m   INFO[0m [1m[22mStep 5 collecting for 2m 15s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:35:03[0m [1m   INFO[0m [1m[22mStep 5 collecting for 2m 25s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:35:13[0m [1m   INFO[0m [1m[22mStep 5 collecting for 2m 35s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:35:23[0m [1m   INFO[0m [1m[22mStep 5 collecting for 2m 45s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:35:33[0m [1m   INFO[0m [1m[22mStep 5 collecting for 2m 55s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:35:43[0m [1m   INFO[0m [1m[22mStep 5 collecting for 3m 5s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:35:53[0m [1m   INFO[0m [1m[22mStep 5 collecting for 3m 15s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:36:03[0m [1m   INFO[0m [1m[22mStep 5 collecting for 3m 25s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:36:13[0m [1m   INFO[0m [1m[22mStep 5 collecting for 3m 35s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:36:23[0m [1m   INFO[0m [1m[22mStep 5 collecting for 3m 45s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:36:33[0m [1m   INFO[0m [1m[22mStep 5 collecting for 3m 55s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:36:43[0m [1m   INFO[0m [1m[22mStep 5 collecting for 4m 5s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m
+[2m01:36:53[0m [1m   INFO[0m [1m[22mStep 5 collecting for 4m 15s | Train batch 59/128 (46.1%) (+107 buffered); 808 inflight episodes (train=808, eval=0)[0m[0m

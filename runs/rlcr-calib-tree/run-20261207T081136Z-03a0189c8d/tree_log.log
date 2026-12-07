@@ -1,0 +1,32 @@
+[2m01:17:19[0m [1m   INFO[0m [1m[22mStarting RL run[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mTraining from scratch, cleaning any stale rollouts and broadcasts[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mPre-downloading model Qwen/Qwen2.5-1.5B-Instruct[0m[0m
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3090.64it/s]
+[2m01:17:19[0m [1m   INFO[0m [1m[22mConfigs:
+  Command:          /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/command.txt
+  Launch TOML:      /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/rl.toml
+  rl:               /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/resolved/rl.json
+  trainer:          /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/resolved/trainer.json
+  orchestrator:     /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/resolved/orchestrator.json
+  engine:           /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/resolved/engine.json
+  router:           /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/resolved/router.json
+  envs:             /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/resolved/envs/*/*.json
+   calib-qa:        /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/configs/attempt_1/resolved/envs/train/calib-qa.json[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mLogs:
+  Trainer:          tail -F /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/logs/attempt_1/trainer.log
+   All ranks:       tail -F /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/logs/attempt_1/trainer/torchrun/*/*/*/*.log
+  Orchestrator:     tail -F /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/logs/attempt_1/orchestrator.log
+  Inference:        tail -F /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/logs/attempt_1/inference.log
+  Envs:             tail -F /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/logs/attempt_1/envs/*/*.log
+   calib-qa:        tail -F /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T081136Z-03a0189c8d/tree_log/calib-qa--qwen2.5-1.5b-instruct--6527cdf5/logs/attempt_1/envs/train/calib-qa.log[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mUsing local->physical GPU mapping: {0: 'GPU-c758e32a-603a-ca7d-be55-092bfc96fc25', 1: 'GPU-c758e32a-603a-ca7d-be55-092bfc96fc25'}[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mStarting inference on GPU(s) GPU-c758e32a-603a-ca7d-be55-092bfc96fc25[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mStarting calib-qa env worker pool[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m01:17:19[0m [1m   INFO[0m [1m[22mStarting trainer on GPU(s) GPU-c758e32a-603a-ca7d-be55-092bfc96fc25[0m[0m
+[2m01:17:19[0m [32m[1mSUCCESS[0m [32m[1m[22mLauncher complete[0m[0m
+[2m01:37:02[0m [33m[1mWARNING[0m [33m[1m[22mReceived SIGTERM, terminating all processes...[0m[0m
+[2m01:37:02[0m [33m[1mWARNING[0m [33m[1m[22mReceived SIGTERM, terminating all processes...[0m[0m
+[2m01:37:03[0m [33m[1mWARNING[0m [33m[1m[22mReceived SIGTERM, terminating all processes...[0m[0m

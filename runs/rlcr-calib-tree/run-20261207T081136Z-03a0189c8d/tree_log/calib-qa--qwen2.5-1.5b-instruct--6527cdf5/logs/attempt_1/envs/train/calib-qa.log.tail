@@ -1,0 +1,300 @@
+    return next(
+           ^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 566, in _http_backoff_base
+    time.sleep(actual_sleep)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 81, in on_sigterm
+    raise KeyboardInterrupt
+KeyboardInterrupt
+sys:1: RuntimeWarning: coroutine 'connect_tcp.<locals>.try_connect' was never awaited
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+01:37:04    INFO Stopped env worker taskset=calib-qa address=ipc:///tmp/prl-env-pool-f8_pl3mp/5
+01:37:04    INFO Stopped interception server url=http://127.0.0.1:33347
+01:37:04    INFO Stopped interception server url=http://127.0.0.1:43745
+01:37:04    INFO Stopped interception server url=http://127.0.0.1:39565
+01:37:04    INFO Stopped interception server url=http://127.0.0.1:46471
+Task exception was never retrieved
+future: <Task finished name='Task-10759' coro=<EnvWorker._handle() done, defined at /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py:444> exception=KeyboardInterrupt()>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 101, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 109, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, task=self._task, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 375, in fork_hook
+    special_ids=brancher.special_ids,
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 272, in special_ids
+    def openai(self):
+                      
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 260, in tokenizer
+    self._openai = None
+                        
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1372, in load_tokenizer
+    tok = _load_tokenizer_via_auto(load_name_or_path, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1324, in _load_tokenizer_via_auto
+    return AutoTokenizer.from_pretrained(model_name_or_path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 955, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1681, in from_pretrained
+    for template in list_repo_templates(
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 150, in list_repo_templates
+    for entry in hf_api().list_repo_tree(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3989, in list_repo_tree
+    for page, _ in self._iter_repo_tree_pages(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 4024, in _iter_repo_tree_pages
+    for page, finished in _paginate_pages(
+                          ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 41, in _paginate_pages
+    r = http_backoff("GET", path, params=params, headers=headers, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 637, in http_backoff
+    return next(
+           ^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 566, in _http_backoff_base
+    time.sleep(actual_sleep)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 81, in on_sigterm
+    raise KeyboardInterrupt
+KeyboardInterrupt
+Task exception was never retrieved
+future: <Task finished name='Task-3455' coro=<EnvWorker._handle() done, defined at /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py:444> exception=KeyboardInterrupt()>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 101, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 109, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, task=self._task, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 375, in fork_hook
+    special_ids=brancher.special_ids,
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 272, in special_ids
+    def openai(self):
+                      
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 260, in tokenizer
+    self._openai = None
+                        
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1372, in load_tokenizer
+    tok = _load_tokenizer_via_auto(load_name_or_path, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1324, in _load_tokenizer_via_auto
+    return AutoTokenizer.from_pretrained(model_name_or_path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 955, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1681, in from_pretrained
+    for template in list_repo_templates(
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 150, in list_repo_templates
+    for entry in hf_api().list_repo_tree(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3989, in list_repo_tree
+    for page, _ in self._iter_repo_tree_pages(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 4024, in _iter_repo_tree_pages
+    for page, finished in _paginate_pages(
+                          ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 41, in _paginate_pages
+    r = http_backoff("GET", path, params=params, headers=headers, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 637, in http_backoff
+    return next(
+           ^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 566, in _http_backoff_base
+    time.sleep(actual_sleep)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 81, in on_sigterm
+    raise KeyboardInterrupt
+KeyboardInterrupt
+Task exception was never retrieved
+future: <Task finished name='Task-391' coro=<EnvWorker._handle() done, defined at /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py:444> exception=KeyboardInterrupt()>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 101, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 109, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, task=self._task, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 375, in fork_hook
+    special_ids=brancher.special_ids,
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 272, in special_ids
+    def openai(self):
+                      
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 260, in tokenizer
+    self._openai = None
+                        
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1372, in load_tokenizer
+    tok = _load_tokenizer_via_auto(load_name_or_path, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1324, in _load_tokenizer_via_auto
+    return AutoTokenizer.from_pretrained(model_name_or_path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 955, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1694, in from_pretrained
+    remote_files = hf_api().list_repo_files(pretrained_model_name_or_path, revision=revision)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3860, in list_repo_files
+    for f in self.list_repo_tree(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3989, in list_repo_tree
+    for page, _ in self._iter_repo_tree_pages(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 4024, in _iter_repo_tree_pages
+    for page, finished in _paginate_pages(
+                          ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 41, in _paginate_pages
+    r = http_backoff("GET", path, params=params, headers=headers, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 637, in http_backoff
+    return next(
+           ^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 566, in _http_backoff_base
+    time.sleep(actual_sleep)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 81, in on_sigterm
+    raise KeyboardInterrupt
+KeyboardInterrupt
+Task exception was never retrieved
+future: <Task finished name='Task-529' coro=<EnvWorker._handle() done, defined at /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py:444> exception=KeyboardInterrupt()>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 101, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 109, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, task=self._task, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 375, in fork_hook
+    special_ids=brancher.special_ids,
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 272, in special_ids
+    def openai(self):
+                      
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 260, in tokenizer
+    self._openai = None
+                        
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1372, in load_tokenizer
+    tok = _load_tokenizer_via_auto(load_name_or_path, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/renderers/renderers/base.py", line 1324, in _load_tokenizer_via_auto
+    return AutoTokenizer.from_pretrained(model_name_or_path, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 955, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 1681, in from_pretrained
+    for template in list_repo_templates(
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/transformers/utils/hub.py", line 150, in list_repo_templates
+    for entry in hf_api().list_repo_tree(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3989, in list_repo_tree
+    for page, _ in self._iter_repo_tree_pages(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 4024, in _iter_repo_tree_pages
+    for page, finished in _paginate_pages(
+                          ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 41, in _paginate_pages
+    r = http_backoff("GET", path, params=params, headers=headers, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 637, in http_backoff
+    return next(
+           ^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 566, in _http_backoff_base
+    time.sleep(actual_sleep)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 81, in on_sigterm
+    raise KeyboardInterrupt
+KeyboardInterrupt
+01:37:07 WARNING Timed out draining env worker requests pending=1
+01:37:07    INFO Stopped env worker taskset=calib-qa address=ipc:///tmp/prl-env-pool-f8_pl3mp/3
+01:37:07    INFO Stopped interception server url=http://127.0.0.1:34609
+01:37:07    INFO Stopped interception server url=http://127.0.0.1:45623
+01:37:07    INFO Stopped interception server url=http://127.0.0.1:39427
+01:37:07    INFO Stopped interception server url=http://127.0.0.1:45553
+01:37:21    INFO Stopped env worker pool address=tcp://127.0.0.1:44317

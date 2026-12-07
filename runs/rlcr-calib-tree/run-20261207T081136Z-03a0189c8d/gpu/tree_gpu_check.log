@@ -1,0 +1,43 @@
+W1207 01:14:19.872000 2480843 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 01:14:19.872000 2480843 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 01:14:19.873000 2480843 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 01:14:20.170000 2480843 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 01:14:20.184000 2480843 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<00:33,  9.94it/s]
+Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 720.30it/s]
+Loading weights:  61%|██████    | 207/338 [00:00<00:00, 710.82it/s]
+Loading weights:  83%|████████▎ | 281/338 [00:00<00:00, 719.47it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 689.32it/s]
+[2m01:14:39[0m [1m   INFO[0m [1m[22mInjecting vanilla LM head[0m[0m
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:  19%|█▊        | 63/338 [00:00<00:00, 582.60it/s]
+Loading weights:  49%|████▉     | 167/338 [00:00<00:00, 833.45it/s]
+Loading weights:  78%|███████▊  | 265/338 [00:00<00:00, 883.03it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 879.09it/s]
+[2m01:14:59[0m [1m   INFO[0m [1m[22mInjecting vanilla LM head[0m[0m
+[W1207 01:15:05.228074661 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 18808832, total: 25336807424).
+[W1207 01:15:05.228368862 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 67108864 bytes (free: 18808832, total: 25336807424).
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/tree_gpu_check.py", line 369, in <module>
+    code = main()
+           ^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/tree_gpu_check.py", line 299, in main
+    kernel["grad"] = grad_cosine(model, build_samples(tok, 4, False), device, params)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/tree_gpu_check.py", line 199, in grad_cosine
+    a, b = grads(path_logprobs_packed), grads(path_logprobs_alone)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/tree_gpu_check.py", line 193, in grads
+    lp, _ = fn(model, samples, device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/tree_gpu_check.py", line 159, in path_logprobs_alone
+    lps.append(label_logprobs(run(model, ids, pos, [len(s)], None), ids, [len(s)]))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/tree_gpu_check.py", line 112, in label_logprobs
+    parts.append(x.gather(-1, ids[s + 1 : e + 1, None])[:, 0] - torch.logsumexp(x, -1))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 23.60 GiB of which 17.94 MiB is free. Including non-PyTorch memory, this process has 23.57 GiB memory in use. Of the allocated memory 22.75 GiB is allocated by PyTorch, and 359.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

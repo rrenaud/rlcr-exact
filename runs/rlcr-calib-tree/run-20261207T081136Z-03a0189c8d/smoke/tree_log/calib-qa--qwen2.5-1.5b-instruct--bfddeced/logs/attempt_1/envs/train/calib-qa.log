@@ -1,0 +1,284 @@
+01:15:22    INFO Started sample server store=http://127.0.0.1:35467 address=ipc:///tmp/prl-sample-server-r8lss98d/socket
+01:15:22    INFO Started env worker pool address=tcp://127.0.0.1:40543 pool=elastic workers=1 max_workers=inf multiplex=128
+01:15:25    INFO Started env worker taskset=calib-qa address=ipc:///tmp/prl-env-pool-xgb4lapf/0
+01:15:25    INFO Started interception server url=http://127.0.0.1:38801
+01:15:25    INFO Grew interception pool to 1 server(s) multiplex=32
+01:15:59    INFO [52d608b0] Starting episode env=calib-qa idx=0
+01:15:59 WARNING [52d608b0] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
+01:15:59    INFO [bcf87476] Starting episode env=calib-qa idx=0
+01:15:59    INFO [b233cf6f] Starting episode env=calib-qa idx=0
+01:16:05    INFO Grew renderer pool to 1 renderer(s) multiplex=256
+01:16:06    INFO [b233cf6f/7773d721 agent] Finished rollout in 6.5s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=96) tokens=(input=1387 output=101) timing=(boot=0ms setup=381ms agent=6.1s finalize=0ms score=2ms teardown=1ms)
+01:16:06    INFO [b233cf6f] Finished episode in 6.5s rollouts=1 failed=0
+W1207 01:16:07.028000 2482232 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 01:16:07.029000 2482232 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 01:16:07.029000 2482232 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 01:16:07.647000 2482232 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 01:16:08.346000 2482232 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+01:16:09    INFO [bcf87476/c308de38 agent] Finished rollout in 9.8s stop=agent_completed turns=1 branches=1 reward=1.282 rewards=(reward_format=0.500 reward_correct=0.500 reward_calibration=0.282) metrics=(correct=1 format_ok=1 calibration_score=0.5648 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.2222 confidence_token_index=126) tokens=(input=1387 output=131) timing=(boot=0ms setup=383ms agent=9.4s finalize=0ms score=2ms teardown=1ms)
+01:16:09    INFO [bcf87476] Finished episode in 9.8s rollouts=1 failed=0
+01:16:10    INFO [52d608b0/fa79c569 agent] Finished rollout in 10.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=281) tokens=(input=1387 output=286) timing=(boot=2ms setup=388ms agent=10.0s finalize=0ms score=2ms teardown=1ms)
+01:16:10    INFO [52d608b0] Finished episode in 10.4s rollouts=1 failed=0
+01:16:10    INFO [9b3fec9c] Starting episode env=calib-qa idx=0
+01:16:11    INFO [8ed62f25] Starting episode env=calib-qa idx=1
+01:16:11    INFO [4080a687] Starting episode env=calib-qa idx=1
+01:16:12    INFO [9b3fec9c/edcef8bd agent] Finished rollout in 1.3s stop=agent_completed turns=1 branches=1 reward=0.983 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.483) metrics=(correct=0 format_ok=1 calibration_score=0.9662 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.1111 confidence_token_index=70) tokens=(input=1387 output=75) timing=(boot=0ms setup=0ms agent=1.3s finalize=0ms score=1ms teardown=0ms)
+01:16:12    INFO [9b3fec9c] Finished episode in 1.3s rollouts=1 failed=0
+01:16:12    INFO [8ed62f25/0cec3de3 agent] Finished rollout in 1.9s stop=agent_completed turns=1 branches=1 reward=1.500 rewards=(reward_format=0.500 reward_correct=0.500 reward_calibration=0.500) metrics=(correct=1 format_ok=1 calibration_score=1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=77) tokens=(input=1497 output=82) timing=(boot=1ms setup=0ms agent=1.9s finalize=0ms score=1ms teardown=1ms)
+01:16:12    INFO [8ed62f25] Finished episode in 1.9s rollouts=1 failed=0
+01:16:13    INFO [4080a687/439c6186 agent] Finished rollout in 2.5s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=133) tokens=(input=1497 output=138) timing=(boot=0ms setup=0ms agent=2.5s finalize=0ms score=3ms teardown=1ms)
+01:16:13    INFO [4080a687] Finished episode in 2.5s rollouts=1 failed=0
+01:16:14    INFO [19564f15] Starting episode env=calib-qa idx=1
+01:16:14    INFO [41772968] Starting episode env=calib-qa idx=1
+01:16:14    INFO [fdd739f7] Starting episode env=calib-qa idx=2
+01:16:15    INFO [19564f15/06ff069f agent] Finished rollout in 1.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1497 output=75) timing=(boot=0ms setup=0ms agent=1.3s finalize=0ms score=1ms teardown=1ms)
+01:16:15    INFO [19564f15] Finished episode in 1.3s rollouts=1 failed=0
+01:16:16    INFO [41772968/ce28a68a agent] Finished rollout in 1.9s stop=agent_completed turns=1 branches=1 reward=0.964 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.464) metrics=(correct=0 format_ok=1 calibration_score=0.9275 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.2222 confidence_token_index=52) tokens=(input=1497 output=57) timing=(boot=0ms setup=0ms agent=1.9s finalize=0ms score=1ms teardown=0ms)
+01:16:16    INFO [41772968] Finished episode in 1.9s rollouts=1 failed=0
+01:16:17    INFO [68cf2bcb] Starting episode env=calib-qa idx=2
+01:16:17    INFO [fdd739f7/21d3d2cb agent] Finished rollout in 2.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1250 output=87) timing=(boot=0ms setup=0ms agent=2.4s finalize=0ms score=1ms teardown=1ms)
+01:16:17    INFO [fdd739f7] Finished episode in 2.4s rollouts=1 failed=0
+01:16:18    INFO [674b32a9] Starting episode env=calib-qa idx=2
+01:16:18    INFO [6955bdd6] Starting episode env=calib-qa idx=2
+01:16:19    INFO [674b32a9/dfcad039 agent] Finished rollout in 1.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1250 output=90) timing=(boot=1ms setup=0ms agent=1.2s finalize=0ms score=1ms teardown=0ms)
+01:16:19    INFO [674b32a9] Finished episode in 1.2s rollouts=1 failed=0
+01:16:19    INFO [fcd4cac2] Starting episode env=calib-qa idx=3
+01:16:20    INFO [68cf2bcb/d741f438 agent] Finished rollout in 2.9s stop=agent_completed turns=1 branches=1 reward=0.682 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.182) metrics=(correct=0 format_ok=1 calibration_score=0.364 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.8889 confidence_token_index=194) tokens=(input=1250 output=199) timing=(boot=0ms setup=0ms agent=2.9s finalize=0ms score=3ms teardown=2ms)
+01:16:20    INFO [68cf2bcb] Finished episode in 2.9s rollouts=1 failed=0
+01:16:20    INFO [6955bdd6/0cf55cba agent] Finished rollout in 2.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1250 output=132) timing=(boot=34ms setup=0ms agent=2.0s finalize=0ms score=1ms teardown=582ms)
+01:16:20    INFO [6955bdd6] Finished episode in 2.7s rollouts=1 failed=0
+01:16:21    INFO [dacb8e9a] Starting episode env=calib-qa idx=3
+01:16:21    INFO [c25d1b3e] Starting episode env=calib-qa idx=3
+01:16:23    INFO [c25d1b3e/ebc3e606 agent] Finished rollout in 1.5s stop=agent_completed turns=1 branches=1 reward=0.883 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.383) metrics=(correct=0 format_ok=1 calibration_score=0.7655 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.5556 confidence_token_index=138) tokens=(input=1458 output=143) timing=(boot=0ms setup=0ms agent=1.5s finalize=0ms score=1ms teardown=0ms)
+01:16:23    INFO [c25d1b3e] Finished episode in 1.5s rollouts=1 failed=0
+01:16:24    INFO [635c8466] Starting episode env=calib-qa idx=3
+01:16:24    INFO [dacb8e9a/a83cfe9b agent] Finished rollout in 2.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1458 output=213) timing=(boot=0ms setup=0ms agent=2.4s finalize=0ms score=0ms teardown=0ms)
+01:16:24    INFO [dacb8e9a] Finished episode in 2.4s rollouts=1 failed=0
+01:16:24    INFO [04cb3a4d] Starting episode env=calib-qa idx=4
+01:16:24    INFO [fcd4cac2/2ed592b2 agent] Finished rollout in 4.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1458 output=283) timing=(boot=0ms setup=0ms agent=4.8s finalize=0ms score=2ms teardown=6ms)
+01:16:24    INFO [fcd4cac2] Finished episode in 4.8s rollouts=1 failed=0
+01:16:25    INFO [14d0b20e] Starting episode env=calib-qa idx=4
+01:16:25    INFO [635c8466/bbbd94b3 agent] Finished rollout in 1.2s stop=agent_completed turns=1 branches=1 reward=0.964 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.464) metrics=(correct=0 format_ok=1 calibration_score=0.9275 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.2222 confidence_token_index=71) tokens=(input=1458 output=76) timing=(boot=0ms setup=0ms agent=1.2s finalize=0ms score=1ms teardown=1ms)
+01:16:25    INFO [635c8466] Finished episode in 1.2s rollouts=1 failed=0
+01:16:26    INFO [1e42951d] Starting episode env=calib-qa idx=4
+01:16:26    INFO [04cb3a4d/19ef501e agent] Finished rollout in 2.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=86) tokens=(input=1822 output=91) timing=(boot=1ms setup=0ms agent=2.0s finalize=0ms score=1ms teardown=0ms)
+01:16:26    INFO [04cb3a4d] Finished episode in 2.0s rollouts=1 failed=0
+01:16:27    INFO [19ace479] Starting episode env=calib-qa idx=4
+01:16:27    INFO [14d0b20e/bf2ae06d agent] Finished rollout in 2.1s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1822 output=213) timing=(boot=0ms setup=0ms agent=2.1s finalize=0ms score=4ms teardown=3ms)
+01:16:27    INFO [14d0b20e] Finished episode in 2.1s rollouts=1 failed=0
+01:16:28    INFO [1e42951d/18212e42 agent] Finished rollout in 2.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1822 output=93) timing=(boot=0ms setup=0ms agent=2.0s finalize=0ms score=1ms teardown=0ms)
+01:16:28    INFO [1e42951d] Finished episode in 2.0s rollouts=1 failed=0
+01:16:28    INFO [56c5eb4c] Starting episode env=calib-qa idx=5
+01:16:28    INFO [60143e58] Starting episode env=calib-qa idx=5
+01:16:29    INFO [19ace479/f6e860db agent] Finished rollout in 2.4s stop=agent_completed turns=1 branches=1 reward=1.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.500) metrics=(correct=0 format_ok=1 calibration_score=1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0 confidence_token_index=145) tokens=(input=1822 output=150) timing=(boot=0ms setup=0ms agent=2.4s finalize=0ms score=1ms teardown=1ms)
+01:16:29    INFO [19ace479] Finished episode in 2.4s rollouts=1 failed=0
+01:16:30    INFO [c8138ea3] Starting episode env=calib-qa idx=5
+01:16:30    INFO [56c5eb4c/a88b87a4 agent] Finished rollout in 1.9s stop=agent_completed turns=1 branches=1 reward=0.682 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.182) metrics=(correct=0 format_ok=1 calibration_score=0.364 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.8889 confidence_token_index=161) tokens=(input=1166 output=166) timing=(boot=0ms setup=0ms agent=1.9s finalize=0ms score=1ms teardown=0ms)
+01:16:30    INFO [56c5eb4c] Finished episode in 1.9s rollouts=1 failed=0
+01:16:31    INFO [60143e58/fc43be2b agent] Finished rollout in 2.5s stop=agent_completed turns=1 branches=1 reward=0.941 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.441) metrics=(correct=0 format_ok=1 calibration_score=0.8829 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.3333 confidence_token_index=165) tokens=(input=1166 output=170) timing=(boot=0ms setup=0ms agent=2.5s finalize=0ms score=1ms teardown=0ms)
+01:16:31    INFO [60143e58] Finished episode in 2.5s rollouts=1 failed=0
+01:16:31    INFO [cc7fb841] Starting episode env=calib-qa idx=5
+01:16:32    INFO [2a57e4b0] Starting episode env=calib-qa idx=6
+01:16:33    INFO [ce525d33] Starting episode env=calib-qa idx=6
+01:16:33    INFO [3896b083] Starting episode env=calib-qa idx=6
+01:16:33    INFO [e28bca82] Starting episode env=calib-qa idx=6
+01:16:33    INFO [1b38ac5b] Starting episode env=calib-qa idx=7
+01:16:33    INFO [c8138ea3/da3909fe agent] Finished rollout in 3.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=131) tokens=(input=1166 output=136) timing=(boot=0ms setup=0ms agent=3.0s finalize=0ms score=1ms teardown=1ms)
+01:16:33    INFO [c8138ea3] Finished episode in 3.0s rollouts=1 failed=0
+01:16:34    INFO [cc7fb841/74e9a699 agent] Finished rollout in 2.4s stop=agent_completed turns=1 branches=1 reward=0.782 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.282) metrics=(correct=0 format_ok=1 calibration_score=0.5648 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.7778 confidence_token_index=127) tokens=(input=1166 output=132) timing=(boot=1ms setup=1ms agent=2.4s finalize=0ms score=1ms teardown=0ms)
+01:16:34    INFO [cc7fb841] Finished episode in 2.4s rollouts=1 failed=0
+01:16:35    INFO [2a57e4b0/b02b376c agent] Finished rollout in 3.3s stop=agent_completed turns=1 branches=1 reward=0.682 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.182) metrics=(correct=0 format_ok=1 calibration_score=0.364 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.8889 confidence_token_index=90) tokens=(input=1891 output=95) timing=(boot=0ms setup=0ms agent=3.3s finalize=0ms score=1ms teardown=0ms)
+01:16:35    INFO [2a57e4b0] Finished episode in 3.3s rollouts=1 failed=0
+01:16:35    INFO [8b206825] Starting episode env=calib-qa idx=7
+01:16:36    INFO [e28bca82/dee60f49 agent] Finished rollout in 2.5s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1891 output=153) timing=(boot=0ms setup=0ms agent=2.5s finalize=0ms score=1ms teardown=0ms)
+01:16:36    INFO [e28bca82] Finished episode in 2.5s rollouts=1 failed=0
+01:16:36    INFO [50b944f3] Starting episode env=calib-qa idx=7
+01:16:36    INFO [f536aaf3] Starting episode env=calib-qa idx=7
+01:16:36    INFO [7f3a11ce] Starting episode env=calib-qa idx=8
+01:16:36    INFO [1b38ac5b/efeac9a3 agent] Finished rollout in 3.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=205) tokens=(input=1399 output=210) timing=(boot=1ms setup=0ms agent=3.4s finalize=0ms score=1ms teardown=1ms)
+01:16:36    INFO [1b38ac5b] Finished episode in 3.4s rollouts=1 failed=0
+01:16:37    INFO [3896b083/39f91858 agent] Finished rollout in 4.1s stop=agent_completed turns=1 branches=1 reward=0.682 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.182) metrics=(correct=0 format_ok=1 calibration_score=0.364 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.8889 confidence_token_index=176) tokens=(input=1891 output=181) timing=(boot=0ms setup=0ms agent=4.1s finalize=0ms score=2ms teardown=1ms)
+01:16:37    INFO [3896b083] Finished episode in 4.1s rollouts=1 failed=0
+01:16:38    INFO [ce525d33/240717fc agent] Finished rollout in 4.7s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1891 output=279) timing=(boot=0ms setup=0ms agent=4.7s finalize=0ms score=1ms teardown=1ms)
+01:16:38    INFO [ce525d33] Finished episode in 4.7s rollouts=1 failed=0
+01:16:38    INFO [616aacd9] Starting episode env=calib-qa idx=8
+01:16:38    INFO [b12cf5d6] Starting episode env=calib-qa idx=8
+01:16:38    INFO [d0260d85] Starting episode env=calib-qa idx=8
+01:16:38    INFO [e76661a0] Starting episode env=calib-qa idx=9
+01:16:38    INFO [df23084a] Starting episode env=calib-qa idx=9
+01:16:38    INFO [8b206825/41acf539 agent] Finished rollout in 2.9s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=126) tokens=(input=1399 output=131) timing=(boot=0ms setup=0ms agent=2.9s finalize=0ms score=4ms teardown=0ms)
+01:16:38    INFO [8b206825] Finished episode in 2.9s rollouts=1 failed=0
+01:16:39    INFO [2a2dcb7a] Starting episode env=calib-qa idx=9
+01:16:39    INFO [50b944f3/948016e9 agent] Finished rollout in 2.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1399 output=66) timing=(boot=0ms setup=0ms agent=2.8s finalize=0ms score=3ms teardown=1ms)
+01:16:39    INFO [50b944f3] Finished episode in 2.8s rollouts=1 failed=0
+01:16:40    INFO [5546f239] Starting episode env=calib-qa idx=9
+01:16:40    INFO [f536aaf3/25009617 agent] Finished rollout in 3.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1399 output=161) timing=(boot=0ms setup=0ms agent=3.4s finalize=0ms score=2ms teardown=1ms)
+01:16:40    INFO [f536aaf3] Finished episode in 3.4s rollouts=1 failed=0
+01:16:40    INFO [7f3a11ce/3581bbb7 agent] Finished rollout in 3.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=95) tokens=(input=1652 output=100) timing=(boot=0ms setup=0ms agent=3.2s finalize=0ms score=2ms teardown=1ms)
+01:16:40    INFO [7f3a11ce] Finished episode in 3.2s rollouts=1 failed=0
+01:16:41    INFO [3a0d343f] Starting episode env=calib-qa idx=10
+01:16:41    INFO [2ddad9cf] Starting episode env=calib-qa idx=10
+01:16:41    INFO [2328eb65] Starting episode env=calib-qa idx=10
+01:16:41    INFO [616aacd9/7ea752a4 agent] Finished rollout in 2.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1652 output=127) timing=(boot=0ms setup=0ms agent=2.6s finalize=0ms score=6ms teardown=13ms)
+01:16:41    INFO [616aacd9] Finished episode in 2.6s rollouts=1 failed=0
+01:16:41    INFO [b12cf5d6/88640359 agent] Finished rollout in 3.2s stop=agent_completed turns=1 branches=1 reward=0.841 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.341) metrics=(correct=0 format_ok=1 calibration_score=0.6822 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.6667 confidence_token_index=183) tokens=(input=1652 output=188) timing=(boot=0ms setup=0ms agent=2.6s finalize=0ms score=6ms teardown=582ms)
+01:16:41    INFO [b12cf5d6] Finished episode in 3.2s rollouts=1 failed=0
+01:16:42    INFO [df23084a/f7f93f44 agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1712 output=167) timing=(boot=0ms setup=0ms agent=2.6s finalize=0ms score=6ms teardown=1.2s)
+01:16:42    INFO [df23084a] Finished episode in 3.8s rollouts=1 failed=0
+01:16:43    INFO [e43658b1] Starting episode env=calib-qa idx=10
+01:16:43    INFO [29a907a7] Starting episode env=calib-qa idx=11
+01:16:43    INFO [e76661a0/fcb619bc agent] Finished rollout in 4.5s stop=agent_completed turns=1 branches=1 reward=0.915 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.415) metrics=(correct=0 format_ok=1 calibration_score=0.8301 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.4444 confidence_token_index=76) tokens=(input=1712 output=81) timing=(boot=0ms setup=0ms agent=4.5s finalize=0ms score=1ms teardown=0ms)
+01:16:43    INFO [e76661a0] Finished episode in 4.5s rollouts=1 failed=0
+01:16:43    INFO [5546f239/e62e465a agent] Finished rollout in 3.9s stop=agent_completed turns=1 branches=1 reward=0.915 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.415) metrics=(correct=0 format_ok=1 calibration_score=0.8301 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.4444 confidence_token_index=154) tokens=(input=1712 output=159) timing=(boot=0ms setup=0ms agent=3.9s finalize=0ms score=2ms teardown=4ms)
+01:16:43    INFO [5546f239] Finished episode in 3.9s rollouts=1 failed=0
+01:16:44    INFO [2a2dcb7a/30b23ca6 agent] Finished rollout in 5.1s stop=agent_completed turns=1 branches=1 reward=0.915 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.415) metrics=(correct=0 format_ok=1 calibration_score=0.8301 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.4444 confidence_token_index=72) tokens=(input=1712 output=77) timing=(boot=0ms setup=0ms agent=4.5s finalize=0ms score=2ms teardown=570ms)
+01:16:44    INFO [2a2dcb7a] Finished episode in 5.1s rollouts=1 failed=0
+01:16:45    INFO [d07f1bda] Starting episode env=calib-qa idx=11
+01:16:45    INFO [decb3908] Starting episode env=calib-qa idx=11
+01:16:45    INFO [fb17dbab] Starting episode env=calib-qa idx=11
+01:16:45    INFO [5b6bec08] Starting episode env=calib-qa idx=12
+01:16:45    INFO [913613fe] Starting episode env=calib-qa idx=12
+01:16:45    INFO [d0260d85/8e228eac agent] Finished rollout in 6.5s stop=agent_completed turns=1 branches=1 reward=0.915 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.415) metrics=(correct=0 format_ok=1 calibration_score=0.8301 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.4444 confidence_token_index=277) tokens=(input=1652 output=282) timing=(boot=0ms setup=0ms agent=6.5s finalize=0ms score=1ms teardown=1ms)
+01:16:45    INFO [d0260d85] Finished episode in 6.5s rollouts=1 failed=0
+01:16:45    INFO [f86d63a7] Starting episode env=calib-qa idx=12
+01:16:46    INFO [6496f277] Starting episode env=calib-qa idx=12
+01:16:46    INFO [0027272a] Starting episode env=calib-qa idx=13
+01:16:46    INFO [72ad2149] Starting episode env=calib-qa idx=13
+01:16:46    INFO [2ddad9cf/216fc293 agent] Finished rollout in 5.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1767 output=198) timing=(boot=0ms setup=0ms agent=5.1s finalize=0ms score=1ms teardown=0ms)
+01:16:46    INFO [2ddad9cf] Finished episode in 5.2s rollouts=1 failed=0
+01:16:47    INFO [7a50797f] Starting episode env=calib-qa idx=13
+01:16:47    INFO [5b6bec08/cd52734e agent] Finished rollout in 2.3s stop=agent_completed turns=1 branches=1 reward=0.915 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.415) metrics=(correct=0 format_ok=1 calibration_score=0.8301 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.4444 confidence_token_index=85) tokens=(input=1696 output=90) timing=(boot=0ms setup=0ms agent=2.3s finalize=0ms score=1ms teardown=1ms)
+01:16:47    INFO [5b6bec08] Finished episode in 2.3s rollouts=1 failed=0
+01:16:48    INFO [fb17dbab/02145db2 agent] Finished rollout in 3.0s stop=agent_completed turns=1 branches=1 reward=0.941 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.441) metrics=(correct=0 format_ok=1 calibration_score=0.8829 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.3333 confidence_token_index=97) tokens=(input=1674 output=102) timing=(boot=0ms setup=0ms agent=3.0s finalize=0ms score=1ms teardown=0ms)
+01:16:48    INFO [fb17dbab] Finished episode in 3.0s rollouts=1 failed=0
+01:16:48    INFO [e43658b1/04ba3b04 agent] Finished rollout in 5.5s stop=agent_completed turns=1 branches=1 reward=0.682 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.182) metrics=(correct=0 format_ok=1 calibration_score=0.364 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.8889 confidence_token_index=169) tokens=(input=1767 output=174) timing=(boot=0ms setup=0ms agent=5.4s finalize=0ms score=2ms teardown=1ms)
+01:16:48    INFO [e43658b1] Finished episode in 5.5s rollouts=1 failed=0
+01:16:49    INFO [2328eb65/7dd64dd8 agent] Finished rollout in 7.9s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1767 output=337) timing=(boot=1ms setup=0ms agent=7.3s finalize=0ms score=2ms teardown=631ms)
+01:16:49    INFO [2328eb65] Finished episode in 7.9s rollouts=1 failed=0
+01:16:49    INFO [2395d82a] Starting episode env=calib-qa idx=13
+01:16:49    INFO [c263afae] Starting episode env=calib-qa idx=14
+01:16:49    INFO [894bf712] Starting episode env=calib-qa idx=14
+01:16:49    INFO [d9620910] Starting episode env=calib-qa idx=14
+01:16:49    INFO [2ba72c4b] Starting episode env=calib-qa idx=14
+01:16:49    INFO [3a0d343f/a3753bbf agent] Finished rollout in 8.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1767 output=384) timing=(boot=0ms setup=0ms agent=8.8s finalize=0ms score=2ms teardown=3ms)
+01:16:49    INFO [3a0d343f] Finished episode in 8.8s rollouts=1 failed=0
+01:16:50    INFO [f86d63a7/568bc048 agent] Finished rollout in 4.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1696 output=155) timing=(boot=1ms setup=1ms agent=4.0s finalize=0ms score=2ms teardown=552ms)
+01:16:50    INFO [f86d63a7] Finished episode in 4.6s rollouts=1 failed=0
+01:16:51    INFO [72ad2149/70270e60 agent] Finished rollout in 4.8s stop=agent_completed turns=1 branches=1 reward=1.282 rewards=(reward_format=0.500 reward_correct=0.500 reward_calibration=0.282) metrics=(correct=1 format_ok=1 calibration_score=0.5648 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.2222 confidence_token_index=132) tokens=(input=1403 output=137) timing=(boot=0ms setup=0ms agent=3.6s finalize=0ms score=3ms teardown=1.1s)
+01:16:51    INFO [72ad2149] Finished episode in 4.8s rollouts=1 failed=0
+01:16:51    INFO [6496f277/2ecc4bf8 agent] Finished rollout in 4.9s stop=agent_completed turns=1 branches=1 reward=0.883 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.383) metrics=(correct=0 format_ok=1 calibration_score=0.7655 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.5556 confidence_token_index=200) tokens=(input=1696 output=205) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=3ms teardown=1.1s)
+01:16:51    INFO [6496f277] Finished episode in 4.9s rollouts=1 failed=0
+01:16:51    INFO [0027272a/435a817e agent] Finished rollout in 5.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1403 output=141) timing=(boot=0ms setup=0ms agent=3.6s finalize=0ms score=3ms teardown=1.7s)
+01:16:51    INFO [0027272a] Finished episode in 5.3s rollouts=1 failed=0
+01:16:52    INFO [7a50797f/467f3b13 agent] Finished rollout in 4.8s stop=agent_completed turns=1 branches=1 reward=1.500 rewards=(reward_format=0.500 reward_correct=0.500 reward_calibration=0.500) metrics=(correct=1 format_ok=1 calibration_score=1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=69) tokens=(input=1403 output=74) timing=(boot=0ms setup=0ms agent=2.5s finalize=0ms score=2ms teardown=2.3s)
+01:16:52    INFO [7a50797f] Finished episode in 4.8s rollouts=1 failed=0
+01:16:53    INFO [1a0555b6] Starting episode env=calib-qa idx=15
+01:16:53    INFO [e1c267c2] Starting episode env=calib-qa idx=15
+01:16:53    INFO [08d6c0b2] Starting episode env=calib-qa idx=15
+01:16:53    INFO [d07f1bda/8f783519 agent] Finished rollout in 8.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=283) tokens=(input=1674 output=288) timing=(boot=0ms setup=0ms agent=8.3s finalize=0ms score=6ms teardown=3ms)
+01:16:53    INFO [d07f1bda] Finished episode in 8.3s rollouts=1 failed=0
+01:16:53    INFO [913613fe/4630c267 agent] Finished rollout in 8.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1696 output=251) timing=(boot=0ms setup=0ms agent=8.2s finalize=0ms score=6ms teardown=546ms)
+01:16:53    INFO [913613fe] Finished episode in 8.8s rollouts=1 failed=0
+01:16:54    INFO [decb3908/c94bd907 agent] Finished rollout in 9.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1674 output=384) timing=(boot=0ms setup=0ms agent=8.2s finalize=0ms score=2ms teardown=1.1s)
+01:16:54    INFO [decb3908] Finished episode in 9.4s rollouts=1 failed=0
+01:16:55    INFO [29a907a7/9f8b341c agent] Finished rollout in 11.9s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1674 output=338) timing=(boot=0ms setup=0ms agent=10.2s finalize=0ms score=6ms teardown=1.7s)
+01:16:55    INFO [29a907a7] Finished episode in 11.9s rollouts=1 failed=0
+01:16:55    INFO [f28d0f63] Starting episode env=calib-qa idx=15
+01:16:55    INFO [1546c839] Starting episode env=calib-qa idx=16
+01:16:55    INFO [b96daf2d] Starting episode env=calib-qa idx=16
+01:16:55    INFO [0cd7ac2d] Starting episode env=calib-qa idx=16
+01:16:55    INFO [1a7a7b44] Starting episode env=calib-qa idx=16
+01:16:55    INFO [1c72ce2f] Starting episode env=calib-qa idx=17
+01:16:55    INFO [5d2c5a24] Starting episode env=calib-qa idx=17
+01:16:55    INFO [7290ff75] Starting episode env=calib-qa idx=17
+01:16:55    INFO [9f8f8a23] Starting episode env=calib-qa idx=17
+01:16:55    INFO [d9620910/c3a188a4 agent] Finished rollout in 6.1s stop=agent_completed turns=1 branches=1 reward=0.883 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.383) metrics=(correct=0 format_ok=1 calibration_score=0.7655 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.5556 confidence_token_index=149) tokens=(input=1486 output=154) timing=(boot=0ms setup=0ms agent=6.1s finalize=0ms score=1ms teardown=0ms)
+01:16:55    INFO [d9620910] Finished episode in 6.1s rollouts=1 failed=0
+01:16:56    INFO [eb556a12] Starting episode env=calib-qa idx=18
+01:16:56    INFO [bf7cded7] Starting episode env=calib-qa idx=18
+01:16:56    INFO [894bf712/56860578 agent] Finished rollout in 6.9s stop=agent_completed turns=1 branches=1 reward=1.500 rewards=(reward_format=0.500 reward_correct=0.500 reward_calibration=0.500) metrics=(correct=1 format_ok=1 calibration_score=1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=168) tokens=(input=1486 output=173) timing=(boot=0ms setup=0ms agent=6.9s finalize=0ms score=2ms teardown=7ms)
+01:16:56    INFO [894bf712] Finished episode in 6.9s rollouts=1 failed=0
+01:16:57    INFO [c263afae/7408251c agent] Finished rollout in 7.5s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1486 output=264) timing=(boot=0ms setup=0ms agent=6.9s finalize=0ms score=2ms teardown=570ms)
+01:16:57    INFO [c263afae] Finished episode in 7.5s rollouts=1 failed=0
+01:16:57    INFO [1d1756c9] Starting episode env=calib-qa idx=18
+01:16:57    INFO [b5c674b3] Starting episode env=calib-qa idx=18
+01:16:57    INFO [74271793] Starting episode env=calib-qa idx=19
+01:16:57    INFO [2395d82a/342607e9 agent] Finished rollout in 8.0s stop=agent_completed turns=1 branches=1 reward=1.383 rewards=(reward_format=0.500 reward_correct=0.500 reward_calibration=0.383) metrics=(correct=1 format_ok=1 calibration_score=0.7655 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.4444 confidence_token_index=50) tokens=(input=1403 output=55) timing=(boot=0ms setup=0ms agent=8.0s finalize=0ms score=2ms teardown=3ms)
+01:16:57    INFO [2395d82a] Finished episode in 8.0s rollouts=1 failed=0
+01:16:58    INFO [1a0555b6/5c56f5b4 agent] Finished rollout in 5.2s stop=agent_completed turns=1 branches=1 reward=0.682 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.182) metrics=(correct=0 format_ok=1 calibration_score=0.364 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.8889 confidence_token_index=23) tokens=(input=1249 output=28) timing=(boot=1ms setup=0ms agent=4.6s finalize=0ms score=2ms teardown=646ms)
+01:16:58    INFO [1a0555b6] Finished episode in 5.2s rollouts=1 failed=0
+01:16:59    INFO [e1c267c2/d103e774 agent] Finished rollout in 5.7s stop=agent_completed turns=1 branches=1 reward=0.841 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.341) metrics=(correct=0 format_ok=1 calibration_score=0.6822 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.6667 confidence_token_index=103) tokens=(input=1249 output=108) timing=(boot=0ms setup=0ms agent=4.6s finalize=0ms score=3ms teardown=1.2s)
+01:16:59    INFO [e1c267c2] Finished episode in 5.7s rollouts=1 failed=0
+01:16:59    INFO [7f676ad3] Starting episode env=calib-qa idx=19
+01:16:59    INFO [2ba72c4b/217f68fa agent] Finished rollout in 9.8s stop=agent_completed turns=1 branches=1 reward=0.841 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.341) metrics=(correct=0 format_ok=1 calibration_score=0.6822 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.6667 confidence_token_index=212) tokens=(input=1486 output=217) timing=(boot=0ms setup=0ms agent=9.8s finalize=0ms score=4ms teardown=1ms)
+01:16:59    INFO [2ba72c4b] Finished episode in 9.8s rollouts=1 failed=0
+01:17:00    INFO [644c4480] Starting episode env=calib-qa idx=19
+01:17:00    INFO [eff9715d] Starting episode env=calib-qa idx=19
+01:17:00    INFO [53cd6322] Starting episode env=calib-qa idx=20
+01:17:00    INFO [1a7a7b44/9a8d0e48 agent] Finished rollout in 4.5s stop=agent_completed turns=1 branches=1 reward=0.682 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.182) metrics=(correct=0 format_ok=1 calibration_score=0.364 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.8889 confidence_token_index=87) tokens=(input=1236 output=92) timing=(boot=1ms setup=0ms agent=4.5s finalize=0ms score=4ms teardown=2ms)
+01:17:00    INFO [1a7a7b44] Finished episode in 4.5s rollouts=1 failed=0
+01:17:00    INFO [1c72ce2f/2438b1e0 agent] Finished rollout in 5.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1718 output=92) timing=(boot=0ms setup=0ms agent=4.5s finalize=0ms score=4ms teardown=547ms)
+01:17:00    INFO [1c72ce2f] Finished episode in 5.0s rollouts=1 failed=0
+01:17:00    INFO [08d6c0b2/6b0fb69b agent] Finished rollout in 7.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1249 output=268) timing=(boot=0ms setup=0ms agent=7.0s finalize=0ms score=4ms teardown=547ms)
+01:17:00    INFO [08d6c0b2] Finished episode in 7.6s rollouts=1 failed=0
+01:17:01    INFO [0cd7ac2d/f4a1c9f9 agent] Finished rollout in 5.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=-0.500) metrics=(correct=0 format_ok=1 calibration_score=-1 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=1 confidence_token_index=169) tokens=(input=1236 output=174) timing=(boot=0ms setup=0ms agent=4.5s finalize=0ms score=4ms teardown=1.1s)
+01:17:01    INFO [0cd7ac2d] Finished episode in 5.6s rollouts=1 failed=0
+01:17:02    INFO [1546c839/53a735ad agent] Finished rollout in 6.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1236 output=57) timing=(boot=0ms setup=0ms agent=4.5s finalize=0ms score=4ms teardown=2.2s)
+01:17:02    INFO [1546c839] Finished episode in 6.8s rollouts=1 failed=0
+01:17:03    INFO [23c147ec] Starting episode env=calib-qa idx=20
+01:17:03    INFO [da15ef07] Starting episode env=calib-qa idx=20
+01:17:03    INFO [1264812a] Starting episode env=calib-qa idx=20
+01:17:03    INFO [7f323a7a] Starting episode env=calib-qa idx=21
+01:17:03    INFO [8efb3872] Starting episode env=calib-qa idx=21
+01:17:03    INFO [b96daf2d/1f460496 agent] Finished rollout in 7.5s stop=agent_completed turns=1 branches=1 reward=0.782 rewards=(reward_format=0.500 reward_correct=0.000 reward_calibration=0.282) metrics=(correct=0 format_ok=1 calibration_score=0.5648 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=0.7778 confidence_token_index=148) tokens=(input=1236 output=153) timing=(boot=0ms setup=0ms agent=7.5s finalize=0ms score=4ms teardown=1ms)
+01:17:03    INFO [b96daf2d] Finished episode in 7.5s rollouts=1 failed=0
+01:17:03    INFO [9f8f8a23/946bc863 agent] Finished rollout in 8.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1718 output=47) timing=(boot=0ms setup=0ms agent=7.4s finalize=0ms score=1ms teardown=553ms)
+01:17:03    INFO [9f8f8a23] Finished episode in 8.0s rollouts=1 failed=0
+01:17:04    INFO [b1aece6f] Starting episode env=calib-qa idx=21
+01:17:04    INFO [5de2981b] Starting episode env=calib-qa idx=21
+01:17:04    INFO [f28d0f63/ac56c7b2 agent] Finished rollout in 8.7s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1249 output=164) timing=(boot=0ms setup=0ms agent=8.7s finalize=0ms score=3ms teardown=2ms)
+01:17:04    INFO [f28d0f63] Finished episode in 8.7s rollouts=1 failed=0
+01:17:04    INFO [bf7cded7/ae212ee3 agent] Finished rollout in 8.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1725 output=114) timing=(boot=0ms setup=0ms agent=7.7s finalize=0ms score=3ms teardown=501ms)
+01:17:04    INFO [bf7cded7] Finished episode in 8.2s rollouts=1 failed=0
+01:17:05    INFO [eb556a12/7625b99a agent] Finished rollout in 8.7s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1725 output=196) timing=(boot=0ms setup=0ms agent=7.7s finalize=0ms score=2ms teardown=993ms)
+01:17:05    INFO [eb556a12] Finished episode in 8.7s rollouts=1 failed=0
+01:17:05    INFO [5d2c5a24/23c659a3 agent] Finished rollout in 10.1s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1718 output=173) timing=(boot=0ms setup=0ms agent=8.6s finalize=0ms score=2ms teardown=1.5s)
+01:17:05    INFO [5d2c5a24] Finished episode in 10.1s rollouts=1 failed=0
+01:17:06    INFO [7290ff75/5e478c72 agent] Finished rollout in 10.7s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(reward_format=0.000 reward_correct=0.000 reward_calibration=0.000) metrics=(correct=0 format_ok=0 calibration_score=0 target_threshold=-1 target_answered=-1 target_utility=-1 target_gain=-1 target_kalai_utility=-1 target_consistent=-1 confidence=-1 confidence_token_index=-1) tokens=(input=1718 output=101) timing=(boot=0ms setup=0ms agent=8.6s finalize=0ms score=2ms teardown=2.2s)
+01:17:06    INFO [7290ff75] Finished episode in 10.7s rollouts=1 failed=0
+01:17:07    INFO Cancelled run on client request request_id=a481eca1fb4e466dbc29d61baad06b60
+01:17:07    INFO Cancelled run on client request request_id=e5a16136221844b2add351dda9e1d1bd
+01:17:07    INFO Cancelled run on client request request_id=281771c20fde4a33985045fc5a55d801
+01:17:07    INFO Cancelled run on client request request_id=e4482d1f03ba44bcafbddb4e9ec07906
+01:17:07    INFO Cancelled run on client request request_id=fb063d8196c5479b88cab99a86dc7707
+01:17:07    INFO Cancelled run on client request request_id=43d3a32366f3485b9edcec9b7adad59e
+01:17:07    INFO Cancelled run on client request request_id=34f30e2e0424489fa66cd01a92f86dd0
+01:17:07    INFO Cancelled run on client request request_id=173f6a11dcab417e8e7b63df60a994c9
+01:17:07    INFO Cancelled run on client request request_id=abcc1e5a53ec448d81b448934c28accf
+01:17:07    INFO Cancelled run on client request request_id=b05500d8ceea4b05aaa1f8f16d3426f0
+01:17:07    INFO Cancelled run on client request request_id=4a7f0ab55b5a4047a68a6ba30b4d72e9
+01:17:07    INFO Cancelled run on client request request_id=16507b4978c24c09ad877a0be83125a2
+01:17:07    INFO Cancelled run on client request request_id=028494d604a0463d9c07c8ebd9eed258
+01:17:07    INFO Cancelled run on client request request_id=58fd34b3b3254ab1832d505e55f69ea7
+01:17:07    INFO Cancelled run on client request request_id=3b1a142f287c4cf5ae9015e952b25477
+01:17:07    INFO Cancelled run on client request request_id=4de9b3a0020f406a8bcb22ade4c9c537
+01:17:07    INFO Cancelled run on client request request_id=181e5b4f87314ec08b80dfecac3376b5
+01:17:07    INFO Cancelled run on client request request_id=9501391bee3041508ab8c1e5a55b7e5c
+01:17:07    INFO Cancelled run on client request request_id=25fe9de91bf144978a15ee5021b22762
+01:17:07    INFO Cancelled run on client request request_id=de580359f3bd485aa4bcce31fa839342
+01:17:07    INFO Cancelled run on client request request_id=25fe9de91bf144978a15ee5021b22762
+01:17:07    INFO Cancelled run on client request request_id=de580359f3bd485aa4bcce31fa839342
+01:17:07    INFO Cancelled run on client request request_id=abcc1e5a53ec448d81b448934c28accf
+01:17:07    INFO Cancelled run on client request request_id=9501391bee3041508ab8c1e5a55b7e5c
+01:17:07    INFO Cancelled run on client request request_id=b05500d8ceea4b05aaa1f8f16d3426f0
+01:17:07    INFO [23c147ec/0542b9a7 agent] Cancelled the streamed turn after 3.5s
+01:17:07    INFO Cancelled run on client request request_id=16507b4978c24c09ad877a0be83125a2
+01:17:07    INFO [da15ef07/d3e11e2c agent] Cancelled the streamed turn after 3.5s
+01:17:07    INFO [1264812a/20ef43dc agent] Cancelled the streamed turn after 3.5s
+01:17:07    INFO [7f323a7a/59270580 agent] Cancelled the streamed turn after 3.5s
+01:17:07    INFO [b1aece6f/023aa151 agent] Cancelled the streamed turn after 777ms
+01:17:07    INFO [5de2981b/8170ba75 agent] Cancelled the streamed turn after 777ms
+01:17:11    INFO Stopped env worker taskset=calib-qa address=ipc:///tmp/prl-env-pool-xgb4lapf/0
+01:17:11    INFO Stopped interception server url=http://127.0.0.1:38801
+01:17:12    INFO The sample server stopped; stopping the env worker pool
+01:17:13    INFO Stopped env worker pool address=tcp://127.0.0.1:40543
