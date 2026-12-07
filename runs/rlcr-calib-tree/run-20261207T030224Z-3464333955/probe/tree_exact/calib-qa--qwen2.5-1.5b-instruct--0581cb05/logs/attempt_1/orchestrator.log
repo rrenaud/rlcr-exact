@@ -1,0 +1,118 @@
+W1206 21:48:07.874000 1755699 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 21:48:07.875000 1755699 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 21:48:07.875000 1755699 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1206 21:48:07.986000 1755699 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1206 21:48:08.004000 1755699 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m21:48:12[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T030224Z-3464333955/probe/tree_exact/calib-qa--qwen2.5-1.5b-instruct--0581cb05)[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for calib-qa[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m21:48:12[0m [1m   INFO[0m [1m[22mLoading train environments (calib-qa)[0m[0m
+[2m21:48:14[0m [1m   INFO[0m [1m[22mEnv calib-qa ready in 2.5s (num_tasks=20000)[0m[0m
+[2m21:48:14[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 2.6s[0m[0m
+[2m21:48:15[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m21:48:29[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 14.0s[0m[0m
+[2m21:48:29[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m21:48:29[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m21:48:29[0m [1m   INFO[0m [1m[22mDerived initial max inflight 3 - 120.8K KV cache tokens / 32.8K tokens per episode[0m[0m
+[2m21:48:29[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m21:48:29[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=10)[0m[0m
+[2m21:48:30[0m [1m   INFO[0m [1m[22mFroze 1,721,754 startup objects; full garbage collection every 50 steps[0m[0m
+[2m21:48:40[0m [1m   INFO[0m [1m[22mStep 1 collecting for 27.9s | Train batch 0/128 (0.0%) (+5 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m21:48:50[0m [1m   INFO[0m [1m[22mStep 1 collecting for 37.9s | Train batch 8/128 (6.2%) (+7 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m21:49:00[0m [1m   INFO[0m [1m[22mStep 1 collecting for 47.9s | Train batch 24/128 (18.8%) (+2 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m21:49:10[0m [1m   INFO[0m [1m[22mStep 1 collecting for 57.9s | Train batch 32/128 (25.0%) (+4 buffered); 17 inflight episodes (train=17, eval=0)[0m[0m
+[2m21:49:20[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 7s | Train batch 48/128 (37.5%) (+7 buffered); 23 inflight episodes (train=23, eval=0)[0m[0m
+[2m21:49:30[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 17s | Train batch 56/128 (43.8%) (+15 buffered); 23 inflight episodes (train=23, eval=0)[0m[0m
+[2m21:49:40[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 27s | Train batch 72/128 (56.2%) (+9 buffered); 23 inflight episodes (train=23, eval=0)[0m[0m
+[2m21:49:49[0m [1m   INFO[0m [1m[22mIncreased concurrency 3 -> 23 (climb) - turnover=13.7 queued=0.80[0m[0m
+[2m21:49:49[0m [1m   INFO[0m [1m[22mDecreased concurrency 23 -> 6 (queue 0.80) - turnover=13.7 queued=0.80[0m[0m
+[2m21:49:50[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 37s | Train batch 88/128 (68.8%) (+12 buffered); 22 inflight episodes (train=22, eval=0)[0m[0m
+[2m21:50:00[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 47s | Train batch 88/128 (68.8%) (+8 buffered); 18 inflight episodes (train=18, eval=0)[0m[0m
+[2m21:50:10[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 57s | Train batch 112/128 (87.5%) (+8 buffered); 7 inflight episodes (train=7, eval=0)[0m[0m
+[2m21:50:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |  1m 47s | Reward 0.2718 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m21:50:20[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2.5s | Train batch 0/128 (0.0%) (+6 buffered); 7 inflight episodes (train=7, eval=0)[0m[0m
+[2m21:50:30[0m [1m   INFO[0m [1m[22mStep 2 collecting for 12.5s | Train batch 8/128 (6.2%) (+5 buffered); 7 inflight episodes (train=7, eval=0)[0m[0m
+[2m21:50:40[0m [1m   INFO[0m [1m[22mStep 2 collecting for 22.5s | Train batch 16/128 (12.5%) (+5 buffered); 7 inflight episodes (train=7, eval=0)[0m[0m
+[2m21:50:50[0m [1m   INFO[0m [1m[22mStep 2 collecting for 32.5s | Train batch 24/128 (18.8%) (+2 buffered); 7 inflight episodes (train=7, eval=0)[0m[0m
+[2m21:50:59[0m [1m   INFO[0m [1m[22mIncreased concurrency 6 -> 7 (climb) - turnover=24.2 queued=1.15[0m[0m
+[2m21:50:59[0m [1m   INFO[0m [1m[22mDecreased concurrency 7 -> 1 (queue overload 1.15) - turnover=24.2 queued=1.15[0m[0m
+[2m21:50:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 6 youngest in-flight episodes after overload cut[0m[0m
+[2m21:51:00[0m [1m   INFO[0m [1m[22mStep 2 collecting for 42.5s | Train batch 24/128 (18.8%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:51:10[0m [1m   INFO[0m [1m[22mStep 2 collecting for 52.5s | Train batch 32/128 (25.0%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:51:20[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 2s | Train batch 32/128 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:51:30[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 12s | Train batch 32/128 (25.0%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:51:40[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 22s | Train batch 32/128 (25.0%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:51:50[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 32s | Train batch 32/128 (25.0%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:52:00[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 42s | Train batch 32/128 (25.0%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:52:10[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1m 52s | Train batch 32/128 (25.0%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:52:20[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 2s | Train batch 32/128 (25.0%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:52:30[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 12s | Train batch 32/128 (25.0%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:52:40[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 22s | Train batch 40/128 (31.2%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:52:50[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 32s | Train batch 48/128 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:53:00[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 42s | Train batch 48/128 (37.5%) (+4 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:53:10[0m [1m   INFO[0m [1m[22mStep 2 collecting for 2m 52s | Train batch 56/128 (43.8%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:53:20[0m [1m   INFO[0m [1m[22mStep 2 collecting for 3m 2s | Train batch 56/128 (43.8%) (+6 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:53:30[0m [1m   INFO[0m [1m[22mStep 2 collecting for 3m 12s | Train batch 64/128 (50.0%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:53:40[0m [1m   INFO[0m [1m[22mStep 2 collecting for 3m 22s | Train batch 64/128 (50.0%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:53:50[0m [1m   INFO[0m [1m[22mStep 2 collecting for 3m 32s | Train batch 72/128 (56.2%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:54:00[0m [1m   INFO[0m [1m[22mStep 2 collecting for 3m 42s | Train batch 72/128 (56.2%) (+6 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:54:10[0m [1m   INFO[0m [1m[22mStep 2 collecting for 3m 52s | Train batch 80/128 (62.5%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:54:20[0m [1m   INFO[0m [1m[22mStep 2 collecting for 4m 2s | Train batch 80/128 (62.5%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:54:30[0m [1m   INFO[0m [1m[22mStep 2 collecting for 4m 12s | Train batch 88/128 (68.8%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:54:40[0m [1m   INFO[0m [1m[22mStep 2 collecting for 4m 22s | Train batch 88/128 (68.8%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:54:50[0m [1m   INFO[0m [1m[22mStep 2 collecting for 4m 32s | Train batch 96/128 (75.0%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:55:00[0m [1m   INFO[0m [1m[22mStep 2 collecting for 4m 42s | Train batch 96/128 (75.0%) (+6 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:55:10[0m [1m   INFO[0m [1m[22mStep 2 collecting for 4m 52s | Train batch 104/128 (81.2%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:55:20[0m [1m   INFO[0m [1m[22mStep 2 collecting for 5m 2s | Train batch 104/128 (81.2%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:55:30[0m [1m   INFO[0m [1m[22mStep 2 collecting for 5m 12s | Train batch 112/128 (87.5%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:55:40[0m [1m   INFO[0m [1m[22mStep 2 collecting for 5m 22s | Train batch 120/128 (93.8%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:55:50[0m [1m   INFO[0m [1m[22mStep 2 collecting for 5m 32s | Train batch 120/128 (93.8%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:55:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |  5m 35s | Reward 0.3443 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m21:56:00[0m [1m   INFO[0m [1m[22mStep 3 collecting for 6.9s | Train batch 0/128 (0.0%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:56:10[0m [1m   INFO[0m [1m[22mStep 3 collecting for 16.9s | Train batch 0/128 (0.0%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:56:20[0m [1m   INFO[0m [1m[22mStep 3 collecting for 26.9s | Train batch 8/128 (6.2%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:56:30[0m [1m   INFO[0m [1m[22mStep 3 collecting for 36.9s | Train batch 8/128 (6.2%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:56:40[0m [1m   INFO[0m [1m[22mStep 3 collecting for 46.9s | Train batch 8/128 (6.2%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:56:50[0m [1m   INFO[0m [1m[22mStep 3 collecting for 56.9s | Train batch 8/128 (6.2%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:57:00[0m [1m   INFO[0m [1m[22mStep 3 collecting for 1m 6s | Train batch 16/128 (12.5%) (+4 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:57:10[0m [1m   INFO[0m [1m[22mStep 3 collecting for 1m 16s | Train batch 24/128 (18.8%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:57:20[0m [1m   INFO[0m [1m[22mStep 3 collecting for 1m 26s | Train batch 24/128 (18.8%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:57:30[0m [1m   INFO[0m [1m[22mStep 3 collecting for 1m 36s | Train batch 32/128 (25.0%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:57:40[0m [1m   INFO[0m [1m[22mStep 3 collecting for 1m 46s | Train batch 32/128 (25.0%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:57:50[0m [1m   INFO[0m [1m[22mStep 3 collecting for 1m 56s | Train batch 40/128 (31.2%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:58:00[0m [1m   INFO[0m [1m[22mStep 3 collecting for 2m 6s | Train batch 40/128 (31.2%) (+6 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:58:10[0m [1m   INFO[0m [1m[22mStep 3 collecting for 2m 16s | Train batch 48/128 (37.5%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:58:20[0m [1m   INFO[0m [1m[22mStep 3 collecting for 2m 26s | Train batch 48/128 (37.5%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:58:30[0m [1m   INFO[0m [1m[22mStep 3 collecting for 2m 36s | Train batch 56/128 (43.8%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:58:40[0m [1m   INFO[0m [1m[22mStep 3 collecting for 2m 46s | Train batch 56/128 (43.8%) (+6 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:58:50[0m [1m   INFO[0m [1m[22mStep 3 collecting for 2m 56s | Train batch 64/128 (50.0%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:59:00[0m [1m   INFO[0m [1m[22mStep 3 collecting for 3m 6s | Train batch 64/128 (50.0%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:59:10[0m [1m   INFO[0m [1m[22mStep 3 collecting for 3m 16s | Train batch 72/128 (56.2%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:59:20[0m [1m   INFO[0m [1m[22mStep 3 collecting for 3m 26s | Train batch 80/128 (62.5%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:59:30[0m [1m   INFO[0m [1m[22mStep 3 collecting for 3m 36s | Train batch 80/128 (62.5%) (+7 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:59:40[0m [1m   INFO[0m [1m[22mStep 3 collecting for 3m 46s | Train batch 88/128 (68.8%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m21:59:50[0m [1m   INFO[0m [1m[22mStep 3 collecting for 3m 56s | Train batch 96/128 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:00:00[0m [1m   INFO[0m [1m[22mStep 3 collecting for 4m 6s | Train batch 96/128 (75.0%) (+4 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:00:10[0m [1m   INFO[0m [1m[22mStep 3 collecting for 4m 16s | Train batch 104/128 (81.2%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:00:20[0m [1m   INFO[0m [1m[22mStep 3 collecting for 4m 26s | Train batch 104/128 (81.2%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:00:30[0m [1m   INFO[0m [1m[22mStep 3 collecting for 4m 36s | Train batch 112/128 (87.5%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:00:40[0m [1m   INFO[0m [1m[22mStep 3 collecting for 4m 46s | Train batch 112/128 (87.5%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:00:50[0m [1m   INFO[0m [1m[22mStep 3 collecting for 4m 56s | Train batch 120/128 (93.8%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:01:00[0m [1m   INFO[0m [1m[22mStep 3 collecting for 5m 6s | Train batch 120/128 (93.8%) (+4 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:01:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |  5m 15s | Reward 0.4716 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m22:01:10[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1.8s | Train batch 0/128 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:01:20[0m [1m   INFO[0m [1m[22mStep 4 collecting for 11.8s | Train batch 0/128 (0.0%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:01:30[0m [1m   INFO[0m [1m[22mStep 4 collecting for 21.8s | Train batch 0/128 (0.0%) (+6 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:01:40[0m [1m   INFO[0m [1m[22mStep 4 collecting for 31.8s | Train batch 8/128 (6.2%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:01:50[0m [1m   INFO[0m [1m[22mStep 4 collecting for 41.8s | Train batch 8/128 (6.2%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:02:00[0m [1m   INFO[0m [1m[22mStep 4 collecting for 51.8s | Train batch 8/128 (6.2%) (+4 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:02:10[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 1s | Train batch 16/128 (12.5%) (+1 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:02:20[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 11s | Train batch 16/128 (12.5%) (+5 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:02:30[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 21s | Train batch 24/128 (18.8%) (+2 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:02:40[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 31s | Train batch 24/128 (18.8%) (+6 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m22:02:50[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1m 41s | Train batch 32/128 (25.0%) (+3 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m

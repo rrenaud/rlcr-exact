@@ -1,0 +1,24 @@
+W1206 22:04:13.578000 1773453 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 22:04:13.578000 1773453 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 22:04:13.578000 1773453 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1206 22:04:13.677000 1773453 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1206 22:04:13.692000 1773453 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m22:04:17[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-calib-baselines/run-20261207T060258Z-838b9624f9/sampled_log/calib-qa--qwen2.5-1.5b-instruct--1ed8df6d)[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for calib-qa[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m22:04:17[0m [1m   INFO[0m [1m[22mLoading train environments (calib-qa)[0m[0m
+[2m22:04:20[0m [1m   INFO[0m [1m[22mEnv calib-qa ready in 2.7s (num_tasks=20000)[0m[0m
+[2m22:04:20[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 2.9s[0m[0m
+[2m22:04:21[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m22:04:34[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 13.0s[0m[0m
+[2m22:04:34[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m22:04:34[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m22:04:34[0m [1m   INFO[0m [1m[22mDerived initial max inflight 3 - 120.8K KV cache tokens / 32.8K tokens per episode[0m[0m
+[2m22:04:34[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m22:04:34[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=300)[0m[0m
+[2m22:04:34[0m [1m   INFO[0m [1m[22mFroze 1,720,983 startup objects; full garbage collection every 50 steps[0m[0m

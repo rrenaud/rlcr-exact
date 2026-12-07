@@ -1,0 +1,32 @@
+score check failed (rc=0)
+    request_id = self._add_request(
+                 ^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/vllm/entrypoints/common/offline.py", line 581, in _add_request
+    return self.llm_engine.add_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 271, in add_request
+    request = self.input_processor.process_inputs(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 421, in process_inputs
+    self._validate_model_inputs(encoder_input, decoder_input)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 652, in _validate_model_inputs
+    self._validate_model_input(decoder_input, prompt_type="decoder")
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/vllm/v1/engine/input_processor.py", line 642, in _validate_model_input
+    self.renderer.validate_token_ids(prompt_ids)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/vllm/renderers/base.py", line 483, in validate_token_ids
+    if min_input_id < 0:
+       ^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+(MainProcess pid=1772391) INFO 12-06 22:03:57 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1772780) INFO 12-06 22:03:57 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1772780) INFO 12-06 22:03:57 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1772780) INFO 12-06 22:03:57 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1772780) INFO 12-06 22:03:57 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=1772391) WARNING 12-06 22:04:00 [core_client.py:869] [shutdown] MPClient: engine core exited unexpectedly; starting cleanup
+(MainProcess pid=1772391) INFO 12-06 22:04:00 [core_client.py:822] [shutdown] MPClient: start timeout=default
+(MainProcess pid=1772391) INFO 12-06 22:04:00 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(MainProcess pid=1772391) INFO 12-06 22:04:00 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(MainProcess pid=1772391) INFO 12-06 22:04:00 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(MainProcess pid=1772391) INFO 12-06 22:04:00 [core_client.py:829] [shutdown] MPClient: complete
+
+Rendering prompts:   0%|          | 0/64 [00:03<?, ?it/s]

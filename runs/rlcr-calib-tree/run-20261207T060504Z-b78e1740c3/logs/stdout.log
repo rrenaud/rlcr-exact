@@ -1,0 +1,47 @@
+score check failed (rc=0)
+(EngineCore pid=1778128) INFO 12-06 22:08:20 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1777973) INFO 12-06 22:08:20 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+
+Rendering prompts:   0%|          | 0/64 [00:00<?, ?it/s]
+Rendering prompts: 100%|██████████| 64/64 [00:00<00:00, 17564.32it/s]
+
+Processed prompts:   0%|          | 0/64 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+Processed prompts:   2%|▏         | 1/64 [00:00<00:36,  1.72it/s, est. speed input: 115.19 toks/s, output: 170.20 toks/s]
+Processed prompts:   6%|▋         | 4/64 [00:00<00:08,  6.91it/s, est. speed input: 374.88 toks/s, output: 628.53 toks/s]
+Processed prompts:  11%|█         | 7/64 [00:00<00:04, 11.70it/s, est. speed input: 574.50 toks/s, output: 1048.09 toks/s]
+Processed prompts:  19%|█▉        | 12/64 [00:00<00:02, 20.22it/s, est. speed input: 872.50 toks/s, output: 1765.62 toks/s]
+Processed prompts:  27%|██▋       | 17/64 [00:01<00:01, 26.77it/s, est. speed input: 1102.43 toks/s, output: 2449.38 toks/s]
+Processed prompts:  42%|████▏     | 27/64 [00:01<00:00, 42.24it/s, est. speed input: 1557.44 toks/s, output: 3890.14 toks/s]
+Processed prompts:  55%|█████▍    | 35/64 [00:01<00:00, 51.57it/s, est. speed input: 1855.46 toks/s, output: 4978.80 toks/s]
+Processed prompts:  64%|██████▍   | 41/64 [00:01<00:00, 53.08it/s, est. speed input: 2005.49 toks/s, output: 5674.63 toks/s]
+Processed prompts:  73%|███████▎  | 47/64 [00:01<00:00, 42.82it/s, est. speed input: 1999.77 toks/s, output: 6016.47 toks/s]
+Processed prompts:  84%|████████▍ | 54/64 [00:01<00:00, 47.24it/s, est. speed input: 2138.81 toks/s, output: 6887.98 toks/s]
+Processed prompts:  94%|█████████▍| 60/64 [00:02<00:00, 30.23it/s, est. speed input: 1944.28 toks/s, output: 6678.18 toks/s]
+Processed prompts: 100%|██████████| 64/64 [00:02<00:00, 30.23it/s, est. speed input: 1663.54 toks/s, output: 6107.03 toks/s]
+Processed prompts: 100%|██████████| 64/64 [00:02<00:00, 24.89it/s, est. speed input: 1663.54 toks/s, output: 6107.03 toks/s]
+(EngineCore pid=1778128) INFO 12-06 22:08:29 [block_pool.py:896] Successfully reset prefix cache
+{
+ "n_contexts": 64,
+ "context_tokens_mean": 316.234375,
+ "seconds": {
+  "full": 5.522406202973798,
+  "warm": 0.6761516968254,
+  "cold": 1.1229136800393462
+ },
+ "max_abs_log_mu_diff": {
+  "warm": 0.7256554522027727,
+  "cold": 1.0146920151229324
+ },
+ "menu_mass_mean": {
+  "full": 0.2557511444359802,
+  "warm": 0.25587676615612753,
+  "cold": 0.25475578485755607
+ },
+ "tol": 0.05,
+ "ok": false
+}
+(MainProcess pid=1777973) INFO 12-06 22:08:30 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=1778128) INFO 12-06 22:08:30 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1778128) INFO 12-06 22:08:30 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1778128) INFO 12-06 22:08:30 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1778128) INFO 12-06 22:08:30 [core.py:1746] [shutdown] EngineCore: exiting busy loop

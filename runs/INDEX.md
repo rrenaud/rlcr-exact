@@ -376,3 +376,8 @@
 | 2026-12-07 | rlcr-calib-probe | run-20261206T224545Z-86e2c2481d | timing probe: 10 steps x batch 128 x 1024 tok, sampled/exact_log/fork_exact, staleness 1 | ok | — |
 | 2026-12-06 | rlcr-digit-head-A | run-20261206T181914Z-0b99fc9254 | A2 exact s102 head lr x0.01 @bf82b5c (5 preemptions) | ok | late (600-1000) 0.174 / 0.831 vs rlcr11 A2 0.170 / 0.837; @1000 0.160 / 0.840 |
 | 2026-12-07 | rlcr-calib-baselines | run-20261207T024537Z-a81ef860ee | baseline sampled: sampled k=1, brier, digit, 300 steps, staleness 1, seed default (s0) | failed | — |
+| 2026-12-07 | rlcr-calib-tree | run-20261207T030224Z-3464333955 | menu-tree exact: smoke (3 steps) then 10-step probe, log/decimal | cancelled | — |
+| 2026-12-07 | rlcr-calib-tree | run-20261207T060258Z-f812b7e09c | menu-tree exact, prefix-cached menu scoring: vLLM score check, smoke, 10-step probe (log/decimal) | failed | — |
+| 2026-12-07 | rlcr-calib-baselines | run-20261207T060258Z-838b9624f9 | baseline sampled_log: sampled k=1, log, digit, 300 steps, staleness 1, seed default (s0); requeued behind the tree check | cancelled | — |
+| 2026-12-07 | rlcr-rarefact | run-20261207T060308Z-72f8a82c86 | smoke: base rollouts, unique+think prompt (16 q each) | ok | — |
+| 2026-12-07 | rlcr-calib-tree | run-20261207T060504Z-b78e1740c3 | menu-tree exact, prefix-cached menu scoring: vLLM score check, smoke, 10-step probe (log/decimal); retry after score_check prompt fix | failed | — |
