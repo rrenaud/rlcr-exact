@@ -1,0 +1,45 @@
+W1207 09:17:34.389000 1510848 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 09:17:34.390000 1510848 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 09:17:34.390000 1510848 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 09:17:34.499000 1510848 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 09:17:34.517000 1510848 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m09:17:38[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T102601Z-547e190174/smoke_arms/tree_bd/calib-qa--qwen2.5-1.5b-instruct--7d75dfe0)[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for calib-qa[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m09:17:38[0m [1m   INFO[0m [1m[22mLoading train environments (calib-qa)[0m[0m
+Using the latest cached version of the dataset since mehuldamani/hotpot_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /scratch/hf/datasets/mehuldamani___hotpot_qa/default/0.0.0/414437675966a4ce94fcb4862b64eb438499c5f3 (last modified on Fri Dec  4 16:16:38 2026).
+[2m09:17:40[0m [1m   INFO[0m [1m[22mEnv calib-qa ready in 1.7s (num_tasks=20000)[0m[0m
+[2m09:17:40[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 1.8s[0m[0m
+[2m09:17:40[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m09:17:54[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 13.0s[0m[0m
+[2m09:17:54[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=1)[0m[0m
+[2m09:17:54[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m09:17:54[0m [1m   INFO[0m [1m[22mDerived initial max inflight 3 - 120.8K KV cache tokens / 32.8K tokens per episode[0m[0m
+[2m09:17:54[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m09:17:54[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=3)[0m[0m
+[2m09:17:54[0m [1m   INFO[0m [1m[22mFroze 1,720,909 startup objects; full garbage collection every 50 steps[0m[0m
+[2m09:18:04[0m [1m   INFO[0m [1m[22mStep 1 collecting for 26.1s | Train batch 8/16 (50.0%) (+1 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m09:18:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   14.3s | Reward 0.2466 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 18.8% | Timeout 0.0%[0m[0m
+[2m09:18:14[0m [1m   INFO[0m [1m[22mStep 2 collecting for 5.7s | Train batch 8/16 (50.0%) (+1 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m09:18:20[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v1 (currently v0)[0m[0m
+[2m09:18:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   11.2s | Reward 0.2678 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:18:20[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v1)[0m[0m
+[2m09:18:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:18:24[0m [1m   INFO[0m [1m[22mStep 3 collecting for 4.5s | Train batch 3/16 (18.8%) (+2 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m09:18:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   14.1s | Reward 0.5969 | Trainable 16/16 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:18:34[0m [1m   INFO[0m [1m[22mWaiting for inference to apply policy v3 before shutdown[0m[0m
+[2m09:18:34[0m [1m   INFO[0m [1m[22mStep 4 finishing for 461ms | Train batch 3/16 (18.8%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m09:18:42[0m [1m   INFO[0m [1m[22mShipped the final batch — draining pipeline (cancelled 5 outstanding train episode(s); any in-flight evals will complete)[0m[0m
+[2m09:18:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 3 traces whose env workers no longer keep their samples[0m[0m
+[2m09:18:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 3 traces whose env workers no longer keep their samples[0m[0m
+[2m09:18:42[0m [1m   INFO[0m [1m[22mPipeline drained, exiting main loop[0m[0m
+[2m09:18:42[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator step loop done in 48.6s[0m[0m
+[2m09:18:42[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T102601Z-547e190174/smoke_arms/tree_bd/calib-qa--qwen2.5-1.5b-instruct--7d75dfe0/monitors/file/metrics.jsonl[0m[0m
+[2m09:18:42[0m [1m   INFO[0m [1m[22mStopping orchestrator components[0m[0m
+[2m09:18:42[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator finished[0m[0m

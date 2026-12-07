@@ -1,0 +1,198 @@
+W1207 09:05:46.360000 1469040 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 09:05:46.360000 1469040 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 09:05:46.360000 1469040 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 09:05:46.459000 1469040 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 09:05:46.476000 1469040 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m09:05:50[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T102601Z-547e190174/probe_suffix/tree_suffix/calib-qa--qwen2.5-1.5b-instruct--3c61f7f3)[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for calib-qa[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m09:05:50[0m [1m   INFO[0m [1m[22mLoading train environments (calib-qa)[0m[0m
+Using the latest cached version of the dataset since mehuldamani/hotpot_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /scratch/hf/datasets/mehuldamani___hotpot_qa/default/0.0.0/414437675966a4ce94fcb4862b64eb438499c5f3 (last modified on Fri Dec  4 16:16:38 2026).
+[2m09:05:52[0m [1m   INFO[0m [1m[22mEnv calib-qa ready in 1.4s (num_tasks=20000)[0m[0m
+[2m09:05:52[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 1.5s[0m[0m
+[2m09:05:52[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m09:06:06[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 14.0s[0m[0m
+[2m09:06:06[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m09:06:06[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m09:06:06[0m [1m   INFO[0m [1m[22mDerived initial max inflight 3 - 120.8K KV cache tokens / 32.8K tokens per episode[0m[0m
+[2m09:06:06[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m09:06:06[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=10)[0m[0m
+[2m09:06:07[0m [1m   INFO[0m [1m[22mFroze 1,720,899 startup objects; full garbage collection every 50 steps[0m[0m
+[2m09:06:17[0m [1m   INFO[0m [1m[22mStep 1 collecting for 26.8s | Train batch 8/128 (6.2%) (+7 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m09:06:27[0m [1m   INFO[0m [1m[22mStep 1 collecting for 36.8s | Train batch 24/128 (18.8%) (+8 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m09:06:37[0m [1m   INFO[0m [1m[22mStep 1 collecting for 46.8s | Train batch 48/128 (37.5%) (+1 buffered); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m09:06:47[0m [1m   INFO[0m [1m[22mStep 1 collecting for 56.8s | Train batch 88/128 (68.8%) (+19 buffered); 20 inflight episodes (train=20, eval=0)[0m[0m
+[2m09:06:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   41.7s | Reward 0.2256 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:06:57[0m [1m   INFO[0m [1m[22mStep 2 collecting for 8.3s | Train batch 48/128 (37.5%) (+25 buffered); 36 inflight episodes (train=36, eval=0)[0m[0m
+[2m09:07:07[0m [1m   INFO[0m [1m[22mStep 2 collecting for 18.3s | Train batch 80/128 (62.5%) (+52 buffered); 52 inflight episodes (train=52, eval=0)[0m[0m
+[2m09:07:17[0m [1m   INFO[0m [1m[22mStep 2 shipping for 3.6s | Train batch 0/128 (0.0%) (+52 buffered); 68 inflight episodes (train=68, eval=0)[0m[0m
+[2m09:07:27[0m [1m   INFO[0m [1m[22mStep 2 shipping for 13.6s | Train batch 0/128 (0.0%) (+52 buffered); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m09:07:37[0m [1m   INFO[0m [1m[22mStep 2 shipping for 23.6s | Train batch 0/128 (0.0%) (+52 buffered); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m09:07:38[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v1 (currently v0)[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 24.4s for policy updates, at least as long as its 295ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m09:07:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   24.7s | Reward 0.1571 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v1)[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 128 finalized units (1 zero-output batch equivalents), by drop reason: stale=128[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:07:47[0m [1m   INFO[0m [1m[22mStep 3 collecting for 9.2s | Train batch 8/128 (6.2%) (+23 buffered); 25 inflight episodes (train=25, eval=0)[0m[0m
+[2m09:07:57[0m [1m   INFO[0m [1m[22mStep 3 collecting for 19.2s | Train batch 64/128 (50.0%) (+26 buffered); 42 inflight episodes (train=42, eval=0)[0m[0m
+[2m09:08:07[0m [1m   INFO[0m [1m[22mStep 3 collecting for 29.2s | Train batch 96/128 (75.0%) (+52 buffered); 59 inflight episodes (train=59, eval=0)[0m[0m
+[2m09:08:13[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 152/280 episodes (54.3%): stale=152, errored=0, cancelled=0, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m09:08:17[0m [1m   INFO[0m [1m[22mStep 3 shipping for 3.9s | Train batch 0/128 (0.0%) (+75 buffered); 71 inflight episodes (train=71, eval=0)[0m[0m
+[2m09:08:27[0m [1m   INFO[0m [1m[22mStep 3 shipping for 13.9s | Train batch 0/128 (0.0%) (+75 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m09:08:29[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v2 (currently v1)[0m[0m
+[2m09:08:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   59.8s | Reward 0.3164 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v2)[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 128 finalized units (1 zero-output batch equivalents), by drop reason: stale=128[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:08:37[0m [1m   INFO[0m [1m[22mStep 4 collecting for 7.7s | Train batch 16/128 (12.5%) (+12 buffered); 20 inflight episodes (train=20, eval=0)[0m[0m
+[2m09:08:47[0m [1m   INFO[0m [1m[22mStep 4 collecting for 17.7s | Train batch 56/128 (43.8%) (+18 buffered); 14 inflight episodes (train=14, eval=0)[0m[0m
+[2m09:08:57[0m [1m   INFO[0m [1m[22mStep 4 collecting for 27.7s | Train batch 104/128 (81.2%) (+9 buffered); 15 inflight episodes (train=15, eval=0)[0m[0m
+[2m09:09:01[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 176/304 episodes (57.9%): stale=176, errored=0, cancelled=0, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m09:09:07[0m [1m   INFO[0m [1m[22mStep 4 shipping for 5.5s | Train batch 0/128 (0.0%) (+7 buffered); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m09:09:16[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v3 (currently v2)[0m[0m
+[2m09:09:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |   48.4s | Reward 0.4625 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:09:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:09:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:09:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:09:16[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v3)[0m[0m
+[2m09:09:17[0m [1m   INFO[0m [1m[22mStep 5 collecting for 1.2s | Train batch 0/128 (0.0%); 16 inflight episodes (train=16, eval=0)[0m[0m
+[2m09:09:27[0m [1m   INFO[0m [1m[22mStep 5 collecting for 11.2s | Train batch 32/128 (25.0%) (+10 buffered); 14 inflight episodes (train=14, eval=0)[0m[0m
+[2m09:09:37[0m [1m   INFO[0m [1m[22mStep 5 collecting for 21.2s | Train batch 80/128 (62.5%) (+7 buffered); 17 inflight episodes (train=17, eval=0)[0m[0m
+[2m09:09:47[0m [1m   INFO[0m [1m[22mStep 5 collecting for 31.2s | Train batch 120/128 (93.8%) (+8 buffered); 16 inflight episodes (train=16, eval=0)[0m[0m
+[2m09:09:57[0m [1m   INFO[0m [1m[22mStep 5 shipping for 8.9s | Train batch 0/128 (0.0%) (+7 buffered); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m09:10:02[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v4 (currently v3)[0m[0m
+[2m09:10:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 5 |   46.6s | Reward 0.3893 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:10:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:02[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v4)[0m[0m
+[2m09:10:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:07[0m [1m   INFO[0m [1m[22mStep 6 collecting for 5.5s | Train batch 0/128 (0.0%) (+15 buffered); 9 inflight episodes (train=9, eval=0)[0m[0m
+[2m09:10:17[0m [1m   INFO[0m [1m[22mStep 6 collecting for 15.5s | Train batch 48/128 (37.5%) (+12 buffered); 12 inflight episodes (train=12, eval=0)[0m[0m
+[2m09:10:27[0m [1m   INFO[0m [1m[22mStep 6 collecting for 25.5s | Train batch 96/128 (75.0%) (+12 buffered); 12 inflight episodes (train=12, eval=0)[0m[0m
+[2m09:10:37[0m [1m   INFO[0m [1m[22mStep 6 collecting for 35.5s | Train batch 112/128 (87.5%) (+28 buffered); 12 inflight episodes (train=12, eval=0)[0m[0m
+[2m09:10:47[0m [1m   INFO[0m [1m[22mStep 6 shipping for 6.6s | Train batch 0/128 (0.0%) (+24 buffered); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m09:10:52[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v5 (currently v4)[0m[0m
+[2m09:10:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 6 |   52.4s | Reward 0.5374 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:10:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:52[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v5)[0m[0m
+[2m09:10:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:10:57[0m [1m   INFO[0m [1m[22mStep 7 collecting for 5.0s | Train batch 0/128 (0.0%) (+12 buffered); 12 inflight episodes (train=12, eval=0)[0m[0m
+[2m09:11:07[0m [1m   INFO[0m [1m[22mStep 7 collecting for 15.0s | Train batch 40/128 (31.2%) (+13 buffered); 11 inflight episodes (train=11, eval=0)[0m[0m
+[2m09:11:17[0m [1m   INFO[0m [1m[22mStep 7 collecting for 25.0s | Train batch 72/128 (56.2%) (+19 buffered); 13 inflight episodes (train=13, eval=0)[0m[0m
+[2m09:11:27[0m [1m   INFO[0m [1m[22mStep 7 collecting for 35.0s | Train batch 120/128 (93.8%) (+13 buffered); 11 inflight episodes (train=11, eval=0)[0m[0m
+[2m09:11:37[0m [1m   INFO[0m [1m[22mStep 7 shipping for 7.8s | Train batch 0/128 (0.0%) (+15 buffered); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m09:11:43[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v6 (currently v5)[0m[0m
+[2m09:11:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 7 |   48.7s | Reward 0.5264 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.8% | Timeout 0.0%[0m[0m
+[2m09:11:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:11:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:11:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:11:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:11:43[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v6)[0m[0m
+[2m09:11:47[0m [1m   INFO[0m [1m[22mStep 8 collecting for 4.2s | Train batch 8/128 (6.2%) (+2 buffered); 14 inflight episodes (train=14, eval=0)[0m[0m
+[2m09:11:57[0m [1m   INFO[0m [1m[22mStep 8 collecting for 14.2s | Train batch 32/128 (25.0%) (+22 buffered); 10 inflight episodes (train=10, eval=0)[0m[0m
+[2m09:12:07[0m [1m   INFO[0m [1m[22mStep 8 collecting for 24.2s | Train batch 88/128 (68.8%) (+5 buffered); 11 inflight episodes (train=11, eval=0)[0m[0m
+[2m09:12:17[0m [1m   INFO[0m [1m[22mStep 8 shipping for 2.5s | Train batch 0/128 (0.0%) (+1 buffered); 4 inflight episodes (train=4, eval=0)[0m[0m
+[2m09:12:26[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v7 (currently v6)[0m[0m
+[2m09:12:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 8 |   45.3s | Reward 0.5394 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:12:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:12:26[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v7)[0m[0m
+[2m09:12:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:12:27[0m [1m   INFO[0m [1m[22mStep 9 collecting for 568ms | Train batch 0/128 (0.0%); 9 inflight episodes (train=9, eval=0)[0m[0m
+[2m09:12:37[0m [1m   INFO[0m [1m[22mStep 9 collecting for 10.6s | Train batch 24/128 (18.8%) (+13 buffered); 11 inflight episodes (train=11, eval=0)[0m[0m
+[2m09:12:47[0m [1m   INFO[0m [1m[22mStep 9 collecting for 20.6s | Train batch 80/128 (62.5%) (+6 buffered); 10 inflight episodes (train=10, eval=0)[0m[0m
+[2m09:12:57[0m [1m   INFO[0m [1m[22mStep 9 shipping for 895ms | Train batch 0/128 (0.0%) (+2 buffered); 10 inflight episodes (train=10, eval=0)[0m[0m
+[2m09:13:07[0m [1m   INFO[0m [1m[22mStep 9 shipping for 10.9s | Train batch 0/128 (0.0%) (+2 buffered); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m09:13:10[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v8 (currently v7)[0m[0m
+[2m09:13:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 9 |   41.6s | Reward 0.5841 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:13:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:13:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 8 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:13:10[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v8)[0m[0m
+[2m09:13:17[0m [1m   INFO[0m [1m[22mStep 10 collecting for 7.4s | Train batch 16/128 (12.5%) (+10 buffered); 14 inflight episodes (train=14, eval=0)[0m[0m
+[2m09:13:27[0m [1m   INFO[0m [1m[22mStep 10 collecting for 17.4s | Train batch 64/128 (50.0%) (+5 buffered); 11 inflight episodes (train=11, eval=0)[0m[0m
+[2m09:13:37[0m [1m   INFO[0m [1m[22mStep 10 collecting for 27.4s | Train batch 104/128 (81.2%) (+10 buffered); 14 inflight episodes (train=14, eval=0)[0m[0m
+[2m09:13:47[0m [1m   INFO[0m [1m[22mStep 10 shipping for 4.4s | Train batch 0/128 (0.0%) (+13 buffered); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m09:13:53[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v9 (currently v8)[0m[0m
+[2m09:13:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 10 |   46.5s | Reward 0.5645 | Trainable 128/128 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m09:13:53[0m [1m   INFO[0m [1m[22mWaiting for inference to apply policy v10 before shutdown[0m[0m
+[2m09:13:53[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v9)[0m[0m
+[2m09:13:57[0m [1m   INFO[0m [1m[22mStep 11 finishing for 4.3s | Train batch 0/128 (0.0%) (+13 buffered); 14 inflight episodes (train=14, eval=0)[0m[0m
+[2m09:14:07[0m [1m   INFO[0m [1m[22mStep 11 finishing for 14.3s | Train batch 0/128 (0.0%) (+13 buffered); 12 inflight episodes (train=12, eval=0)[0m[0m
+[2m09:14:17[0m [1m   INFO[0m [1m[22mStep 11 finishing for 24.3s | Train batch 0/128 (0.0%) (+13 buffered); 14 inflight episodes (train=14, eval=0)[0m[0m
+[2m09:14:27[0m [1m   INFO[0m [1m[22mStep 11 finishing for 34.3s | Train batch 0/128 (0.0%) (+13 buffered); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m09:14:35[0m [1m   INFO[0m [1m[22mShipped the final batch — draining pipeline (cancelled 0 outstanding train episode(s); any in-flight evals will complete)[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces with every token past max_staleness=1. Consider increasing it to avoid this.[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 7 traces whose env workers no longer keep their samples[0m[0m
+[2m09:14:35[0m [1m   INFO[0m [1m[22mPipeline drained, exiting main loop[0m[0m
+[2m09:14:35[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator step loop done in 8m 29s[0m[0m
+[2m09:14:36[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T102601Z-547e190174/probe_suffix/tree_suffix/calib-qa--qwen2.5-1.5b-instruct--3c61f7f3/monitors/file/metrics.jsonl[0m[0m
+[2m09:14:36[0m [1m   INFO[0m [1m[22mStopping orchestrator components[0m[0m
+[2m09:14:36[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator finished[0m[0m

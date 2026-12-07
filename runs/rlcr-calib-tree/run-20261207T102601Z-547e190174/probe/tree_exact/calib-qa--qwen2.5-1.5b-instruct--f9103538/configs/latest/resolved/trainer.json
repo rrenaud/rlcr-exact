@@ -1,0 +1,157 @@
+{
+  "model": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "trust_remote_code": false,
+    "vlm": null,
+    "conversion_dir": null,
+    "init": {
+      "type": "pretrained"
+    },
+    "seq_len": 4096,
+    "attn": "auto",
+    "compile": {
+      "fullgraph": false,
+      "mode": null
+    },
+    "fusions": {
+      "enabled": [
+        "gate_up",
+        "qkv"
+      ],
+      "shard_fused_on_dim1": false
+    },
+    "ac": {
+      "mode": "full",
+      "freq": 1,
+      "targets": null,
+      "token_chunk_size": null
+    },
+    "ac_offloading": {
+      "max_inflight_activations": 5
+    },
+    "offload": "optimizer",
+    "reshard_after_forward": true,
+    "dp_replicate": 1,
+    "ep": "auto",
+    "moe": {
+      "compute": {
+        "apply_to": "all",
+        "type": "bf16",
+        "backend": "torch"
+      },
+      "dispatch": {
+        "type": "torch",
+        "transport": "bf16"
+      }
+    },
+    "cp": 1,
+    "optimization_dtype": "float32",
+    "reduce_dtype": "float32",
+    "reduce_scatter_max_input_buffers": 1,
+    "quantization": null,
+    "dsa_backend": "cudnn_flashmla",
+    "dsv4_kv_precision": "fp8",
+    "dsv4_compressor_backend": "cudnn",
+    "freeze_moe_router": true,
+    "freeze_engram_tables": false,
+    "lora": {
+      "rank": 8,
+      "alpha": 32.0,
+      "dropout": 0.0,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+        "experts",
+        "fc1_latent_proj",
+        "fc2_latent_proj"
+      ]
+    },
+    "debug": {
+      "num_layers": null,
+      "force_balanced_routing": false
+    },
+    "fused_lm_head_token_chunk_size": 8192
+  },
+  "tokenizer": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "trust_remote_code": false,
+    "chat_template": null
+  },
+  "optim": {
+    "lr": 5e-05,
+    "weight_decay": 0.0,
+    "max_norm": 1.0,
+    "type": "adamw",
+    "betas1": 0.9,
+    "betas2": 0.999,
+    "eps": 1e-08
+  },
+  "scheduler": {
+    "type": "constant",
+    "start_step": 0
+  },
+  "log": {
+    "level": "info",
+    "json_logging": false,
+    "ranks_filter": [
+      0
+    ]
+  },
+  "matmul_precision": "high",
+  "memory_profiler_path": null,
+  "gc": {
+    "interval": 50
+  },
+  "trace_path": null,
+  "dist_timeout_seconds": 900,
+  "heartbeat": null,
+  "control": null,
+  "env_vars": {},
+  "ckpt": null,
+  "max_steps": 10,
+  "data": {
+    "fake": null,
+    "num_workers": 1,
+    "pad_to_seq_len": false
+  },
+  "loss": {
+    "type": "custom",
+    "import_path": "rlcr_prime.loss.rlcr_loss",
+    "kwargs": {
+      "mode": "tree"
+    },
+    "candidate_token_ids": []
+  },
+  "annotations": true,
+  "warmup": true,
+  "enable_router_replay": false,
+  "resume": null,
+  "rollout_transport": {
+    "host": "localhost",
+    "port": 5555,
+    "retain": false
+  },
+  "monitors": {
+    "wandb": null,
+    "file": {
+      "path": "metrics.jsonl",
+      "chunk_bytes": 5368709120,
+      "compress": true,
+      "float_decimals": 4,
+      "live": true,
+      "trace_sample": 1.0
+    },
+    "prime": null
+  },
+  "weight_broadcast": {
+    "timeout": 3600,
+    "type": "filesystem",
+    "keep_interval": 50
+  },
+  "output_dir": "/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T102601Z-547e190174/probe/tree_exact/calib-qa--qwen2.5-1.5b-instruct--f9103538"
+}

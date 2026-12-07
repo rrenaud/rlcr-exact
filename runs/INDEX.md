@@ -385,3 +385,4 @@
 | 2026-12-07 | rlcr-calib-tree | run-20261207T081136Z-03a0189c8d | tree-exact, log, digit, 300 steps (matched to the Rewarding Doubt baseline run-20261207T060504Z-bacd6cc6b2); gpu check (report), smoke, full run | cancelled | — |
 | 2026-12-07 | rlcr-calib-tree | run-20261207T093724Z-eebd06e968 | tree-exact, log, digit, 300 steps (matched to Rewarding Doubt run-20261207T060504Z-bacd6cc6b2); restart with tokenizer cache + HF offline | failed | — |
 | 2026-12-07 | rlcr-calib-evals | run-20261207T102553Z-a61bd2c351 | held-out hotpot calibration: tree-exact (run-20261207T093724Z-eebd06e968) vs Rewarding Doubt (run-20261207T060504Z-bacd6cc6b2), digit/log, steps 50-300 + base, 1000 q x 4 | failed | — |
+| 2026-12-07 | rlcr-calib-tree | run-20261207T102601Z-547e190174 | tree validation: gpu, score, tree_exact + tree_suffix smoke/probe, decimal 2x2 arm smokes | failed | — |

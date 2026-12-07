@@ -1,0 +1,157 @@
+[tree_check 08:53:01] gpu ok
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "exact_fp32": {
+  "full": {
+   "max_abs_dlogp_all": 0.0001010894775390625,
+   "max_abs_dlogp_pi_gt_1e-3": 1.9073486328125e-06,
+   "max_abs_dmass": 1.8434359017049928e-06,
+   "max_tv": 1.8721524429896272e-06,
+   "max_mass": 0.9744158731210483,
+   "max_abs_dlogp_ordinary": 0.000286102294921875
+  },
+  "shared_suffix": {
+   "max_abs_dlogp_all": 7.2479248046875e-05,
+   "max_abs_dlogp_pi_gt_1e-3": 5.53131103515625e-05,
+   "max_abs_dmass": 3.5709024903685105e-07,
+   "max_tv": 3.570902491710058e-07,
+   "max_mass": 0.9999411236284118,
+   "max_abs_dlogp_ordinary": 0.00052642822265625
+  },
+  "grad": {
+   "cosine": 1.0000001192092896,
+   "rel_err": 6.483360630227253e-05
+  }
+ },
+ "completed": "timing",
+ "kernel_bf16": {
+  "full": {
+   "tree_vs_alone": {
+    "max_abs_dlogp_all": 0.7489070892333984,
+    "max_abs_dlogp_pi_gt_1e-3": 0.27880859375,
+    "max_abs_dmass": 0.005468789972242316,
+    "max_tv": 0.005526937936830501,
+    "max_mass": 0.9785143260214969,
+    "max_abs_dlogp_ordinary": 1.1867218017578125
+   },
+   "noise_floor_packed_vs_alone": {
+    "max_abs_dlogp_all": 0.6307888031005859,
+    "max_abs_dlogp_pi_gt_1e-3": 0.23717117309570312,
+    "max_abs_dmass": 0.015190718677389747,
+    "max_tv": 0.015623454989901142,
+    "max_mass": 0.9782874219210475,
+    "max_abs_dlogp_ordinary": 1.0508604049682617
+   }
+  },
+  "shared_suffix": {
+   "tree_vs_alone": {
+    "max_abs_dlogp_all": 0.8053188323974609,
+    "max_abs_dlogp_pi_gt_1e-3": 0.6793155670166016,
+    "max_abs_dmass": 0.0006616448924416929,
+    "max_tv": 0.014902857492391954,
+    "max_mass": 0.9999333710641436,
+    "max_abs_dlogp_ordinary": 1.2277679443359375
+   },
+   "noise_floor_packed_vs_alone": {
+    "max_abs_dlogp_all": 0.5726222991943359,
+    "max_abs_dlogp_pi_gt_1e-3": 0.5277481079101562,
+    "max_abs_dmass": 0.00033735434470127945,
+    "max_tv": 0.011029341211925878,
+    "max_mass": 0.9999322697346099,
+    "max_abs_dlogp_ordinary": 1.1994857788085938
+   }
+  },
+  "grad": {
+   "cosine": 0.9953206181526184,
+   "rel_err": 0.09728233516216278
+  }
+ },
+ "compile": {
+  "max_abs_dlogp_vs_eager": {
+   "full8": {
+    "max_abs_dmass": 0.013770893320012023,
+    "max_abs_dlogp_pi_gt_1e-3": 0.10438156127929688,
+    "max_abs_dlogp_all": 0.5193710327148438
+   },
+   "shared5": {
+    "max_abs_dmass": 0.0002455496424700332,
+    "max_abs_dlogp_pi_gt_1e-3": 0.2645282745361328,
+    "max_abs_dlogp_all": 0.6546974182128906
+   },
+   "full3_long": {
+    "max_abs_dmass": 0.007943981449826887,
+    "max_abs_dlogp_pi_gt_1e-3": 0.22791099548339844,
+    "max_abs_dlogp_all": 0.34128761291503906
+   },
+   "full6": {
+    "max_abs_dmass": 0.020485065945916703,
+    "max_abs_dlogp_pi_gt_1e-3": 0.1424121856689453,
+    "max_abs_dlogp_all": 0.581390380859375
+   }
+  },
+  "seconds": 0.8034492582082748,
+  "dynamo_frames": {
+   "total": 2,
+   "ok": 2
+  },
+  "recompile_limit": 64
+ },
+ "timing_fwd_bwd_s": {
+  "tokens_with_paths": 992,
+  "tokens_without_paths": 640,
+  "tree": 0.07377984832661848,
+  "paths_no_fixup": 0.06746384369519849,
+  "no_paths": 0.04387528200944265
+ },
+ "ok": true
+}[tree_check 08:53:41] score ok
+{
+ "n_contexts": 64,
+ "context_tokens_mean": 307.984375,
+ "seconds": {
+  "full": 5.39782867510803,
+  "warm": 0.5983615410514176,
+  "cold": 1.0471881160046905
+ },
+ "max_abs_log_mu_diff": {
+  "warm": 0.8738709609060606,
+  "cold": 0.5933305073049269
+ },
+ "menu_mass_mean": {
+  "full": 0.3488002787924779,
+  "warm": 0.34893663851790147,
+  "cold": 0.3492546133872251
+ },
+ "mean_tv": {
+  "warm": 0.006975832058436069,
+  "cold": 0.0022210906482616703
+ },
+ "max_tv": {
+  "warm": 0.04680654842010803,
+  "cold": 0.028598624989894815
+ },
+ "max_abs_mass_diff": {
+  "warm": 0.03390383733911173,
+  "cold": 0.020971017270568826
+ },
+ "tol": 0.02,
+ "mass_tol": 0.1,
+ "ok": true
+}tree_exact rc=0 91s {"/reward/mean": 0.5116275288465488, "metrics/correct/": 0.25, "metrics/format_ok/": 0.5625, "num_branches/": 11.0, "rlcr_menu_mass/": 0.6690039246733068, "rlcr_num_branches/": 11.0, "is_masked": 0.009146215888904408, "mismatch_kl/all": 0.0056137379488778545, "trainer_steps": 3, "trainer_step_s": 11.08, "fwd_bwd_s": 8.23, "wait_batch_s": 2.67, "orch_step_s": 12.59, "stale_mean": 0.8, "stale_masked": 0.0, "peak_gib": 16.84619140625, "pi_mass_max": 0.9838, "pi_over_1_frac_max": 0.0, "mu_over_1_frac_max": 0.0, "tv_pi_mu_step1": 0.0176, "dlogp_pi_mu_step1_max": 0.1965, "suffix_prob": null, "broadcasts_kept": [1, 2, 3]}
+failed=0
+[tree_check 08:55:12] tree_exact smoke ok
+tree_exact rc=97 536s {"/reward/mean": 0.8889234896886722, "metrics/correct/": 0.21875, "metrics/format_ok/": 0.9609375, "num_branches/": 11.0, "rlcr_menu_mass/": 0.994642393857299, "rlcr_num_branches/": 11.0, "is_masked": 0.00021016409300500527, "mismatch_kl/all": 0.004917766301159582, "trainer_steps": 10, "trainer_step_s": 46.33, "fwd_bwd_s": 46.18, "wait_batch_s": 0.0, "orch_step_s": 47.16, "stale_mean": 1.0, "stale_masked": 0.0, "peak_gib": 16.84619140625, "pi_mass_max": 1.0578, "pi_over_1_frac_max": 0.2422, "mu_over_1_frac_max": 0.3203, "tv_pi_mu_step1": 0.0212, "dlogp_pi_mu_step1_max": 0.5117, "suffix_prob": null, "broadcasts_kept": [9, 10]}
+menu tree: trainer menu mass 1.0578 > 1.05
+failed=1
+[tree_check 09:04:08] tree_exact probe FAILED
+tree_suffix rc=0 90s {"/reward/mean": 0.35322833692258765, "metrics/correct/": 0.125, "metrics/format_ok/": 0.375, "num_branches/": 11.0, "rlcr_menu_mass/": 0.9906489005280649, "rlcr_num_branches/": 11.0, "is_masked": 0.012265566489077173, "mismatch_kl/all": 0.013758774074584269, "trainer_steps": 3, "trainer_step_s": 14.72, "fwd_bwd_s": 7.82, "wait_batch_s": 6.72, "orch_step_s": 16.55, "stale_mean": 0.5, "stale_masked": 0.0, "peak_gib": 16.82666015625, "pi_mass_max": 1.0151, "pi_over_1_frac_max": 0.25, "mu_over_1_frac_max": 0.2727, "tv_pi_mu_step1": 0.0226, "dlogp_pi_mu_step1_max": 0.268, "suffix_prob": 0.8002251072460852, "broadcasts_kept": [1, 2, 3]}
+failed=0
+[tree_check 09:05:38] tree_suffix smoke ok
+tree_suffix rc=0 543s {"/reward/mean": 0.5644553988286669, "metrics/correct/": 0.109375, "metrics/format_ok/": 0.6171875, "num_branches/": 11.0, "rlcr_menu_mass/": 0.9935667132199977, "rlcr_num_branches/": 11.0, "is_masked": 0.0005189898593016551, "mismatch_kl/all": 0.002760596833841049, "trainer_steps": 10, "trainer_step_s": 45.76, "fwd_bwd_s": 45.61, "wait_batch_s": 0.0, "orch_step_s": 46.63, "stale_mean": 1.0, "stale_masked": 0.0, "peak_gib": 16.85009765625, "pi_mass_max": 1.0265, "pi_over_1_frac_max": 0.1951, "mu_over_1_frac_max": 0.254, "tv_pi_mu_step1": 0.0265, "dlogp_pi_mu_step1_max": 0.3421, "suffix_prob": 0.6697272894944676, "broadcasts_kept": [9, 10]}
+failed=0
+[tree_check 09:14:41] tree_suffix probe ok
+sampled_bd rc=0 85s {"/reward/mean": 0.4409375, "metrics/correct/": 0.1875, "metrics/format_ok/": 0.4375, "num_branches/": 1.0, "rlcr_menu_mass/": null, "rlcr_num_branches/": null, "is_masked": 0.007775921461870894, "mismatch_kl/all": 0.012781616930284729, "trainer_steps": 3, "trainer_step_s": 6.86, "fwd_bwd_s": 5.82, "wait_batch_s": 0.87, "orch_step_s": 5.96, "stale_mean": 0.72, "stale_masked": 0.0, "peak_gib": 16.51806640625, "broadcasts_kept": [1, 2, 3]}
+sampled_ld rc=0 76s {"/reward/mean": 0.524284675056539, "metrics/correct/": 0.25, "metrics/format_ok/": 0.5, "num_branches/": 1.0, "rlcr_menu_mass/": null, "rlcr_num_branches/": null, "is_masked": 0.014871271792799234, "mismatch_kl/all": 0.02490319449212525, "trainer_steps": 3, "trainer_step_s": 11.86, "fwd_bwd_s": 7.63, "wait_batch_s": 4.05, "orch_step_s": 11.97, "stale_mean": 0.65, "stale_masked": 0.0, "peak_gib": 16.48291015625, "broadcasts_kept": [1, 2, 3]}
+tree_bd rc=0 85s {"/reward/mean": 0.596875, "metrics/correct/": 0.25, "metrics/format_ok/": 0.625, "num_branches/": 11.0, "rlcr_menu_mass/": 0.612808063460233, "rlcr_num_branches/": 11.0, "is_masked": 0.005723637383198366, "mismatch_kl/all": 0.01389694080542725, "trainer_steps": 3, "trainer_step_s": 11.21, "fwd_bwd_s": 8.12, "wait_batch_s": 2.9, "orch_step_s": 12.63, "stale_mean": 0.76, "stale_masked": 0.02, "peak_gib": 16.84619140625, "pi_mass_max": 0.9921, "pi_over_1_frac_max": 0.0, "mu_over_1_frac_max": 0.0, "tv_pi_mu_step1": 0.0261, "dlogp_pi_mu_step1_max": 0.1848, "suffix_prob": null, "broadcasts_kept": [1, 2, 3]}
+failed=0
+[tree_check 09:18:48] 2x2 arm smokes ok
