@@ -3,11 +3,13 @@
 ## Run data is exported to `runs/` automatically
 
 GPU runs go through the local `gpuq` queue, and their outputs live only on the GPU box
-(`/data/gpuq-runs/rrenaud/<experiment>/<run-id>/`). Cloud sessions can't read that, so every finished run (completed,
+(Prune: `/data/gpuq-runs/rrenaud/<experiment>/<run-id>/`; Beast: `~/gpuq-runs/<experiment>/<run-id>/`). Cloud sessions can't read that, so every finished run (completed,
 failed, cancelled after starting, or preempted) is exported to `runs/<experiment>/<run-id>/` on `main` automatically:
 the `rlcr-runs-sync.timer` systemd user unit runs `scripts/runs_sync.sh` every 15 minutes, which runs
 `scripts/export_runs.py` in a dedicated worktree (`~/rlcr-runs-sync`), commits only `runs/`, and pushes to
-`origin/main`. Runs from any rlcr worktree are covered (scope: gpuq cwd under `~/rlcr-*`).
+`origin/main`. Runs from any rlcr worktree are covered (scope: gpuq cwd under `~/rlcr-*`). Both Prune and Beast run the timer and push
+to the same `runs/`; `catalog.csv` has a `host` column and is rebuilt from every exported folder, and INDEX.md lines of
+non-Prune runs start with `[host]`.
 
 - Don't hand-copy run files or hand-edit `runs/` anymore. To export a run that just finished without waiting, run
   `scripts/runs_sync.sh`. If the timer isn't installed (`systemctl --user list-timers`), run

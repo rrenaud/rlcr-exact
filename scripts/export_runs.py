@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export finished gpuq runs into the repo's runs/ tree so cloud sessions can analyze them without the GPU box.
 
-For each terminal run (completed / failed / cancelled after starting) under /data/gpuq-runs/rrenaud whose working
-directory is an rlcr checkout, writes runs/<experiment>/<run-id>/ with:
+For each terminal run (completed / failed / cancelled after starting) in this host's gpuq run directory
+(/data/gpuq-runs/rrenaud on Prune, ~/gpuq-runs on Beast) whose working directory is an rlcr checkout, writes runs/<experiment>/<run-id>/ with:
 
   Tier 1 (always): manifest.json, outcome.json, preempt.json, telemetry/summary.json, log tails, small json/text
     files (eval metrics, configs), and every jsonl record file that has no completion text in it (train records,
@@ -18,13 +18,15 @@ telemetry. Their paths (minus checkpoint trees) also go in MISSING.txt. Text is 
 
 Idempotent: runs/<exp>/<run>/EXPORT.json records what was exported; a run is redone only when its manifest's
 state / ended_at / requeues change or EXPORTER_VERSION bumps. Also regenerates runs/catalog.csv and appends new runs
-to runs/INDEX.md. Stdlib only (runs under /usr/bin/python3 from a systemd timer).
+to runs/INDEX.md. Several hosts export into the same runs/: the catalog is rebuilt from every exported run folder
+(its manifest.json), not only from the runs this host can see, so one host's sync never drops another's rows. Stdlib only (runs under /usr/bin/python3 from a systemd timer).
 """
 import argparse, csv, glob, gzip, io, json, os, re, shutil, sys
 
 EXPORTER_VERSION = 1
-SRC = "/data/gpuq-runs/rrenaud"
 HOME = "/home/rrenaud"
+# gpuq run dirs: Prune keeps them on /data, Beast under the home dir (never ~/prune-data, a copy of Prune's)
+SRC = next((d for d in ("/data/gpuq-runs/rrenaud", f"{HOME}/gpuq-runs") if os.path.isdir(d)), "/data/gpuq-runs/rrenaud")
 # A run is in scope when its gpuq cwd starts with one of these (the rlcr repo, its worktrees and sibling checkouts).
 SCOPE = (f"{HOME}/rlcr-", f"{HOME}/projects/prime-rl-rlcr")
 TERMINAL = {"completed", "failed", "cancelled"}
@@ -330,7 +332,7 @@ def status(man, dst):
     return {"completed": "ok"}.get(man["state"], man["state"])
 
 
-CAT_COLS = ["experiment", "run_id", "status", "exit_code", "submitted_at", "started_at", "ended_at", "hours",
+CAT_COLS = ["experiment", "run_id", "host", "status", "exit_code", "submitted_at", "started_at", "ended_at", "hours",
             "git_rev", "cwd", "description", "command", "dev_step", "dev_brier", "dev_auroc", "dev_acc",
             "n_missing", "args"]
 
@@ -347,7 +349,8 @@ def hours(man):
 def catalog_row(man, dst, n_missing):
     h = headline(dst)
     a = train_args(dst)
-    return {"experiment": man["experiment_id"], "run_id": man["run_id"], "status": status(man, dst),
+    return {"experiment": man["experiment_id"], "run_id": man["run_id"], "host": man.get("host"),
+            "status": status(man, dst),
             "exit_code": man.get("exit_code"), "submitted_at": man.get("submitted_at"),
             "started_at": man.get("started_at"), "ended_at": man.get("ended_at"), "hours": hours(man),
             "git_rev": ((man.get("provenance") or {}).get("git_revision_at_start") or "")[:10],
@@ -365,6 +368,8 @@ def index_line(row):
     met = (f"step{row['dev_step']} {fmt(row['dev_brier'])} / {fmt(row['dev_auroc'])}"
            if row.get("dev_step") is not None else "—")
     desc = (row["description"] or "").replace("|", "/")
+    if row.get("host") and row["host"] != "prune":
+        desc = f"[{row['host']}] {desc}"
     return f"| {date} | {row['experiment']} | {row['run_id']} | {desc} | {row['status']} | {met} |"
 
 
@@ -423,6 +428,19 @@ def main():
               f"t1={len(report['tier1'])} t2={len(report['tier2'])} t3={len(report['tier3'])} missing={n_missing}",
               flush=True)
     shutil.rmtree(tmpdir, ignore_errors=True)
+    # runs exported earlier, by this host or another one, that this host's run dir doesn't hold
+    seen = {r["run_id"] for r in rows}
+    for marker in sorted(glob.glob(os.path.join(runs_root, "*", "run-*", "EXPORT.json"))):
+        dst = os.path.dirname(marker)
+        if os.path.basename(dst) in seen:
+            continue
+        try:
+            man = json.load(open(os.path.join(dst, "manifest.json")))
+            n_missing = json.load(open(marker)).get("n_missing", 0)
+        except Exception as e:
+            print(f"catalog: skip {dst}: {e}", file=sys.stderr)
+            continue
+        rows.append(catalog_row(man, dst, n_missing))
 
     # catalog.csv: every exported run, regenerated each call
     rows.sort(key=lambda r: (r["experiment"], r["run_id"]))
