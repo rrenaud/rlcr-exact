@@ -1179,3 +1179,25 @@ at every step in both.
   0.163|0.298 at 400). Each gap is inside seed noise, but the sign is consistent; possibly ROCm numerics in the
   vLLM sampler or the HF reference scoring. Unchecked: score one fixed set of rollouts on both machines.
 - Speed: Stage B 79 s/step on Beast vs ~38 on Prune (vLLM rollouts + HF update).
+
+## Beast Stage B perf probes (2026-12-07)
+
+Stage B step on Beast 79 s (Prune 38): vLLM rollouts 23 s, reference top-64 (HF no-grad packed forward) 11.6 s,
+scoring + backward + update 44 s; every phase ~2.1x Prune, GPU ~99% busy. Probes on `rocm-continuation`
+(`scripts/perf_*.py`, gpuq `rlcr-perf-beast`); none of these is worth turning on:
+- vLLM KV cache 2 / 6 / 12 GB: 20.6 / 18.9 / 20.3 s per 16x8 batch (noise). Decode is ~400 steps (longest
+  rollout ~400 tokens, p90 ~240) at batch 128 over ~2.4k-token prompts: each step re-reads every row's prompt KV
+  (~19 GB) plus the weights, bandwidth-bound. Adapter-off rollouts run longer (base model, up to 1536 tokens), so
+  that comparison did not isolate LoRA cost.
+- TunableOp: forward GEMMs already at hipBLASLt's best (74-84 TFLOPS); input-grad GEMMs 45-63 -> 66-80 TFLOPS when
+  tuned (plain hipBLAS gets most of that untuned), but a tuned shape does not carry to M + 37, and only layers
+  14-27 backprop: ~2-3 s of 79.
+- vLLM prompt_logprobs for the reference top-64: 57 s vs HF 12 s (Python objects for every prompt position);
+  values agree (top-1 99.0%, KL 0.0008), so the Beast-vs-Prune answer_kl gap is not reference numerics.
+- FlexAttention on the trie layout: 67 ms vs SDPA 49 ms per layer fwd+bwd (53% block-sparse), same accuracy.
+- Split packed attention (`RLCR_PACKED_ATTN=1`, `src/rlcr_exact/packed_attn.py`: shared causal flash + per-row
+  lower-right causal + small trie mask; exact to 1e-7 in fp32): on the real 7B, 2.82 vs 2.80 s per group train
+  fwd+bwd, 0.88 vs 0.84 s reference forward: no gain, so attention is not where the time goes. bf16 deviation vs
+  dense slightly above layout noise (grad rel 0.034-0.042 vs 0.023-0.036, cos 0.9991-0.9995). Off by default.
+- Per group: GEMMs alone account for ~1.4 s of the 2.8 s train fwd+bwd; the rest is eager elementwise work
+  (RMSNorm, RoPE, SiLU, PEFT LoRA wrappers) and kernel launches.
