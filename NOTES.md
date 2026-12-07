@@ -1199,5 +1199,5 @@ scoring + backward + update 44 s; every phase ~2.1x Prune, GPU ~99% busy. Probes
   lower-right causal + small trie mask; exact to 1e-7 in fp32): on the real 7B, 2.82 vs 2.80 s per group train
   fwd+bwd, 0.88 vs 0.84 s reference forward: no gain, so attention is not where the time goes. bf16 deviation vs
   dense slightly above layout noise (grad rel 0.034-0.042 vs 0.023-0.036, cos 0.9991-0.9995). Off by default.
-- Per group: GEMMs alone account for ~1.4 s of the 2.8 s train fwd+bwd; the rest is eager elementwise work
+- Per group (estimate from GEMM throughput, not profiled): GEMMs ~1.4 s of the 2.8 s train fwd+bwd; the rest likely eager elementwise work
   (RMSNorm, RoPE, SiLU, PEFT LoRA wrappers) and kernel launches.
