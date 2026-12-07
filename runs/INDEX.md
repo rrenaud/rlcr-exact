@@ -373,3 +373,4 @@
 | 2026-12-06 | rlcr-rarefact | run-20261206T190014Z-93675a72cc | online exact s0, 600 steps x 16q x 8, lr 1e-4 W 0.02, Qwen3-8B rarefact train; gen-dev /50; flat-test gen eval | ok | — |
 | 2026-12-06 | rlcr-rarefact | run-20261206T191034Z-b4f9ed4153 | online sampled s0, 600 steps x 16q x 8, lr 1e-4 W 0.02, Qwen3-8B rarefact train; gen-dev /50; flat-test gen eval | ok | — |
 | 2026-12-06 | rlcr-calib-smoke | run-20261206T211030Z-7bb549a047 | smoke: staleness 1 + broadcast keep_interval, sampled/exact_log/fork_exact | ok | — |
+| 2026-12-07 | rlcr-calib-probe | run-20261206T224545Z-86e2c2481d | timing probe: 10 steps x batch 128 x 1024 tok, sampled/exact_log/fork_exact, staleness 1 | ok | — |
