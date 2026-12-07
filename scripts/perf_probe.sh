@@ -12,6 +12,7 @@ for p in ${PROBES:-gemm flex vllm}; do
     gemm) $PY scripts/perf_gemm_probe.py ;;
     flex) $PY scripts/perf_flex_probe.py ;;
     packed) $PY scripts/perf_packed_attn_check.py $A $Q ;;
+    attn) for b in TRITON_ATTN ROCM_ATTN ROCM_SEGMENTED_ATTN FLEX_ATTENTION; do $PY scripts/perf_vllm_probe.py $A $Q --kv-gb 2 --attn $b --fixed-len 256; done ;;
     lora) $PY scripts/perf_vllm_probe.py $A $Q --kv-gb 2 --lora-off-too ;;
     vllm) for kv in 2 6 12; do $PY scripts/perf_vllm_probe.py $A $Q --kv-gb $kv $([ $kv = 12 ] && echo --ref); done ;;
   esac

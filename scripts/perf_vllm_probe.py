@@ -21,6 +21,8 @@ ap.add_argument("--model", default="mehuldamani/hotpot-v2-correctness-7b")
 ap.add_argument("--rlcr", default=os.path.expanduser("~/rlcr_platt/RLCR"))
 ap.add_argument("--max-prefix", type=int, default=4608); ap.add_argument("--k", type=int, default=64)
 ap.add_argument("--max-num-seqs", type=int, default=None)
+ap.add_argument("--attn", default=None, help="vLLM attention backend (default: vLLM's pick)")
+ap.add_argument("--fixed-len", type=int, default=0, help="also time batches with every rollout exactly this long (ignore_eos)")
 ap.add_argument("--lora-off-too", action="store_true", help="repeat the batches with the adapter off")
 a = ap.parse_args()
 OUT = os.path.join(os.environ.get("GPUQ_RUN_DIR", "."), "perf_vllm_probe.jsonl")
@@ -33,6 +35,8 @@ def emit(rec):
 
 
 extra = dict(max_num_seqs=a.max_num_seqs) if a.max_num_seqs else {}
+if a.attn:
+    extra["attention_backend"] = a.attn
 t0 = time.time()
 llm = LLM(model=a.model, enable_lora=True, max_lora_rank=8, max_loras=2, max_model_len=a.max_prefix + 1536, seed=200,
           kv_cache_memory_bytes=int(a.kv_gb * 2 ** 30), enable_prefix_caching=True, max_logprobs=a.k, **extra)
@@ -53,8 +57,17 @@ for lora_on in ((True, False) if a.lora_off_too else (True,)):
                tok_per_s=round(toks / dt, 1), truncated=sum(sum(q["truncated"]) for q in out))
     if lora_on:
         gens.append(rec)
-    emit(dict(kv_gb=a.kv_gb, max_num_seqs=a.max_num_seqs, load_s=round(load_s, 1), **rec))
-emit(dict(kv_gb=a.kv_gb, max_num_seqs=a.max_num_seqs, summary=True, mean_gen_s_after_first=round(sum(g["gen_s"] for g in gens[1:]) / 3, 2),
+    emit(dict(attn=a.attn, kv_gb=a.kv_gb, max_num_seqs=a.max_num_seqs, load_s=round(load_s, 1),
+               format_ok=round(sum(sum(q["format_ok"]) for q in out) / len(lens), 4),
+               correct=round(sum(sum(q["correct"]) for q in out) / len(lens), 4), **rec))
+if a.fixed_len:  # identical work per backend: every rollout exactly fixed_len tokens
+    fp = SamplingParams(n=8, temperature=0.7, max_tokens=a.fixed_len, min_tokens=a.fixed_len, ignore_eos=True, seed=1)
+    for i, qs in enumerate(batches[:3]):
+        t = time.time()
+        llm.generate([TokensPrompt(prompt_token_ids=q["prompt_ids"]) for q in qs], fp, lora_request=lora, use_tqdm=False)
+        dt = time.time() - t
+        emit(dict(attn=a.attn, fixed_len=a.fixed_len, batch=i, gen_s=round(dt, 2), tok_per_s=round(128 * a.fixed_len / dt, 1)))
+emit(dict(attn=a.attn, kv_gb=a.kv_gb, max_num_seqs=a.max_num_seqs, summary=True, mean_gen_s_after_first=round(sum(g["gen_s"] for g in gens[1:]) / 3, 2),
           gpu_used_gb=round((lambda f, t: (t - f) / 2 ** 30)(*torch.cuda.mem_get_info()), 2)))
 if not a.ref:
     sys.exit(0)
