@@ -417,3 +417,5 @@
 | 2026-12-07 | rlcr-rarefact | run-20261207T171126Z-b7cd02f8ff | base rollouts: unique prompt, thinking off (dev 1000, train 64x8, flat tests); requeued behind prime-rl work | cancelled | — |
 | 2026-12-07 | rlcr-rarefact | run-20261207T171126Z-f4555a9944 | base rollouts: unique prompt, thinking on (dev 1000, train 64x8, flat tests); requeued behind prime-rl work | ok | — |
 | 2026-12-07 | rlcr-calib-evals | run-20261207T192424Z-28c904dcdb | held-out hotpot calibration: tree-exact + entropy bonus 0.05 (run-20261207T171123Z-ae93601ab2) steps 50-300, compared with Rewarding Doubt and plain exact evals from run-20261207T102553Z-a61bd2c351 | ok | — |
+| 2026-12-07 | rlcr-calib-tree | run-20261207T192425Z-859ec13edc | tree-exact + adaptive menu-entropy (target 0.7 nats), log, digit, 300 steps, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; stall watchdog | cancelled | — |
+| 2026-12-07 | rlcr-calib-evals | run-20261207T211321Z-47af8dfbe0 | held-out hotpot calibration: tree-exact + adaptive entropy target 0.7 (run-20261207T192425Z-859ec13edc) steps 50-300, with all earlier evals | failed | — |

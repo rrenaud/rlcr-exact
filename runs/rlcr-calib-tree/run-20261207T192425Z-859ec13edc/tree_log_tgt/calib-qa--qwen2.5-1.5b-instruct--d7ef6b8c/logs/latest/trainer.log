@@ -1,0 +1,194 @@
+[trainer0]:W1207 13:14:14.643000 2348536 .venv/lib/python3.12/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[trainer0]:W1207 13:14:14.644000 2348536 .venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[trainer0]:W1207 13:14:14.644000 2348536 .venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[trainer0]:W1207 13:14:14.756000 2348536 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[trainer0]:W1207 13:14:14.773000 2348536 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T192425Z-859ec13edc/tree_log_tgt/calib-qa--qwen2.5-1.5b-instruct--d7ef6b8c)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T192425Z-859ec13edc/tree_log_tgt/calib-qa--qwen2.5-1.5b-instruct--d7ef6b8c)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[trainer0]:[2m13:14:19[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-1.5B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='optimizer' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=32.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mLoading model Qwen/Qwen2.5-1.5B-Instruct using Qwen2ForCausalLM to meta device[0m[0m
+[trainer0]:[2m13:14:19[0m [33m[1mWARNING[0m [33m[1m[22mSkipping runtime model fusions because LoRA targets the unfused projections[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mInjecting chunked LM head with chunk size 8192[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mLoRA enabled: 9,232,384 adapter params on 196 modules (1,552,946,688 total)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mApplied full activation checkpointing to 28 layers (freq=1)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mCompiled 28 layers (fullgraph=False, mode=None)[0m[0m
+[trainer0]:[2m13:14:19[0m [1m   INFO[0m [1m[22mBuilding 1-D device mesh with ['dp_shard'], [1][0m[0m
+[trainer0]:[2m13:14:19[0m [33m[1mWARNING[0m [33m[1m[22mModel uses tied word embeddings, so skipping the last-layer no-reshard optimization.[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mLoading weights using HF DCP from /scratch/hf/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mInitializing loss function (type='custom' import_path='rlcr_prime.loss.rlcr_loss' kwargs={'mode': 'tree', 'tree_entropy': 0.01, 'tree_entropy_target': 0.7, 'tree_entropy_lr': 0.001} candidate_token_ids=[])[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mInitializing optimizer (lr=5e-05 weight_decay=0.0 max_norm=1.0 type='adamw' betas1=0.9 betas2=0.999 eps=1e-08)[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mWrapping optimizer with CPUOffloadOptimizer for optimizer state CPU offloading[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mInitializing scheduler (type='constant' start_step=0)[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mInitializing data loader (fake=None num_workers=1 pad_to_seq_len=False)[0m[0m
+[trainer0]:[2m13:14:20[0m [33m[1mWARNING[0m [33m[1m[22mPeak FLOPS undefined for `NVIDIA GeForce RTX 4090`. Falling back to A100 (312 TFLOPS)[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mStarting training loop (max_steps=300)[0m[0m
+[trainer0]:[2m13:14:20[0m [1m   INFO[0m [1m[22mBroadcasting startup policy weights (v0) to inference engines[0m[0m
+[trainer0]:[2m13:14:34[0m [1m   INFO[0m [1m[22mWarming up the trainer[0m[0m
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2762: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'norms.py:35'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+[trainer0]:
+[trainer0]:This call originates from:
+[trainer0]:  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/models/layers/norms.py", line 35, in forward
+[trainer0]:    quack_fn = get_quack_rmsnorm() if hidden_states.is_cuda else None
+[trainer0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[trainer0]:
+[trainer0]:  torch._dynamo.utils.warn_once(msg)
+[trainer0]:[rank0]:W1207 13:14:34.841000 2348536 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] 
+[trainer0]:[rank0]:W1207 13:14:34.841000 2348536 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] Detected that context_fn is passed to torch.utils.checkpoint under torch.compile.
+[trainer0]:[rank0]:W1207 13:14:34.841000 2348536 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] Please make sure the checkpointed region does not contain in-place ops (e.g. torch.relu_).
+[trainer0]:[rank0]:W1207 13:14:34.841000 2348536 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] 
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:[2m13:14:40[0m [1m   INFO[0m [1m[22mWarmed up the trainer in 6.7s (peak memory 16.8 GiB)[0m[0m
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/loss.py:166: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+[trainer0]:Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+[trainer0]:  st["log_beta"] = min(max(st["log_beta"] + entropy_lr * (entropy_target - float(menu_entropy)),
+[trainer0]:[2m13:16:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   2m 3s | Loss 0.0003 | Entropy 1.1235 | Mismatch KL 0.0004 | Grad. Norm 0.1510 | LR 5.00e-05 | Throughput 3245 tokens/s | MFU 7.4% | MFU 6DN 9.7% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:17:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   1m 6s | Loss 0.0015 | Entropy 1.3443 | Mismatch KL 0.0122 | Grad. Norm 0.0981 | LR 5.00e-05 | Throughput 3500 tokens/s | MFU 8.1% | MFU 6DN 10.5% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:18:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   50.8s | Loss 0.0015 | Entropy 1.1764 | Mismatch KL 0.0237 | Grad. Norm 0.1061 | LR 5.00e-05 | Throughput 4502 tokens/s | MFU 10.3% | MFU 6DN 13.4% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:19:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |   47.4s | Loss 0.0017 | Entropy 1.3164 | Mismatch KL 0.0256 | Grad. Norm 0.1734 | LR 5.00e-05 | Throughput 4954 tokens/s | MFU 11.4% | MFU 6DN 14.8% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:19:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 5 |   46.3s | Loss 0.0009 | Entropy 0.9897 | Mismatch KL 0.0115 | Grad. Norm 0.0973 | LR 5.00e-05 | Throughput 4954 tokens/s | MFU 11.4% | MFU 6DN 14.8% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:20:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 6 |   45.2s | Loss 0.0001 | Entropy 1.1545 | Mismatch KL 0.0061 | Grad. Norm 0.0818 | LR 5.00e-05 | Throughput 4735 tokens/s | MFU 10.8% | MFU 6DN 14.1% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:21:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 7 |   43.4s | Loss 0.0004 | Entropy 0.8665 | Mismatch KL 0.0052 | Grad. Norm 0.0977 | LR 5.00e-05 | Throughput 5065 tokens/s | MFU 11.6% | MFU 6DN 15.1% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:22:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 8 |   42.3s | Loss 0.0000 | Entropy 0.9639 | Mismatch KL 0.0051 | Grad. Norm 0.0594 | LR 5.00e-05 | Throughput 5101 tokens/s | MFU 11.6% | MFU 6DN 15.2% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:22:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 9 |   39.6s | Loss -0.0002 | Entropy 0.7649 | Mismatch KL 0.0039 | Grad. Norm 0.0619 | LR 5.00e-05 | Throughput 4805 tokens/s | MFU 10.8% | MFU 6DN 14.3% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:23:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 10 |   41.8s | Loss 0.0002 | Entropy 0.7878 | Mismatch KL 0.0031 | Grad. Norm 0.0649 | LR 5.00e-05 | Throughput 5077 tokens/s | MFU 11.5% | MFU 6DN 15.2% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:24:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 11 |   43.0s | Loss 0.0001 | Entropy 0.8448 | Mismatch KL 0.0031 | Grad. Norm 0.0612 | LR 5.00e-05 | Throughput 5248 tokens/s | MFU 12.0% | MFU 6DN 15.7% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:24:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 12 |   42.4s | Loss 0.0003 | Entropy 0.7889 | Mismatch KL 0.0031 | Grad. Norm 0.0791 | LR 5.00e-05 | Throughput 5027 tokens/s | MFU 11.4% | MFU 6DN 15.0% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:25:02[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0111 > 1.01 (occurrence 1); inference mass 0.9987, max |log pi - log mu| 1.6880; log pi [-5.448, -1.823, -0.925, -1.096, -2.322, -4.308, -5.95, -7.717, -9.54, -12.942]; log mu [-5.528, -2.268, -1.231, -0.993, -1.747, -3.21, -4.499, -6.029, -7.276, -10.51][0m[0m
+[trainer0]:[2m13:25:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 13 |   43.3s | Loss -0.0003 | Entropy 0.8106 | Mismatch KL 0.0027 | Grad. Norm 0.0316 | LR 5.00e-05 | Throughput 5102 tokens/s | MFU 11.7% | MFU 6DN 15.2% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:26:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 14 |   42.1s | Loss -0.0002 | Entropy 0.7708 | Mismatch KL 0.0029 | Grad. Norm 0.0368 | LR 5.00e-05 | Throughput 5329 tokens/s | MFU 12.2% | MFU 6DN 15.9% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:26:18[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0110 > 1.01 (occurrence 2); inference mass 0.9949, max |log pi - log mu| 1.6388; log pi [-4.644, -1.018, -0.725, -1.972, -4.184, -6.906, -9.057, -10.97, -13.298, -16.008]; log mu [-5.205, -1.497, -0.784, -1.374, -3.003, -5.268, -7.069, -8.896, -10.768, -13.667][0m[0m
+[trainer0]:[2m13:26:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 15 |   39.3s | Loss -0.0003 | Entropy 0.6352 | Mismatch KL 0.0024 | Grad. Norm 0.0278 | LR 5.00e-05 | Throughput 5045 tokens/s | MFU 11.4% | MFU 6DN 15.1% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:27:32[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0107 > 1.01 (occurrence 3); inference mass 0.9993, max |log pi - log mu| 1.7559; log pi [-7.434, -1.708, -0.69, -1.228, -3.419, -6.506, -8.509, -10.504, -12.936, -14.963]; log mu [-7.377, -2.07, -0.901, -0.972, -2.52, -5.106, -6.753, -8.763, -10.777, -12.923][0m[0m
+[trainer0]:[2m13:27:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 16 |   41.9s | Loss -0.0003 | Entropy 0.6683 | Mismatch KL 0.0029 | Grad. Norm 0.0649 | LR 5.00e-05 | Throughput 5370 tokens/s | MFU 12.3% | MFU 6DN 16.0% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:28:16[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0134 > 1.01 (occurrence 4); inference mass 0.9991, max |log pi - log mu| 1.3665; log pi [-8.697, -2.969, -0.792, -0.751, -3.375, -5.946, -8.884, -11.154, -13.378, -16.378]; log mu [-8.186, -3.157, -1.121, -0.614, -2.552, -4.58, -7.204, -9.421, -11.355, -14.625][0m[0m
+[trainer0]:[2m13:28:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 17 |   39.7s | Loss -0.0002 | Entropy 0.6324 | Mismatch KL 0.0022 | Grad. Norm 0.0515 | LR 5.00e-05 | Throughput 5084 tokens/s | MFU 11.5% | MFU 6DN 15.2% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:28:47[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0165 > 1.01 (occurrence 5); inference mass 0.9991, max |log pi - log mu| 1.4609; log pi [-8.241, -2.726, -0.929, -0.698, -2.907, -5.734, -8.309, -10.555, -12.87, -15.294]; log mu [-7.896, -3.178, -1.308, -0.586, -2.143, -4.471, -6.848, -9.005, -11.083, -13.57][0m[0m
+[trainer0]:[2m13:28:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 18 |   38.6s | Loss -0.0002 | Entropy 0.6315 | Mismatch KL 0.0024 | Grad. Norm 0.0452 | LR 5.00e-05 | Throughput 5110 tokens/s | MFU 11.5% | MFU 6DN 15.3% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:29:06[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0133 > 1.01 (occurrence 6); inference mass 0.9991, max |log pi - log mu| 1.2320; log pi [-3.729, -1.387, -0.835, -1.407, -3.036, -4.515, -6.582, -7.881, -9.089, -11.582]; log mu [-3.636, -1.71, -1.03, -1.174, -2.386, -3.589, -5.434, -6.649, -7.574, -9.969][0m[0m
+[trainer0]:[2m13:29:10[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0136 > 1.01 (occurrence 7); inference mass 0.9994, max |log pi - log mu| 1.0771; log pi [-7.217, -2.326, -0.81, -0.806, -3.851, -6.246, -8.7, -10.472, -12.399, -14.983]; log mu [-6.995, -2.69, -1.1, -0.608, -3.055, -5.169, -7.394, -9.171, -10.855, -13.626][0m[0m
+[trainer0]:[2m13:29:26[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0126 > 1.01 (occurrence 8); inference mass 0.9994, max |log pi - log mu| 1.0043; log pi [-5.61, -1.043, -0.738, -1.868, -3.914, -5.777, -7.199, -8.793, -11.008, -13.11]; log mu [-5.176, -1.242, -0.796, -1.577, -3.278, -4.972, -6.194, -7.695, -9.652, -11.667][0m[0m
+[trainer0]:[2m13:29:32[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0105 > 1.01 (occurrence 9); inference mass 0.9991, max |log pi - log mu| 1.0802; log pi [-5.769, -0.983, -0.634, -2.355, -4.951, -7.82, -9.792, -11.962, -14.455, -16.568]; log mu [-5.46, -1.108, -0.67, -1.993, -4.171, -6.739, -8.452, -10.542, -12.679, -14.897][0m[0m
+[trainer0]:[2m13:29:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 19 |   39.3s | Loss -0.0003 | Entropy 0.6517 | Mismatch KL 0.0024 | Grad. Norm 0.0588 | LR 5.00e-05 | Throughput 5422 tokens/s | MFU 12.3% | MFU 6DN 16.2% | Peak Mem. 16.8 GiB (allocated 16.6)[0m[0m
+[trainer0]:[2m13:30:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 20 |   39.8s | Loss -0.0003 | Entropy 0.6711 | Mismatch KL 0.0019 | Grad. Norm 0.0265 | LR 5.00e-05 | Throughput 5102 tokens/s | MFU 11.6% | MFU 6DN 15.2% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:30:31[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0198 > 1.01 (occurrence 10); inference mass 0.9992, max |log pi - log mu| 1.0096; log pi [-7.438, -1.965, -0.613, -1.152, -3.894, -6.744, -9.287, -11.394, -13.854, -16.451]; log mu [-7.102, -2.172, -0.772, -0.966, -3.266, -5.734, -8.0, -10.067, -12.259, -15.219][0m[0m
+[trainer0]:[2m13:30:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 21 |   38.1s | Loss -0.0002 | Entropy 0.6934 | Mismatch KL 0.0021 | Grad. Norm 0.0453 | LR 5.00e-05 | Throughput 5356 tokens/s | MFU 12.1% | MFU 6DN 16.0% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:31:27[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0124 > 1.01 (occurrence 11); inference mass 0.9992, max |log pi - log mu| 0.9612; log pi [-7.677, -0.86, -0.616, -3.038, -7.058, -10.363, -12.591, -14.317, -17.004, -18.654]; log mu [-6.728, -0.882, -0.676, -2.614, -6.097, -9.116, -11.108, -12.779, -15.409, -17.309][0m[0m
+[trainer0]:[2m13:31:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 22 |   39.6s | Loss -0.0002 | Entropy 0.7879 | Mismatch KL 0.0022 | Grad. Norm 0.0362 | LR 5.00e-05 | Throughput 5262 tokens/s | MFU 11.9% | MFU 6DN 15.7% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:31:41[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0142 > 1.01 (occurrence 12); inference mass 1.0028, max |log pi - log mu| 1.1486; log pi [-6.529, -1.42, -0.684, -1.345, -5.226, -7.846, -10.128, -11.939, -13.751, -16.266]; log mu [-6.137, -1.726, -0.859, -0.956, -4.34, -6.698, -8.741, -10.539, -12.108, -14.724][0m[0m
+[trainer0]:[2m13:32:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 23 |   40.9s | Loss -0.0002 | Entropy 0.6346 | Mismatch KL 0.0019 | Grad. Norm 0.0234 | LR 5.00e-05 | Throughput 5127 tokens/s | MFU 11.6% | MFU 6DN 15.3% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:32:47[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0153 > 1.01 (occurrence 13); inference mass 1.0138, max |log pi - log mu| 1.0815; log pi [-9.516, -2.572, -0.441, -1.258, -4.546, -7.455, -10.328, -12.158, -14.218, -15.95]; log mu [-9.802, -3.244, -0.752, -0.749, -3.55, -6.374, -9.189, -11.187, -13.222, -15.282][0m[0m
+[trainer0]:[2m13:32:52[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0181 > 1.01 (occurrence 14); inference mass 0.9940, max |log pi - log mu| 1.3116; log pi [-10.689, -3.297, -0.37, -1.261, -4.967, -8.734, -12.381, -14.732, -17.186, -18.739]; log mu [-10.637, -4.052, -0.829, -0.667, -3.656, -7.04, -10.464, -12.933, -15.379, -17.392][0m[0m
+[trainer0]:[2m13:32:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 24 |   39.1s | Loss -0.0003 | Entropy 0.6800 | Mismatch KL 0.0018 | Grad. Norm 0.0247 | LR 5.00e-05 | Throughput 5283 tokens/s | MFU 12.0% | MFU 6DN 15.8% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:33:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 25 |   38.1s | Loss -0.0002 | Entropy 0.5810 | Mismatch KL 0.0018 | Grad. Norm 0.0288 | LR 5.00e-05 | Throughput 5315 tokens/s | MFU 12.0% | MFU 6DN 15.9% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:34:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 26 |   41.4s | Loss -0.0003 | Entropy 0.6394 | Mismatch KL 0.0017 | Grad. Norm 0.0564 | LR 5.00e-05 | Throughput 5315 tokens/s | MFU 12.1% | MFU 6DN 15.9% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:34:44[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0114 > 1.01 (occurrence 15); inference mass 0.9949, max |log pi - log mu| 0.5438; log pi [-9.627, -0.216, -1.588, -6.471, -11.758, -15.954, -18.412, -19.771, -22.041, -22.444]; log mu [-8.598, -0.201, -1.746, -5.928, -10.828, -14.786, -17.053, -18.395, -20.571, -21.209][0m[0m
+[trainer0]:[2m13:34:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 27 |   39.5s | Loss -0.0004 | Entropy 0.5793 | Mismatch KL 0.0018 | Grad. Norm 0.0470 | LR 5.00e-05 | Throughput 5048 tokens/s | MFU 11.4% | MFU 6DN 15.1% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:35:17[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0228 > 1.01 (occurrence 16); inference mass 0.9987, max |log pi - log mu| 0.9128; log pi [-7.306, -0.771, -0.665, -3.133, -6.507, -9.118, -11.497, -13.341, -15.907, -17.383]; log mu [-6.873, -0.898, -0.666, -2.628, -5.594, -8.046, -10.2, -12.044, -14.464, -16.115][0m[0m
+[trainer0]:[2m13:35:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 28 |   39.6s | Loss -0.0001 | Entropy 0.6386 | Mismatch KL 0.0041 | Grad. Norm 2.3668 | LR 5.00e-05 | Throughput 5244 tokens/s | MFU 11.9% | MFU 6DN 15.7% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:35:55[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0100 > 1.01 (occurrence 17); inference mass 0.9993, max |log pi - log mu| 0.3711; log pi [-8.964, -0.829, -0.583, -4.177, -8.686, -12.499, -14.965, -16.627, -19.275, -20.41]; log mu [-8.251, -0.851, -0.598, -3.806, -7.883, -11.457, -13.795, -15.473, -18.13, -19.531][0m[0m
+[trainer0]:[2m13:36:12[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0118 > 1.01 (occurrence 18); inference mass 0.9993, max |log pi - log mu| 0.4188; log pi [-10.677, -1.231, -0.348, -4.282, -8.978, -13.649, -17.09, -19.335, -21.935, -22.957]; log mu [-10.377, -1.227, -0.379, -3.863, -8.165, -12.71, -16.108, -18.341, -20.98, -22.274][0m[0m
+[trainer0]:[2m13:36:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 29 |   40.7s | Loss -0.0003 | Entropy 0.6323 | Mismatch KL 0.0040 | Grad. Norm 0.0432 | LR 5.00e-05 | Throughput 5262 tokens/s | MFU 12.0% | MFU 6DN 15.7% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:36:55[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0178 > 1.01 (occurrence 19); inference mass 0.9995, max |log pi - log mu| 0.2109; log pi [-8.408, -0.711, -0.658, -4.809, -9.607, -13.668, -16.762, -18.841, -21.869, -22.921]; log mu [-7.973, -0.712, -0.697, -4.598, -9.278, -13.379, -16.381, -18.376, -21.395, -22.54][0m[0m
+[trainer0]:[2m13:36:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 30 |   42.6s | Loss -0.0003 | Entropy 0.6195 | Mismatch KL 0.0019 | Grad. Norm 0.0609 | LR 5.00e-05 | Throughput 5241 tokens/s | MFU 12.0% | MFU 6DN 15.7% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:37:15[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0101 > 1.01 (occurrence 20); inference mass 1.0008, max |log pi - log mu| 0.3658; log pi [-8.211, -0.85, -0.564, -4.33, -8.853, -12.316, -14.812, -16.4, -18.626, -20.063]; log mu [-7.771, -0.806, -0.627, -3.964, -8.249, -11.505, -14.057, -15.529, -17.776, -19.565][0m[0m
+[trainer0]:[2m13:37:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 31 |   39.0s | Loss -0.0002 | Entropy 0.6629 | Mismatch KL 0.0016 | Grad. Norm 0.0281 | LR 5.00e-05 | Throughput 5473 tokens/s | MFU 12.5% | MFU 6DN 16.3% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:38:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 32 |   39.0s | Loss -0.0004 | Entropy 0.6108 | Mismatch KL 0.0058 | Grad. Norm 0.0721 | LR 5.00e-05 | Throughput 5303 tokens/s | MFU 12.0% | MFU 6DN 15.8% | Peak Mem. 16.7 GiB (allocated 16.6)[0m[0m
+[trainer0]:[2m13:38:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 33 |   42.0s | Loss -0.0006 | Entropy 0.6878 | Mismatch KL 0.0232 | Grad. Norm 0.0625 | LR 5.00e-05 | Throughput 5180 tokens/s | MFU 11.8% | MFU 6DN 15.5% | Peak Mem. 16.8 GiB (allocated 16.6)[0m[0m
+[trainer0]:[2m13:39:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 34 |   40.3s | Loss -0.0016 | Entropy 0.5305 | Mismatch KL 0.0285 | Grad. Norm 0.1260 | LR 5.00e-05 | Throughput 5234 tokens/s | MFU 11.9% | MFU 6DN 15.6% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+[trainer0]:[2m13:40:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 35 |   40.3s | Loss -0.0031 | Entropy 0.5609 | Mismatch KL 0.0275 | Grad. Norm 0.1495 | LR 5.00e-05 | Throughput 5309 tokens/s | MFU 12.1% | MFU 6DN 15.9% | Peak Mem. 16.8 GiB (allocated 16.6)[0m[0m
+[trainer0]:[2m13:40:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 36 |   40.8s | Loss -0.0041 | Entropy 0.4713 | Mismatch KL 0.0099 | Grad. Norm 1.0099 | LR 5.00e-05 | Throughput 5001 tokens/s | MFU 11.3% | MFU 6DN 14.9% | Peak Mem. 16.8 GiB (allocated 16.7)[0m[0m
+W1207 13:41:11.680000 2348493 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 2348536 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 745, in run
+    result = self._invoke_run(role)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 923, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 2348493 got signal: 15
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 753, in run
+    logger.warning("Received %s death signal, shutting down workers", e.sigval)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/logging/__init__.py", line 1551, in warning
+    self._log(WARNING, msg, args, **kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/logging/__init__.py", line 1684, in _log
+    self.handle(record)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/logging/__init__.py", line 1700, in handle
+    self.callHandlers(record)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/logging/__init__.py", line 1746, in callHandlers
+    def callHandlers(self, record):
+
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 2348493 got signal: 15
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 380, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 377, in launch_agent
+    result = agent.run()
+             ^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 134, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 759, in run
+    self._shutdown(timeout=self._shutdown_timeout)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 537, in _shutdown
+    self._pcontext.close(death_sig, timeout)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 661, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 1040, in _close
+    handler.proc.wait(time_to_wait)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2047, in _wait
+    time.sleep(delay)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 2348493 got signal: 15
+Exception ignored in: <module 'threading' from '/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py'>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1594, in _shutdown
+    atexit_call()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 31, in _python_exit
+    t.join()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1149, in join
+    self._wait_for_tstate_lock()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/threading.py", line 1169, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 86, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 2348493 got signal: 15

@@ -1,0 +1,67 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "-c",
+    "RUNS=\"est=exact_tgt:$(ls -d /data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T192425Z-859ec13edc/tree_log_tgt/*/broadcasts)\" STEPS='50 100 150 200 250 300' TASK='{\"confidence_format\": \"digit\", \"scoring_rule\": \"log\"}' LABEL=rule=log,seed=0 SKIP_BASE=1 EXTRA='/data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/base.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/exact_s100.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/exact_s50.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s100.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s150.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s200.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s250.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s300.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s50.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T192424Z-28c904dcdb/evals/exact_ent_s100.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T192424Z-28c904dcdb/evals/exact_ent_s150.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T192424Z-28c904dcdb/evals/exact_ent_s200.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T192424Z-28c904dcdb/evals/exact_ent_s250.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T192424Z-28c904dcdb/evals/exact_ent_s300.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T192424Z-28c904dcdb/evals/exact_ent_s50.jsonl ' DIFF='exact_tgt sampled' exec /bin/bash scripts/eval_ckpts.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "held-out hotpot calibration: tree-exact + adaptive entropy target 0.7 (run-20261207T192425Z-859ec13edc) steps 50-300, with all earlier evals",
+  "ended_at": "2026-12-07T21:41:14+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4818,
+      "run_id": "run-20261207T211321Z-47af8dfbe0",
+      "timestamp": "2026-12-07T21:13:21+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4821,
+      "run_id": "run-20261207T211321Z-47af8dfbe0",
+      "timestamp": "2026-12-07T21:41:13+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 1, \"service_result\": \"exit-code\"}",
+      "event": "failed",
+      "id": 4822,
+      "run_id": "run-20261207T211321Z-47af8dfbe0",
+      "timestamp": "2026-12-07T21:41:14+00:00"
+    }
+  ],
+  "exit_code": 1,
+  "expected_end": "2026-12-07T22:11:13+00:00",
+  "expected_seconds": 1800.0,
+  "experiment_id": "rlcr-calib-evals",
+  "heartbeat_at": "2026-12-07T21:41:13+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "89b31431766e92379391958b0823c3e02ba4cb23",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T211321Z-47af8dfbe0",
+  "run_id": "run-20261207T211321Z-47af8dfbe0",
+  "seq": 1498,
+  "service_result": "exit-code",
+  "started_at": "2026-12-07T21:41:13+00:00",
+  "state": "failed",
+  "submitted_at": "2026-12-07T21:13:21+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261207T211321Z-47af8dfbe0.service",
+  "username": "rrenaud"
+}

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/compare_runs.py", line 447, in <module>
+    main()
+    ~~~~^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/compare_runs.py", line 443, in main
+    return cmd_table(args) if args.cmd == "table" else cmd_curves(args)
+           ~~~~~~~~~^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/compare_runs.py", line 244, in cmd_table
+    arms = build_arms(specs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/compare_runs.py", line 103, in build_arms
+    runs = [cm.Run.from_records(read_jsonl(p)) for p, _, _ in members]
+                                ~~~~~~~~~~^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/scripts/compare_runs.py", line 78, in read_jsonl
+    return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
+                                         ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T211321Z-47af8dfbe0/evals/*.jsonl'
