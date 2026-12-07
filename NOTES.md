@@ -1201,3 +1201,8 @@ scoring + backward + update 44 s; every phase ~2.1x Prune, GPU ~99% busy. Probes
   dense slightly above layout noise (grad rel 0.034-0.042 vs 0.023-0.036, cos 0.9991-0.9995). Off by default.
 - Per group (estimate from GEMM throughput, not profiled): GEMMs ~1.4 s of the 2.8 s train fwd+bwd; the rest likely eager elementwise work
   (RMSNorm, RoPE, SiLU, PEFT LoRA wrappers) and kernel launches.
+- vLLM attention backend on the Stage B rollout shape (16 questions x 8, ~2k-token prompts, Stage B LoRA; gpuq
+  `run-20261207T082522Z-f6cb5facfd`). Fixed 256-token rollouts (equal work), s per batch: ROCM_SEGMENTED_ATTN 25.1,
+  TRITON_ATTN (default) 27.1, ROCM_ATTN 30.5, FLEX_ATTENTION 47.0. Real batches 20.5 / 22.0 / 24.5 / 37.0, same
+  format rate and accuracy. Segmented is ~7% faster on rollouts = ~1.6 s of a 79 s step (~2%); not switched on.
+  ROCM_OCTAVE skipped: 3-4 bit KV cache changes the policy's samples.
