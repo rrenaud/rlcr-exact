@@ -1164,3 +1164,18 @@ around 550-560, back to 0.02 by 600: the two runs wander, they do not drift apar
 window-to-window noise.
 
 Beast speed: 11.1-11.5 s/step vs Prune's 5.0 (2.2x), about the bf16 matmul ratio (84 vs ~165 TFLOPS).
+
+**Stage B** (online: fresh vLLM rollouts every step, so per-row pairing is meaningless; compare 10-step train windows
+against Prune's run and other seeds of the same config, `compare_continuation.py --ref`). Replayed questions identical
+at every step in both.
+- *Exact* (B0r1, `94ca2d6060`, 300 -> 400; `run-20261206T233137Z-142d65e960`): windows track Prune's run within
+  ~0.01-0.02, much tighter than the band of the 3 other B0 exact seeds; where Prune's window sat outside that band
+  (330, 370, 400) Beast's did too, on the same side: the window level is set mostly by which questions it trained on.
+  Step 400: reward 1.304|1.313 [band 1.11-1.23], fresh Brier 0.173|0.177, AUROC 0.815|0.809.
+- *Sampled* (B0r3, `2f428c325a`, 300 -> 400; `run-20261206T233138Z-d655ebf22a`): reward within ~0.03 of Prune's
+  every window (step 400: 1.142|1.114), fresh Brier mostly within 0.01 (0.206|0.213 at 400; worst 0.237|0.199 at
+  360); the mean confidence wanders more (0.47|0.65 at 370), as the sampled arm does between seeds.
+- **answer_kl is lower on Beast in 16 of 20 Stage B windows** (exact mean gap ~-0.018; sampled larger, e.g.
+  0.163|0.298 at 400). Each gap is inside seed noise, but the sign is consistent; possibly ROCm numerics in the
+  vLLM sampler or the HF reference scoring. Unchecked: score one fixed set of rollouts on both machines.
+- Speed: Stage B 79 s/step on Beast vs ~38 on Prune (vLLM rollouts + HF update).
