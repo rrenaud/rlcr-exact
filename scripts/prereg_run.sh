@@ -8,7 +8,7 @@
 # Stage C configs (docs/prereg_rlcr_init/configs.json) run Stage B's recipe from released RLCR-hotpot (docs/prereg_rlcr_init.md).
 cid=$1 arm=$2 base=${1%%r*} rep=0; [ "$base" != "$1" ] && rep=${1#*r}
 trap '' USR1  # the trainer and evaluator poll $GPUQ_PREEMPT_FILE; untrapped, SIGUSR1 would end this shell
-cd /home/rrenaud/rlcr-exact
+cd "$(dirname "$0")/.."  # this checkout (main or a worktree)
 cfg=docs/prereg/configs.json; [ "${base:0:1}" = C ] && cfg=docs/prereg_rlcr_init/configs.json
 read stage seed lr W F < <(python3 -c "
 import json; c = {c['cid']: c for c in json.load(open('$cfg'))['configs']}['$base']
@@ -18,6 +18,7 @@ VLLM=${VLLM_PY:-/home/rrenaud/envs/vllm/bin/python}
 model=mehuldamani/hotpot-v2-correctness-7b task=hotpot-rlvr-11
 [ "$stage" = C ] && model=mehuldamani/hotpot-v2-brier-7b-no-split task=hotpot-rlcr-11
 export TASK=$task NO_TEST=1 GEN_EVAL=0 HF_HOME=/home/rrenaud/.cache/huggingface HF_HUB_CACHE=${HF_HUB_CACHE:-/scratch/hf/hub} HF_HUB_OFFLINE=1
+# EXTRA_ARGS: more train_frozen.py flags (e.g. "--lora-r 8 --lora-first-layer 0"; not a registered run)
 # PREREG_SMOKE=1: the same commands at a few steps (plumbing check; not a registered run)
 if [ "$stage" = A ]; then  # offline: one pass over the 4k cached questions (4 per step x 1000 steps)
   steps=$(seq -s, 50 50 100),$(seq -s, 200 100 1000) n=1000
@@ -31,6 +32,6 @@ else  # online (B, C): 16 questions x 8 fresh rollouts per step from the same 4k
   [ "${PREREG_SMOKE:-0}" = 1 ] && steps=1,2 n=2
   PY=$VLLM bash scripts/run_frozen.sh $arm $lr $seed --answer-kl $W --steps $n --skip-initial-eval --eval-every 100000 \
     --save-steps $steps --backend vllm --refresh-every 1 --answer-pg 1 --pg-balance rlcr --pg-reward $arm \
-    --problems-per-step 16 --train-questions $C4/rollouts_hotpot_fresh_train4k.jsonl || exit $?
+    --problems-per-step 16 --train-questions $C4/rollouts_hotpot_fresh_train4k.jsonl ${EXTRA_ARGS:-} || exit $?
 fi
 $VLLM scripts/prereg_eval.py --split dev --run-dir $GPUQ_RUN_DIR --steps $steps --model $model || exit $?
