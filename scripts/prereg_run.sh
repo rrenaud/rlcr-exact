@@ -13,6 +13,7 @@ cfg=docs/prereg/configs.json; [ "${base:0:1}" = C ] && cfg=docs/prereg_rlcr_init
 read stage seed lr W F < <(python3 -c "
 import json; c = {c['cid']: c for c in json.load(open('$cfg'))['configs']}['$base']
 print(c['stage'], c['seed'] + 1000 * $rep, c['lr'], c['W'], c['F'])")
+lr=${LR:-$lr}  # LR: override the config's lr (not a registered run)
 C4=${RLCR_DATA:-/data/gpuq-runs/rrenaud}/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf5189
 VLLM=${VLLM_PY:-/home/rrenaud/envs/vllm/bin/python}
 model=mehuldamani/hotpot-v2-correctness-7b task=hotpot-rlvr-11
