@@ -9,6 +9,8 @@ from dataclasses import dataclass
 
 import torch
 
+from rlcr_exact import packed_attn
+
 
 @dataclass
 class Trie:
@@ -101,7 +103,7 @@ def _ancestor_matrix(trie: Trie) -> torch.Tensor:
 
 
 def packed_candidate_logps(model, prefixes: list[list[int]], trie: Trie | None, greedy: bool = False, hidden: bool = False,
-                           tries_last: bool = False, temperature: float | None = None):
+                           tries_last: bool = False, temperature: float | None = None, force_packed_attn: bool = False):
     """candidate_logps for several prefixes at once, running their common start a single time.
 
     Layout of the one sequence: [shared][suffix_1][trie_1][suffix_2][trie_2]...  where shared is the longest
@@ -155,7 +157,11 @@ def packed_candidate_logps(model, prefixes: list[list[int]], trie: Trie | None, 
             allowed[t0:t0 + n, t0:t0 + n] = anc
     mask = torch.zeros(total, total, dtype=dtype)
     mask.masked_fill_(~allowed, torch.finfo(dtype).min)
-    states = model.model(input_ids=torch.tensor([tokens], device=device), attention_mask=mask[None, None].to(device),
+    mask4 = mask[None, None].to(device)
+    if packed_attn.ENABLED or force_packed_attn:
+        packed_attn.install()
+        mask4._packed_layout = packed_attn.make_layout(shared, spans, n, anc)
+    states = model.model(input_ids=torch.tensor([tokens], device=device), attention_mask=mask4,
                          position_ids=torch.tensor([positions], device=device), use_cache=False).last_hidden_state[0]
     if not n:
         return [torch.cat([states[:shared], states[s0:e0]]) for s0, e0, _ in spans]

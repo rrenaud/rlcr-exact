@@ -21,6 +21,7 @@ ap.add_argument("--model", default="mehuldamani/hotpot-v2-correctness-7b")
 ap.add_argument("--rlcr", default=os.path.expanduser("~/rlcr_platt/RLCR"))
 ap.add_argument("--max-prefix", type=int, default=4608); ap.add_argument("--k", type=int, default=64)
 ap.add_argument("--max-num-seqs", type=int, default=None)
+ap.add_argument("--lora-off-too", action="store_true", help="repeat the batches with the adapter off")
 a = ap.parse_args()
 OUT = os.path.join(os.environ.get("GPUQ_RUN_DIR", "."), "perf_vllm_probe.jsonl")
 
@@ -42,12 +43,17 @@ qs_all = load_questions(a.questions)
 random.seed(0)
 batches = [random.sample(qs_all, 16) for _ in range(4)]
 gens = []
-for i, qs in enumerate(batches):
-    t = time.time(); out = roller(qs, lora); dt = time.time() - t
-    toks = sum(len(c) for q in out for c in q["completion_ids"])
-    gens.append(dict(batch=i, gen_s=round(dt, 2), gen_tokens=toks, prompt_tokens=sum(len(q["prompt_ids"]) for q in qs) * 8,
-                     tok_per_s=round(toks / dt, 1), truncated=sum(sum(q["truncated"]) for q in out)))
-    emit(dict(kv_gb=a.kv_gb, max_num_seqs=a.max_num_seqs, load_s=round(load_s, 1), **gens[-1]))
+for lora_on in ((True, False) if a.lora_off_too else (True,)):
+  for i, qs in enumerate(batches):
+    t = time.time(); out = roller(qs, lora if lora_on else None); dt = time.time() - t
+    lens = [len(c) for q in out for c in q["completion_ids"]]
+    toks = sum(lens)
+    rec = dict(lora=lora_on, batch=i, gen_s=round(dt, 2), gen_tokens=toks, max_len=max(lens),
+               p90_len=sorted(lens)[int(0.9 * len(lens))], prompt_tokens=sum(len(q["prompt_ids"]) for q in qs) * 8,
+               tok_per_s=round(toks / dt, 1), truncated=sum(sum(q["truncated"]) for q in out))
+    if lora_on:
+        gens.append(rec)
+    emit(dict(kv_gb=a.kv_gb, max_num_seqs=a.max_num_seqs, load_s=round(load_s, 1), **rec))
 emit(dict(kv_gb=a.kv_gb, max_num_seqs=a.max_num_seqs, summary=True, mean_gen_s_after_first=round(sum(g["gen_s"] for g in gens[1:]) / 3, 2),
           gpu_used_gb=round((lambda f, t: (t - f) / 2 ** 30)(*torch.cuda.mem_get_info()), 2)))
 if not a.ref:

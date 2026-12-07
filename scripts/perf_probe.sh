@@ -1,6 +1,6 @@
 #!/bin/bash
 # gpuq payload on Beast: Stage B perf probes (GEMM TunableOp / hipBLAS, FlexAttention trie mask, vLLM KV size and
-# vLLM-vs-HF reference top-k). Results in $GPUQ_RUN_DIR/perf_*.jsonl.
+# vLLM-vs-HF reference top-k; packed = split trie attention check; lora = rollouts with the adapter on vs off). Results in $GPUQ_RUN_DIR/perf_*.jsonl.
 cd "$(dirname "$0")/.."
 export HF_HOME=/home/rrenaud/.cache/huggingface HF_HUB_OFFLINE=1 PYTHONPATH=src
 PY=/home/rrenaud/envs/vllm-rocm/bin/python
@@ -11,6 +11,8 @@ for p in ${PROBES:-gemm flex vllm}; do
   case $p in
     gemm) $PY scripts/perf_gemm_probe.py ;;
     flex) $PY scripts/perf_flex_probe.py ;;
+    packed) $PY scripts/perf_packed_attn_check.py $A $Q ;;
+    lora) $PY scripts/perf_vllm_probe.py $A $Q --kv-gb 2 --lora-off-too ;;
     vllm) for kv in 2 6 12; do $PY scripts/perf_vllm_probe.py $A $Q --kv-gb $kv $([ $kv = 12 ] && echo --ref); done ;;
   esac
 done
