@@ -1,0 +1,136 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "RLCR_DATA=/home/rrenaud/prune-data/gpuq-runs/rrenaud",
+    "VLLM_PY=/home/rrenaud/envs/vllm-rocm/bin/python",
+    "HF_HUB_CACHE=/home/rrenaud/.cache/huggingface/hub",
+    "PYTHONPATH=src",
+    "EXTRA_ARGS=--lora-r 8 --lora-first-layer 14",
+    "/bin/bash",
+    "-c",
+    "cp -a /home/rrenaud/gpuq-runs/rlcr-lora-ablation-B/run-20261207T035905Z-00c318bee1/checkpoints /home/rrenaud/gpuq-runs/rlcr-lora-ablation-B/run-20261207T035905Z-00c318bee1/train_*.jsonl /home/rrenaud/gpuq-runs/rlcr-lora-ablation-B/run-20261207T035905Z-00c318bee1/q_*.jsonl.gz \"$GPUQ_RUN_DIR\"/ && exec /bin/bash scripts/prereg_run.sh B2 exact"
+  ],
+  "cwd": "/home/rrenaud/rlcr-continue",
+  "description": "B2 exact (lr 2.4e-4 W 0.0054 s202), LoRA r8 layers 14-27, Beast; resumes 00c318bee1 at step 94",
+  "ended_at": "2026-12-07T20:32:07+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 4560,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T06:19:26+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4570,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T06:44:08+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261207T073755Z-4637e51191\", \"uid\": 1001}",
+      "event": "preemption_requested",
+      "id": 4576,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T07:37:55+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 1, \"unit\": \"gpuq-run-20261207T061926Z-c441f7404f-r1.service\"}",
+      "event": "requeued",
+      "id": 4577,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T07:38:15+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4580,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T08:03:07+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261207T080819Z-fee73daaba\", \"uid\": 1001}",
+      "event": "preemption_requested",
+      "id": 4582,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T08:08:19+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 2, \"unit\": \"gpuq-run-20261207T061926Z-c441f7404f-r2.service\"}",
+      "event": "requeued",
+      "id": 4583,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T08:08:37+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4586,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T08:15:56+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261207T082522Z-f6cb5facfd\", \"uid\": 1001}",
+      "event": "preemption_requested",
+      "id": 4588,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T08:25:23+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 3, \"unit\": \"gpuq-run-20261207T061926Z-c441f7404f-r3.service\"}",
+      "event": "requeued",
+      "id": 4589,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T08:26:28+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4592,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T08:45:03+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4593,
+      "run_id": "run-20261207T061926Z-c441f7404f",
+      "timestamp": "2026-12-07T20:32:07+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-07T22:05:03+00:00",
+  "expected_seconds": 48000.0,
+  "experiment_id": "rlcr-lora-ablation-B",
+  "heartbeat_at": "2026-12-07T20:32:06+00:00",
+  "host": "beast",
+  "parent_run_id": "run-20261207T035905Z-00c318bee1",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "9051b7db4186eb218b4b47f8d47e02b5a2b6f3ee",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 3,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-lora-ablation-B/run-20261207T061926Z-c441f7404f",
+  "run_id": "run-20261207T061926Z-c441f7404f",
+  "seq": 1389,
+  "service_result": "success",
+  "started_at": "2026-12-07T08:45:03+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-07T06:19:26+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261207T061926Z-c441f7404f-r3.service",
+  "username": "rrenaud"
+}

@@ -1,0 +1,68 @@
+bf16-math done
+bf16-experimental done
+bf16-math-again done
+fp32-math done
+{
+ "prefix_lens": [
+  [
+   426,
+   380,
+   397,
+   397
+  ],
+  [
+   241,
+   408,
+   241,
+   241
+  ],
+  [
+   424,
+   438,
+   514,
+   369
+  ],
+  [
+   451,
+   461,
+   453,
+   458
+  ]
+ ],
+ "math_vs_fp32": {
+  "max_abs_logp": 0.863525390625,
+  "max_abs_logp_top10": 0.3565826416015625,
+  "max_prob": 0.03291630744934082,
+  "max_expected_conf": 0.0032881498336791992,
+  "greedy_agree": 1.0,
+  "grad_cos": 1.0023038387298584,
+  "grad_rel_err": 0.055281054228544235
+ },
+ "experimental_vs_fp32": {
+  "max_abs_logp": 0.9152069091796875,
+  "max_abs_logp_top10": 0.4813518524169922,
+  "max_prob": 0.0840269923210144,
+  "max_expected_conf": 0.008399665355682373,
+  "greedy_agree": 1.0,
+  "grad_cos": 0.791603684425354,
+  "grad_rel_err": 0.7262627482414246
+ },
+ "experimental_vs_math": {
+  "max_abs_logp": 0.7186698913574219,
+  "max_abs_logp_top10": 0.3109555244445801,
+  "max_prob": 0.11694329977035522,
+  "max_expected_conf": 0.011687815189361572,
+  "greedy_agree": 1.0,
+  "grad_cos": 0.7907298803329468,
+  "grad_rel_err": 0.7315517663955688
+ },
+ "math_vs_math_again": {
+  "max_abs_logp": 0.5664863586425781,
+  "max_abs_logp_top10": 0.25008296966552734,
+  "max_prob": 6.973743438720703e-06,
+  "max_expected_conf": 5.960464477539062e-07,
+  "greedy_agree": 1.0,
+  "grad_cos": 1.0031582117080688,
+  "grad_rel_err": 0.03770845755934715
+ }
+}

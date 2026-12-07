@@ -1,0 +1,67 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "-c",
+    "export TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1; exec timeout 600 /home/rrenaud/envs/vllm-rocm/bin/python scripts/sdpa_grad_probe.py"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "SDPA dq error probe under torch 2.13+rocm10 (vllm-rocm env)",
+  "ended_at": "2026-12-06T21:49:44+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4494,
+      "run_id": "run-20261206T214938Z-c876e989e6",
+      "timestamp": "2026-12-06T21:49:38+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4495,
+      "run_id": "run-20261206T214938Z-c876e989e6",
+      "timestamp": "2026-12-06T21:49:39+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4496,
+      "run_id": "run-20261206T214938Z-c876e989e6",
+      "timestamp": "2026-12-06T21:49:44+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-06T21:54:39+00:00",
+  "expected_seconds": 300.0,
+  "experiment_id": "rlcr-rocm-smoke",
+  "heartbeat_at": "2026-12-06T21:49:43+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "be2dd698835a3e02b098a7ada761f76d78797b0b",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-rocm-smoke/run-20261206T214938Z-c876e989e6",
+  "run_id": "run-20261206T214938Z-c876e989e6",
+  "seq": 1367,
+  "service_result": "success",
+  "started_at": "2026-12-06T21:49:39+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-06T21:49:38+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261206T214938Z-c876e989e6.service",
+  "username": "rrenaud"
+}

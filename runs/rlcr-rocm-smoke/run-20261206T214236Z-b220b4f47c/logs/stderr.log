@@ -1,0 +1,71 @@
+/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.3.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<02:36,  2.16it/s]
+Loading weights:   8%|▊         | 26/339 [00:00<00:05, 52.45it/s]
+Loading weights:  15%|█▍        | 50/339 [00:00<00:03, 83.40it/s]
+Loading weights:  18%|█▊        | 62/339 [00:00<00:03, 80.50it/s]
+Loading weights:  29%|██▉       | 99/339 [00:01<00:01, 125.50it/s]
+Loading weights:  36%|███▌      | 122/339 [00:01<00:01, 132.89it/s]
+Loading weights:  42%|████▏     | 144/339 [00:01<00:01, 134.16it/s]
+Loading weights:  49%|████▊     | 165/339 [00:01<00:01, 131.87it/s]
+Loading weights:  58%|█████▊    | 196/339 [00:01<00:00, 166.69it/s]
+Loading weights:  63%|██████▎   | 215/339 [00:01<00:00, 137.45it/s]
+Loading weights:  72%|███████▏  | 244/339 [00:02<00:00, 159.72it/s]
+Loading weights:  77%|███████▋  | 262/339 [00:02<00:00, 136.31it/s]
+Loading weights:  86%|████████▌ | 292/339 [00:02<00:00, 146.89it/s]
+Loading weights:  93%|█████████▎| 314/339 [00:02<00:00, 142.13it/s]
+Loading weights:  98%|█████████▊| 332/339 [00:02<00:00, 149.73it/s]
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 126.48it/s]
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/scripts/check_flash_rocm.py", line 69, in <module>
+    res = {k: run(model, k, f"bf16-{k}") for k in KERNELS}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/scripts/check_flash_rocm.py", line 44, in run
+    lp = packed_candidate_logps(pm, ps, cands.trie)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-exact/scripts/../src/rlcr_exact/trie_score.py", line 158, in packed_candidate_logps
+    states = model.model(input_ids=torch.tensor([tokens], device=device), attention_mask=mask[None, None].to(device),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/utils/generic.py", line 917, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 253, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 411, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 298, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 234, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py", line 92, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: HIP out of memory. Tried to allocate 1.33 GiB. GPU 0 has a total capacity of 47.98 GiB of which 124.00 MiB is free. Of the allocated memory 46.25 GiB is allocated by PyTorch, and 1.24 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

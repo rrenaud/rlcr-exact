@@ -1,0 +1,443 @@
+2.13.0+rocm10.0.0 7.15.26333 5.22.2 0.22.0
+=== GPU test suite, experimental=0
+..FF.F........................................F................          [100%]
+=================================== FAILURES ===================================
+_____________ test_correctness_target_is_the_binned_beta_posterior _____________
+
+    def test_correctness_target_is_the_binned_beta_posterior():
+        from scipy.stats import beta
+        from rlcr_exact.confidence import correctness_target
+        k, n = torch.tensor([0, 3, 8]), torch.tensor([8, 8, 8])
+>       t = correctness_target(k, n)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f0a85a754c0>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: TypeError
+_________________ test_rps_is_proper_and_ignores_unlisted_mass _________________
+
+    def test_rps_is_proper_and_ignores_unlisted_mass():
+        from rlcr_exact.confidence import correctness_target, rps_objective
+        torch.manual_seed(0)
+        levels = level_matrix(torch.linspace(0, 1, 11))
+>       target = correctness_target(torch.tensor([5]), torch.tensor([8]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f0a85a754c0>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: TypeError
+_______________ test_level_ce_is_proper_and_counts_unlisted_mass _______________
+
+    def test_level_ce_is_proper_and_counts_unlisted_mass():
+        from rlcr_exact.confidence import correctness_target, level_ce, support_floor
+        levels = level_matrix(torch.linspace(0, 1, 11))
+>       target = correctness_target(torch.tensor([6]), torch.tensor([8]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f0a85a754c0>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: TypeError
+________________ test_evaluate_reports_zero_answer_kl_untrained ________________
+
+    def test_evaluate_reports_zero_answer_kl_untrained():
+        model = lora(True)
+>       metrics = evaluate(model, ROWS, LEVELS, score, 2, ROWS)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_train_frozen.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+scripts/train_frozen.py:328: in evaluate
+    level_min.append((levels @ q).min().item())
+                      ^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f0a85a754c0>
+func = <method 'matmul' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[1., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 1.],
+        [0., 1., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.],
+ ..., 2.8046e-06, 4.5154e-06, 3.2707e-06,
+        3.3545e-06, 3.3246e-06, 3.8081e-06, 4.0735e-06, 1.3312e-02, 2.3733e-04]))
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: Expected all tensors to be on the same device, but got mat is on cuda:0, different from other tensors on cpu (when checking argument in method wrapper_CUDA_addmv_)
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_confidence.py::test_correctness_target_is_the_binned_beta_posterior
+FAILED tests/test_confidence.py::test_rps_is_proper_and_ignores_unlisted_mass
+FAILED tests/test_confidence.py::test_level_ce_is_proper_and_counts_unlisted_mass
+FAILED tests/test_train_frozen.py::test_evaluate_reports_zero_answer_kl_untrained
+4 failed, 59 passed, 1 deselected in 15.89s
+FAILED gpu pytest exp=0
+=== GPU test suite, experimental=1
+..FF.F........................................F................          [100%]
+=================================== FAILURES ===================================
+_____________ test_correctness_target_is_the_binned_beta_posterior _____________
+
+    def test_correctness_target_is_the_binned_beta_posterior():
+        from scipy.stats import beta
+        from rlcr_exact.confidence import correctness_target
+        k, n = torch.tensor([0, 3, 8]), torch.tensor([8, 8, 8])
+>       t = correctness_target(k, n)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f63344154c0>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: TypeError
+_________________ test_rps_is_proper_and_ignores_unlisted_mass _________________
+
+    def test_rps_is_proper_and_ignores_unlisted_mass():
+        from rlcr_exact.confidence import correctness_target, rps_objective
+        torch.manual_seed(0)
+        levels = level_matrix(torch.linspace(0, 1, 11))
+>       target = correctness_target(torch.tensor([5]), torch.tensor([8]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f63344154c0>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: TypeError
+_______________ test_level_ce_is_proper_and_counts_unlisted_mass _______________
+
+    def test_level_ce_is_proper_and_counts_unlisted_mass():
+        from rlcr_exact.confidence import correctness_target, level_ce, support_floor
+        levels = level_matrix(torch.linspace(0, 1, 11))
+>       target = correctness_target(torch.tensor([6]), torch.tensor([8]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f63344154c0>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: TypeError
+________________ test_evaluate_reports_zero_answer_kl_untrained ________________
+
+    def test_evaluate_reports_zero_answer_kl_untrained():
+        model = lora(True)
+>       metrics = evaluate(model, ROWS, LEVELS, score, 2, ROWS)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_train_frozen.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+scripts/train_frozen.py:328: in evaluate
+    level_min.append((levels @ q).min().item())
+                      ^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f63344154c0>
+func = <method 'matmul' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[1., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 1.],
+        [0., 1., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.],
+ ..., 2.8046e-06, 4.5154e-06, 3.2707e-06,
+        3.3545e-06, 3.3246e-06, 3.8081e-06, 4.0735e-06, 1.3312e-02, 2.3733e-04]))
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: Expected all tensors to be on the same device, but got mat is on cuda:0, different from other tensors on cpu (when checking argument in method wrapper_CUDA_addmv_)
+
+../envs/train-rocm/lib/python3.12/site-packages/torch/utils/_device.py:122: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_confidence.py::test_correctness_target_is_the_binned_beta_posterior
+FAILED tests/test_confidence.py::test_rps_is_proper_and_ignores_unlisted_mass
+FAILED tests/test_confidence.py::test_level_ce_is_proper_and_counts_unlisted_mass
+FAILED tests/test_train_frozen.py::test_evaluate_reports_zero_answer_kl_untrained
+4 failed, 59 passed, 1 deselected in 15.81s
+FAILED gpu pytest exp=1
+=== sdpa speed
+{"experimental": "0", "L": 512, "mask": "causal", "kernel": "math", "ms": 3.16, "peak_mb": 122.5}
+{"experimental": "0", "L": 512, "mask": "causal", "kernel": "efficient", "ms": 0.55, "peak_mb": 3.6, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 512, "mask": "causal", "kernel": "flash", "ms": 0.48, "peak_mb": 7.1, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 512, "mask": "floatmask", "kernel": "math", "ms": 2.99, "peak_mb": 122.5}
+{"experimental": "0", "L": 512, "mask": "floatmask", "kernel": "efficient", "ms": 1.0, "peak_mb": 3.6, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 512, "mask": "floatmask", "kernel": "flash", "error": "RuntimeError: No available kernel. Aborting execution."}
+{"experimental": "0", "L": 2048, "mask": "causal", "kernel": "math", "ms": 53.16, "peak_mb": 1834.0}
+{"experimental": "0", "L": 2048, "mask": "causal", "kernel": "efficient", "ms": 5.35, "peak_mb": 14.4, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 2048, "mask": "causal", "kernel": "flash", "ms": 5.37, "peak_mb": 28.7, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 2048, "mask": "floatmask", "kernel": "math", "ms": 54.29, "peak_mb": 1834.0}
+{"experimental": "0", "L": 2048, "mask": "floatmask", "kernel": "efficient", "ms": 11.33, "peak_mb": 14.4, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 2048, "mask": "floatmask", "kernel": "flash", "error": "RuntimeError: No available kernel. Aborting execution."}
+{"experimental": "0", "L": 4096, "mask": "causal", "kernel": "math", "ms": 219.3, "peak_mb": 7252.0}
+{"experimental": "0", "L": 4096, "mask": "causal", "kernel": "efficient", "ms": 20.1, "peak_mb": 28.9, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 4096, "mask": "causal", "kernel": "flash", "ms": 19.41, "peak_mb": 57.3, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 4096, "mask": "floatmask", "kernel": "math", "ms": 217.01, "peak_mb": 7252.0}
+{"experimental": "0", "L": 4096, "mask": "floatmask", "kernel": "efficient", "ms": 44.87, "peak_mb": 28.9, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "0", "L": 4096, "mask": "floatmask", "kernel": "flash", "error": "RuntimeError: No available kernel. Aborting execution."}
+{"experimental": "1", "L": 512, "mask": "causal", "kernel": "math", "ms": 3.13, "peak_mb": 122.5}
+{"experimental": "1", "L": 512, "mask": "causal", "kernel": "efficient", "ms": 0.53, "peak_mb": 3.6, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 512, "mask": "causal", "kernel": "flash", "ms": 0.48, "peak_mb": 7.1, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 512, "mask": "floatmask", "kernel": "math", "ms": 3.08, "peak_mb": 122.5}
+{"experimental": "1", "L": 512, "mask": "floatmask", "kernel": "efficient", "ms": 0.88, "peak_mb": 3.6, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 512, "mask": "floatmask", "kernel": "flash", "error": "RuntimeError: No available kernel. Aborting execution."}
+{"experimental": "1", "L": 2048, "mask": "causal", "kernel": "math", "ms": 53.25, "peak_mb": 1834.0}
+{"experimental": "1", "L": 2048, "mask": "causal", "kernel": "efficient", "ms": 5.41, "peak_mb": 14.4, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 2048, "mask": "causal", "kernel": "flash", "ms": 5.47, "peak_mb": 28.7, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 2048, "mask": "floatmask", "kernel": "math", "ms": 54.42, "peak_mb": 1834.0}
+{"experimental": "1", "L": 2048, "mask": "floatmask", "kernel": "efficient", "ms": 12.15, "peak_mb": 14.4, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 2048, "mask": "floatmask", "kernel": "flash", "error": "RuntimeError: No available kernel. Aborting execution."}
+{"experimental": "1", "L": 4096, "mask": "causal", "kernel": "math", "ms": 220.85, "peak_mb": 7252.0}
+{"experimental": "1", "L": 4096, "mask": "causal", "kernel": "efficient", "ms": 20.24, "peak_mb": 28.9, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 4096, "mask": "causal", "kernel": "flash", "ms": 19.84, "peak_mb": 57.3, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 4096, "mask": "floatmask", "kernel": "math", "ms": 218.27, "peak_mb": 7252.0}
+{"experimental": "1", "L": 4096, "mask": "floatmask", "kernel": "efficient", "ms": 45.51, "peak_mb": 28.9, "max_diff_out": 0.015625, "max_diff_dq": 0.015625}
+{"experimental": "1", "L": 4096, "mask": "floatmask", "kernel": "flash", "error": "RuntimeError: No available kernel. Aborting execution."}
+=== sdpa grad error
+{"L": 256, "H": 28, "D": 128, "mask": "causal", "kernel": "math", "exp": "1", "rel_out": 0.003, "rel_dq": 0.00388, "rel_dk": 0.00387, "rel_dv": 0.00305}
+{"L": 256, "H": 28, "D": 128, "mask": "causal", "kernel": "efficient", "exp": "1", "rel_out": 0.00317, "rel_dq": 0.00433, "rel_dk": 0.00431, "rel_dv": 0.00342}
+{"L": 256, "H": 28, "D": 128, "mask": "causal", "kernel": "flash", "exp": "1", "rel_out": 0.00317, "rel_dq": 0.00433, "rel_dk": 0.00431, "rel_dv": 0.00342}
+{"L": 256, "H": 28, "D": 128, "mask": "floatmask", "kernel": "math", "exp": "1", "rel_out": 0.003, "rel_dq": 0.00388, "rel_dk": 0.00387, "rel_dv": 0.00305}
+{"L": 256, "H": 28, "D": 128, "mask": "floatmask", "kernel": "efficient", "exp": "1", "rel_out": 0.00318, "rel_dq": 0.00433, "rel_dk": 0.00432, "rel_dv": 0.00342}
+{"L": 256, "H": 28, "D": 128, "mask": "floatmask", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 256, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "math", "exp": "1", "rel_out": 0.00302, "rel_dq": 0.00389, "rel_dk": 0.00389, "rel_dv": 0.00306}
+{"L": 256, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "efficient", "exp": "1", "rel_out": 0.0032, "rel_dq": 0.00432, "rel_dk": 0.00432, "rel_dv": 0.00343}
+{"L": 256, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 256, "H": 4, "D": 64, "mask": "causal", "kernel": "math", "exp": "1", "rel_out": 0.00301, "rel_dq": 0.00388, "rel_dk": 0.00387, "rel_dv": 0.00305}
+{"L": 256, "H": 4, "D": 64, "mask": "causal", "kernel": "efficient", "exp": "1", "rel_out": 0.0032, "rel_dq": 0.00431, "rel_dk": 0.00427, "rel_dv": 0.00337}
+{"L": 256, "H": 4, "D": 64, "mask": "causal", "kernel": "flash", "exp": "1", "rel_out": 0.0032, "rel_dq": 0.00431, "rel_dk": 0.00427, "rel_dv": 0.00337}
+{"L": 256, "H": 4, "D": 64, "mask": "floatmask", "kernel": "math", "exp": "1", "rel_out": 0.00301, "rel_dq": 0.00388, "rel_dk": 0.00387, "rel_dv": 0.00305}
+{"L": 256, "H": 4, "D": 64, "mask": "floatmask", "kernel": "efficient", "exp": "1", "rel_out": 0.0032, "rel_dq": 0.00431, "rel_dk": 0.00427, "rel_dv": 0.00337}
+{"L": 256, "H": 4, "D": 64, "mask": "floatmask", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 256, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "math", "exp": "1", "rel_out": 0.00304, "rel_dq": 0.00388, "rel_dk": 0.00386, "rel_dv": 0.00306}
+{"L": 256, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "efficient", "exp": "1", "rel_out": 0.00323, "rel_dq": 0.00433, "rel_dk": 0.00431, "rel_dv": 0.00341}
+{"L": 256, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 1024, "H": 28, "D": 128, "mask": "causal", "kernel": "math", "exp": "1", "rel_out": 0.00308, "rel_dq": 0.00395, "rel_dk": 0.00395, "rel_dv": 0.00313}
+{"L": 1024, "H": 28, "D": 128, "mask": "causal", "kernel": "efficient", "exp": "1", "rel_out": 0.0033, "rel_dq": 0.00435, "rel_dk": 0.00433, "rel_dv": 0.00353}
+{"L": 1024, "H": 28, "D": 128, "mask": "causal", "kernel": "flash", "exp": "1", "rel_out": 0.0033, "rel_dq": 0.00435, "rel_dk": 0.00433, "rel_dv": 0.00353}
+{"L": 1024, "H": 28, "D": 128, "mask": "floatmask", "kernel": "math", "exp": "1", "rel_out": 0.00308, "rel_dq": 0.00395, "rel_dk": 0.00395, "rel_dv": 0.00313}
+{"L": 1024, "H": 28, "D": 128, "mask": "floatmask", "kernel": "efficient", "exp": "1", "rel_out": 0.00329, "rel_dq": 0.00435, "rel_dk": 0.00433, "rel_dv": 0.00353}
+{"L": 1024, "H": 28, "D": 128, "mask": "floatmask", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 1024, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "math", "exp": "1", "rel_out": 0.0031, "rel_dq": 0.00396, "rel_dk": 0.00396, "rel_dv": 0.00314}
+{"L": 1024, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "efficient", "exp": "1", "rel_out": 0.00331, "rel_dq": 0.00436, "rel_dk": 0.00434, "rel_dv": 0.00354}
+{"L": 1024, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 1024, "H": 4, "D": 64, "mask": "causal", "kernel": "math", "exp": "1", "rel_out": 0.00311, "rel_dq": 0.00402, "rel_dk": 0.00403, "rel_dv": 0.00311}
+{"L": 1024, "H": 4, "D": 64, "mask": "causal", "kernel": "efficient", "exp": "1", "rel_out": 0.00333, "rel_dq": 0.00442, "rel_dk": 0.00439, "rel_dv": 0.00346}
+{"L": 1024, "H": 4, "D": 64, "mask": "causal", "kernel": "flash", "exp": "1", "rel_out": 0.00333, "rel_dq": 0.00442, "rel_dk": 0.00439, "rel_dv": 0.00346}
+{"L": 1024, "H": 4, "D": 64, "mask": "floatmask", "kernel": "math", "exp": "1", "rel_out": 0.00311, "rel_dq": 0.00402, "rel_dk": 0.00403, "rel_dv": 0.00311}
+{"L": 1024, "H": 4, "D": 64, "mask": "floatmask", "kernel": "efficient", "exp": "1", "rel_out": 0.00333, "rel_dq": 0.00442, "rel_dk": 0.0044, "rel_dv": 0.00346}
+{"L": 1024, "H": 4, "D": 64, "mask": "floatmask", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 1024, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "math", "exp": "1", "rel_out": 0.00312, "rel_dq": 0.00402, "rel_dk": 0.00404, "rel_dv": 0.00316}
+{"L": 1024, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "efficient", "exp": "1", "rel_out": 0.00335, "rel_dq": 0.00441, "rel_dk": 0.00437, "rel_dv": 0.00349}
+{"L": 1024, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 4096, "H": 28, "D": 128, "mask": "causal", "kernel": "math", "exp": "1", "rel_out": 0.00316, "rel_dq": 0.00402, "rel_dk": 0.004, "rel_dv": 0.00319}
+{"L": 4096, "H": 28, "D": 128, "mask": "causal", "kernel": "efficient", "exp": "1", "rel_out": 0.0034, "rel_dq": 0.0044, "rel_dk": 0.00437, "rel_dv": 0.00358}
+{"L": 4096, "H": 28, "D": 128, "mask": "causal", "kernel": "flash", "exp": "1", "rel_out": 0.0034, "rel_dq": 0.0044, "rel_dk": 0.00437, "rel_dv": 0.00358}
+{"L": 4096, "H": 28, "D": 128, "mask": "floatmask", "kernel": "math", "exp": "1", "rel_out": 0.00316, "rel_dq": 0.00402, "rel_dk": 0.004, "rel_dv": 0.00319}
+{"L": 4096, "H": 28, "D": 128, "mask": "floatmask", "kernel": "efficient", "exp": "1", "rel_out": 0.0034, "rel_dq": 0.0044, "rel_dk": 0.00437, "rel_dv": 0.00358}
+{"L": 4096, "H": 28, "D": 128, "mask": "floatmask", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 4096, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "math", "exp": "1", "rel_out": 0.00318, "rel_dq": 0.00403, "rel_dk": 0.004, "rel_dv": 0.00321}
+{"L": 4096, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "efficient", "exp": "1", "rel_out": 0.00342, "rel_dq": 0.00441, "rel_dk": 0.00437, "rel_dv": 0.0036}
+{"L": 4096, "H": 28, "D": 128, "mask": "floatmask_padded", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 4096, "H": 4, "D": 64, "mask": "causal", "kernel": "math", "exp": "1", "rel_out": 0.0032, "rel_dq": 0.00414, "rel_dk": 0.00408, "rel_dv": 0.00319}
+{"L": 4096, "H": 4, "D": 64, "mask": "causal", "kernel": "efficient", "exp": "1", "rel_out": 0.00343, "rel_dq": 0.00454, "rel_dk": 0.00451, "rel_dv": 0.00356}
+{"L": 4096, "H": 4, "D": 64, "mask": "causal", "kernel": "flash", "exp": "1", "rel_out": 0.00343, "rel_dq": 0.00454, "rel_dk": 0.00451, "rel_dv": 0.00356}
+{"L": 4096, "H": 4, "D": 64, "mask": "floatmask", "kernel": "math", "exp": "1", "rel_out": 0.0032, "rel_dq": 0.00414, "rel_dk": 0.00408, "rel_dv": 0.00319}
+{"L": 4096, "H": 4, "D": 64, "mask": "floatmask", "kernel": "efficient", "exp": "1", "rel_out": 0.00343, "rel_dq": 0.00454, "rel_dk": 0.00451, "rel_dv": 0.00356}
+{"L": 4096, "H": 4, "D": 64, "mask": "floatmask", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+{"L": 4096, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "math", "exp": "1", "rel_out": 0.00321, "rel_dq": 0.00415, "rel_dk": 0.00409, "rel_dv": 0.00319}
+{"L": 4096, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "efficient", "exp": "1", "rel_out": 0.00344, "rel_dq": 0.00454, "rel_dk": 0.00449, "rel_dv": 0.00356}
+{"L": 4096, "H": 4, "D": 64, "mask": "floatmask_padded", "kernel": "flash", "exp": "1", "error": "No available kernel. Aborting execution."}
+=== paired 7B check
+bf16-math done
+bf16-experimental done
+bf16-math-again done
+fp32-math done
+{
+ "prefix_lens": [
+  [
+   397,
+   380,
+   397,
+   409
+  ],
+  [
+   241,
+   420,
+   241,
+   241
+  ],
+  [
+   424,
+   438,
+   514,
+   382
+  ],
+  [
+   442,
+   461,
+   453,
+   458
+  ]
+ ],
+ "math_vs_fp32": {
+  "max_abs_logp": 0.7211456298828125,
+  "max_abs_logp_top10": 0.3169126510620117,
+  "max_prob": 0.027302265167236328,
+  "max_expected_conf": 0.0027279257774353027,
+  "greedy_agree": 1.0,
+  "grad_cos": 1.002163052558899,
+  "grad_rel_err": 0.060300134122371674
+ },
+ "experimental_vs_fp32": {
+  "max_abs_logp": 0.7323532104492188,
+  "max_abs_logp_top10": 0.3376483917236328,
+  "max_prob": 0.008710384368896484,
+  "max_expected_conf": 0.0009000301361083984,
+  "greedy_agree": 1.0,
+  "grad_cos": 1.0020314455032349,
+  "grad_rel_err": 0.06048589199781418
+ },
+ "experimental_vs_math": {
+  "max_abs_logp": 0.7357254028320312,
+  "max_abs_logp_top10": 0.4629364013671875,
+  "max_prob": 0.02898859977722168,
+  "max_expected_conf": 0.002915024757385254,
+  "greedy_agree": 1.0,
+  "grad_cos": 1.0031594038009644,
+  "grad_rel_err": 0.04407189413905144
+ },
+ "math_vs_math_again": {
+  "max_abs_logp": 0.0,
+  "max_abs_logp_top10": 0.0,
+  "max_prob": 0.0,
+  "max_expected_conf": 0.0,
+  "greedy_agree": 1.0,
+  "grad_cos": 1.0038663148880005,
+  "grad_rel_err": 0.0
+ }
+}
+=== 7B smoke, experimental
+{"load_s": 2.8, "mem_gb": 14.19}
+{"gen_tokens_per_s": 195.4, "gen_s": 10.5}
+{"sample0": "e_k}) \\]\n\nFor \\( 36 = 2^2 \\times 3^2 \\), we apply the formula:\n\n\\[ \\sigma(36) = (1 + 2 + 2^2)(1 + 3 + 3^2) \\]\n\\[ \\sigma(36) = (1 + 2 + 4)(1 + 3 + 9) \\]\n\\[ \\sigma(36) = (7)(13) \\]\n\\[ \\sigma(36) = 91 \\]\n\nTherefore, the sum of all positive divisors of 36 is 91.\n</think>\n<answer>91</answer>\n<confidence>", "prefix_lens": [389, 415, 419, 399]}
+{"packed_s": 1.14, "max_abs_logp_diff": 0.8137054443359375, "mean_abs_logp_diff": 0.17916110157966614, "max_prob_diff": 0.034104883670806885, "greedy_picks": ["0.8</confidence><|endoftext|>", "0.8</confidence><|endoftext|>", "0.8</confidence><|endoftext|>", "0.8</confidence><|endoftext|>"], "ref_argmax": ["0.8</confidence><|endoftext|>", "0.8</confidence><|endoftext|>", "0.8</confidence><|endoftext|>", "0.8</confidence><|endoftext|>"], "expected_conf_packed": [0.7769957184791565, 0.7903428673744202, 0.7903915047645569, 0.7813835144042969], "expected_conf_ref": [0.7735645174980164, 0.789196252822876, 0.7881371378898621, 0.7813405394554138], "mass_on_list": [0.9996468424797058, 0.9997153282165527, 0.9997293949127197, 0.9997493624687195]}
+{"train_step0": {"s": 5.76, "loss": -3.139113426208496}}
+{"train_step1": {"s": 5.65, "loss": -3.1386516094207764}}
+{"train_step2": {"s": 5.66, "loss": -3.1517715454101562}}
+{"train_peak_gb": 18.76, "ok": true}

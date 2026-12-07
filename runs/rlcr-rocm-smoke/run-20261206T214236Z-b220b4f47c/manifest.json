@@ -1,0 +1,67 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "-c",
+    "export HF_HOME=/home/rrenaud/.cache/huggingface HF_HUB_OFFLINE=1 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1; exec timeout 2400 /home/rrenaud/envs/pytorch/bin/python scripts/check_flash_rocm.py"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "paired correctness: experimental AOTriton SDPA vs math, bf16 vs fp32 ref, trie logps + LoRA grads",
+  "ended_at": "2026-12-06T21:44:05+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4485,
+      "run_id": "run-20261206T214236Z-b220b4f47c",
+      "timestamp": "2026-12-06T21:42:36+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4486,
+      "run_id": "run-20261206T214236Z-b220b4f47c",
+      "timestamp": "2026-12-06T21:42:36+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 1, \"service_result\": \"exit-code\"}",
+      "event": "failed",
+      "id": 4487,
+      "run_id": "run-20261206T214236Z-b220b4f47c",
+      "timestamp": "2026-12-06T21:44:05+00:00"
+    }
+  ],
+  "exit_code": 1,
+  "expected_end": "2026-12-06T22:07:36+00:00",
+  "expected_seconds": 1500.0,
+  "experiment_id": "rlcr-rocm-smoke",
+  "heartbeat_at": "2026-12-06T21:44:04+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "53dd7b3ece8b90e8187756354b80d56ed06ef8da",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-rocm-smoke/run-20261206T214236Z-b220b4f47c",
+  "run_id": "run-20261206T214236Z-b220b4f47c",
+  "seq": 1364,
+  "service_result": "exit-code",
+  "started_at": "2026-12-06T21:42:36+00:00",
+  "state": "failed",
+  "submitted_at": "2026-12-06T21:42:36+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261206T214236Z-b220b4f47c.service",
+  "username": "rrenaud"
+}

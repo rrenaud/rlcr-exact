@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-continue/scripts/train_frozen.py", line 1062, in <module>
+    main()
+  File "/home/rrenaud/rlcr-continue/scripts/train_frozen.py", line 584, in main
+    train, dropped = load_rows(args.train, token_bytes, args.max_prefix, tail_ok)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/rlcr-continue/scripts/train_frozen.py", line 77, in load_rows
+    for line in open(path):
+                ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/rrenaud/prune-data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261016T073943Z-04bf759137/rollouts_hotpot_fresh_train.jsonl'

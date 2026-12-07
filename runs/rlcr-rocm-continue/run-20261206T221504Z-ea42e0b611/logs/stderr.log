@@ -1,0 +1,31 @@
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:37,  3.47it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:42,  3.30it/s]
+Loading weights:   5%|▍         | 16/339 [00:00<00:09, 32.52it/s]
+Loading weights:  11%|█         | 37/339 [00:00<00:04, 74.09it/s]
+Loading weights:  16%|█▌        | 53/339 [00:00<00:03, 93.38it/s]
+Loading weights:  22%|██▏       | 74/339 [00:01<00:02, 123.45it/s]
+Loading weights:  27%|██▋       | 90/339 [00:01<00:02, 123.55it/s]
+Loading weights:  33%|███▎      | 112/339 [00:01<00:01, 134.24it/s]
+Loading weights:  37%|███▋      | 127/339 [00:01<00:01, 126.32it/s]
+Loading weights:  42%|████▏     | 141/339 [00:01<00:01, 117.29it/s]
+Loading weights:  46%|████▌     | 156/339 [00:01<00:01, 125.13it/s]
+Loading weights:  51%|█████     | 173/339 [00:01<00:01, 127.27it/s]
+Loading weights:  58%|█████▊    | 196/339 [00:01<00:00, 152.21it/s]
+Loading weights:  63%|██████▎   | 212/339 [00:02<00:00, 149.25it/s]
+Loading weights:  67%|██████▋   | 228/339 [00:02<00:00, 151.80it/s]
+Loading weights:  72%|███████▏  | 244/339 [00:02<00:00, 152.60it/s]
+Loading weights:  77%|███████▋  | 260/339 [00:02<00:00, 147.83it/s]
+Loading weights:  83%|████████▎ | 280/339 [00:02<00:00, 151.22it/s]
+Loading weights:  88%|████████▊ | 298/339 [00:02<00:00, 157.21it/s]
+Loading weights:  93%|█████████▎| 316/339 [00:02<00:00, 155.06it/s]
+Loading weights:  99%|█████████▉| 336/339 [00:02<00:00, 165.22it/s]
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 121.49it/s]
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-continue/scripts/train_frozen.py", line 1060, in <module>
+    main()
+  File "/home/rrenaud/rlcr-continue/scripts/train_frozen.py", line 692, in main
+    assert (m["rollouts"], m["max_prefix"], m["model"]) == (os.path.abspath(args.train), args.max_prefix, args.model), \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: --ref-topk was built for /data/gpuq-runs/rrenaud/rlcr-hotpot-rlvr-cache/run-20261019T233718Z-4511bf5189/rollouts_hotpot_fresh_train4k.jsonl (max_prefix 4608, mehuldamani/hotpot-v2-correctness-7b)

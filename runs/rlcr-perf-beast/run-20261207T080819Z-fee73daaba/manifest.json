@@ -1,0 +1,68 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "PROBES=packed lora",
+    "/bin/bash",
+    "scripts/perf_probe.sh"
+  ],
+  "cwd": "/home/rrenaud/rlcr-continue",
+  "description": "split packed attention: logps/grads vs dense + timing; vLLM rollouts adapter on vs off",
+  "ended_at": "2026-12-07T08:15:56+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4581,
+      "run_id": "run-20261207T080819Z-fee73daaba",
+      "timestamp": "2026-12-07T08:08:19+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4584,
+      "run_id": "run-20261207T080819Z-fee73daaba",
+      "timestamp": "2026-12-07T08:08:38+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4585,
+      "run_id": "run-20261207T080819Z-fee73daaba",
+      "timestamp": "2026-12-07T08:15:56+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-07T08:33:38+00:00",
+  "expected_seconds": 1500.0,
+  "experiment_id": "rlcr-perf-beast",
+  "heartbeat_at": "2026-12-07T08:15:54+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "4727e0fe911994c4e405412338ab8ffd1e6ea564",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-perf-beast/run-20261207T080819Z-fee73daaba",
+  "run_id": "run-20261207T080819Z-fee73daaba",
+  "seq": 1396,
+  "service_result": "success",
+  "started_at": "2026-12-07T08:08:38+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-07T08:08:19+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261207T080819Z-fee73daaba.service",
+  "username": "rrenaud"
+}

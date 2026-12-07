@@ -1,0 +1,75 @@
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1105.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:571.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1107.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Flash Attention does not support non-null attn_mask. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:262.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1109.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:857.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py", line 16, in <module>
+    q = torch.randn(1, 28, L, 128, device="cuda", dtype=torch.bfloat16, requires_grad=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: invalid argument
+Search for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+Device-side assertion tracking was not enabled by user.
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1105.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:571.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1107.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Flash Attention does not support non-null attn_mask. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:262.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1109.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py:29: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:857.)
+  o = F.scaled_dot_product_attention(q, k, v, **kw); o.backward(g)
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/scripts/sdpa_probe.py", line 16, in <module>
+    q = torch.randn(1, 28, L, 128, device="cuda", dtype=torch.bfloat16, requires_grad=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: invalid argument
+Search for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+For more detailed error information, run with CUDA_LOG_FILE=stderr
+Device-side assertion tracking was not enabled by user.
+/home/rrenaud/rlcr-exact/scripts/sdpa_grad_probe.py:32: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1105.)
+  return F.scaled_dot_product_attention(q, k, v, attn_mask=m)
+/home/rrenaud/rlcr-exact/scripts/sdpa_grad_probe.py:32: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:571.)
+  return F.scaled_dot_product_attention(q, k, v, attn_mask=m)
+/home/rrenaud/rlcr-exact/scripts/sdpa_grad_probe.py:32: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1107.)
+  return F.scaled_dot_product_attention(q, k, v, attn_mask=m)
+/home/rrenaud/rlcr-exact/scripts/sdpa_grad_probe.py:32: UserWarning: Flash Attention does not support non-null attn_mask. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:262.)
+  return F.scaled_dot_product_attention(q, k, v, attn_mask=m)
+/home/rrenaud/rlcr-exact/scripts/sdpa_grad_probe.py:32: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1109.)
+  return F.scaled_dot_product_attention(q, k, v, attn_mask=m)
+/home/rrenaud/rlcr-exact/scripts/sdpa_grad_probe.py:32: UserWarning: Torch was not compiled with cuDNN attention. (Triggered internally at /__w/rockrel/rockrel/external-builds/pytorch/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:857.)
+  return F.scaled_dot_product_attention(q, k, v, attn_mask=m)
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/339 [00:00<00:43,  7.69it/s]
+Loading weights:   5%|▌         | 17/339 [00:00<00:05, 54.63it/s]
+Loading weights:  10%|█         | 34/339 [00:00<00:03, 91.55it/s]
+Loading weights:  16%|█▌        | 53/339 [00:00<00:02, 114.94it/s]
+Loading weights:  21%|██        | 70/339 [00:00<00:02, 130.61it/s]
+Loading weights:  26%|██▌       | 88/339 [00:00<00:01, 145.02it/s]
+Loading weights:  31%|███       | 104/339 [00:00<00:01, 143.20it/s]
+Loading weights:  37%|███▋      | 124/339 [00:01<00:01, 149.70it/s]
+Loading weights:  42%|████▏     | 144/339 [00:01<00:01, 162.66it/s]
+Loading weights:  47%|████▋     | 161/339 [00:01<00:01, 156.58it/s]
+Loading weights:  53%|█████▎    | 179/339 [00:01<00:00, 161.22it/s]
+Loading weights:  58%|█████▊    | 197/339 [00:01<00:00, 157.75it/s]
+Loading weights:  63%|██████▎   | 214/339 [00:01<00:00, 160.47it/s]
+Loading weights:  68%|██████▊   | 232/339 [00:01<00:00, 165.94it/s]
+Loading weights:  73%|███████▎  | 249/339 [00:01<00:00, 159.25it/s]
+Loading weights:  79%|███████▉  | 268/339 [00:01<00:00, 155.18it/s]
+Loading weights:  84%|████████▍ | 286/339 [00:02<00:00, 161.54it/s]
+Loading weights:  90%|████████▉ | 304/339 [00:02<00:00, 163.90it/s]
+Loading weights:  95%|█████████▍| 321/339 [00:02<00:00, 153.66it/s]
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 143.36it/s]
+[transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.

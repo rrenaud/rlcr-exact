@@ -1,0 +1,156 @@
+2.9.1+rocm6.4 6.4.43484-123eb5128 AMD Radeon Pro W7900 47.984375
+torch.bfloat16 TFLOPS 84.3
+torch.float32 TFLOPS 18.6
+..FF.F........................F................                          [100%]
+=================================== FAILURES ===================================
+_____________ test_correctness_target_is_the_binned_beta_posterior _____________
+
+    def test_correctness_target_is_the_binned_beta_posterior():
+        from scipy.stats import beta
+        from rlcr_exact.confidence import correctness_target
+        k, n = torch.tensor([0, 3, 8]), torch.tensor([8, 8, 8])
+>       t = correctness_target(k, n)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f2679221850>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103: TypeError
+_________________ test_rps_is_proper_and_ignores_unlisted_mass _________________
+
+    def test_rps_is_proper_and_ignores_unlisted_mass():
+        from rlcr_exact.confidence import correctness_target, rps_objective
+        torch.manual_seed(0)
+        levels = level_matrix(torch.linspace(0, 1, 11))
+>       target = correctness_target(torch.tensor([5]), torch.tensor([8]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f2679221850>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103: TypeError
+_______________ test_level_ce_is_proper_and_counts_unlisted_mass _______________
+
+    def test_level_ce_is_proper_and_counts_unlisted_mass():
+        from rlcr_exact.confidence import correctness_target, level_ce, support_floor
+        levels = level_matrix(torch.linspace(0, 1, 11))
+>       target = correctness_target(torch.tensor([6]), torch.tensor([8]))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_confidence.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/rlcr_exact/confidence.py:167: in correctness_target
+    cdf = torch.from_numpy(betainc(a.numpy(), b.numpy(), edges[None].numpy()))
+                                                         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f2679221850>
+func = <method 'numpy' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[0.0500, 0.1500, 0.2500, 0.3500, 0.4500, 0.5500, 0.6500, 0.7500, 0.8500,
+         0.9500]], device='cuda:0', dtype=torch.float64),)
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
+
+../envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103: TypeError
+________________ test_evaluate_reports_zero_answer_kl_untrained ________________
+
+    def test_evaluate_reports_zero_answer_kl_untrained():
+        model = lora(True)
+>       metrics = evaluate(model, ROWS, LEVELS, score, 2, ROWS)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_train_frozen.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../envs/pytorch/lib/python3.12/site-packages/torch/utils/_contextlib.py:120: in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+scripts/train_frozen.py:327: in evaluate
+    level_min.append((levels @ q).min().item())
+                      ^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <torch.utils._device.DeviceContext object at 0x7f2679221850>
+func = <method 'matmul' of 'torch._C.TensorBase' objects>, types = ()
+args = (tensor([[1., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 1.],
+        [0., 1., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.],
+ ..., 2.8046e-06, 4.5154e-06, 3.2707e-06,
+        3.3545e-06, 3.3246e-06, 3.8081e-06, 4.0735e-06, 1.3312e-02, 2.3733e-04]))
+kwargs = {}
+
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        kwargs = kwargs or {}
+        if func in _device_constructors() and kwargs.get("device") is None:
+            kwargs["device"] = self.device
+>       return func(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: Expected all tensors to be on the same device, but got mat is on cuda:0, different from other tensors on cpu (when checking argument in method wrapper_CUDA_addmv_)
+
+../envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103: RuntimeError
+=============================== warnings summary ===============================
+../envs/pytorch/lib/python3.12/site-packages/peft/import_utils.py:52
+  /home/rrenaud/envs/pytorch/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.3.0. Please upgrade to Transformers >= 5.6.
+    warnings.warn(
+
+../envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103
+  /home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103: UserWarning: expandable_segments not supported on this platform (Triggered internally at /pytorch/c10/hip/HIPAllocatorConfig.h:36.)
+    return func(*args, **kwargs)
+
+tests/test_digit_head.py::test_delta_equals_row_update_and_only_digit_rows_train
+  /home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:287.)
+    return func(*args, **kwargs)
+
+tests/test_digit_head.py::test_delta_equals_row_update_and_only_digit_rows_train
+  /home/rrenaud/envs/pytorch/lib/python3.12/site-packages/torch/utils/_device.py:103: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:338.)
+    return func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_confidence.py::test_correctness_target_is_the_binned_beta_posterior
+FAILED tests/test_confidence.py::test_rps_is_proper_and_ignores_unlisted_mass
+FAILED tests/test_confidence.py::test_level_ce_is_proper_and_counts_unlisted_mass
+FAILED tests/test_train_frozen.py::test_evaluate_reports_zero_answer_kl_untrained
+4 failed, 43 passed, 1 deselected, 4 warnings in 20.36s
+FAILED gpu pytest

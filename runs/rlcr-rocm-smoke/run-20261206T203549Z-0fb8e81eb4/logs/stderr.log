@@ -1,0 +1,31 @@
+/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.3.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<02:08,  2.64it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:29,  3.75it/s]
+Loading weights:   8%|▊         | 26/339 [00:00<00:05, 54.68it/s]
+Loading weights:  15%|█▍        | 50/339 [00:00<00:03, 86.42it/s]
+Loading weights:  22%|██▏       | 76/339 [00:01<00:02, 112.46it/s]
+Loading weights:  28%|██▊       | 95/339 [00:01<00:02, 117.32it/s]
+Loading weights:  34%|███▍      | 116/339 [00:01<00:01, 121.27it/s]
+Loading weights:  43%|████▎     | 145/339 [00:01<00:01, 142.57it/s]
+Loading weights:  49%|████▊     | 165/339 [00:01<00:01, 142.48it/s]
+Loading weights:  57%|█████▋    | 192/339 [00:01<00:00, 150.08it/s]
+Loading weights:  65%|██████▍   | 220/339 [00:01<00:00, 172.21it/s]
+Loading weights:  70%|███████   | 238/339 [00:02<00:00, 158.76it/s]
+Loading weights:  75%|███████▌  | 255/339 [00:02<00:00, 136.83it/s]
+Loading weights:  83%|████████▎ | 280/339 [00:02<00:00, 152.61it/s]
+Loading weights:  89%|████████▉ | 301/339 [00:02<00:00, 148.51it/s]
+Loading weights:  94%|█████████▎| 317/339 [00:02<00:00, 134.69it/s]
+Loading weights: 100%|██████████| 339/339 [00:02<00:00, 127.24it/s]
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:92: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:287.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+/home/rrenaud/envs/pytorch/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py:92: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:338.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+Traceback (most recent call last):
+  File "/home/rrenaud/rlcr-exact/scripts/smoke_rocm_7b.py", line 69, in <module>
+    expected_conf_packed=(pr * cands.values).sum(-1).tolist(), expected_conf_ref=(rr * cands.values).sum(-1).tolist(),
+                          ~~~^~~~~~~~~~~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!

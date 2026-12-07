@@ -1,0 +1,77 @@
+{
+  "archive_path": null,
+  "cancel_requested": 1,
+  "command": [
+    "/bin/bash",
+    "/home/rrenaud/rlcr-exact/scripts/bench_vllm_rocm.sh",
+    "seqs512||--max-num-seqs 512",
+    "seqs512_b16k||--max-num-seqs 512 --max-batched 16384",
+    "seqs512_rocmattn||--max-num-seqs 512 --attn ROCM_ATTN",
+    "seqs512_tunableop|PYTORCH_TUNABLEOP_ENABLED=1 PYTORCH_TUNABLEOP_TUNING=1 PYTORCH_TUNABLEOP_FILENAME=/home/rrenaud/.cache/vllm/tunableop_w7900_%d.csv|--max-num-seqs 512"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "vLLM rocm sweep: seqs512, +batched16k, +ROCM_ATTN, +TunableOp",
+  "ended_at": "2026-12-06T21:38:58+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4478,
+      "run_id": "run-20261206T211213Z-06031eef48",
+      "timestamp": "2026-12-06T21:12:13+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4479,
+      "run_id": "run-20261206T211213Z-06031eef48",
+      "timestamp": "2026-12-06T21:12:13+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "cancellation_requested",
+      "id": 4481,
+      "run_id": "run-20261206T211213Z-06031eef48",
+      "timestamp": "2026-12-06T21:38:58+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 130, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 4482,
+      "run_id": "run-20261206T211213Z-06031eef48",
+      "timestamp": "2026-12-06T21:38:58+00:00"
+    }
+  ],
+  "exit_code": 130,
+  "expected_end": "2026-12-06T21:47:13+00:00",
+  "expected_seconds": 2100.0,
+  "experiment_id": "rlcr-rocm-vllm",
+  "heartbeat_at": "2026-12-06T21:38:57+00:00",
+  "host": "beast",
+  "parent_run_id": "run-20261206T210636Z-61d4da8fdd",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "53dd7b3ece8b90e8187756354b80d56ed06ef8da",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-rocm-vllm/run-20261206T211213Z-06031eef48",
+  "run_id": "run-20261206T211213Z-06031eef48",
+  "seq": 1362,
+  "service_result": "exit-code",
+  "started_at": "2026-12-06T21:12:13+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-12-06T21:12:13+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261206T211213Z-06031eef48.service",
+  "username": "rrenaud"
+}

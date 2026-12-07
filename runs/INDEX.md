@@ -386,3 +386,30 @@
 | 2026-12-07 | rlcr-calib-tree | run-20261207T093724Z-eebd06e968 | tree-exact, log, digit, 300 steps (matched to Rewarding Doubt run-20261207T060504Z-bacd6cc6b2); restart with tokenizer cache + HF offline | failed | — |
 | 2026-12-07 | rlcr-calib-evals | run-20261207T102553Z-a61bd2c351 | held-out hotpot calibration: tree-exact (run-20261207T093724Z-eebd06e968) vs Rewarding Doubt (run-20261207T060504Z-bacd6cc6b2), digit/log, steps 50-300 + base, 1000 q x 4 | failed | — |
 | 2026-12-07 | rlcr-calib-tree | run-20261207T102601Z-547e190174 | tree validation: gpu, score, tree_exact + tree_suffix smoke/probe, decimal 2x2 arm smokes | failed | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T202954Z-647efe0bae | [beast] beast W7900: bf16 matmul + test suite on GPU (quick) | ok | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T203549Z-0fb8e81eb4 | [beast] beast W7900: 7B math ckpt bf16 load, HF generate, packed trie vs full-seq, 3 LoRA steps | failed | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T203834Z-ba6515d05f | [beast] beast W7900: 7B smoke retry (values device fix) | ok | — |
+| 2026-12-06 | rlcr-rocm-vllm | run-20261206T210636Z-61d4da8fdd | [beast] vLLM 0.34 rocm10 on W7900: defaults baseline, 7B math ckpt 32x16 | ok | — |
+| 2026-12-06 | rlcr-rocm-vllm | run-20261206T211213Z-06031eef48 | [beast] vLLM rocm sweep: seqs512, +batched16k, +ROCM_ATTN, +TunableOp | cancelled | — |
+| 2026-12-06 | rlcr-rocm-vllm | run-20261206T212331Z-fe02cf0284 | [beast] experimental flash attn: SDPA kernel probe +/- AOTRITON experimental, 7B smoke w/ experimental, vLLM aiter FA backends | ok | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T214236Z-b220b4f47c | [beast] paired correctness: experimental AOTriton SDPA vs math, bf16 vs fp32 ref, trie logps + LoRA grads | failed | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T214428Z-96bb906299 | [beast] paired flash correctness retry (grad ckpt needs train mode) | ok | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T214922Z-7e8b1c62ad | [beast] SDPA backward relative error vs fp32 per kernel/mask (experimental AOTriton) | ok | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T214938Z-c876e989e6 | [beast] SDPA dq error probe under torch 2.13+rocm10 (vllm-rocm env) | ok | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T215345Z-4597b9628d | [beast] train-rocm env (torch 2.13+rocm10, peft): GPU suite +/- experimental SDPA, sdpa speed+grad probes, paired 7B check, 7B smoke | cancelled | — |
+| 2026-12-06 | rlcr-rocm-smoke | run-20261206T215503Z-0940798d9f | [beast] train-rocm env retry with gfx110x device pkg (AOTriton images): full sanity | ok | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T221426Z-0bc4f9cf49 | [beast] smoke: prereg A2r1 exact (3e9453e9de) continued from step 500 to 505 on Beast (train-rocm) | failed | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T221504Z-ea42e0b611 | [beast] smoke retry: A2r1 exact continued 500->505 on Beast (logprob_spans shim) | failed | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T221526Z-32caed077b | [beast] smoke retry 2: A2r1 exact continued 500->505 on Beast (ref-topk path remap) | ok | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T222445Z-edac107d56 | [beast] smoke: prereg B0r1 exact (94ca2d6060) continued 300->302 on Beast (vllm-rocm, online) | failed | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T222445Z-ebba813180 | [beast] continuation: prereg A2r1 exact (3e9453e9de) 500->600 on Beast | ok | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T222445Z-e8200d324f | [beast] continuation: prereg A3r2 sampled (ef8e0a05f7) 500->600 on Beast | ok | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T222506Z-55d280dc61 | [beast] smoke retry: prereg B0r1 exact 300->302 on Beast (train file copied) | failed | — |
+| 2026-12-06 | rlcr-rocm-continue | run-20261206T232052Z-ff1219a06e | [beast] smoke retry 2: prereg B0r1 exact 300->302 on Beast (math-verify installed) | ok | — |
+| 2026-12-07 | rlcr-rocm-continue | run-20261206T233137Z-142d65e960 | [beast] continuation: prereg B0r1 exact (94ca2d6060) 300->400 on Beast (online, vllm-rocm) | ok | — |
+| 2026-12-07 | rlcr-rocm-continue | run-20261206T233138Z-d655ebf22a | [beast] continuation: prereg B0r3 sampled (2f428c325a) 300->400 on Beast (online, vllm-rocm) | ok | — |
+| 2026-12-07 | rlcr-lora-ablation-B | run-20261207T035905Z-00c318bee1 | [beast] B2 exact (lr 2.4e-4 W 0.0054 s202), LoRA r8 layers 14-27, Beast | preempted | — |
+| 2026-12-07 | rlcr-perf-beast | run-20261207T073755Z-4637e51191 | [beast] Stage B perf probes: TunableOp/hipBLAS GEMMs, FlexAttention trie mask, vLLM KV 2/6/12 GB, vLLM vs HF ref top-64 | ok | — |
+| 2026-12-07 | rlcr-perf-beast | run-20261207T080819Z-fee73daaba | [beast] split packed attention: logps/grads vs dense + timing; vLLM rollouts adapter on vs off | ok | — |
+| 2026-12-07 | rlcr-perf-beast | run-20261207T082522Z-f6cb5facfd | [beast] vLLM attention backend sweep on Stage B rollout shape (TRITON/ROCM/ROCM_SEGMENTED/FLEX), realistic + fixed 256-token batches | ok | — |
+| 2026-12-07 | rlcr-lora-ablation-B | run-20261207T061926Z-c441f7404f | [beast] B2 exact (lr 2.4e-4 W 0.0054 s202), LoRA r8 layers 14-27, Beast; resumes 00c318bee1 at step 94 | ok | step600 0.189 / 0.823 |

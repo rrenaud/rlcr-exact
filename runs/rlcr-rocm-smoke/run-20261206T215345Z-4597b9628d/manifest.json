@@ -1,0 +1,73 @@
+{
+  "archive_path": null,
+  "cancel_requested": 1,
+  "command": [
+    "/bin/bash",
+    "/home/rrenaud/rlcr-exact/scripts/check_train_rocm.sh"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact",
+  "description": "train-rocm env (torch 2.13+rocm10, peft): GPU suite +/- experimental SDPA, sdpa speed+grad probes, paired 7B check, 7B smoke",
+  "ended_at": "2026-12-06T21:55:00+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4497,
+      "run_id": "run-20261206T215345Z-4597b9628d",
+      "timestamp": "2026-12-06T21:53:45+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4498,
+      "run_id": "run-20261206T215345Z-4597b9628d",
+      "timestamp": "2026-12-06T21:53:45+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "cancellation_requested",
+      "id": 4502,
+      "run_id": "run-20261206T215345Z-4597b9628d",
+      "timestamp": "2026-12-06T21:54:59+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 130, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 4503,
+      "run_id": "run-20261206T215345Z-4597b9628d",
+      "timestamp": "2026-12-06T21:55:00+00:00"
+    }
+  ],
+  "exit_code": 130,
+  "expected_end": "2026-12-06T22:33:45+00:00",
+  "expected_seconds": 2400.0,
+  "experiment_id": "rlcr-rocm-smoke",
+  "heartbeat_at": "2026-12-06T21:54:59+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "980443f40736afc78e181557b383e55da8d2a564",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-rocm-smoke/run-20261206T215345Z-4597b9628d",
+  "run_id": "run-20261206T215345Z-4597b9628d",
+  "seq": 1368,
+  "service_result": "exit-code",
+  "started_at": "2026-12-06T21:53:45+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-12-06T21:53:45+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261206T215345Z-4597b9628d.service",
+  "username": "rrenaud"
+}
