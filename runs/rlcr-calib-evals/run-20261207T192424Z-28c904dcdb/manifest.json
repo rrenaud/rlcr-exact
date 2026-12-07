@@ -1,0 +1,74 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "RUNS=est=exact_ent:/data/gpuq-runs/rrenaud/rlcr-calib-tree/run-20261207T171123Z-ae93601ab2/tree_log_ent/calib-qa--qwen2.5-1.5b-instruct--e5b686d3/broadcasts",
+    "STEPS=50 100 150 200 250 300",
+    "TASK={\"confidence_format\": \"digit\", \"scoring_rule\": \"log\"}",
+    "LABEL=rule=log,seed=0",
+    "SKIP_BASE=1",
+    "EXTRA=/data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/base.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/exact_s100.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/exact_s50.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s100.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s150.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s200.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s250.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s300.jsonl /data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T102553Z-a61bd2c351/evals/sampled_s50.jsonl ",
+    "DIFF=exact_ent sampled",
+    "/bin/bash",
+    "scripts/eval_ckpts.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "held-out hotpot calibration: tree-exact + entropy bonus 0.05 (run-20261207T171123Z-ae93601ab2) steps 50-300, compared with Rewarding Doubt and plain exact evals from run-20261207T102553Z-a61bd2c351",
+  "ended_at": "2026-12-07T21:12:36+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4806,
+      "run_id": "run-20261207T192424Z-28c904dcdb",
+      "timestamp": "2026-12-07T19:24:24+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4815,
+      "run_id": "run-20261207T192424Z-28c904dcdb",
+      "timestamp": "2026-12-07T21:05:13+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4816,
+      "run_id": "run-20261207T192424Z-28c904dcdb",
+      "timestamp": "2026-12-07T21:12:36+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-07T21:35:13+00:00",
+  "expected_seconds": 1800.0,
+  "experiment_id": "rlcr-calib-evals",
+  "heartbeat_at": "2026-12-07T21:12:35+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "89b31431766e92379391958b0823c3e02ba4cb23",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-calib-evals/run-20261207T192424Z-28c904dcdb",
+  "run_id": "run-20261207T192424Z-28c904dcdb",
+  "seq": 1496,
+  "service_result": "success",
+  "started_at": "2026-12-07T21:05:13+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-07T19:24:24+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261207T192424Z-28c904dcdb.service",
+  "username": "rrenaud"
+}

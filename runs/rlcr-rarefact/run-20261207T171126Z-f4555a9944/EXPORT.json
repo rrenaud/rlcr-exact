@@ -1,0 +1,57 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-12-07T21:05:12+00:00",
+ "requeues": 0,
+ "n_missing": 4,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "dev.greedy.slim.jsonl.gz",
+   "source": "dev.greedy.jsonl",
+   "rows": 1000,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "prompt_ids"
+   ]
+  },
+  {
+   "file": "test_heldout_flat.greedy.slim.jsonl.gz",
+   "source": "test_heldout_flat.greedy.jsonl",
+   "rows": 1860,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "prompt_ids"
+   ]
+  },
+  {
+   "file": "test_seen_flat.greedy.slim.jsonl.gz",
+   "source": "test_seen_flat.greedy.jsonl",
+   "rows": 1360,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "prompt_ids"
+   ]
+  },
+  {
+   "file": "train.k8.slim.jsonl.gz",
+   "source": "train.k8.jsonl",
+   "rows": 64,
+   "dropped": [
+    "completion_ids",
+    "outputs",
+    "prompt_ids"
+   ]
+  }
+ ],
+ "tier3": []
+}

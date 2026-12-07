@@ -1,0 +1,132 @@
+W1207 09:18:52.945000 1513406 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 09:18:52.946000 1513406 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 09:18:52.946000 1513406 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 09:18:53.224000 1513406 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 09:18:53.237000 1513406 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 1094.65it/s]
+Loading weights:  72%|███████▏  | 244/338 [00:00<00:00, 1221.50it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1282.46it/s]
+[2m09:19:08[0m [1m   INFO[0m [1m[22mInjecting vanilla LM head[0m[0m
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:  19%|█▊        | 63/338 [00:00<00:00, 604.53it/s]
+Loading weights:  61%|██████    | 207/338 [00:00<00:00, 1048.27it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1144.82it/s]
+[2m09:19:23[0m [1m   INFO[0m [1m[22mInjecting vanilla LM head[0m[0m
+/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2762: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'norms.py:35'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+
+This call originates from:
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/models/layers/norms.py", line 35, in forward
+    quack_fn = get_quack_rmsnorm() if hidden_states.is_cuda else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  torch._dynamo.utils.warn_once(msg)
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "exact_fp32": {
+  "full": {
+   "max_abs_dlogp_all": 0.0001010894775390625,
+   "max_abs_dlogp_pi_gt_1e-3": 1.9073486328125e-06,
+   "max_abs_dmass": 1.8434359017049928e-06,
+   "max_tv": 1.8721524429896272e-06,
+   "max_mass": 0.9744158731210483,
+   "max_abs_dlogp_ordinary": 0.000286102294921875
+  },
+  "shared_suffix": {
+   "max_abs_dlogp_all": 7.2479248046875e-05,
+   "max_abs_dlogp_pi_gt_1e-3": 5.53131103515625e-05,
+   "max_abs_dmass": 3.5709024903685105e-07,
+   "max_tv": 3.570902491710058e-07,
+   "max_mass": 0.9999411236284118,
+   "max_abs_dlogp_ordinary": 0.00052642822265625
+  },
+  "grad": {
+   "cosine": 1.0,
+   "rel_err": 6.47112465230748e-05
+  }
+ },
+ "completed": "timing",
+ "kernel_bf16": {
+  "full": {
+   "tree_vs_alone": {
+    "max_abs_dlogp_all": 0.7489070892333984,
+    "max_abs_dlogp_pi_gt_1e-3": 0.27880859375,
+    "max_abs_dmass": 0.005468789972242316,
+    "max_tv": 0.005526937936830501,
+    "max_mass": 0.9785143260214969,
+    "max_abs_dlogp_ordinary": 1.1867218017578125
+   },
+   "noise_floor_packed_vs_alone": {
+    "max_abs_dlogp_all": 0.6307888031005859,
+    "max_abs_dlogp_pi_gt_1e-3": 0.23717117309570312,
+    "max_abs_dmass": 0.015190718677389747,
+    "max_tv": 0.015623454989901142,
+    "max_mass": 0.9782874219210475,
+    "max_abs_dlogp_ordinary": 1.0508604049682617
+   }
+  },
+  "shared_suffix": {
+   "tree_vs_alone": {
+    "max_abs_dlogp_all": 0.8053188323974609,
+    "max_abs_dlogp_pi_gt_1e-3": 0.6793155670166016,
+    "max_abs_dmass": 0.0006616448924416929,
+    "max_tv": 0.014902857492391954,
+    "max_mass": 0.9999333710641436,
+    "max_abs_dlogp_ordinary": 1.2277679443359375
+   },
+   "noise_floor_packed_vs_alone": {
+    "max_abs_dlogp_all": 0.5726222991943359,
+    "max_abs_dlogp_pi_gt_1e-3": 0.5277481079101562,
+    "max_abs_dmass": 0.00033735434470127945,
+    "max_tv": 0.011029341211925878,
+    "max_mass": 0.9999322697346099,
+    "max_abs_dlogp_ordinary": 1.1994857788085938
+   }
+  },
+  "grad": {
+   "cosine": 0.9953206181526184,
+   "rel_err": 0.09728233516216278
+  }
+ },
+ "compile": {
+  "max_abs_dlogp_vs_eager": {
+   "full8": {
+    "max_abs_dmass": 0.013770893320012023,
+    "max_abs_dlogp_pi_gt_1e-3": 0.10438156127929688,
+    "max_abs_dlogp_all": 0.5193710327148438
+   },
+   "shared5": {
+    "max_abs_dmass": 0.0002455496424700332,
+    "max_abs_dlogp_pi_gt_1e-3": 0.2645282745361328,
+    "max_abs_dlogp_all": 0.6546974182128906
+   },
+   "full3_long": {
+    "max_abs_dmass": 0.007943981449826887,
+    "max_abs_dlogp_pi_gt_1e-3": 0.22791099548339844,
+    "max_abs_dlogp_all": 0.34128761291503906
+   },
+   "full6": {
+    "max_abs_dmass": 0.020485065945916703,
+    "max_abs_dlogp_pi_gt_1e-3": 0.1424121856689453,
+    "max_abs_dlogp_all": 0.581390380859375
+   }
+  },
+  "seconds": 0.8055917348247021,
+  "dynamo_frames": {
+   "total": 2,
+   "ok": 2
+  },
+  "recompile_limit": 64
+ },
+ "timing_fwd_bwd_s": {
+  "tokens_with_paths": 992,
+  "tokens_without_paths": 640,
+  "tree": 0.07384339168978234,
+  "paths_no_fixup": 0.0674027563072741,
+  "no_paths": 0.044172202314560614
+ },
+ "ok": true
+}

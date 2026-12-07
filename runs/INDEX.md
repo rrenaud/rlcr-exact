@@ -413,3 +413,7 @@
 | 2026-12-07 | rlcr-perf-beast | run-20261207T080819Z-fee73daaba | [beast] split packed attention: logps/grads vs dense + timing; vLLM rollouts adapter on vs off | ok | — |
 | 2026-12-07 | rlcr-perf-beast | run-20261207T082522Z-f6cb5facfd | [beast] vLLM attention backend sweep on Stage B rollout shape (TRITON/ROCM/ROCM_SEGMENTED/FLEX), realistic + fixed 256-token batches | ok | — |
 | 2026-12-07 | rlcr-lora-ablation-B | run-20261207T061926Z-c441f7404f | [beast] B2 exact (lr 2.4e-4 W 0.0054 s202), LoRA r8 layers 14-27, Beast; resumes 00c318bee1 at step 94 | ok | step600 0.189 / 0.823 |
+| 2026-12-07 | rlcr-calib-tree | run-20261207T171123Z-ae93601ab2 | tree-exact + menu-entropy bonus (beta 0.05), log, digit, 300 steps, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2 and collapsed exact run-20261207T093724Z-eebd06e968; stall watchdog | ok | — |
+| 2026-12-07 | rlcr-rarefact | run-20261207T171126Z-b7cd02f8ff | base rollouts: unique prompt, thinking off (dev 1000, train 64x8, flat tests); requeued behind prime-rl work | cancelled | — |
+| 2026-12-07 | rlcr-rarefact | run-20261207T171126Z-f4555a9944 | base rollouts: unique prompt, thinking on (dev 1000, train 64x8, flat tests); requeued behind prime-rl work | ok | — |
+| 2026-12-07 | rlcr-calib-evals | run-20261207T192424Z-28c904dcdb | held-out hotpot calibration: tree-exact + entropy bonus 0.05 (run-20261207T171123Z-ae93601ab2) steps 50-300, compared with Rewarding Doubt and plain exact evals from run-20261207T102553Z-a61bd2c351 | ok | — |
