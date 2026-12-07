@@ -381,3 +381,4 @@
 | 2026-12-07 | rlcr-calib-baselines | run-20261207T060258Z-838b9624f9 | baseline sampled_log: sampled k=1, log, digit, 300 steps, staleness 1, seed default (s0); requeued behind the tree check | cancelled | — |
 | 2026-12-07 | rlcr-rarefact | run-20261207T060308Z-72f8a82c86 | smoke: base rollouts, unique+think prompt (16 q each) | ok | — |
 | 2026-12-07 | rlcr-calib-tree | run-20261207T060504Z-b78e1740c3 | menu-tree exact, prefix-cached menu scoring: vLLM score check, smoke, 10-step probe (log/decimal); retry after score_check prompt fix | failed | — |
+| 2026-12-07 | rlcr-calib-baselines | run-20261207T060504Z-bacd6cc6b2 | baseline sampled_log: sampled k=1, log, digit, 300 steps, staleness 1, seed default (s0); requeued behind the tree check | ok | — |
