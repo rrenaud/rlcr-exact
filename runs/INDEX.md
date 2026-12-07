@@ -383,3 +383,5 @@
 | 2026-12-07 | rlcr-calib-tree | run-20261207T060504Z-b78e1740c3 | menu-tree exact, prefix-cached menu scoring: vLLM score check, smoke, 10-step probe (log/decimal); retry after score_check prompt fix | failed | — |
 | 2026-12-07 | rlcr-calib-baselines | run-20261207T060504Z-bacd6cc6b2 | baseline sampled_log: sampled k=1, log, digit, 300 steps, staleness 1, seed default (s0); requeued behind the tree check | ok | — |
 | 2026-12-07 | rlcr-calib-tree | run-20261207T081136Z-03a0189c8d | tree-exact, log, digit, 300 steps (matched to the Rewarding Doubt baseline run-20261207T060504Z-bacd6cc6b2); gpu check (report), smoke, full run | cancelled | — |
+| 2026-12-07 | rlcr-calib-tree | run-20261207T093724Z-eebd06e968 | tree-exact, log, digit, 300 steps (matched to Rewarding Doubt run-20261207T060504Z-bacd6cc6b2); restart with tokenizer cache + HF offline | failed | — |
+| 2026-12-07 | rlcr-calib-evals | run-20261207T102553Z-a61bd2c351 | held-out hotpot calibration: tree-exact (run-20261207T093724Z-eebd06e968) vs Rewarding Doubt (run-20261207T060504Z-bacd6cc6b2), digit/log, steps 50-300 + base, 1000 q x 4 | failed | — |
