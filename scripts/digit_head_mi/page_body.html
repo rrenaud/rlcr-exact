@@ -1,0 +1,92 @@
+<div id="tip" hidden></div>
+<main class="wrap">
+<div class="eyebrow">rlcr-exact · Stage A · digit-head experiment · 2026-12-07</div>
+<h1>The Digit Head Circuit</h1>
+<p class="lede">We gave the confidence readout its own trainable weights. It learned one small, reproducible thing in its first ~50 steps. The LoRA was already doing that thing, much harder. After that the head's gradient is noise.</p>
+
+<div class="tldr">
+<b>The short version</b>
+<ol>
+<li><b>The result.</b> With the digit rows trainable (Adam lr × 0.01), seed 102 lands at a late-window dev Brier of <span class="mono">0.174</span>, against <span class="mono">0.170</span> for the same seed without the head. AUROC first passes 0.7 at step 200 in both runs. Seed 1102 is still in the queue.</li>
+<li><b>There was nothing for the readout to fix.</b> The ten frozen digit rows already span a well-conditioned 9-dimensional subspace. Moving <i>h</i> can produce any change in digit preferences, and the LoRA moves <i>h</i>.</li>
+<li><b>What the head learned is a bias, and the same in every seed.</b> The trained delta is mostly rank-1, with a profile of + on <span class="mono">2 3 4</span> and − on <span class="mono">7 8 9</span>. The two seeds' deltas agree at cosine <span class="mono">0.86</span>.</li>
+<li><b>Then it stops learning.</b> Increments between checkpoints are uncorrelated (cosine ≈ 0). Adam uses 23% of its per-step budget at step 50 and 2% by step 1000.</li>
+<li><b>Switching it off changes nothing that matters.</b> At step 1000, removing the delta (same LoRA, same <i>h</i>) leaves dev Brier at <span class="mono">0.1827</span> and moves AUROC from <span class="mono">0.818</span> to <span class="mono">0.819</span>. Its change to the digit logits is 42× smaller than the LoRA's, and 98% of it is the same on every row.</li>
+<li><b>Training follows the same path either way.</b> Fresh-rollout AUROC and mean confidence match the no-head run to about ±0.005 at every logged step, including seed 1102's collapse to 0.51 at step 200.</li>
+</ol>
+</div>
+
+<h2>The circuit</h2>
+<p>The confidence <span class="mono">0.d</span> is written token by token: <code>Ġ</code>, then <code>0</code> or <code>1</code>, then <code>.</code>, then a decimal digit. Most of the decision happens at the last slot, after <code>Ġ0.</code>. There the model's final residual state <i>h</i> (post-norm, 3584-wide) goes through the ten unembedding rows of the tokens <code>0</code>…<code>9</code>, and the exact objective averages the reward over that softmax.</p>
+<div class="chart" id="diagram"></div>
+<p>The LoRA (rank 4, every linear map in blocks 14–27) can only act on <i>h</i>. The digit head adds a trainable delta <i>δ</i> to the ten rows. At the decimal slot, the change in the digit logits relative to the starting RLVR model splits into two terms:</p>
+<div class="eq">Δz<sub>d</sub>  =  <span class="l">W<sub>d</sub> · (h<sub>LoRA</sub> − h<sub>RLVR</sub>)</span>   +   <span class="d">δ<sub>d</sub> · h<sub>LoRA</sub></span>
+         <span class="l">what the LoRA does</span>               <span class="d">what the head does</span></div>
+<p>Softmax over the digits ignores anything added equally to all ten logits. So only the <i>centered</i> parts matter: W<sub>c</sub> = W<sub>d</sub> − mean<sub>d</sub>W<sub>d</sub>, and the same for δ.</p>
+
+<h2>1 · There was nothing for the readout to fix</h2>
+<p>If the frozen rows were degenerate (say <code>7</code> and <code>8</code> nearly parallel), no movement of <i>h</i> could separate them, and only a trainable readout could. They are not degenerate. The centered digit rows have nine non-zero singular values, between <span class="mono" id="sv-lo"></span> and <span class="mono" id="sv-hi"></span>, a condition number of <span class="mono" id="sv-cond"></span>. Each row has norm ≈ 0.75, about the vocabulary's median of 0.70. Any pattern of digit preferences is one linear move of <i>h</i> away, of comparable size in every direction.</p>
+<figure>
+<div class="chart" id="c-svals"></div>
+<figcaption><b>Singular values of the centered digit rows W<sub>c</sub> (10 × 3584).</b> Rank 9, as centering removes one dimension. All nine directions are usable; the smallest is 57% of the largest.</figcaption>
+</figure>
+<p>So the head adds no expressive power the LoRA lacks. Any centered δ·h is a linear function of <i>h</i>, which the LoRA's last blocks can also produce by writing along the nine directions in W<sub>c</sub>. The head also adds no new <i>information</i>: it reads the same <i>h</i> that W already reads. Whatever limits discrimination sits upstream, in what <i>h</i> encodes about correctness.</p>
+
+<h2>2 · The head learned one direction, the same in both seeds</h2>
+<p>About 53–67% of the delta's energy lies in a single rank-1 component, an outer product u ⊗ v. Here <i>v</i> is one direction in residual space and <i>u</i> gives one weight per digit. The figure shows <i>u</i>.</p>
+<figure>
+<div class="legend"><span><i style="background:var(--s1)"></i>seed 102, step 1000</span><span><i style="background:var(--s2)"></i>seed 1102, step 800</span></div>
+<div class="chart" id="c-u1"></div>
+<figcaption><b>Per-digit weight of the delta's top singular component</b> (u₁·σ₁, sign fixed so digit 9 is negative). Two seeds with different LoRA inits and data orders learn the same ordinal profile: + on 2–4, − on 7–9, nothing on 5. Their full deltas agree at cosine <span class="mono" id="cos-seed"></span>, and each digit's row agrees across seeds at 0.80–0.93.</figcaption>
+</figure>
+<div class="grid2">
+<figure>
+<div class="chart" id="c-heat"></div>
+<figcaption><b>Cosine between the trained delta rows</b> (seed 102, step 1000). Blue is +1, red −1. The rows for 2/3/4 and for 7/8/9 form two blocks pointing in opposite directions. That is the single ordinal axis seen from the row side.</figcaption>
+</figure>
+<div>
+<h3>Logit lens on the delta rows</h3>
+<p style="font-size:0.95rem">Reading each centered delta row through the full unembedding: δ<sub>3</sub> and δ<sub>4</sub> align most with the vocabulary rows of <code>9 8 7 6 5</code> (cosine 0.20–0.25). δ<sub>8</sub> and δ<sub>9</sub> are <i>anti</i>-aligned with those same rows (−0.20 to −0.26). So the head makes <code>3</code>/<code>4</code> read more of the "a digit goes here" direction in <i>h</i>, and <code>8</code>/<code>9</code> read less of it.</p>
+<p style="font-size:0.95rem">At the decimal slot that direction is active on essentially every row, so the head behaves like a fixed per-digit bias. Measured on 200 dev rows, it lowers <code>8</code>/<code>9</code>, raises <code>3</code>/<code>4</code>, and cuts mean confidence by 0.014 (section 4).</p>
+</div>
+</div>
+
+<h2>3 · After about 50 steps the head stops learning</h2>
+<p>Adam moves each coordinate by at most about lr × k = 1.6·10⁻⁶ per step, so a coordinate can drift at most 1.6·10⁻⁶ × steps. If the gradient's sign were consistent, |δ| would grow linearly with steps. At step 50 the mean |δ| is 23% of that cap, meaning the early gradient was fairly coherent. By step 1000 it is 2%.</p>
+<div class="grid2">
+<figure>
+<div class="legend"><span><i class="line" style="background:var(--s1)"></i>seed 102</span><span><i class="line" style="background:var(--s2)"></i>seed 1102</span></div>
+<div class="chart" id="c-cap"></div>
+<figcaption><b>Mean |δ| as a fraction of Adam's maximum drift.</b> Early coherence, then a random walk. The head is not lr-starved: it has budget it can't use.</figcaption>
+</figure>
+<figure>
+<div class="chart" id="c-inc"></div>
+<figcaption><b>Cosine between consecutive 100-step increments</b> of δ (seed 102), labelled by the step between them. Centered on zero: each stretch of training pushes in an unrelated direction. The accumulated delta still points the same way (cos(δ<sub>500</sub>, δ<sub>1000</sub>) = 0.93) because the early, coherent part dominates it.</figcaption>
+</figure>
+</div>
+
+<h2>4 · The head barely changes what the model computes</h2>
+<p>The training trajectories show it directly. Each run with the head is paired with the same seed without it, so both share the LoRA init and data order. They follow the same path to about ±0.005 in fresh-rollout AUROC. That includes seed 1102's collapse to 0.51 at step 200, which happens in both runs.</p>
+<div class="legend"><span><i class="line" style="background:var(--s1)"></i>with digit head</span><span><i class="line" style="background:var(--s2)"></i>no head (rlcr11 A2, same seed)</span></div>
+<div class="grid2">
+<figure><div class="chart" id="c-tr102"></div><figcaption><b>Seed 102:</b> fresh-rollout AUROC during training.</figcaption></figure>
+<figure><div class="chart" id="c-tr1102"></div><figcaption><b>Seed 1102</b> (head run still queued past step 810).</figcaption></figure>
+</div>
+<div id="anat-section"></div>
+
+<h2>Your two questions</h2>
+<div class="qa">
+<div><div class="q">Insufficient extra representational power? <span class="verdict">yes, but not because it's too small</span></div>
+The head can express plenty: ten free 3584-wide rows. What it can't do is add information. It is a linear function of the same <i>h</i> that W already reads, and W can already reach every digit-preference direction (section 1). Its gradient also stops agreeing with itself after about 50 steps (section 3), and Adam leaves 98% of its step budget unused. A larger learning rate would make the bias bigger, not change what it is. Prediction for the queued × 0.1 run: same profile, larger, no AUROC gain, and perhaps a small Brier cost if it overshoots the LoRA's own shift.</div>
+<div><div class="q">Is it explainable by the prior LoRA anyway? <span class="verdict">yes</span></div>
+The head learns a fixed "less 7–9, more 2–4" tilt. Moving confidence mass down from the RLVR model's ≈ 0.95 is exactly the LoRA's first job: mean stated confidence falls from 0.91 to 0.58 within the first 50 steps in both runs. Because the head's effect barely varies across rows, it can only shift calibration-in-the-large. It cannot reorder rows, so it cannot raise AUROC. The LoRA does the same shift through <i>h</i>, and the two settle on a shared solution.</div>
+</div>
+
+<h2>What this implies</h2>
+<p>The readout was never the bottleneck. This fits what rlcr21 found (Brier there was limited by discrimination). If discrimination is the limit, the lever is the information in <i>h</i>, i.e. what the network computes about whether its own answer is right, not the final linear map. Making the readout freer can't help; giving the LoRA more reach upstream (earlier layers, higher rank) could.</p>
+<p>For the queue: two × 0.01 pairs already bracket the prediction, so the <code>extra</code> seed isn't worth 2.3 GPU-h. The × 0.1 run still tests one thing, whether the bias overshoots at a larger step size. If you'd rather skip it, it can be cancelled before it starts.</p>
+
+<footer>
+Sources: digit_head.pt checkpoints of gpuq runs …0b99fc9254 (seed 102, × 0.01) and …67d9c4c73d (seed 1102, × 0.01, in progress); paired rlcr11 A2 runs …9d2314faca and …3e9453e9de (rlcr-prereg-A). Weights from mehuldamani/hotpot-v2-correctness-7b. Activation measurements: scripts/digit_head_anatomy.py on the first 200 dev rollouts (teacher-forced, digit factorization of the level distribution, stop tail not scored), run on CPU. Plan and prediction: docs/digit_head_stageA.md.
+</footer>
+</main>
