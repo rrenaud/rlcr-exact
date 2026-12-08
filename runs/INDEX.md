@@ -424,3 +424,5 @@
 | 2026-12-08 | rlcr-rd-port | run-20261207T225601Z-84248072eb | Rewarding Doubt TriviaQA port: 3-step GPU smokes of rd_sampled and rd_tree (1.5B) | failed | — |
 | 2026-12-08 | rlcr-calib-cap | run-20261207T225602Z-0f7c0051ef | tree_log_tgt_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog | failed | — |
 | 2026-12-08 | rlcr-rd-port | run-20261208T004334Z-c74e21cfdf | Rewarding Doubt TriviaQA port: rd_tree 3-step GPU smoke after the train-sink admission fix (0ff722c) | ok | — |
+| 2026-12-08 | rlcr-calib-cap | run-20261208T004334Z-072549d6a0 | tree_log_tgt_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as the sampled-log baseline run-20261207T060504Z-bacd6cc6b2; rerun (first attempt read configs while ext/prime-rl was stashed) | cancelled | — |
+| 2026-12-08 | rlcr-calib-evals | run-20261208T024533Z-232c4bf06e | held-out hotpot calibration: exact + target entropy 0.7 + ratio cap 5 (run-20261208T004334Z-072549d6a0) steps 50-300, with all earlier evals; diff vs sampled-log baseline | cancelled | — |

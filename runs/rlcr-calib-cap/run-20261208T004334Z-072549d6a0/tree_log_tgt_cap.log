@@ -1,0 +1,53 @@
+[2m16:45:50[0m [1m   INFO[0m [1m[22mStarting RL run[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mTraining from scratch, cleaning any stale rollouts and broadcasts[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mPre-downloading model Qwen/Qwen2.5-1.5B-Instruct[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mConfigs:
+  Command:          /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/command.txt
+  Launch TOML:      /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/rl.toml
+  rl:               /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/resolved/rl.json
+  trainer:          /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/resolved/trainer.json
+  orchestrator:     /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/resolved/orchestrator.json
+  engine:           /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/resolved/engine.json
+  router:           /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/resolved/router.json
+  envs:             /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/resolved/envs/*/*.json
+   calib-qa:        /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/configs/attempt_1/resolved/envs/train/calib-qa.json[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mLogs:
+  Trainer:          tail -F /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/logs/attempt_1/trainer.log
+   All ranks:       tail -F /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/logs/attempt_1/trainer/torchrun/*/*/*/*.log
+  Orchestrator:     tail -F /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/logs/attempt_1/orchestrator.log
+  Inference:        tail -F /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/logs/attempt_1/inference.log
+  Envs:             tail -F /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/logs/attempt_1/envs/*/*.log
+   calib-qa:        tail -F /data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261208T004334Z-072549d6a0/tree_log_tgt_cap/calib-qa--qwen2.5-1.5b-instruct--6ab9e34b/logs/attempt_1/envs/train/calib-qa.log[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mUsing local->physical GPU mapping: {0: 'GPU-c758e32a-603a-ca7d-be55-092bfc96fc25', 1: 'GPU-c758e32a-603a-ca7d-be55-092bfc96fc25'}[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mStarting inference on GPU(s) GPU-c758e32a-603a-ca7d-be55-092bfc96fc25[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mStarting calib-qa env worker pool[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m16:45:50[0m [1m   INFO[0m [1m[22mStarting trainer on GPU(s) GPU-c758e32a-603a-ca7d-be55-092bfc96fc25[0m[0m
+[2m16:45:50[0m [32m[1mSUCCESS[0m [32m[1m[22mLauncher complete[0m[0m
+--- Logging error in Loguru Handler #0 ---
+Record was: {'elapsed': datetime.timedelta(seconds=9100, microseconds=495020), 'exception': None, 'extra': {}, 'file': (name='process.py', path='/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/utils/process.py'), 'function': '_sigterm_handler', 'level': (name='WARNING', no=30, icon='⚠️'), 'line': 214, 'message': 'Received SIGTERM, terminating all processes...', 'module': 'process', 'name': 'prime_rl.utils.process', 'process': (id=2890284, name='MainProcess'), 'thread': (id=140381802125184, name='MainThread'), 'time': datetime(2026, 12, 7, 19, 17, 30, 957142, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=57600), 'PST'))}
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/loguru/_handler.py", line 200, in emit
+    with self._protected_lock():
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/loguru/_handler.py", line 114, in _protected_lock
+    raise RuntimeError(
+RuntimeError: Could not acquire internal lock because it was already in use (deadlock avoided). This likely happened because the logger was re-used inside a sink, a signal handler or a '__del__' method. This is not permitted because the logger and its handlers are not re-entrant.
+--- End of logging error ---
+--- Logging error in Loguru Handler #0 ---
+Record was: {'elapsed': datetime.timedelta(seconds=9101, microseconds=84938), 'exception': None, 'extra': {}, 'file': (name='process.py', path='/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/utils/process.py'), 'function': '_sigterm_handler', 'level': (name='WARNING', no=30, icon='⚠️'), 'line': 214, 'message': 'Received SIGTERM, terminating all processes...', 'module': 'process', 'name': 'prime_rl.utils.process', 'process': (id=2890284, name='MainProcess'), 'thread': (id=140381802125184, name='MainThread'), 'time': datetime(2026, 12, 7, 19, 17, 31, 547060, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=57600), 'PST'))}
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/loguru/_handler.py", line 200, in emit
+    with self._protected_lock():
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/loguru/_handler.py", line 114, in _protected_lock
+    raise RuntimeError(
+RuntimeError: Could not acquire internal lock because it was already in use (deadlock avoided). This likely happened because the logger was re-used inside a sink, a signal handler or a '__del__' method. This is not permitted because the logger and its handlers are not re-entrant.
+--- End of logging error ---
+[2m19:17:30[0m [33m[1mWARNING[0m [33m[1m[22mReceived SIGTERM, terminating all processes...[0m[0m
