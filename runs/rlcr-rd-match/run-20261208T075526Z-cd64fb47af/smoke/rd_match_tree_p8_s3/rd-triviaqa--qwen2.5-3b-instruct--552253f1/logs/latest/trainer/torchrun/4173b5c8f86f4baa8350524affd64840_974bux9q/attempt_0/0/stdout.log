@@ -1,0 +1,50 @@
+[2m00:28:28[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-cd64fb47af/smoke/rd_match_tree_p8_s3/rd-triviaqa--qwen2.5-3b-instruct--552253f1)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-cd64fb47af/smoke/rd_match_tree_p8_s3/rd-triviaqa--qwen2.5-3b-instruct--552253f1)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mUsing Gloo backend for CPU and NCCL backend for GPU[0m[0m
+[2m00:28:28[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mCPU optimizer uses 32 intra-op threads (32 CPUs in this rank's affinity mask, 1 local ranks)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='full' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=8.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mLoading model Qwen/Qwen2.5-3B-Instruct using Qwen2ForCausalLM to meta device[0m[0m
+[2m00:28:28[0m [33m[1mWARNING[0m [33m[1m[22mSkipping runtime model fusions because LoRA targets the unfused projections[0m[0m
+[2m00:28:28[0m [1m   INFO[0m [1m[22mInjecting chunked LM head with chunk size 8192[0m[0m
+[2m00:28:29[0m [1m   INFO[0m [1m[22mLoRA enabled: 14,966,784 adapter params on 252 modules (3,100,905,472 total)[0m[0m
+[2m00:28:29[0m [1m   INFO[0m [1m[22mApplied full activation checkpointing to 36 layers (freq=1)[0m[0m
+[2m00:28:29[0m [1m   INFO[0m [1m[22mCompiled 36 layers (fullgraph=False, mode=None)[0m[0m
+[2m00:28:29[0m [1m   INFO[0m [1m[22mBuilding 1-D device mesh with ['dp_shard'], [1][0m[0m
+[2m00:28:29[0m [33m[1mWARNING[0m [33m[1m[22mModel uses tied word embeddings, so skipping the last-layer no-reshard optimization.[0m[0m
+[2m00:28:29[0m [1m   INFO[0m [1m[22mLoading weights using HF DCP from /scratch/hf/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mInitializing loss function (type='custom' import_path='rlcr_prime.loss.rlcr_loss' kwargs={'mode': 'tree', 'tree_kl': 0.05} candidate_token_ids=[])[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mInitializing optimizer (lr=1e-05 weight_decay=0.0 max_norm=None passes=8 type='adamw' betas1=0.9 betas2=0.999 eps=1e-08)[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mCPU optimizer step allocated 0.06 GiB of pageable FP32 masters; persistent GPU parameters use configured compute dtypes[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mUsing CPU offload for gradients and the optimizer step[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mLoading native read-only-gradient multi-tensor CPU AdamW kernel[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mNative full offload uses pageable FP32 gradients and bounded mixed-dtype transfer rings (4 D2H slots, 4 H2D slots, 0.11 GiB pinned, 0.06 GiB pageable accumulator)[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mInitializing scheduler (type='constant' start_step=0)[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=1)[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mInitializing data loader (fake=None num_workers=1 pad_to_seq_len=False)[0m[0m
+[2m00:28:30[0m [33m[1mWARNING[0m [33m[1m[22mPeak FLOPS undefined for `NVIDIA GeForce RTX 4090`. Falling back to A100 (312 TFLOPS)[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mStarting training loop (max_steps=3)[0m[0m
+[2m00:28:30[0m [1m   INFO[0m [1m[22mBroadcasting startup policy weights (v0) to inference engines[0m[0m
+[2m00:28:46[0m [1m   INFO[0m [1m[22mWarming up the trainer[0m[0m
+[2m00:28:53[0m [1m   INFO[0m [1m[22mWarmed up the trainer in 7.0s (peak memory 20.1 GiB)[0m[0m
+[2m00:28:58[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0299 > 1.01 (occurrence 1); inference mass 0.9959, max |log pi - log mu| 0.4311; log pi [-14.757, -28.089, -13.005, -10.001, -10.182, -8.474, -7.474, -5.289, -4.193, -1.463, -0.252]; log mu [-14.515, -26.093, -12.513, -9.324, -9.519, -7.905, -6.92, -4.858, -3.784, -1.365, -0.345][0m[0m
+[2m00:29:00[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0299 > 1.01 (occurrence 2); inference mass 0.9959, max |log pi - log mu| 0.4311; log pi [-14.757, -28.089, -13.005, -10.001, -10.182, -8.474, -7.474, -5.289, -4.193, -1.463, -0.252]; log mu [-14.515, -26.093, -12.513, -9.324, -9.519, -7.905, -6.92, -4.858, -3.784, -1.365, -0.345][0m[0m
+[2m00:29:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   39.6s | Loss -407.7014 | Entropy 0.2005 | LR 1.00e-05 | Throughput 1786 tokens/s | MFU 7.2% | MFU 6DN 10.6% | Peak Mem. 20.1 GiB (allocated 20.0)[0m[0m
+[2m00:29:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[2m00:29:16[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0175 > 1.01 (occurrence 3); inference mass 0.9996, max |log pi - log mu| 0.1053; log pi [-16.359, -29.242, -13.727, -10.979, -10.445, -8.775, -6.746, -4.092, -2.359, -0.341, -1.639]; log mu [-16.68, -28.878, -13.952, -10.967, -10.472, -8.823, -6.762, -4.011, -2.254, -0.357, -1.74][0m[0m
+[2m00:29:18[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0152 > 1.01 (occurrence 4); inference mass 0.9996, max |log pi - log mu| 0.1752; log pi [-16.506, -29.697, -13.932, -11.022, -10.589, -8.94, -6.938, -4.105, -2.334, -0.294, -1.86]; log mu [-16.68, -28.878, -13.952, -10.967, -10.472, -8.823, -6.762, -4.011, -2.254, -0.357, -1.74][0m[0m
+[2m00:29:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   16.9s | Loss -452.4037 | Entropy 0.1580 | LR 1.00e-05 | Throughput 2303 tokens/s | MFU 9.3% | MFU 6DN 13.7% | Peak Mem. 20.1 GiB (allocated 20.0)[0m[0m
+[2m00:29:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[2m00:29:31[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0102 > 1.01 (occurrence 5); inference mass 0.9996, max |log pi - log mu| 0.5300; log pi [-22.42, -37.88, -17.682, -16.7, -16.588, -15.007, -12.846, -9.095, -6.476, -2.551, -0.072]; log mu [-22.383, -38.067, -17.317, -16.24, -16.112, -14.759, -12.488, -8.763, -5.946, -2.319, -0.107][0m[0m
+[2m00:29:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   13.4s | Loss -322.8605 | Entropy 0.1218 | LR 1.00e-05 | Throughput 2765 tokens/s | MFU 11.2% | MFU 6DN 16.5% | Peak Mem. 20.1 GiB (allocated 20.0)[0m[0m
+[2m00:29:40[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[2m00:29:40[0m [1m   INFO[0m [1m[22mPeak memory: 20.1 GiB[0m[0m
+[2m00:29:40[0m [32m[1mSUCCESS[0m [32m[1m[22mRL trainer finished at step 3[0m[0m
+[2m00:29:40[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-cd64fb47af/smoke/rd_match_tree_p8_s3/rd-triviaqa--qwen2.5-3b-instruct--552253f1/monitors/file/metrics.jsonl[0m[0m

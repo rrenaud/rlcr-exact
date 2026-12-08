@@ -1,0 +1,70 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "STAGE=rd_match_tree_p8_s3",
+    "POST=model_3b",
+    "SKIP_GPU_CHECK=1",
+    "/bin/bash",
+    "scripts/tree_run.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "rd_match_tree_p8_s3: matched exact arm, seed 3 (noise floor for the ablations) (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog",
+  "ended_at": "2026-12-08T09:14:47+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4934,
+      "run_id": "run-20261208T075526Z-cd64fb47af",
+      "timestamp": "2026-12-08T07:55:26+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4943,
+      "run_id": "run-20261208T075526Z-cd64fb47af",
+      "timestamp": "2026-12-08T08:28:13+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4948,
+      "run_id": "run-20261208T075526Z-cd64fb47af",
+      "timestamp": "2026-12-08T09:14:47+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-08T09:28:13+00:00",
+  "expected_seconds": 3600.0,
+  "experiment_id": "rlcr-rd-match",
+  "heartbeat_at": "2026-12-08T09:14:46+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "4265888fd578ad6c2f3c39dc29653c7eeaea1c89",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-cd64fb47af",
+  "run_id": "run-20261208T075526Z-cd64fb47af",
+  "seq": 1525,
+  "service_result": "success",
+  "started_at": "2026-12-08T08:28:13+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-08T07:55:26+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261208T075526Z-cd64fb47af.service",
+  "username": "rrenaud"
+}
