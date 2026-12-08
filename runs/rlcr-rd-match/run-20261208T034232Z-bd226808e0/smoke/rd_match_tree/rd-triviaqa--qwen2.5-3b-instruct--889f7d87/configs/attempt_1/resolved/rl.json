@@ -1,0 +1,553 @@
+{
+  "mode": null,
+  "trainer": {
+    "model": {
+      "name": "Qwen/Qwen2.5-3B-Instruct",
+      "trust_remote_code": false,
+      "vlm": null,
+      "conversion_dir": null,
+      "init": {
+        "type": "pretrained"
+      },
+      "seq_len": 4096,
+      "attn": "auto",
+      "compile": {
+        "fullgraph": false,
+        "mode": null
+      },
+      "fusions": {
+        "enabled": [
+          "gate_up",
+          "qkv"
+        ],
+        "shard_fused_on_dim1": false
+      },
+      "ac": {
+        "mode": "full",
+        "freq": 1,
+        "targets": null,
+        "token_chunk_size": null
+      },
+      "ac_offloading": {
+        "max_inflight_activations": 5
+      },
+      "offload": "full",
+      "reshard_after_forward": true,
+      "dp_replicate": 1,
+      "ep": "auto",
+      "moe": {
+        "compute": {
+          "apply_to": "all",
+          "type": "bf16",
+          "backend": "torch"
+        },
+        "dispatch": {
+          "type": "torch",
+          "transport": "bf16"
+        }
+      },
+      "cp": 1,
+      "optimization_dtype": "float32",
+      "reduce_dtype": "float32",
+      "reduce_scatter_max_input_buffers": 1,
+      "quantization": null,
+      "dsa_backend": "cudnn_flashmla",
+      "dsv4_kv_precision": "fp8",
+      "dsv4_compressor_backend": "cudnn",
+      "freeze_moe_router": true,
+      "freeze_engram_tables": false,
+      "lora": {
+        "rank": 8,
+        "alpha": 8.0,
+        "dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj",
+          "experts",
+          "fc1_latent_proj",
+          "fc2_latent_proj"
+        ]
+      },
+      "debug": {
+        "num_layers": null,
+        "force_balanced_routing": false
+      },
+      "fused_lm_head_token_chunk_size": 8192
+    },
+    "tokenizer": {
+      "name": "Qwen/Qwen2.5-3B-Instruct",
+      "trust_remote_code": false,
+      "chat_template": null
+    },
+    "optim": {
+      "lr": 1e-05,
+      "weight_decay": 0.0,
+      "max_norm": null,
+      "passes": 1,
+      "type": "adamw",
+      "betas1": 0.9,
+      "betas2": 0.999,
+      "eps": 1e-08
+    },
+    "scheduler": {
+      "type": "constant",
+      "start_step": 0
+    },
+    "log": {
+      "level": "info",
+      "json_logging": false,
+      "ranks_filter": [
+        0
+      ]
+    },
+    "matmul_precision": "high",
+    "memory_profiler_path": null,
+    "gc": {
+      "interval": 50
+    },
+    "trace_path": null,
+    "dist_timeout_seconds": 900,
+    "heartbeat": null,
+    "control": null,
+    "env_vars": {},
+    "data": {
+      "fake": null,
+      "num_workers": 1,
+      "pad_to_seq_len": false
+    },
+    "loss": {
+      "type": "custom",
+      "import_path": "rlcr_prime.loss.rlcr_loss",
+      "kwargs": {
+        "mode": "tree",
+        "tree_kl": 0.05
+      },
+      "candidate_token_ids": []
+    },
+    "annotations": true,
+    "warmup": true,
+    "enable_router_replay": false,
+    "ckpt": null
+  },
+  "orchestrator": {
+    "model": {
+      "name": "Qwen/Qwen2.5-3B-Instruct",
+      "trust_remote_code": false,
+      "client": {
+        "base_url": "http://localhost:8000/v1",
+        "api_key_var": "VLLM_API_KEY",
+        "headers": {},
+        "headers_from_env": {},
+        "timeout": {
+          "connect": 30.0,
+          "read": null,
+          "write": null,
+          "pool": null
+        },
+        "wait_for_ready_timeout": 3600,
+        "skip_model_check": false,
+        "admin_base_url": null,
+        "admin_token_var": "PRIME_RL_ADMIN_TOKEN",
+        "dynamo": null
+      }
+    },
+    "train": {
+      "env": {
+        "taskset": {
+          "task": {
+            "judges": [],
+            "stops": {},
+            "metrics": {},
+            "rewards": {}
+          },
+          "system_prompt": null
+        },
+        "timeout": {
+          "episode": null,
+          "finalize": null
+        },
+        "retries": {
+          "max_retries": 0,
+          "rules": []
+        },
+        "max_concurrent_agents": 1,
+        "interception": {
+          "type": "elastic",
+          "multiplex": 32
+        }
+      },
+      "source": [
+        {
+          "env": {
+            "taskset": {
+              "task": {
+                "judges": [],
+                "stops": {},
+                "metrics": {},
+                "rewards": {},
+                "grading": "em"
+              },
+              "system_prompt": null,
+              "id": "rd-triviaqa",
+              "split": "train",
+              "limit": null,
+              "question_ids_path": "/home/rrenaud/projects/prime-rl-rlcr/data/rd_minimal_diff_ids.json",
+              "question_ids_key": "train"
+            },
+            "timeout": {
+              "episode": null,
+              "finalize": null
+            },
+            "retries": {
+              "max_retries": 0,
+              "rules": []
+            },
+            "max_concurrent_agents": 1,
+            "interception": {
+              "type": "elastic",
+              "multiplex": 32
+            },
+            "id": "",
+            "agent": {
+              "harness": {
+                "id": "null",
+                "env": {},
+                "forward_env": [],
+                "mcp_header_env": {},
+                "tool_timeout": 600.0,
+                "disabled_tools": null,
+                "dialect": "chat_completions",
+                "skills": [],
+                "compaction": null
+              },
+              "runtime": {
+                "type": "subprocess"
+              },
+              "scoring": {},
+              "deployment": {
+                "mode": "colocated",
+                "trust_compose": false
+              },
+              "model": null,
+              "client": null,
+              "sampling": null,
+              "max_turns": null,
+              "max_input_tokens": null,
+              "max_output_tokens": null,
+              "max_total_tokens": null,
+              "max_turn_tokens": null,
+              "timeout": {
+                "setup": null,
+                "rollout": null,
+                "finalize": null,
+                "scoring": null
+              },
+              "retries": {
+                "max_retries": 0,
+                "rules": []
+              },
+              "checkpoint": {
+                "interval": null,
+                "keep": "last"
+              },
+              "network_notice": true
+            }
+          },
+          "serve": {
+            "pool": {
+              "type": "elastic",
+              "max_workers": null,
+              "multiplex": 128
+            },
+            "address": null,
+            "max_concurrent": null,
+            "scoring": {
+              "max_concurrent": null,
+              "attempts": 3
+            }
+          },
+          "name": "rd-triviaqa",
+          "select": {
+            "include": {
+              "idx": [],
+              "ids": [],
+              "keys": [],
+              "names": [],
+              "files": {
+                "idx": null,
+                "ids": null,
+                "keys": null,
+                "names": null
+              }
+            },
+            "exclude": {
+              "idx": [],
+              "ids": [],
+              "keys": [],
+              "names": [],
+              "files": {
+                "idx": null,
+                "ids": null,
+                "keys": null,
+                "names": null
+              }
+            },
+            "shuffle": false,
+            "seed": 0,
+            "skip": 0,
+            "limit": null
+          },
+          "sampling": {
+            "temperature": 0.6,
+            "top_p": 0.9,
+            "top_k": 10000,
+            "max_completion_tokens": 384,
+            "logprobs": null,
+            "extra_body": {
+              "extra_args": {
+                "prl_replay": true
+              }
+            }
+          },
+          "ratio": 1.0,
+          "group_size": 4,
+          "algo": {
+            "type": "rlcr",
+            "length_penalty": null,
+            "length_weighted_baseline": false,
+            "loss_aggregation": "token",
+            "confidence_index_metric": "confidence_token_index",
+            "correct_metric": "correct",
+            "branch_hook": "rlcr_prime.fork.fork_hook",
+            "branch_kwargs": {
+              "mode": "tree",
+              "open_tag": " Confidence",
+              "train_context": false,
+              "ref_model": "Qwen/Qwen2.5-3B-Instruct-base"
+            },
+            "mark_confidence": false,
+            "branch_baseline": "format_failure"
+          },
+          "curriculum": null
+        }
+      ],
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.9,
+        "top_k": null,
+        "max_completion_tokens": 384,
+        "logprobs": null,
+        "extra_body": {}
+      },
+      "select": {
+        "include": {
+          "idx": [],
+          "ids": [],
+          "keys": [],
+          "names": [],
+          "files": {
+            "idx": null,
+            "ids": null,
+            "keys": null,
+            "names": null
+          }
+        },
+        "exclude": {
+          "idx": [],
+          "ids": [],
+          "keys": [],
+          "names": [],
+          "files": {
+            "idx": null,
+            "ids": null,
+            "keys": null,
+            "names": null
+          }
+        },
+        "shuffle": false,
+        "seed": 0,
+        "skip": 0,
+        "limit": null
+      },
+      "group_size": 4,
+      "algo": {
+        "type": "rlcr",
+        "length_penalty": null,
+        "length_weighted_baseline": false,
+        "loss_aggregation": "token",
+        "confidence_index_metric": "confidence_token_index",
+        "correct_metric": "correct",
+        "branch_hook": "rlcr_prime.fork.fork_hook",
+        "branch_kwargs": {
+          "mode": "tree",
+          "open_tag": " Confidence",
+          "train_context": false,
+          "ref_model": "Qwen/Qwen2.5-3B-Instruct-base"
+        },
+        "mark_confidence": false,
+        "branch_baseline": "format_failure"
+      }
+    },
+    "renderer": {
+      "thinking_retention": null,
+      "name": "default",
+      "tool_parser": null,
+      "reasoning_parser": null
+    },
+    "eval": null,
+    "log": {
+      "level": "info",
+      "json_logging": false,
+      "interval": 10.0
+    },
+    "env_vars": {},
+    "collect_inference_metrics": true,
+    "inference_metrics_roles": null,
+    "dispatch_per_minute": null,
+    "batch_size": 16,
+    "constant_trainer_batch_size": true,
+    "concurrency": {
+      "initial_inflight": null,
+      "min_inflight": 1,
+      "max_inflight": null
+    },
+    "gc": {
+      "interval": 50
+    },
+    "seq_len": 4096,
+    "max_staleness": 0,
+    "strict_staleness": true,
+    "heartbeat": null,
+    "control": null,
+    "speculative_decoding": null,
+    "ckpt": null,
+    "monitors": {
+      "file": {
+        "live": true,
+        "trace_sample": 1.0
+      }
+    }
+  },
+  "inference": {
+    "server": {
+      "host": null,
+      "port": 8000,
+      "liveness_timeout_seconds": 30.0,
+      "admin_token_var": "PRIME_RL_ADMIN_TOKEN",
+      "require_admin_token": false
+    },
+    "vllm": {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "max_model_len": 4096,
+      "chat_template": null,
+      "tool_call_parser": null,
+      "reasoning_parser": null,
+      "rope_scaling": null,
+      "tensor_parallel_size": 1,
+      "data_parallel_size": "auto",
+      "data_parallel_size_local": null,
+      "data_parallel_rpc_port": 13345,
+      "api_server_count": 1,
+      "gpu_memory_utilization": 0.45,
+      "enable_prefix_caching": null,
+      "quantization": null,
+      "enable_lora": true,
+      "max_lora_rank": null,
+      "lora_target_modules": null,
+      "enable_expert_parallel": false,
+      "enable_eplb": false,
+      "enable_ep_weight_filter": true,
+      "enable_return_routed_experts": false,
+      "tokenizer": null,
+      "load_format": null,
+      "speculative_config": null,
+      "quantization_config": null,
+      "moe_backend": null,
+      "pipeline_parallel_size": 1,
+      "headless": false,
+      "data_parallel_start_rank": null,
+      "data_parallel_address": null
+    },
+    "log": {
+      "level": "info",
+      "json_logging": false
+    },
+    "env_vars": {},
+    "use_deep_gemm": false,
+    "kv_cache_offload": null,
+    "hisparse": null,
+    "kv_load_failure_policy": null,
+    "enable_return_sampling_mask": false,
+    "sampling_support_capacity": 16777216,
+    "routed_experts_in_kv_cache": false,
+    "enable_fp32_lm_head": true,
+    "enable_fp32_router_logits": true,
+    "router": {
+      "type": "vllm-router",
+      "request_timeout_secs": 14400,
+      "policy": "sticky_least_loaded",
+      "pd_turn_retries": 2
+    },
+    "backend_port": 8100,
+    "deployment": {
+      "gpus_per_node": 1,
+      "type": "single_node"
+    }
+  },
+  "env_vars": {},
+  "run": {
+    "name": "rd-triviaqa--qwen2.5-3b-instruct--889f7d87",
+    "dir": "rd-triviaqa--qwen2.5-3b-instruct--889f7d87"
+  },
+  "output_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T034232Z-bd226808e0/smoke/rd_match_tree",
+  "clean": false,
+  "log": {
+    "level": null,
+    "json_logging": false
+  },
+  "ckpt": null,
+  "resume": null,
+  "monitors": {
+    "wandb": null,
+    "file": {
+      "path": "metrics.jsonl",
+      "chunk_bytes": 5368709120,
+      "compress": true,
+      "float_decimals": 4
+    },
+    "prime": null
+  },
+  "model": {
+    "name": "Qwen/Qwen2.5-3B-Instruct",
+    "vlm": null,
+    "init": null
+  },
+  "tokenizer": null,
+  "max_steps": 3,
+  "seq_len": 4096,
+  "weight_broadcast": {
+    "timeout": 3600,
+    "type": "filesystem",
+    "keep_interval": 1
+  },
+  "rollout_transport": {
+    "host": "localhost",
+    "port": 5555,
+    "retain": false
+  },
+  "deployment": {
+    "gpus_per_node": 1,
+    "type": "single_node",
+    "num_train_gpus": 1,
+    "num_infer_gpus": 1,
+    "colocate": true
+  },
+  "slurm": null,
+  "dashboard": false,
+  "dry_run": false
+}
