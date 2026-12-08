@@ -1,0 +1,70 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "SIZE=smoke",
+    "STAGES=rd_sampled rd_tree",
+    "STAGE_TIMEOUT=1500",
+    "/bin/bash",
+    "scripts/smoke_all.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "Rewarding Doubt TriviaQA port: 3-step GPU smokes of rd_sampled and rd_tree (1.5B)",
+  "ended_at": "2026-12-08T00:39:59+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4831,
+      "run_id": "run-20261207T225601Z-84248072eb",
+      "timestamp": "2026-12-07T22:56:01+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4837,
+      "run_id": "run-20261207T225601Z-84248072eb",
+      "timestamp": "2026-12-08T00:14:06+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 1, \"service_result\": \"exit-code\"}",
+      "event": "failed",
+      "id": 4838,
+      "run_id": "run-20261207T225601Z-84248072eb",
+      "timestamp": "2026-12-08T00:39:59+00:00"
+    }
+  ],
+  "exit_code": 1,
+  "expected_end": "2026-12-08T00:29:06+00:00",
+  "expected_seconds": 900.0,
+  "experiment_id": "rlcr-rd-port",
+  "heartbeat_at": "2026-12-08T00:39:58+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "46efaf59f5020e13346f68c978a9fb65980097b1",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-port/run-20261207T225601Z-84248072eb",
+  "run_id": "run-20261207T225601Z-84248072eb",
+  "seq": 1501,
+  "service_result": "exit-code",
+  "started_at": "2026-12-08T00:14:06+00:00",
+  "state": "failed",
+  "submitted_at": "2026-12-07T22:56:01+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261207T225601Z-84248072eb.service",
+  "username": "rrenaud"
+}

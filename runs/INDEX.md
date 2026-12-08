@@ -421,3 +421,4 @@
 | 2026-12-07 | rlcr-calib-evals | run-20261207T211321Z-47af8dfbe0 | held-out hotpot calibration: tree-exact + adaptive entropy target 0.7 (run-20261207T192425Z-859ec13edc) steps 50-300, with all earlier evals | failed | — |
 | 2026-12-07 | rlcr-digit-head-A | run-20261206T181914Z-67d9c4c73d | digit-head@bf82b5c A2r1 exact hd0.01  | ok | step1000 0.164 / 0.843 |
 | 2026-12-08 | rlcr-calib-cap | run-20261207T224236Z-98af1a539a | sampled_log_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog | cancelled | — |
+| 2026-12-08 | rlcr-rd-port | run-20261207T225601Z-84248072eb | Rewarding Doubt TriviaQA port: 3-step GPU smokes of rd_sampled and rd_tree (1.5B) | failed | — |
