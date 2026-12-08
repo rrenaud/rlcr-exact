@@ -1,0 +1,799 @@
+W1208 01:41:24.311000 365660 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 01:41:24.312000 365660 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 01:41:24.312000 365660 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1208 01:41:24.424000 365660 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1208 01:41:24.442000 365660 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m01:41:28[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-b9645e00c1/abl_alpha32/rd-triviaqa--qwen2.5-3b-instruct--80d7b55e)[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rd-triviaqa[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m01:41:28[0m [1m   INFO[0m [1m[22mLoading train environments (rd-triviaqa)[0m[0m
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'unfiltered.nocontext' at /scratch/hf/datasets/mandarjoshi___trivia_qa/unfiltered.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Mon Dec  7 14:49:55 2026).
+[2m01:41:29[0m [1m   INFO[0m [1m[22mEnv rd-triviaqa ready in 440ms (num_tasks=1024)[0m[0m
+[2m01:41:29[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 592ms[0m[0m
+[2m01:41:29[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m01:41:47[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 18.0s[0m[0m
+[2m01:41:47[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m01:41:47[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m01:41:47[0m [1m   INFO[0m [1m[22mDerived initial max inflight 17 - 69.6K KV cache tokens / 4.1K tokens per episode[0m[0m
+[2m01:41:47[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m01:41:47[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=256)[0m[0m
+[2m01:41:48[0m [1m   INFO[0m [1m[22mFroze 1,341,314 startup objects; full garbage collection every 50 steps[0m[0m
+[2m01:41:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |    8.1s | Reward -4.3772 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:41:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:57[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:57[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:58[0m [1m   INFO[0m [1m[22mStep 2 collecting for 1.9s | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m01:41:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:59[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m01:41:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:41:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v1 (strict_staleness)[0m[0m
+[2m01:42:07[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 11/19 episodes (57.9%): stale=9, errored=0, cancelled=2, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m01:42:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   11.4s | Reward 0.8983 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:42:08[0m [1m   INFO[0m [1m[22mStep 3 collecting for 512ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m01:42:08[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v2 (strict_staleness)[0m[0m
+[2m01:42:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |    9.5s | Reward 6.4330 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:42:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:42:17[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v3 (strict_staleness)[0m[0m
+[2m01:42:18[0m [1m   INFO[0m [1m[22mStep 4 collecting for 1.0s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:42:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |    5.9s | Reward 0.5431 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:42:23[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v4 (strict_staleness)[0m[0m
+[2m01:42:28[0m [1m   INFO[0m [1m[22mStep 5 collecting for 5.1s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:42:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 5 |   10.7s | Reward -7.6313 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:42:34[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v5 (strict_staleness)[0m[0m
+[2m01:42:38[0m [1m   INFO[0m [1m[22mStep 6 collecting for 4.5s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:42:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 6 |    9.0s | Reward 0.5480 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:42:43[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v6 (strict_staleness)[0m[0m
+[2m01:42:48[0m [1m   INFO[0m [1m[22mStep 7 collecting for 5.4s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:42:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 7 |    7.3s | Reward -1.5643 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:42:50[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:42:50[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:42:50[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v7 (strict_staleness)[0m[0m
+[2m01:42:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 8 |    7.9s | Reward -4.3772 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:42:58[0m [1m   INFO[0m [1m[22mStep 9 collecting for 279ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:42:58[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v8 (strict_staleness)[0m[0m
+[2m01:43:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 9 |    5.7s | Reward 6.5618 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:04[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v9 (strict_staleness)[0m[0m
+[2m01:43:08[0m [1m   INFO[0m [1m[22mStep 10 collecting for 4.6s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:43:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 10 |    9.9s | Reward -3.8557 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:14[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v10 (strict_staleness)[0m[0m
+[2m01:43:18[0m [1m   INFO[0m [1m[22mStep 11 collecting for 4.7s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:43:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 11 |    5.0s | Reward -3.0603 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:43:19[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v11 (strict_staleness)[0m[0m
+[2m01:43:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 12 |    5.1s | Reward 0.8073 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:24[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v12 (strict_staleness)[0m[0m
+[2m01:43:28[0m [1m   INFO[0m [1m[22mStep 13 collecting for 4.6s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:43:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 13 |    5.0s | Reward 7.3579 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:29[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v13 (strict_staleness)[0m[0m
+[2m01:43:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 14 |    4.9s | Reward 10.6964 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:34[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v14 (strict_staleness)[0m[0m
+[2m01:43:38[0m [1m   INFO[0m [1m[22mStep 15 collecting for 4.7s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:43:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 15 |    5.1s | Reward 8.2289 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:39[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v15 (strict_staleness)[0m[0m
+[2m01:43:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 16 |    6.4s | Reward 4.5451 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:45[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v16 (strict_staleness)[0m[0m
+[2m01:43:48[0m [1m   INFO[0m [1m[22mStep 17 collecting for 3.2s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:43:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 17 |    9.5s | Reward 3.6461 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:43:55[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v17 (strict_staleness)[0m[0m
+[2m01:43:58[0m [1m   INFO[0m [1m[22mStep 18 collecting for 3.7s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:44:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 18 |    5.7s | Reward 4.9909 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:00[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v18 (strict_staleness)[0m[0m
+[2m01:44:08[0m [1m   INFO[0m [1m[22mStep 19 collecting for 8.0s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:44:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 19 |    9.5s | Reward 6.3302 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:44:10[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v19 (strict_staleness)[0m[0m
+[2m01:44:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 20 |    4.9s | Reward 6.7337 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:15[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v20 (strict_staleness)[0m[0m
+[2m01:44:18[0m [1m   INFO[0m [1m[22mStep 21 collecting for 3.6s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:44:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 21 |    5.9s | Reward 8.1156 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:21[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v21 (strict_staleness)[0m[0m
+[2m01:44:28[0m [1m   INFO[0m [1m[22mStep 22 collecting for 7.7s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:44:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 22 |   10.0s | Reward 7.4535 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:31[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:44:31[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v22 (strict_staleness)[0m[0m
+[2m01:44:38[0m [1m   INFO[0m [1m[22mStep 23 collecting for 7.8s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:44:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 23 |   10.0s | Reward 6.6581 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:41[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v23 (strict_staleness)[0m[0m
+[2m01:44:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 24 |    4.9s | Reward 4.4422 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:45[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v24 (strict_staleness)[0m[0m
+[2m01:44:48[0m [1m   INFO[0m [1m[22mStep 25 collecting for 2.9s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:44:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 25 |    5.4s | Reward 5.1467 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:51[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v25 (strict_staleness)[0m[0m
+[2m01:44:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 26 |    5.0s | Reward 3.3343 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:44:56[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v26 (strict_staleness)[0m[0m
+[2m01:44:58[0m [1m   INFO[0m [1m[22mStep 27 collecting for 2.5s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:45:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 27 |    5.0s | Reward 3.3343 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:01[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v27 (strict_staleness)[0m[0m
+[2m01:45:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 28 |    4.9s | Reward 8.5188 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:06[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:45:06[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v28 (strict_staleness)[0m[0m
+[2m01:45:08[0m [1m   INFO[0m [1m[22mStep 29 collecting for 2.6s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:45:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 29 |    5.0s | Reward 5.5502 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:11[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v29 (strict_staleness)[0m[0m
+[2m01:45:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 30 |    5.1s | Reward 5.5502 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:16[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v30 (strict_staleness)[0m[0m
+[2m01:45:18[0m [1m   INFO[0m [1m[22mStep 31 collecting for 2.5s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:45:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 31 |    5.1s | Reward 5.1467 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:21[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:45:21[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v31 (strict_staleness)[0m[0m
+[2m01:45:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 32 |    4.9s | Reward 5.8995 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:26[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v32 (strict_staleness)[0m[0m
+[2m01:45:28[0m [1m   INFO[0m [1m[22mStep 33 collecting for 2.5s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:45:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 33 |    5.2s | Reward 6.3834 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:31[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:45:31[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v33 (strict_staleness)[0m[0m
+[2m01:45:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 34 |    5.1s | Reward 5.5502 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:36[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v34 (strict_staleness)[0m[0m
+[2m01:45:38[0m [1m   INFO[0m [1m[22mStep 35 collecting for 2.2s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:45:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 35 |    5.0s | Reward 6.9591 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:41[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v35 (strict_staleness)[0m[0m
+[2m01:45:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 36 |    5.0s | Reward 7.4109 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:46[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v36 (strict_staleness)[0m[0m
+[2m01:45:48[0m [1m   INFO[0m [1m[22mStep 37 collecting for 2.2s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:45:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 37 |    5.2s | Reward 4.0871 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:51[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v37 (strict_staleness)[0m[0m
+[2m01:45:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 38 |    5.0s | Reward 6.6581 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:45:56[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v38 (strict_staleness)[0m[0m
+[2m01:45:58[0m [1m   INFO[0m [1m[22mStep 39 collecting for 2.0s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:46:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 39 |    5.2s | Reward 4.4422 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:01[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v39 (strict_staleness)[0m[0m
+[2m01:46:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 40 |    4.8s | Reward 6.9090 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:06[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:46:06[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v40 (strict_staleness)[0m[0m
+[2m01:46:08[0m [1m   INFO[0m [1m[22mStep 41 collecting for 2.0s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:46:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 41 |    5.4s | Reward 5.8011 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:12[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v41 (strict_staleness)[0m[0m
+[2m01:46:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 42 |    4.8s | Reward 9.2290 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:46:17[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v42 (strict_staleness)[0m[0m
+[2m01:46:18[0m [1m   INFO[0m [1m[22mStep 43 collecting for 1.8s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:46:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 43 |    5.1s | Reward 7.9275 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:22[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:46:22[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v43 (strict_staleness)[0m[0m
+[2m01:46:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 44 |    5.0s | Reward 8.2870 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:27[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v44 (strict_staleness)[0m[0m
+[2m01:46:28[0m [1m   INFO[0m [1m[22mStep 45 collecting for 1.7s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:46:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 45 |    5.0s | Reward 8.2785 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:32[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:46:32[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v45 (strict_staleness)[0m[0m
+[2m01:46:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 46 |    5.0s | Reward 9.1606 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:37[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v46 (strict_staleness)[0m[0m
+[2m01:46:38[0m [1m   INFO[0m [1m[22mStep 47 collecting for 1.7s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:46:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 47 |    5.2s | Reward 7.5564 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:46:42[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v47 (strict_staleness)[0m[0m
+[2m01:46:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 48 |    4.9s | Reward 9.2220 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:47[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:46:47[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v48 (strict_staleness)[0m[0m
+[2m01:46:48[0m [1m   INFO[0m [1m[22mStep 49 collecting for 1.5s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:46:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 49 |    5.1s | Reward 8.9859 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:52[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v49 (strict_staleness)[0m[0m
+[2m01:46:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 50 |    5.1s | Reward 9.1355 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:46:56[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 1,038 objects in 1ms[0m[0m
+[2m01:46:57[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:46:57[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v50 (strict_staleness)[0m[0m
+[2m01:46:58[0m [1m   INFO[0m [1m[22mStep 51 collecting for 1.4s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:47:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 51 |    5.2s | Reward 9.0183 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:02[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v51 (strict_staleness)[0m[0m
+[2m01:47:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 52 |    5.6s | Reward 8.6103 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:08[0m [1m   INFO[0m [1m[22mStep 53 collecting for 645ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m01:47:08[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v52 (strict_staleness)[0m[0m
+[2m01:47:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 53 |    9.7s | Reward 8.8230 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:17[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v53 (strict_staleness)[0m[0m
+[2m01:47:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:47:18[0m [1m   INFO[0m [1m[22mStep 54 collecting for 990ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:47:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 54 |    5.2s | Reward 9.1355 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:23[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v54 (strict_staleness)[0m[0m
+[2m01:47:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 55 |    4.7s | Reward 9.0666 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:27[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v55 (strict_staleness)[0m[0m
+[2m01:47:28[0m [1m   INFO[0m [1m[22mStep 56 collecting for 1.1s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:47:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 56 |    5.2s | Reward 9.4480 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:32[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v56 (strict_staleness)[0m[0m
+[2m01:47:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 57 |    4.9s | Reward 9.0781 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:37[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:47:37[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v57 (strict_staleness)[0m[0m
+[2m01:47:38[0m [1m   INFO[0m [1m[22mStep 58 collecting for 954ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:47:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 58 |    5.2s | Reward 8.9506 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:47:43[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v58 (strict_staleness)[0m[0m
+[2m01:47:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 59 |    4.9s | Reward 9.0356 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:47[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:47:47[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v59 (strict_staleness)[0m[0m
+[2m01:47:48[0m [1m   INFO[0m [1m[22mStep 60 collecting for 838ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:47:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 60 |    5.5s | Reward 9.2262 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:47:53[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v60 (strict_staleness)[0m[0m
+[2m01:47:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 61 |    4.7s | Reward 9.1616 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:47:58[0m [1m   INFO[0m [1m[22mStep 62 collecting for 639ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:47:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:47:58[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v61 (strict_staleness)[0m[0m
+[2m01:48:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 62 |    5.1s | Reward 8.9930 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:03[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:48:03[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v62 (strict_staleness)[0m[0m
+[2m01:48:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 63 |    5.0s | Reward 9.1207 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:08[0m [1m   INFO[0m [1m[22mStep 64 collecting for 474ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:48:08[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v63 (strict_staleness)[0m[0m
+[2m01:48:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 64 |    4.9s | Reward 9.2060 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:13[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v64 (strict_staleness)[0m[0m
+[2m01:48:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 65 |    5.1s | Reward 9.0471 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:18[0m [1m   INFO[0m [1m[22mStep 66 collecting for 421ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:48:18[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:48:18[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v65 (strict_staleness)[0m[0m
+[2m01:48:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 66 |    5.2s | Reward 9.0707 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:48:23[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v66 (strict_staleness)[0m[0m
+[2m01:48:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 67 |    5.0s | Reward 9.2060 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:28[0m [1m   INFO[0m [1m[22mStep 68 collecting for 212ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:48:28[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:48:28[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v67 (strict_staleness)[0m[0m
+[2m01:48:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 68 |    5.2s | Reward 8.8635 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:33[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:48:33[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v68 (strict_staleness)[0m[0m
+[2m01:48:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 69 |    5.0s | Reward 8.9003 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:38[0m [1m   INFO[0m [1m[22mStep 70 collecting for 87ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:48:38[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v69 (strict_staleness)[0m[0m
+[2m01:48:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 70 |    5.2s | Reward 9.1265 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:43[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v70 (strict_staleness)[0m[0m
+[2m01:48:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 71 |    4.8s | Reward 8.8830 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:48[0m [1m   INFO[0m [1m[22mStep 72 collecting for 76ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:48:48[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:48:48[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v71 (strict_staleness)[0m[0m
+[2m01:48:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 72 |    5.1s | Reward 8.9429 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:53[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v72 (strict_staleness)[0m[0m
+[2m01:48:58[0m [1m   INFO[0m [1m[22mStep 73 collecting for 5.0s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:48:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 73 |    5.1s | Reward 9.0298 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:48:58[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v73 (strict_staleness)[0m[0m
+[2m01:49:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 74 |    5.1s | Reward 9.3083 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:49:04[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v74 (strict_staleness)[0m[0m
+[2m01:49:08[0m [1m   INFO[0m [1m[22mStep 75 collecting for 4.7s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:49:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 75 |    5.0s | Reward 9.2600 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:09[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v75 (strict_staleness)[0m[0m
+[2m01:49:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 76 |    5.2s | Reward 9.2543 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:14[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v76 (strict_staleness)[0m[0m
+[2m01:49:18[0m [1m   INFO[0m [1m[22mStep 77 collecting for 4.6s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:49:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 77 |    5.3s | Reward 9.1438 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:19[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v77 (strict_staleness)[0m[0m
+[2m01:49:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 78 |    4.8s | Reward 8.9855 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:24[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v78 (strict_staleness)[0m[0m
+[2m01:49:28[0m [1m   INFO[0m [1m[22mStep 79 collecting for 4.6s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:49:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 79 |    5.1s | Reward 9.1208 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:29[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v79 (strict_staleness)[0m[0m
+[2m01:49:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 80 |    5.1s | Reward 9.1690 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:34[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:49:34[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v80 (strict_staleness)[0m[0m
+[2m01:49:38[0m [1m   INFO[0m [1m[22mStep 81 collecting for 4.3s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:49:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 81 |    8.0s | Reward 9.0781 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:42[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v81 (strict_staleness)[0m[0m
+[2m01:49:48[0m [1m   INFO[0m [1m[22mStep 82 collecting for 6.4s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:49:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 82 |    7.5s | Reward 9.2912 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:49[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:49:49[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v82 (strict_staleness)[0m[0m
+[2m01:49:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 83 |    5.1s | Reward 9.2526 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:54[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:49:55[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v83 (strict_staleness)[0m[0m
+[2m01:49:58[0m [1m   INFO[0m [1m[22mStep 84 collecting for 3.9s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:49:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 84 |    5.0s | Reward 9.0471 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:49:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v84 (strict_staleness)[0m[0m
+[2m01:50:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 85 |    5.2s | Reward 8.7402 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:05[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v85 (strict_staleness)[0m[0m
+[2m01:50:08[0m [1m   INFO[0m [1m[22mStep 86 collecting for 3.6s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:50:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 86 |    5.2s | Reward 9.1748 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:50:10[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v86 (strict_staleness)[0m[0m
+[2m01:50:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 87 |    4.9s | Reward 9.2174 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:15[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v87 (strict_staleness)[0m[0m
+[2m01:50:18[0m [1m   INFO[0m [1m[22mStep 88 collecting for 3.6s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:50:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 88 |    4.9s | Reward 9.2601 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:20[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v88 (strict_staleness)[0m[0m
+[2m01:50:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 89 |    5.2s | Reward 8.9797 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:50:25[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v89 (strict_staleness)[0m[0m
+[2m01:50:28[0m [1m   INFO[0m [1m[22mStep 90 collecting for 3.4s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:50:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 90 |    5.4s | Reward 9.1265 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:30[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:50:30[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v90 (strict_staleness)[0m[0m
+[2m01:50:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 91 |    5.0s | Reward 9.2174 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:50:35[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v91 (strict_staleness)[0m[0m
+[2m01:50:38[0m [1m   INFO[0m [1m[22mStep 92 collecting for 3.1s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:50:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 92 |    5.0s | Reward 9.3509 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:40[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v92 (strict_staleness)[0m[0m
+[2m01:50:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 93 |    5.3s | Reward 9.2099 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:46[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v93 (strict_staleness)[0m[0m
+[2m01:50:48[0m [1m   INFO[0m [1m[22mStep 94 collecting for 2.8s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:50:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 94 |    4.8s | Reward 9.2231 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:50[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:50:50[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v94 (strict_staleness)[0m[0m
+[2m01:50:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 95 |    5.0s | Reward 8.9854 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:50:55[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v95 (strict_staleness)[0m[0m
+[2m01:50:58[0m [1m   INFO[0m [1m[22mStep 96 collecting for 3.1s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:51:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 96 |    5.1s | Reward 9.0413 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:00[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v96 (strict_staleness)[0m[0m
+[2m01:51:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 97 |    5.1s | Reward 8.9354 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:05[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v97 (strict_staleness)[0m[0m
+[2m01:51:08[0m [1m   INFO[0m [1m[22mStep 98 collecting for 2.9s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:51:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 98 |    5.1s | Reward 9.1749 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:10[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v98 (strict_staleness)[0m[0m
+[2m01:51:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 99 |    5.0s | Reward 9.2657 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:51:16[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v99 (strict_staleness)[0m[0m
+[2m01:51:18[0m [1m   INFO[0m [1m[22mStep 100 collecting for 2.8s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:51:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 100 |    5.1s | Reward 9.2231 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:20[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 517 objects in 0ms[0m[0m
+[2m01:51:21[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v100 (strict_staleness)[0m[0m
+[2m01:51:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 101 |    5.0s | Reward 9.1322 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:26[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v101 (strict_staleness)[0m[0m
+[2m01:51:28[0m [1m   INFO[0m [1m[22mStep 102 collecting for 2.7s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:51:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 102 |    5.1s | Reward 9.1247 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:31[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v102 (strict_staleness)[0m[0m
+[2m01:51:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 103 |    5.1s | Reward 9.2116 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:36[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:51:36[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v103 (strict_staleness)[0m[0m
+[2m01:51:38[0m [1m   INFO[0m [1m[22mStep 104 collecting for 2.5s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:51:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 104 |    5.1s | Reward 9.0223 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:41[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v104 (strict_staleness)[0m[0m
+[2m01:51:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 105 |    5.1s | Reward 9.0280 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:51:46[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v105 (strict_staleness)[0m[0m
+[2m01:51:48[0m [1m   INFO[0m [1m[22mStep 106 collecting for 2.3s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:51:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 106 |    5.0s | Reward 8.9429 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:51[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:51:51[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v106 (strict_staleness)[0m[0m
+[2m01:51:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 107 |    5.2s | Reward 9.0781 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:51:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:51:56[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v107 (strict_staleness)[0m[0m
+[2m01:51:58[0m [1m   INFO[0m [1m[22mStep 108 collecting for 2.1s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:52:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 108 |    4.8s | Reward 8.9199 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:01[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:52:01[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v108 (strict_staleness)[0m[0m
+[2m01:52:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 109 |    5.1s | Reward 8.8830 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:06[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v109 (strict_staleness)[0m[0m
+[2m01:52:08[0m [1m   INFO[0m [1m[22mStep 110 collecting for 2.2s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:52:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 110 |    5.0s | Reward 9.1806 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:11[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v110 (strict_staleness)[0m[0m
+[2m01:52:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 111 |    5.0s | Reward 9.0369 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:16[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v111 (strict_staleness)[0m[0m
+[2m01:52:18[0m [1m   INFO[0m [1m[22mStep 112 collecting for 2.2s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:52:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 112 |    5.3s | Reward 8.7186 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:22[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:52:22[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v112 (strict_staleness)[0m[0m
+[2m01:52:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 113 |    5.0s | Reward 9.0724 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:26[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v113 (strict_staleness)[0m[0m
+[2m01:52:28[0m [1m   INFO[0m [1m[22mStep 114 collecting for 1.9s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:52:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 114 |    5.0s | Reward 8.9797 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:31[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:52:31[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v114 (strict_staleness)[0m[0m
+[2m01:52:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 115 |    5.4s | Reward 9.1455 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:37[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v115 (strict_staleness)[0m[0m
+[2m01:52:38[0m [1m   INFO[0m [1m[22mStep 116 collecting for 1.6s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:52:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 116 |    4.8s | Reward 9.1075 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:42[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v116 (strict_staleness)[0m[0m
+[2m01:52:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 117 |    5.1s | Reward 9.2631 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:47[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v117 (strict_staleness)[0m[0m
+[2m01:52:48[0m [1m   INFO[0m [1m[22mStep 118 collecting for 1.7s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:52:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 118 |    5.1s | Reward 9.3229 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:52:52[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v118 (strict_staleness)[0m[0m
+[2m01:52:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 119 |    5.2s | Reward 9.0108 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:52:57[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v119 (strict_staleness)[0m[0m
+[2m01:52:58[0m [1m   INFO[0m [1m[22mStep 120 collecting for 1.4s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:53:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 120 |    4.8s | Reward 9.8835 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:53:02[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v120 (strict_staleness)[0m[0m
+[2m01:53:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 121 |    5.2s | Reward 9.1995 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:07[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:53:07[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v121 (strict_staleness)[0m[0m
+[2m01:53:08[0m [1m   INFO[0m [1m[22mStep 122 collecting for 1.5s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:53:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 122 |    5.1s | Reward 9.4506 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:12[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v122 (strict_staleness)[0m[0m
+[2m01:53:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 123 |    5.0s | Reward 9.4476 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:53:17[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v123 (strict_staleness)[0m[0m
+[2m01:53:18[0m [1m   INFO[0m [1m[22mStep 124 collecting for 1.4s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:53:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 124 |    5.0s | Reward 9.5608 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:22[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v124 (strict_staleness)[0m[0m
+[2m01:53:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 125 |    5.0s | Reward 8.8919 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:27[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v125 (strict_staleness)[0m[0m
+[2m01:53:28[0m [1m   INFO[0m [1m[22mStep 126 collecting for 1.3s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:53:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 126 |    5.2s | Reward 8.7495 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:32[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v126 (strict_staleness)[0m[0m
+[2m01:53:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 127 |    5.0s | Reward 9.8835 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:37[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v127 (strict_staleness)[0m[0m
+[2m01:53:38[0m [1m   INFO[0m [1m[22mStep 128 collecting for 1.2s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:53:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 128 |    5.0s | Reward 9.7941 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:53:42[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v128 (strict_staleness)[0m[0m
+[2m01:53:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 129 |    5.2s | Reward 9.4816 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:47[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v129 (strict_staleness)[0m[0m
+[2m01:53:48[0m [1m   INFO[0m [1m[22mStep 130 collecting for 953ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:53:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 130 |    5.0s | Reward 9.5094 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:52[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v130 (strict_staleness)[0m[0m
+[2m01:53:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 131 |    5.1s | Reward 9.2585 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:53:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:53:58[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v131 (strict_staleness)[0m[0m
+[2m01:53:58[0m [1m   INFO[0m [1m[22mStep 132 collecting for 851ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:54:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 132 |    5.2s | Reward 9.1969 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:03[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:54:03[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v132 (strict_staleness)[0m[0m
+[2m01:54:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 133 |    4.9s | Reward 8.5618 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:08[0m [1m   INFO[0m [1m[22mStep 134 collecting for 708ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:54:08[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v133 (strict_staleness)[0m[0m
+[2m01:54:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 134 |    4.9s | Reward 8.5794 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:13[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v134 (strict_staleness)[0m[0m
+[2m01:54:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 135 |    5.4s | Reward 8.1656 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:18[0m [1m   INFO[0m [1m[22mStep 136 collecting for 399ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:54:18[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v135 (strict_staleness)[0m[0m
+[2m01:54:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 136 |    5.1s | Reward 8.9329 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:23[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v136 (strict_staleness)[0m[0m
+[2m01:54:28[0m [1m   INFO[0m [1m[22mStep 137 collecting for 5.3s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:54:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 137 |    7.2s | Reward 8.7423 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:30[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:54:30[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:54:30[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v137 (strict_staleness)[0m[0m
+[2m01:54:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 138 |    8.0s | Reward 8.9124 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:38[0m [1m   INFO[0m [1m[22mStep 139 collecting for 68ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:54:38[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v138 (strict_staleness)[0m[0m
+[2m01:54:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 139 |    5.1s | Reward 8.6482 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:43[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v139 (strict_staleness)[0m[0m
+[2m01:54:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 140 |    5.0s | Reward 8.8641 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:48[0m [1m   INFO[0m [1m[22mStep 141 collecting for 30ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:54:48[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:54:48[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v140 (strict_staleness)[0m[0m
+[2m01:54:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 141 |    5.1s | Reward 9.4611 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:54:54[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v141 (strict_staleness)[0m[0m
+[2m01:54:58[0m [1m   INFO[0m [1m[22mStep 142 collecting for 4.9s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:54:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 142 |    5.1s | Reward 8.9607 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:54:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:54:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v142 (strict_staleness)[0m[0m
+[2m01:55:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 143 |    5.3s | Reward 9.1587 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:04[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v143 (strict_staleness)[0m[0m
+[2m01:55:08[0m [1m   INFO[0m [1m[22mStep 144 collecting for 4.6s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:55:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 144 |    4.8s | Reward 9.1691 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:09[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v144 (strict_staleness)[0m[0m
+[2m01:55:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 145 |    5.1s | Reward 8.4092 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:14[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:55:14[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v145 (strict_staleness)[0m[0m
+[2m01:55:18[0m [1m   INFO[0m [1m[22mStep 146 collecting for 4.7s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:55:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 146 |    5.1s | Reward 9.0502 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:55:19[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v146 (strict_staleness)[0m[0m
+[2m01:55:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 147 |    4.9s | Reward 8.1833 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:24[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v147 (strict_staleness)[0m[0m
+[2m01:55:28[0m [1m   INFO[0m [1m[22mStep 148 collecting for 4.6s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:55:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 148 |    5.0s | Reward 8.6659 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:55:29[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v148 (strict_staleness)[0m[0m
+[2m01:55:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 149 |    5.0s | Reward 8.5002 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:34[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:55:34[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v149 (strict_staleness)[0m[0m
+[2m01:55:38[0m [1m   INFO[0m [1m[22mStep 150 collecting for 4.6s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:55:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 150 |    5.1s | Reward 9.3115 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:38[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 517 objects in 1ms[0m[0m
+[2m01:55:39[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v150 (strict_staleness)[0m[0m
+[2m01:55:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 151 |    5.2s | Reward 8.9607 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:44[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v151 (strict_staleness)[0m[0m
+[2m01:55:48[0m [1m   INFO[0m [1m[22mStep 152 collecting for 4.2s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:55:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 152 |    4.9s | Reward 8.7217 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:49[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v152 (strict_staleness)[0m[0m
+[2m01:55:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 153 |    5.0s | Reward 9.1309 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:54[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v153 (strict_staleness)[0m[0m
+[2m01:55:58[0m [1m   INFO[0m [1m[22mStep 154 collecting for 4.3s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:55:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 154 |    5.0s | Reward 9.0107 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:55:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:55:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v154 (strict_staleness)[0m[0m
+[2m01:56:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 155 |    5.2s | Reward 8.6217 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:56:04[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v155 (strict_staleness)[0m[0m
+[2m01:56:08[0m [1m   INFO[0m [1m[22mStep 156 collecting for 4.1s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:56:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 156 |    5.0s | Reward 9.4286 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:09[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v156 (strict_staleness)[0m[0m
+[2m01:56:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 157 |    5.1s | Reward 8.9607 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:14[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v157 (strict_staleness)[0m[0m
+[2m01:56:18[0m [1m   INFO[0m [1m[22mStep 158 collecting for 4.0s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:56:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 158 |    5.0s | Reward 9.4127 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:19[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v158 (strict_staleness)[0m[0m
+[2m01:56:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 159 |    5.1s | Reward 8.9299 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:56:25[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v159 (strict_staleness)[0m[0m
+[2m01:56:28[0m [1m   INFO[0m [1m[22mStep 160 collecting for 3.9s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:56:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 160 |    5.2s | Reward 8.4781 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:30[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v160 (strict_staleness)[0m[0m
+[2m01:56:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 161 |    4.9s | Reward 8.6262 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:56:35[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v161 (strict_staleness)[0m[0m
+[2m01:56:38[0m [1m   INFO[0m [1m[22mStep 162 collecting for 3.8s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:56:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 162 |    5.4s | Reward 9.2527 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:40[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v162 (strict_staleness)[0m[0m
+[2m01:56:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 163 |    4.9s | Reward 8.7979 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:45[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v163 (strict_staleness)[0m[0m
+[2m01:56:48[0m [1m   INFO[0m [1m[22mStep 164 collecting for 3.5s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:56:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 164 |    5.2s | Reward 9.4023 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:50[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v164 (strict_staleness)[0m[0m
+[2m01:56:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 165 |    4.9s | Reward 9.3010 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:56:55[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:56:55[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v165 (strict_staleness)[0m[0m
+[2m01:56:58[0m [1m   INFO[0m [1m[22mStep 166 collecting for 3.4s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:56:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 166 |    5.2s | Reward 9.1896 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:00[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v166 (strict_staleness)[0m[0m
+[2m01:57:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 167 |    5.2s | Reward 8.8947 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:05[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:57:05[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v167 (strict_staleness)[0m[0m
+[2m01:57:08[0m [1m   INFO[0m [1m[22mStep 168 collecting for 3.1s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:57:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 168 |    4.8s | Reward 9.4889 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:10[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v168 (strict_staleness)[0m[0m
+[2m01:57:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 169 |    5.0s | Reward 9.5447 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:15[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:57:15[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v169 (strict_staleness)[0m[0m
+[2m01:57:18[0m [1m   INFO[0m [1m[22mStep 170 collecting for 3.3s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:57:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 170 |    5.0s | Reward 9.6870 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:20[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:57:20[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v170 (strict_staleness)[0m[0m
+[2m01:57:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 171 |    5.1s | Reward 8.8727 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:25[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v171 (strict_staleness)[0m[0m
+[2m01:57:28[0m [1m   INFO[0m [1m[22mStep 172 collecting for 3.1s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:57:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 172 |    4.9s | Reward 9.3437 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:30[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:57:30[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v172 (strict_staleness)[0m[0m
+[2m01:57:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 173 |    5.2s | Reward 9.3905 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:57:35[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v173 (strict_staleness)[0m[0m
+[2m01:57:38[0m [1m   INFO[0m [1m[22mStep 174 collecting for 3.0s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:57:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 174 |    5.1s | Reward 9.1954 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:57:41[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v174 (strict_staleness)[0m[0m
+[2m01:57:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 175 |    5.2s | Reward 8.6760 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:57:46[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v175 (strict_staleness)[0m[0m
+[2m01:57:48[0m [1m   INFO[0m [1m[22mStep 176 collecting for 2.7s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:57:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 176 |    5.0s | Reward 9.3390 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:51[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v176 (strict_staleness)[0m[0m
+[2m01:57:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 177 |    5.0s | Reward 9.0633 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:57:56[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v177 (strict_staleness)[0m[0m
+[2m01:57:58[0m [1m   INFO[0m [1m[22mStep 178 collecting for 2.8s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:58:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 178 |    5.0s | Reward 9.7985 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:01[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v178 (strict_staleness)[0m[0m
+[2m01:58:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 179 |    5.1s | Reward 8.5970 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:06[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:58:06[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v179 (strict_staleness)[0m[0m
+[2m01:58:08[0m [1m   INFO[0m [1m[22mStep 180 collecting for 2.6s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:58:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 180 |    5.0s | Reward 9.5387 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:11[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v180 (strict_staleness)[0m[0m
+[2m01:58:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 181 |    5.0s | Reward 9.1309 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:16[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v181 (strict_staleness)[0m[0m
+[2m01:58:18[0m [1m   INFO[0m [1m[22mStep 182 collecting for 2.5s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:58:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 182 |    5.1s | Reward 8.6703 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:21[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v182 (strict_staleness)[0m[0m
+[2m01:58:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 183 |    5.3s | Reward 9.1092 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:58:26[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v183 (strict_staleness)[0m[0m
+[2m01:58:28[0m [1m   INFO[0m [1m[22mStep 184 collecting for 2.2s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:58:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 184 |    4.8s | Reward 9.0590 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:31[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v184 (strict_staleness)[0m[0m
+[2m01:58:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 185 |    5.2s | Reward 9.0826 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:36[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:58:36[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v185 (strict_staleness)[0m[0m
+[2m01:58:38[0m [1m   INFO[0m [1m[22mStep 186 collecting for 2.1s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:58:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 186 |    5.1s | Reward 9.1691 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:41[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v186 (strict_staleness)[0m[0m
+[2m01:58:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 187 |    4.9s | Reward 9.0548 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:58:46[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v187 (strict_staleness)[0m[0m
+[2m01:58:48[0m [1m   INFO[0m [1m[22mStep 188 collecting for 2.2s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:58:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 188 |    5.4s | Reward 8.8844 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:52[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v188 (strict_staleness)[0m[0m
+[2m01:58:58[0m [1m   INFO[0m [1m[22mStep 189 collecting for 6.8s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:58:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 189 |    7.7s | Reward 9.2395 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:58:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v189 (strict_staleness)[0m[0m
+[2m01:59:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 190 |    7.8s | Reward 8.5179 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:07[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v190 (strict_staleness)[0m[0m
+[2m01:59:08[0m [1m   INFO[0m [1m[22mStep 191 collecting for 1.3s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:59:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 191 |    4.8s | Reward 8.7790 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:12[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v191 (strict_staleness)[0m[0m
+[2m01:59:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 192 |    5.2s | Reward 9.9260 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:59:17[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v192 (strict_staleness)[0m[0m
+[2m01:59:18[0m [1m   INFO[0m [1m[22mStep 193 collecting for 1.3s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:59:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 193 |    4.9s | Reward 9.1117 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:22[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v193 (strict_staleness)[0m[0m
+[2m01:59:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 194 |    5.2s | Reward 8.7890 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:27[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v194 (strict_staleness)[0m[0m
+[2m01:59:28[0m [1m   INFO[0m [1m[22mStep 195 collecting for 1.2s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:59:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 195 |    5.1s | Reward 8.3079 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:32[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:59:32[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v195 (strict_staleness)[0m[0m
+[2m01:59:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 196 |    5.0s | Reward 8.8405 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:37[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:59:37[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v196 (strict_staleness)[0m[0m
+[2m01:59:38[0m [1m   INFO[0m [1m[22mStep 197 collecting for 1.2s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m01:59:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 197 |    5.1s | Reward 9.1766 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m01:59:42[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v197 (strict_staleness)[0m[0m
+[2m01:59:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 198 |    5.0s | Reward 8.7877 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:47[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v198 (strict_staleness)[0m[0m
+[2m01:59:48[0m [1m   INFO[0m [1m[22mStep 199 collecting for 1.0s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m01:59:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 199 |    5.1s | Reward 9.2953 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:53[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v199 (strict_staleness)[0m[0m
+[2m01:59:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 200 |    5.1s | Reward 9.3437 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m01:59:57[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 625 objects in 1ms[0m[0m
+[2m01:59:58[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v200 (strict_staleness)[0m[0m
+[2m01:59:58[0m [1m   INFO[0m [1m[22mStep 201 collecting for 870ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m02:00:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 201 |    5.3s | Reward 8.7597 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:03[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v201 (strict_staleness)[0m[0m
+[2m02:00:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 202 |    5.0s | Reward 8.9828 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:08[0m [1m   INFO[0m [1m[22mStep 203 collecting for 616ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:00:08[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v202 (strict_staleness)[0m[0m
+[2m02:00:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 203 |    4.9s | Reward 9.1530 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:13[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v203 (strict_staleness)[0m[0m
+[2m02:00:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 204 |    5.1s | Reward 9.2454 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:18[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v204 (strict_staleness)[0m[0m
+[2m02:00:18[0m [1m   INFO[0m [1m[22mStep 205 collecting for 691ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m02:00:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 205 |    5.0s | Reward 9.4390 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:23[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v205 (strict_staleness)[0m[0m
+[2m02:00:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 206 |    5.1s | Reward 9.9409 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:28[0m [1m   INFO[0m [1m[22mStep 207 collecting for 538ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:00:28[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:00:28[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v206 (strict_staleness)[0m[0m
+[2m02:00:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 207 |    5.5s | Reward 9.5520 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:33[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v207 (strict_staleness)[0m[0m
+[2m02:00:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 208 |    4.7s | Reward 8.9873 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:38[0m [1m   INFO[0m [1m[22mStep 209 collecting for 320ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:00:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:00:38[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v208 (strict_staleness)[0m[0m
+[2m02:00:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 209 |    5.1s | Reward 9.1002 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:43[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v209 (strict_staleness)[0m[0m
+[2m02:00:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 210 |    5.0s | Reward 9.1969 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:48[0m [1m   INFO[0m [1m[22mStep 211 collecting for 260ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:00:48[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v210 (strict_staleness)[0m[0m
+[2m02:00:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 211 |    5.2s | Reward 8.8919 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:00:53[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v211 (strict_staleness)[0m[0m
+[2m02:00:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 212 |    5.0s | Reward 8.9623 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:00:58[0m [1m   INFO[0m [1m[22mStep 213 collecting for 9ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:00:58[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v212 (strict_staleness)[0m[0m
+[2m02:01:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 213 |    5.1s | Reward 8.6937 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:01:04[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v213 (strict_staleness)[0m[0m
+[2m02:01:08[0m [1m   INFO[0m [1m[22mStep 214 collecting for 5.0s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:01:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 214 |    5.1s | Reward 8.5851 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:09[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v214 (strict_staleness)[0m[0m
+[2m02:01:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 215 |    5.1s | Reward 9.6461 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:14[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:01:14[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v215 (strict_staleness)[0m[0m
+[2m02:01:18[0m [1m   INFO[0m [1m[22mStep 216 collecting for 4.8s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:01:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 216 |    5.1s | Reward 8.8435 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:01:19[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v216 (strict_staleness)[0m[0m
+[2m02:01:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 217 |    4.8s | Reward 8.9636 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:24[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v217 (strict_staleness)[0m[0m
+[2m02:01:28[0m [1m   INFO[0m [1m[22mStep 218 collecting for 4.8s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:01:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 218 |    5.2s | Reward 9.4537 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:29[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v218 (strict_staleness)[0m[0m
+[2m02:01:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 219 |    5.0s | Reward 9.4993 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:34[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:01:34[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v219 (strict_staleness)[0m[0m
+[2m02:01:38[0m [1m   INFO[0m [1m[22mStep 220 collecting for 4.7s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:01:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 220 |    5.3s | Reward 9.5182 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:39[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v220 (strict_staleness)[0m[0m
+[2m02:01:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 221 |    4.8s | Reward 8.8947 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:01:44[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v221 (strict_staleness)[0m[0m
+[2m02:01:48[0m [1m   INFO[0m [1m[22mStep 222 collecting for 4.6s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:01:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 222 |    5.2s | Reward 9.0049 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:49[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v222 (strict_staleness)[0m[0m
+[2m02:01:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 223 |    4.9s | Reward 9.1719 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:54[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v223 (strict_staleness)[0m[0m
+[2m02:01:58[0m [1m   INFO[0m [1m[22mStep 224 collecting for 4.5s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:01:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 224 |    5.4s | Reward 9.0342 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:01:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v224 (strict_staleness)[0m[0m
+[2m02:02:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 225 |    4.9s | Reward 9.3364 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:04[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v225 (strict_staleness)[0m[0m
+[2m02:02:08[0m [1m   INFO[0m [1m[22mStep 226 collecting for 4.2s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:02:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 226 |    5.1s | Reward 9.5432 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:09[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v226 (strict_staleness)[0m[0m
+[2m02:02:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 227 |    5.1s | Reward 9.1412 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:14[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v227 (strict_staleness)[0m[0m
+[2m02:02:18[0m [1m   INFO[0m [1m[22mStep 228 collecting for 4.0s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:02:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 228 |    4.9s | Reward 9.1558 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:02:19[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v228 (strict_staleness)[0m[0m
+[2m02:02:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 229 |    5.0s | Reward 9.9409 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:24[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v229 (strict_staleness)[0m[0m
+[2m02:02:28[0m [1m   INFO[0m [1m[22mStep 230 collecting for 4.1s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:02:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 230 |    5.1s | Reward 9.8790 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:30[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v230 (strict_staleness)[0m[0m
+[2m02:02:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 231 |    5.3s | Reward 9.7323 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:35[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v231 (strict_staleness)[0m[0m
+[2m02:02:38[0m [1m   INFO[0m [1m[22mStep 232 collecting for 3.7s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:02:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 232 |    4.9s | Reward 9.3758 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:40[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:02:40[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v232 (strict_staleness)[0m[0m
+[2m02:02:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 233 |    5.1s | Reward 9.4317 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:45[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v233 (strict_staleness)[0m[0m
+[2m02:02:48[0m [1m   INFO[0m [1m[22mStep 234 collecting for 3.7s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:02:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 234 |    4.9s | Reward 9.0722 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:50[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v234 (strict_staleness)[0m[0m
+[2m02:02:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 235 |    5.1s | Reward 9.1530 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:02:55[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v235 (strict_staleness)[0m[0m
+[2m02:02:58[0m [1m   INFO[0m [1m[22mStep 236 collecting for 3.6s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:02:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 236 |    5.0s | Reward 9.9028 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:00[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:03:00[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v236 (strict_staleness)[0m[0m
+[2m02:03:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 237 |    5.0s | Reward 10.0861 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:05[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v237 (strict_staleness)[0m[0m
+[2m02:03:08[0m [1m   INFO[0m [1m[22mStep 238 collecting for 3.6s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:03:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 238 |    5.2s | Reward 9.7559 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:03:10[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v238 (strict_staleness)[0m[0m
+[2m02:03:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 239 |    5.0s | Reward 9.1398 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:15[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v239 (strict_staleness)[0m[0m
+[2m02:03:18[0m [1m   INFO[0m [1m[22mStep 240 collecting for 3.4s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:03:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 240 |    5.4s | Reward 9.3758 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:20[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:03:21[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v240 (strict_staleness)[0m[0m
+[2m02:03:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 241 |    5.0s | Reward 9.1144 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:03:25[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v241 (strict_staleness)[0m[0m
+[2m02:03:28[0m [1m   INFO[0m [1m[22mStep 242 collecting for 3.0s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:03:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 242 |    5.0s | Reward 8.7831 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:30[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:03:31[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v242 (strict_staleness)[0m[0m
+[2m02:03:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 243 |    5.2s | Reward 9.0049 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:36[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v243 (strict_staleness)[0m[0m
+[2m02:03:38[0m [1m   INFO[0m [1m[22mStep 244 collecting for 2.8s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:03:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 244 |    5.0s | Reward 8.2932 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:41[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v244 (strict_staleness)[0m[0m
+[2m02:03:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 245 |    5.0s | Reward 9.8572 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:46[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v245 (strict_staleness)[0m[0m
+[2m02:03:48[0m [1m   INFO[0m [1m[22mStep 246 collecting for 2.9s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:03:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 246 |    5.3s | Reward 9.5169 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:51[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:03:51[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v246 (strict_staleness)[0m[0m
+[2m02:03:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 247 |    4.8s | Reward 9.2629 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:03:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:03:56[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v247 (strict_staleness)[0m[0m
+[2m02:03:58[0m [1m   INFO[0m [1m[22mStep 248 collecting for 2.8s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:04:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 248 |    5.2s | Reward 9.0633 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:01[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:04:01[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v248 (strict_staleness)[0m[0m
+[2m02:04:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 249 |    5.0s | Reward 9.0179 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:06[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v249 (strict_staleness)[0m[0m
+[2m02:04:08[0m [1m   INFO[0m [1m[22mStep 250 collecting for 2.6s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:04:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 250 |    5.2s | Reward 9.2424 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:10[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 1,184 objects in 1ms[0m[0m
+[2m02:04:11[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v250 (strict_staleness)[0m[0m
+[2m02:04:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 251 |    5.3s | Reward 9.4775 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:04:16[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v251 (strict_staleness)[0m[0m
+[2m02:04:18[0m [1m   INFO[0m [1m[22mStep 252 collecting for 2.2s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:04:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 252 |    4.8s | Reward 8.6143 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:21[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v252 (strict_staleness)[0m[0m
+[2m02:04:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 253 |    5.0s | Reward 9.5504 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:26[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v253 (strict_staleness)[0m[0m
+[2m02:04:28[0m [1m   INFO[0m [1m[22mStep 254 collecting for 2.4s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:04:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 254 |    5.2s | Reward 9.2543 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:31[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v254 (strict_staleness)[0m[0m
+[2m02:04:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 255 |    5.0s | Reward 8.7919 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:36[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m02:04:36[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v255 (strict_staleness)[0m[0m
+[2m02:04:38[0m [1m   INFO[0m [1m[22mStep 256 collecting for 2.2s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m02:04:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 256 |    5.0s | Reward 8.6039 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m02:04:41[0m [1m   INFO[0m [1m[22mWaiting for inference to apply policy v256 before shutdown[0m[0m
+[2m02:04:41[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 1 train episodes dispatched before policy v256 (strict_staleness)[0m[0m
+[2m02:04:41[0m [1m   INFO[0m [1m[22mShipped the final batch — draining pipeline (cancelled 0 outstanding train episode(s); any in-flight evals will complete)[0m[0m
+[2m02:04:41[0m [1m   INFO[0m [1m[22mPipeline drained, exiting main loop[0m[0m
+[2m02:04:41[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator step loop done in 22m 54s[0m[0m
+[2m02:04:41[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-b9645e00c1/abl_alpha32/rd-triviaqa--qwen2.5-3b-instruct--80d7b55e/monitors/file/metrics.jsonl[0m[0m
+[2m02:04:41[0m [1m   INFO[0m [1m[22mStopping orchestrator components[0m[0m
+[2m02:04:41[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator finished[0m[0m
