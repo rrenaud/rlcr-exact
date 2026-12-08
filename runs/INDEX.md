@@ -451,3 +451,4 @@
 | 2026-12-08 | rlcr-perf-beast | run-20261208T194937Z-5198475dd8 | [beast] gradient checkpointing on vs off (layers 21+ / 14+) for the Stage B training fwd+bwd: s per group, peak GB, grad match | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-2f9e6d3475 | rd_match_sampled_p8_s3: sampled arm (k=4, TRL KL), 8 steps per batch, seed 3 (shuffled order), with the prefix-cache salt fix; smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-af814e8165 | held-out eval (step 256) of salted sampled seeds 2-3: 512 patch eval questions x 4, RD protocol | ok | — |
+| 2026-12-08 | rlcr-digit-head-A | run-20261206T181915Z-864ea1444f | digit-head@bf82b5c A2 exact hd0.1  | ok | step1000 0.154 / 0.848 |
