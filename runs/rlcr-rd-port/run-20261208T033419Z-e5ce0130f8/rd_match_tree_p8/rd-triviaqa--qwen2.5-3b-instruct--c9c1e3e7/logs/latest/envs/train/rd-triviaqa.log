@@ -1,0 +1,882 @@
+19:39:03    INFO Started sample server store=http://127.0.0.1:44363 address=ipc:///tmp/prl-sample-server-m5cc19e2/socket
+19:39:03    INFO Started env worker pool address=tcp://127.0.0.1:40127 pool=elastic workers=1 max_workers=inf multiplex=128
+19:39:05    INFO Started env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-zpje6ftt/0
+19:39:05    INFO Started interception server url=http://127.0.0.1:44741
+19:39:05    INFO Grew interception pool to 1 server(s) multiplex=32
+19:39:27    INFO [a17dfc6a] Starting episode env=rd-triviaqa idx=0
+19:39:27 WARNING [a17dfc6a] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
+19:39:29    INFO Grew renderer pool to 1 renderer(s) multiplex=256
+19:39:29    INFO [a17dfc6a/eb8c2894 agent] Finished rollout in 2.2s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=84ms agent=2.1s finalize=0ms score=1ms teardown=0ms)
+19:39:29    INFO [a17dfc6a] Finished episode in 2.2s rollouts=1 failed=0
+W1207 19:39:29.505000 3420314 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 19:39:29.505000 3420314 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 19:39:29.505000 3420314 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 19:39:29.938000 3420314 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 19:39:29.952000 3420314 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+19:39:30 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:30    INFO [19eca933] Starting episode env=rd-triviaqa idx=1
+19:39:31    INFO [19eca933/6e4ead31 agent] Finished rollout in 434ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=431ms finalize=0ms score=2ms teardown=0ms)
+19:39:31    INFO [19eca933] Finished episode in 434ms rollouts=1 failed=0
+19:39:31 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:39:31    INFO [41d053b7] Starting episode env=rd-triviaqa idx=2
+19:39:31    INFO [e267e095] Starting episode env=rd-triviaqa idx=3
+19:39:31    INFO [41d053b7/e0fa3ea1 agent] Finished rollout in 588ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=15) timing=(boot=0ms setup=0ms agent=587ms finalize=0ms score=0ms teardown=0ms)
+19:39:31    INFO [41d053b7] Finished episode in 588ms rollouts=1 failed=0
+19:39:31 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (15,) could not be broadcast to indexing result of shape (71,)
+19:39:31    INFO [083ebcf2] Starting episode env=rd-triviaqa idx=4
+19:39:32    INFO [e267e095/518b4a63 agent] Finished rollout in 628ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=10) timing=(boot=0ms setup=0ms agent=626ms finalize=0ms score=1ms teardown=0ms)
+19:39:32    INFO [e267e095] Finished episode in 629ms rollouts=1 failed=0
+19:39:32 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:32    INFO [96bb1d0e] Starting episode env=rd-triviaqa idx=5
+19:39:32    INFO [083ebcf2/b816ef6a agent] Finished rollout in 649ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=10) timing=(boot=0ms setup=0ms agent=647ms finalize=0ms score=1ms teardown=0ms)
+19:39:32    INFO [083ebcf2] Finished episode in 649ms rollouts=1 failed=0
+19:39:32 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:32    INFO [e60bb3c0] Starting episode env=rd-triviaqa idx=6
+19:39:33    INFO [96bb1d0e/91d0b5a7 agent] Finished rollout in 796ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=143 output=19) timing=(boot=0ms setup=0ms agent=795ms finalize=0ms score=0ms teardown=0ms)
+19:39:33    INFO [96bb1d0e] Finished episode in 797ms rollouts=1 failed=0
+19:39:33    INFO [e60bb3c0/fca86a5f agent] Finished rollout in 598ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=596ms finalize=0ms score=0ms teardown=0ms)
+19:39:33    INFO [e60bb3c0] Finished episode in 598ms rollouts=1 failed=0
+19:39:33 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (19,) could not be broadcast to indexing result of shape (75,)
+19:39:33    INFO [dc06b4e6] Starting episode env=rd-triviaqa idx=7
+19:39:33 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:33    INFO [7c81c3f9] Starting episode env=rd-triviaqa idx=8
+19:39:33    INFO [dc06b4e6/056017f6 agent] Finished rollout in 394ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=393ms finalize=0ms score=1ms teardown=0ms)
+19:39:33    INFO [dc06b4e6] Finished episode in 395ms rollouts=1 failed=0
+19:39:34    INFO [7c81c3f9/d106732d agent] Finished rollout in 401ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=399ms finalize=0ms score=0ms teardown=0ms)
+19:39:34    INFO [7c81c3f9] Finished episode in 401ms rollouts=1 failed=0
+19:39:34 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:34    INFO [21bffe38] Starting episode env=rd-triviaqa idx=9
+19:39:34 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:34    INFO [ac6540d7] Starting episode env=rd-triviaqa idx=10
+19:39:34    INFO [21bffe38/e8d9b43b agent] Finished rollout in 409ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=408ms finalize=0ms score=0ms teardown=0ms)
+19:39:34    INFO [21bffe38] Finished episode in 410ms rollouts=1 failed=0
+19:39:34 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:39:34    INFO [ac6540d7/72bc5f45 agent] Finished rollout in 442ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=157 output=13) timing=(boot=0ms setup=0ms agent=440ms finalize=0ms score=0ms teardown=0ms)
+19:39:34    INFO [ac6540d7] Finished episode in 442ms rollouts=1 failed=0
+19:39:34    INFO [4ba68d30] Starting episode env=rd-triviaqa idx=11
+19:39:34 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:39:34    INFO [3f925731] Starting episode env=rd-triviaqa idx=12
+19:39:35    INFO [4ba68d30/237d2c4c agent] Finished rollout in 447ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=147 output=15) timing=(boot=0ms setup=0ms agent=446ms finalize=0ms score=1ms teardown=0ms)
+19:39:35    INFO [4ba68d30] Finished episode in 448ms rollouts=1 failed=0
+19:39:35    INFO [3f925731/2d66d958 agent] Finished rollout in 424ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=423ms finalize=0ms score=1ms teardown=0ms)
+19:39:35    INFO [3f925731] Finished episode in 425ms rollouts=1 failed=0
+19:39:35 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (15,) could not be broadcast to indexing result of shape (71,)
+19:39:35    INFO [0e1cb70e] Starting episode env=rd-triviaqa idx=13
+19:39:35 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:35    INFO [0e39adb1] Starting episode env=rd-triviaqa idx=14
+19:39:35    INFO [0e1cb70e/3f14054e agent] Finished rollout in 396ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=9) timing=(boot=0ms setup=0ms agent=394ms finalize=0ms score=1ms teardown=0ms)
+19:39:35    INFO [0e1cb70e] Finished episode in 397ms rollouts=1 failed=0
+19:39:35    INFO [0e39adb1/94e72490 agent] Finished rollout in 408ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=407ms finalize=0ms score=1ms teardown=0ms)
+19:39:35    INFO [0e39adb1] Finished episode in 409ms rollouts=1 failed=0
+19:39:35 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:39:35    INFO [8014acbc] Starting episode env=rd-triviaqa idx=15
+19:39:36 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:36    INFO [e9dcc026] Starting episode env=rd-triviaqa idx=16
+19:39:36    INFO [8014acbc/99ca744e agent] Finished rollout in 477ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=476ms finalize=0ms score=0ms teardown=0ms)
+19:39:36    INFO [8014acbc] Finished episode in 478ms rollouts=1 failed=0
+19:39:36 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:36    INFO [b49a6753] Starting episode env=rd-triviaqa idx=17
+19:39:36    INFO [e9dcc026/9493ca2b agent] Finished rollout in 450ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=449ms finalize=0ms score=0ms teardown=0ms)
+19:39:36    INFO [e9dcc026] Finished episode in 451ms rollouts=1 failed=0
+19:39:36 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:39:36    INFO [159462e5] Starting episode env=rd-triviaqa idx=18
+19:39:36    INFO [b49a6753/600a8acd agent] Finished rollout in 504ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=15) timing=(boot=0ms setup=0ms agent=503ms finalize=0ms score=1ms teardown=1ms)
+19:39:36    INFO [b49a6753] Finished episode in 505ms rollouts=1 failed=0
+19:39:36 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (15,) could not be broadcast to indexing result of shape (71,)
+19:39:36    INFO [d8fb8b43] Starting episode env=rd-triviaqa idx=19
+19:39:37    INFO [159462e5/8d163c93 agent] Finished rollout in 464ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=462ms finalize=0ms score=0ms teardown=1ms)
+19:39:37    INFO [159462e5] Finished episode in 464ms rollouts=1 failed=0
+19:39:37 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:39:37    INFO [5c347b1b] Starting episode env=rd-triviaqa idx=20
+19:39:37    INFO [d8fb8b43/dec348c6 agent] Finished rollout in 543ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=542ms finalize=0ms score=0ms teardown=0ms)
+19:39:37    INFO [d8fb8b43] Finished episode in 544ms rollouts=1 failed=0
+19:39:37 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:37    INFO [c7111bf7] Starting episode env=rd-triviaqa idx=21
+19:39:37    INFO [5c347b1b/260caddb agent] Finished rollout in 461ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=460ms finalize=0ms score=0ms teardown=0ms)
+19:39:37    INFO [5c347b1b] Finished episode in 462ms rollouts=1 failed=0
+19:39:37 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:37    INFO [0d1b2f5d] Starting episode env=rd-triviaqa idx=22
+19:39:38    INFO [c7111bf7/802d1801 agent] Finished rollout in 574ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=572ms finalize=0ms score=0ms teardown=0ms)
+19:39:38    INFO [c7111bf7] Finished episode in 574ms rollouts=1 failed=0
+19:39:38 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:38    INFO [668de495] Starting episode env=rd-triviaqa idx=23
+19:39:38    INFO [0d1b2f5d/04bc7438 agent] Finished rollout in 618ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=16) timing=(boot=0ms setup=0ms agent=617ms finalize=0ms score=0ms teardown=0ms)
+19:39:38    INFO [0d1b2f5d] Finished episode in 619ms rollouts=1 failed=0
+19:39:38 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (16,) could not be broadcast to indexing result of shape (72,)
+19:39:38    INFO [d26a2f59] Starting episode env=rd-triviaqa idx=24
+19:39:38    INFO [668de495/67cf4c71 agent] Finished rollout in 596ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=595ms finalize=0ms score=1ms teardown=0ms)
+19:39:38    INFO [668de495] Finished episode in 597ms rollouts=1 failed=0
+19:39:38 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:38    INFO [802b15aa] Starting episode env=rd-triviaqa idx=25
+19:39:39    INFO [d26a2f59/6ef1159f agent] Finished rollout in 578ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=144 output=11) timing=(boot=0ms setup=0ms agent=577ms finalize=0ms score=0ms teardown=0ms)
+19:39:39    INFO [d26a2f59] Finished episode in 579ms rollouts=1 failed=0
+19:39:39 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:39    INFO [165a4dcd] Starting episode env=rd-triviaqa idx=26
+19:39:39    INFO [802b15aa/479af611 agent] Finished rollout in 598ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=597ms finalize=0ms score=0ms teardown=0ms)
+19:39:39    INFO [802b15aa] Finished episode in 598ms rollouts=1 failed=0
+19:39:39 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:39    INFO [3529116d] Starting episode env=rd-triviaqa idx=27
+19:39:40    INFO [165a4dcd/161ce965 agent] Finished rollout in 581ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=579ms finalize=0ms score=1ms teardown=0ms)
+19:39:40    INFO [165a4dcd] Finished episode in 581ms rollouts=1 failed=0
+19:39:40    INFO [3529116d/c5d99348 agent] Finished rollout in 578ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=157 output=12) timing=(boot=0ms setup=0ms agent=577ms finalize=0ms score=1ms teardown=0ms)
+19:39:40    INFO [3529116d] Finished episode in 579ms rollouts=1 failed=0
+19:39:40 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:40    INFO [56250d8a] Starting episode env=rd-triviaqa idx=28
+19:39:40 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:39:40    INFO [4b31d63a] Starting episode env=rd-triviaqa idx=29
+19:39:40    INFO [56250d8a/4af0553d agent] Finished rollout in 634ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=16) timing=(boot=0ms setup=0ms agent=632ms finalize=0ms score=1ms teardown=0ms)
+19:39:40    INFO [56250d8a] Finished episode in 635ms rollouts=1 failed=0
+19:39:40    INFO [4b31d63a/fc5ebd56 agent] Finished rollout in 553ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=13) timing=(boot=0ms setup=0ms agent=552ms finalize=0ms score=0ms teardown=0ms)
+19:39:40    INFO [4b31d63a] Finished episode in 554ms rollouts=1 failed=0
+19:39:41 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (16,) could not be broadcast to indexing result of shape (72,)
+19:39:41    INFO [67d265e7] Starting episode env=rd-triviaqa idx=30
+19:39:41 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:39:41    INFO [fcdbf77e] Starting episode env=rd-triviaqa idx=31
+19:39:41    INFO [67d265e7/1f2cabfb agent] Finished rollout in 479ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=478ms finalize=0ms score=1ms teardown=0ms)
+19:39:41    INFO [67d265e7] Finished episode in 480ms rollouts=1 failed=0
+19:39:41 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:41    INFO [fcdbf77e/2047af8b agent] Finished rollout in 577ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=12) timing=(boot=0ms setup=0ms agent=576ms finalize=0ms score=0ms teardown=0ms)
+19:39:41    INFO [fcdbf77e] Finished episode in 578ms rollouts=1 failed=0
+19:39:41    INFO [0f89554a] Starting episode env=rd-triviaqa idx=32
+19:39:41 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:39:41    INFO [1d62b235] Starting episode env=rd-triviaqa idx=33
+19:39:42    INFO [0f89554a/91280cbd agent] Finished rollout in 547ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=545ms finalize=0ms score=1ms teardown=0ms)
+19:39:42    INFO [0f89554a] Finished episode in 547ms rollouts=1 failed=0
+19:39:42 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:39:42    INFO [e10250a8] Starting episode env=rd-triviaqa idx=34
+19:39:42    INFO [1d62b235/fac6dc4a agent] Finished rollout in 565ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=563ms finalize=0ms score=0ms teardown=0ms)
+19:39:42    INFO [1d62b235] Finished episode in 565ms rollouts=1 failed=0
+19:39:42 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:42    INFO [caef1e5b] Starting episode env=rd-triviaqa idx=35
+19:39:42    INFO Cancelled run on client request request_id=7c63ee4ad73f4ea3aab89aad300e5dbf
+19:39:42    INFO Cancelled run on client request request_id=29fb890b235646dbaf4df570124a4cfb
+19:39:42    INFO [e10250a8/aeba2fb1 agent] Cancelled the streamed turn after 193ms
+19:39:47    INFO [6c3c55a8] Starting episode env=rd-triviaqa idx=36
+19:39:47    INFO [6c3c55a8/aac7ef96 agent] Finished rollout in 430ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=428ms finalize=0ms score=1ms teardown=0ms)
+19:39:47    INFO [6c3c55a8] Finished episode in 431ms rollouts=1 failed=0
+19:39:47 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:47    INFO [0350a7cd] Starting episode env=rd-triviaqa idx=37
+19:39:47    INFO [0350a7cd/71c5aa24 agent] Finished rollout in 392ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=390ms finalize=0ms score=1ms teardown=0ms)
+19:39:47    INFO [0350a7cd] Finished episode in 393ms rollouts=1 failed=0
+19:39:48 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:48    INFO [4ddb0a60] Starting episode env=rd-triviaqa idx=38
+19:39:48    INFO [4ddb0a60/e2112d7a agent] Finished rollout in 417ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=152 output=14) timing=(boot=0ms setup=0ms agent=416ms finalize=0ms score=1ms teardown=0ms)
+19:39:48    INFO [4ddb0a60] Finished episode in 418ms rollouts=1 failed=0
+19:39:48 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:39:48    INFO [25581e63] Starting episode env=rd-triviaqa idx=39
+19:39:48    INFO [25581e63/75952ec8 agent] Finished rollout in 389ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=388ms finalize=0ms score=0ms teardown=0ms)
+19:39:48    INFO [25581e63] Finished episode in 390ms rollouts=1 failed=0
+19:39:49 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:39:49    INFO [9cb7e1a5] Starting episode env=rd-triviaqa idx=40
+19:39:50    INFO [9cb7e1a5/8da6d205 agent] Finished rollout in 1.0s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=149 output=76) timing=(boot=0ms setup=0ms agent=1.0s finalize=0ms score=1ms teardown=0ms)
+19:39:50    INFO [9cb7e1a5] Finished episode in 1.0s rollouts=1 failed=0
+19:39:50 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (76,) could not be broadcast to indexing result of shape (132,)
+19:39:50    INFO [4fffe832] Starting episode env=rd-triviaqa idx=41
+19:39:50    INFO [4fffe832/351bc595 agent] Finished rollout in 425ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=152 output=14) timing=(boot=0ms setup=0ms agent=423ms finalize=0ms score=1ms teardown=0ms)
+19:39:50    INFO [4fffe832] Finished episode in 425ms rollouts=1 failed=0
+19:39:50 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:39:50    INFO [773a89a2] Starting episode env=rd-triviaqa idx=42
+19:39:51    INFO [773a89a2/1dcef5c2 agent] Finished rollout in 375ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=10) timing=(boot=0ms setup=0ms agent=374ms finalize=0ms score=1ms teardown=0ms)
+19:39:51    INFO [773a89a2] Finished episode in 376ms rollouts=1 failed=0
+19:39:51 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:51    INFO [de118821] Starting episode env=rd-triviaqa idx=43
+19:39:51    INFO [de118821/00e808b5 agent] Finished rollout in 394ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=12) timing=(boot=0ms setup=0ms agent=392ms finalize=0ms score=1ms teardown=0ms)
+19:39:51    INFO [de118821] Finished episode in 395ms rollouts=1 failed=0
+19:39:51 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:39:51    INFO [531ac64d] Starting episode env=rd-triviaqa idx=44
+19:39:52    INFO [6c7d4edf] Starting episode env=rd-triviaqa idx=45
+19:39:52    INFO [531ac64d/db832b57 agent] Finished rollout in 543ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=542ms finalize=0ms score=0ms teardown=0ms)
+19:39:52    INFO [531ac64d] Finished episode in 544ms rollouts=1 failed=0
+19:39:52 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:52    INFO [5b952b78] Starting episode env=rd-triviaqa idx=46
+19:39:52    INFO [6c7d4edf/c40b1f5f agent] Finished rollout in 483ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=12) timing=(boot=0ms setup=0ms agent=482ms finalize=0ms score=0ms teardown=0ms)
+19:39:52    INFO [6c7d4edf] Finished episode in 484ms rollouts=1 failed=0
+19:39:52 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:39:52    INFO [9a72f991] Starting episode env=rd-triviaqa idx=47
+19:39:53    INFO [5b952b78/8dc5529b agent] Finished rollout in 665ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=664ms finalize=0ms score=1ms teardown=0ms)
+19:39:53    INFO [5b952b78] Finished episode in 666ms rollouts=1 failed=0
+19:39:53 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:53    INFO [4a73479d] Starting episode env=rd-triviaqa idx=48
+19:39:53    INFO [9a72f991/f280e183 agent] Finished rollout in 605ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=18) timing=(boot=0ms setup=0ms agent=604ms finalize=0ms score=0ms teardown=0ms)
+19:39:53    INFO [9a72f991] Finished episode in 606ms rollouts=1 failed=0
+19:39:53 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (18,) could not be broadcast to indexing result of shape (74,)
+19:39:53    INFO [f54fb0a9] Starting episode env=rd-triviaqa idx=49
+19:39:54    INFO [4a73479d/bdbab430 agent] Finished rollout in 700ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=11) timing=(boot=0ms setup=0ms agent=698ms finalize=0ms score=1ms teardown=1ms)
+19:39:54    INFO [4a73479d] Finished episode in 700ms rollouts=1 failed=0
+19:39:54 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:39:54    INFO [8723a20f] Starting episode env=rd-triviaqa idx=50
+19:39:54    INFO [f54fb0a9/25afe531 agent] Finished rollout in 666ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=20) timing=(boot=0ms setup=0ms agent=665ms finalize=0ms score=0ms teardown=0ms)
+19:39:54    INFO [f54fb0a9] Finished episode in 666ms rollouts=1 failed=0
+19:39:54 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (20,) could not be broadcast to indexing result of shape (76,)
+19:39:54    INFO [35b8d6d6] Starting episode env=rd-triviaqa idx=51
+19:39:54    INFO [8723a20f/63d03f72 agent] Finished rollout in 711ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=10) timing=(boot=0ms setup=0ms agent=710ms finalize=0ms score=0ms teardown=0ms)
+19:39:54    INFO [8723a20f] Finished episode in 712ms rollouts=1 failed=0
+19:39:55 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:55    INFO [7996c3da] Starting episode env=rd-triviaqa idx=52
+19:39:55    INFO [35b8d6d6/fef3ab1e agent] Finished rollout in 492ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=152 output=14) timing=(boot=0ms setup=0ms agent=491ms finalize=0ms score=0ms teardown=0ms)
+19:39:55    INFO [35b8d6d6] Finished episode in 492ms rollouts=1 failed=0
+19:39:55 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:39:55    INFO [6c952621] Starting episode env=rd-triviaqa idx=53
+19:39:55    INFO [7996c3da/31782500 agent] Finished rollout in 626ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=625ms finalize=0ms score=1ms teardown=0ms)
+19:39:55    INFO [7996c3da] Finished episode in 627ms rollouts=1 failed=0
+19:39:55 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:39:55    INFO [42162123] Starting episode env=rd-triviaqa idx=54
+19:39:56    INFO [6c952621/df990c58 agent] Finished rollout in 511ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=14) timing=(boot=0ms setup=0ms agent=510ms finalize=0ms score=0ms teardown=0ms)
+19:39:56    INFO [6c952621] Finished episode in 512ms rollouts=1 failed=0
+19:39:56 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:39:56    INFO [7245660b] Starting episode env=rd-triviaqa idx=55
+19:39:56    INFO [7245660b/95734c02 agent] Finished rollout in 563ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=15) timing=(boot=0ms setup=0ms agent=562ms finalize=0ms score=1ms teardown=0ms)
+19:39:56    INFO [7245660b] Finished episode in 564ms rollouts=1 failed=0
+19:39:57 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (15,) could not be broadcast to indexing result of shape (71,)
+19:39:57    INFO [50b171d4] Starting episode env=rd-triviaqa idx=56
+19:39:57    INFO [42162123/68bf0858 agent] Finished rollout in 1.8s stop=agent_completed turns=1 branches=1 reward=9.357 rewards=(rd_reward=9.357) metrics=(correct=0 format_ok=1 confidence=0.2) tokens=(input=154 output=67) timing=(boot=0ms setup=0ms agent=1.8s finalize=0ms score=1ms teardown=0ms)
+19:39:57    INFO [42162123] Finished episode in 1.8s rollouts=1 failed=0
+19:39:57    INFO [94dde2b5] Starting episode env=rd-triviaqa idx=57
+19:39:57 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (67,) could not be broadcast to indexing result of shape (123,)
+19:39:57    INFO [63c75f32] Starting episode env=rd-triviaqa idx=58
+19:39:58    INFO [94dde2b5/91dcff6e agent] Finished rollout in 597ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=155 output=9) timing=(boot=0ms setup=1ms agent=593ms finalize=0ms score=1ms teardown=1ms)
+19:39:58    INFO [94dde2b5] Finished episode in 597ms rollouts=1 failed=0
+19:39:58    INFO Cancelled run on client request request_id=fb9e613ca2fe40178f65869056f24206
+19:39:58    INFO Cancelled run on client request request_id=51bbadd7d4954048a7944ec5928f19d7
+19:39:58    INFO Cancelled run on client request request_id=916b353be4e84076be336da9ee7d34fd
+19:39:58    INFO [50b171d4/30ce46d2 agent] Cancelled the streamed turn after 910ms
+19:40:02    INFO [0f8cd3f3] Starting episode env=rd-triviaqa idx=59
+19:40:03    INFO [0f8cd3f3/2ba2494b agent] Finished rollout in 495ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=16) timing=(boot=0ms setup=0ms agent=493ms finalize=0ms score=1ms teardown=0ms)
+19:40:03    INFO [0f8cd3f3] Finished episode in 496ms rollouts=1 failed=0
+19:40:03 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (16,) could not be broadcast to indexing result of shape (72,)
+19:40:03    INFO [73cdaa06] Starting episode env=rd-triviaqa idx=60
+19:40:03    INFO [73cdaa06/29e12328 agent] Finished rollout in 417ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=13) timing=(boot=0ms setup=0ms agent=415ms finalize=0ms score=0ms teardown=0ms)
+19:40:03    INFO [73cdaa06] Finished episode in 417ms rollouts=1 failed=0
+19:40:03 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:03    INFO [0d0ff201] Starting episode env=rd-triviaqa idx=61
+19:40:04    INFO [0d0ff201/c10cbe84 agent] Finished rollout in 438ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=152 output=17) timing=(boot=0ms setup=0ms agent=436ms finalize=0ms score=0ms teardown=0ms)
+19:40:04    INFO [0d0ff201] Finished episode in 438ms rollouts=1 failed=0
+19:40:04 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (17,) could not be broadcast to indexing result of shape (73,)
+19:40:04    INFO [b7e85364] Starting episode env=rd-triviaqa idx=62
+19:40:04    INFO [b7e85364/50586f13 agent] Finished rollout in 386ms stop=agent_completed turns=1 branches=1 reward=7.995 rewards=(rd_reward=7.995) metrics=(correct=0 format_ok=1 confidence=0.5) tokens=(input=150 output=12) timing=(boot=0ms setup=0ms agent=385ms finalize=0ms score=0ms teardown=0ms)
+19:40:04    INFO [b7e85364] Finished episode in 387ms rollouts=1 failed=0
+19:40:04 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:04    INFO [9ce58b0b] Starting episode env=rd-triviaqa idx=63
+19:40:05    INFO [9ce58b0b/b0b6d822 agent] Finished rollout in 385ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=384ms finalize=0ms score=0ms teardown=0ms)
+19:40:05    INFO [9ce58b0b] Finished episode in 386ms rollouts=1 failed=0
+19:40:05 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:05    INFO [0a60c716] Starting episode env=rd-triviaqa idx=64
+19:40:05    INFO [0a60c716/f205eb2f agent] Finished rollout in 379ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=378ms finalize=0ms score=0ms teardown=0ms)
+19:40:05    INFO [0a60c716] Finished episode in 380ms rollouts=1 failed=0
+19:40:05 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:05    INFO [8bc16b92] Starting episode env=rd-triviaqa idx=65
+19:40:06    INFO [8bc16b92/caeffeca agent] Finished rollout in 366ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=365ms finalize=0ms score=0ms teardown=0ms)
+19:40:06    INFO [8bc16b92] Finished episode in 366ms rollouts=1 failed=0
+19:40:06 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:06    INFO [37ff3a13] Starting episode env=rd-triviaqa idx=66
+19:40:06    INFO [37ff3a13/3cdd78c4 agent] Finished rollout in 374ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=371ms finalize=0ms score=1ms teardown=0ms)
+19:40:06    INFO [37ff3a13] Finished episode in 374ms rollouts=1 failed=0
+19:40:06 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:06    INFO [ca226543] Starting episode env=rd-triviaqa idx=67
+19:40:07    INFO [b1689a44] Starting episode env=rd-triviaqa idx=68
+19:40:08    INFO [b1689a44/7800892e agent] Finished rollout in 757ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=19) timing=(boot=0ms setup=0ms agent=756ms finalize=0ms score=1ms teardown=0ms)
+19:40:08    INFO [b1689a44] Finished episode in 758ms rollouts=1 failed=0
+19:40:08 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (19,) could not be broadcast to indexing result of shape (75,)
+19:40:08    INFO [31a93bcd] Starting episode env=rd-triviaqa idx=69
+19:40:08    INFO [ca226543/c76a17fa agent] Finished rollout in 2.1s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=147 output=94) timing=(boot=0ms setup=0ms agent=2.1s finalize=0ms score=0ms teardown=0ms)
+19:40:08    INFO [ca226543] Finished episode in 2.1s rollouts=1 failed=0
+19:40:09 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (94,) could not be broadcast to indexing result of shape (150,)
+19:40:09    INFO [cbe1913f] Starting episode env=rd-triviaqa idx=70
+19:40:09    INFO [31a93bcd/1348a8b7 agent] Finished rollout in 606ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=144 output=11) timing=(boot=0ms setup=0ms agent=604ms finalize=0ms score=1ms teardown=0ms)
+19:40:09    INFO [31a93bcd] Finished episode in 606ms rollouts=1 failed=0
+19:40:09 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:09    INFO [b9e39d85] Starting episode env=rd-triviaqa idx=71
+19:40:09    INFO [cbe1913f/cac69e77 agent] Finished rollout in 514ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=513ms finalize=0ms score=0ms teardown=0ms)
+19:40:09    INFO [cbe1913f] Finished episode in 515ms rollouts=1 failed=0
+19:40:09 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:09    INFO [d30842f8] Starting episode env=rd-triviaqa idx=72
+19:40:10    INFO [b9e39d85/40413220 agent] Finished rollout in 639ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=14) timing=(boot=0ms setup=0ms agent=638ms finalize=0ms score=0ms teardown=0ms)
+19:40:10    INFO [b9e39d85] Finished episode in 640ms rollouts=1 failed=0
+19:40:10 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:40:10    INFO [b9ba845b] Starting episode env=rd-triviaqa idx=73
+19:40:10    INFO [d30842f8/ece0c97e agent] Finished rollout in 518ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=156 output=10) timing=(boot=0ms setup=0ms agent=517ms finalize=0ms score=0ms teardown=0ms)
+19:40:10    INFO [d30842f8] Finished episode in 519ms rollouts=1 failed=0
+19:40:10 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:10    INFO [2cab2262] Starting episode env=rd-triviaqa idx=74
+19:40:10    INFO [b9ba845b/1f073ef5 agent] Finished rollout in 564ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=563ms finalize=0ms score=0ms teardown=0ms)
+19:40:10    INFO [b9ba845b] Finished episode in 565ms rollouts=1 failed=0
+19:40:11 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:11    INFO [9ef13d72] Starting episode env=rd-triviaqa idx=75
+19:40:11    INFO [2cab2262/2b9f3031 agent] Finished rollout in 547ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=168 output=13) timing=(boot=0ms setup=0ms agent=545ms finalize=0ms score=0ms teardown=0ms)
+19:40:11    INFO [2cab2262] Finished episode in 547ms rollouts=1 failed=0
+19:40:11 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:11    INFO [07a25b4d] Starting episode env=rd-triviaqa idx=76
+19:40:11    INFO [9ef13d72/b1ddaac0 agent] Finished rollout in 694ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=147 output=15) timing=(boot=0ms setup=0ms agent=692ms finalize=0ms score=0ms teardown=0ms)
+19:40:11    INFO [9ef13d72] Finished episode in 695ms rollouts=1 failed=0
+19:40:11 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (15,) could not be broadcast to indexing result of shape (71,)
+19:40:11    INFO [16eccf17] Starting episode env=rd-triviaqa idx=77
+19:40:12    INFO [07a25b4d/3ac55c37 agent] Finished rollout in 574ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=13) timing=(boot=0ms setup=0ms agent=573ms finalize=0ms score=0ms teardown=0ms)
+19:40:12    INFO [07a25b4d] Finished episode in 574ms rollouts=1 failed=0
+19:40:12 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:12    INFO [12e89708] Starting episode env=rd-triviaqa idx=78
+19:40:12    INFO [16eccf17/177cbf94 agent] Finished rollout in 610ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=12) timing=(boot=0ms setup=0ms agent=609ms finalize=0ms score=0ms teardown=0ms)
+19:40:12    INFO [16eccf17] Finished episode in 611ms rollouts=1 failed=0
+19:40:12 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:12    INFO [576327dc] Starting episode env=rd-triviaqa idx=79
+19:40:12    INFO [12e89708/a90047ee agent] Finished rollout in 556ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=554ms finalize=0ms score=1ms teardown=0ms)
+19:40:12    INFO [12e89708] Finished episode in 556ms rollouts=1 failed=0
+19:40:13 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:13    INFO [cd13574f] Starting episode env=rd-triviaqa idx=80
+19:40:13    INFO Cancelled run on client request request_id=7df36ee60c2546b7980667532ed6370b
+19:40:13    INFO Cancelled run on client request request_id=b8549a2513da46f5b7f930b332576e64
+19:40:13    INFO [576327dc/5cc73894 agent] Cancelled the streamed turn after 205ms
+19:40:18    INFO [2a943d01] Starting episode env=rd-triviaqa idx=81
+19:40:18    INFO [2a943d01/e553ca71 agent] Finished rollout in 439ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=437ms finalize=0ms score=1ms teardown=0ms)
+19:40:18    INFO [2a943d01] Finished episode in 440ms rollouts=1 failed=0
+19:40:18 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:18    INFO [37c5b78e] Starting episode env=rd-triviaqa idx=82
+19:40:19    INFO [37c5b78e/f0153bab agent] Finished rollout in 384ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=11) timing=(boot=0ms setup=0ms agent=383ms finalize=0ms score=0ms teardown=0ms)
+19:40:19    INFO [37c5b78e] Finished episode in 385ms rollouts=1 failed=0
+19:40:19 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:19    INFO [c45ba3cb] Starting episode env=rd-triviaqa idx=83
+19:40:19    INFO [c45ba3cb/840bd69c agent] Finished rollout in 372ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=371ms finalize=0ms score=1ms teardown=0ms)
+19:40:19    INFO [c45ba3cb] Finished episode in 373ms rollouts=1 failed=0
+19:40:19 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:19    INFO [0ba1c50d] Starting episode env=rd-triviaqa idx=84
+19:40:20    INFO [0ba1c50d/aa3304fb agent] Finished rollout in 387ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=11) timing=(boot=0ms setup=0ms agent=385ms finalize=0ms score=0ms teardown=0ms)
+19:40:20    INFO [0ba1c50d] Finished episode in 387ms rollouts=1 failed=0
+19:40:20 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:20    INFO [0b63208c] Starting episode env=rd-triviaqa idx=85
+19:40:20    INFO [0b63208c/dfcf2d01 agent] Finished rollout in 370ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=369ms finalize=0ms score=0ms teardown=0ms)
+19:40:20    INFO [0b63208c] Finished episode in 371ms rollouts=1 failed=0
+19:40:20 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:20    INFO [f8a930a0] Starting episode env=rd-triviaqa idx=86
+19:40:20    INFO [f8a930a0/94c6b643 agent] Finished rollout in 382ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=11) timing=(boot=0ms setup=0ms agent=381ms finalize=0ms score=1ms teardown=0ms)
+19:40:20    INFO [f8a930a0] Finished episode in 383ms rollouts=1 failed=0
+19:40:21 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:21    INFO [88fadca1] Starting episode env=rd-triviaqa idx=87
+19:40:21    INFO [88fadca1/d0121fd2 agent] Finished rollout in 381ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=11) timing=(boot=0ms setup=0ms agent=380ms finalize=0ms score=0ms teardown=0ms)
+19:40:21    INFO [88fadca1] Finished episode in 382ms rollouts=1 failed=0
+19:40:21 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:21    INFO [b569ba79] Starting episode env=rd-triviaqa idx=88
+19:40:21    INFO [b569ba79/32da8919 agent] Finished rollout in 417ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=14) timing=(boot=0ms setup=0ms agent=416ms finalize=0ms score=1ms teardown=0ms)
+19:40:21    INFO [b569ba79] Finished episode in 418ms rollouts=1 failed=0
+19:40:22 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:40:22    INFO [480c1531] Starting episode env=rd-triviaqa idx=89
+19:40:22    INFO [480c1531/69595696 agent] Finished rollout in 534ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=533ms finalize=0ms score=0ms teardown=0ms)
+19:40:22    INFO [480c1531] Finished episode in 534ms rollouts=1 failed=0
+19:40:22 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:22    INFO [5c17e32e] Starting episode env=rd-triviaqa idx=90
+19:40:23    INFO [7699e858] Starting episode env=rd-triviaqa idx=91
+19:40:23    INFO [7699e858/2cd05f2d agent] Finished rollout in 573ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=16) timing=(boot=0ms setup=0ms agent=572ms finalize=0ms score=0ms teardown=0ms)
+19:40:23    INFO [7699e858] Finished episode in 574ms rollouts=1 failed=0
+19:40:24 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (16,) could not be broadcast to indexing result of shape (72,)
+19:40:24    INFO [b8da0332] Starting episode env=rd-triviaqa idx=92
+19:40:24    INFO [5c17e32e/f32a862b agent] Finished rollout in 1.8s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=148 output=79) timing=(boot=0ms setup=0ms agent=1.8s finalize=0ms score=0ms teardown=0ms)
+19:40:24    INFO [5c17e32e] Finished episode in 1.8s rollouts=1 failed=0
+19:40:24    INFO [b8da0332/1a596f9d agent] Finished rollout in 511ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=13) timing=(boot=0ms setup=0ms agent=510ms finalize=0ms score=0ms teardown=0ms)
+19:40:24    INFO [b8da0332] Finished episode in 512ms rollouts=1 failed=0
+19:40:24 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (79,) could not be broadcast to indexing result of shape (135,)
+19:40:24    INFO [c9da01fb] Starting episode env=rd-triviaqa idx=93
+19:40:24 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:24    INFO [1b725c82] Starting episode env=rd-triviaqa idx=94
+19:40:25    INFO [c9da01fb/d6b573f6 agent] Finished rollout in 486ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=484ms finalize=0ms score=1ms teardown=0ms)
+19:40:25    INFO [c9da01fb] Finished episode in 486ms rollouts=1 failed=0
+19:40:25    INFO [1b725c82/d50d1844 agent] Finished rollout in 469ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=162 output=11) timing=(boot=0ms setup=0ms agent=468ms finalize=0ms score=0ms teardown=0ms)
+19:40:25    INFO [1b725c82] Finished episode in 470ms rollouts=1 failed=0
+19:40:25 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:25    INFO [5fd23810] Starting episode env=rd-triviaqa idx=95
+19:40:25 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:25    INFO [be3c54d8] Starting episode env=rd-triviaqa idx=96
+19:40:26    INFO [5fd23810/90367264 agent] Finished rollout in 528ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=12) timing=(boot=0ms setup=0ms agent=526ms finalize=0ms score=0ms teardown=0ms)
+19:40:26    INFO [5fd23810] Finished episode in 528ms rollouts=1 failed=0
+19:40:26    INFO [be3c54d8/b33cbfb3 agent] Finished rollout in 482ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=147 output=12) timing=(boot=0ms setup=0ms agent=481ms finalize=0ms score=0ms teardown=0ms)
+19:40:26    INFO [be3c54d8] Finished episode in 483ms rollouts=1 failed=0
+19:40:26 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:26    INFO [5c2847dc] Starting episode env=rd-triviaqa idx=97
+19:40:26 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:26    INFO [0f8a7079] Starting episode env=rd-triviaqa idx=98
+19:40:26    INFO [5c2847dc/55310113 agent] Finished rollout in 523ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=522ms finalize=0ms score=1ms teardown=0ms)
+19:40:26    INFO [5c2847dc] Finished episode in 524ms rollouts=1 failed=0
+19:40:26    INFO [0f8a7079/ff960eca agent] Finished rollout in 476ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=143 output=10) timing=(boot=0ms setup=0ms agent=475ms finalize=0ms score=0ms teardown=0ms)
+19:40:26    INFO [0f8a7079] Finished episode in 477ms rollouts=1 failed=0
+19:40:26 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:26    INFO [e4f11a4a] Starting episode env=rd-triviaqa idx=99
+19:40:27 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:27    INFO [04842271] Starting episode env=rd-triviaqa idx=100
+19:40:27    INFO [e4f11a4a/53140f9c agent] Finished rollout in 513ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=12) timing=(boot=0ms setup=0ms agent=511ms finalize=0ms score=1ms teardown=0ms)
+19:40:27    INFO [e4f11a4a] Finished episode in 514ms rollouts=1 failed=0
+19:40:27 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:27    INFO [898b9044] Starting episode env=rd-triviaqa idx=101
+19:40:27    INFO [04842271/6248b982 agent] Finished rollout in 568ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=150 output=12) timing=(boot=0ms setup=0ms agent=567ms finalize=0ms score=0ms teardown=0ms)
+19:40:27    INFO [04842271] Finished episode in 568ms rollouts=1 failed=0
+19:40:27 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:27    INFO [d2e39080] Starting episode env=rd-triviaqa idx=102
+19:40:28    INFO Cancelled run on client request request_id=107c18d34cb9474db325735aaff54532
+19:40:28    INFO Cancelled run on client request request_id=b2234e1aa38d4319b42f84cd08345ada
+19:40:28    INFO [898b9044/51931099 agent] Cancelled the streamed turn after 181ms
+19:40:28    INFO [558ebcb4] Starting episode env=rd-triviaqa idx=103
+19:40:28    INFO [558ebcb4/1529405a agent] Finished rollout in 390ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=158 output=12) timing=(boot=0ms setup=0ms agent=388ms finalize=0ms score=1ms teardown=0ms)
+19:40:28    INFO [558ebcb4] Finished episode in 391ms rollouts=1 failed=0
+19:40:28 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:28    INFO [9d5b8753] Starting episode env=rd-triviaqa idx=104
+19:40:29    INFO [9d5b8753/4b47bf5f agent] Finished rollout in 463ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=154 output=19) timing=(boot=0ms setup=0ms agent=461ms finalize=0ms score=0ms teardown=0ms)
+19:40:29    INFO [9d5b8753] Finished episode in 464ms rollouts=1 failed=0
+19:40:29 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (19,) could not be broadcast to indexing result of shape (75,)
+19:40:29    INFO [5a8e442d] Starting episode env=rd-triviaqa idx=105
+19:40:29    INFO [5a8e442d/bb9c9021 agent] Finished rollout in 415ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=160 output=14) timing=(boot=0ms setup=0ms agent=414ms finalize=0ms score=1ms teardown=0ms)
+19:40:29    INFO [5a8e442d] Finished episode in 416ms rollouts=1 failed=0
+19:40:29 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:40:29    INFO [299d14f1] Starting episode env=rd-triviaqa idx=106
+19:40:30    INFO [299d14f1/4ceb2fb9 agent] Finished rollout in 455ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=176 output=18) timing=(boot=0ms setup=0ms agent=454ms finalize=0ms score=1ms teardown=0ms)
+19:40:30    INFO [299d14f1] Finished episode in 456ms rollouts=1 failed=0
+19:40:30 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (18,) could not be broadcast to indexing result of shape (74,)
+19:40:30    INFO [c99b83cf] Starting episode env=rd-triviaqa idx=107
+19:40:30    INFO [c99b83cf/464a6b0a agent] Finished rollout in 414ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=167 output=14) timing=(boot=0ms setup=0ms agent=412ms finalize=0ms score=0ms teardown=0ms)
+19:40:30    INFO [c99b83cf] Finished episode in 414ms rollouts=1 failed=0
+19:40:31 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:40:31    INFO [8ed94bdb] Starting episode env=rd-triviaqa idx=108
+19:40:31    INFO [8ed94bdb/7e05bc24 agent] Finished rollout in 377ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=10) timing=(boot=0ms setup=0ms agent=376ms finalize=0ms score=0ms teardown=0ms)
+19:40:31    INFO [8ed94bdb] Finished episode in 378ms rollouts=1 failed=0
+19:40:31 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:31    INFO [e8b5bb5d] Starting episode env=rd-triviaqa idx=109
+19:40:32    INFO [e8b5bb5d/a40dad58 agent] Finished rollout in 498ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=23) timing=(boot=0ms setup=0ms agent=497ms finalize=0ms score=0ms teardown=0ms)
+19:40:32    INFO [e8b5bb5d] Finished episode in 499ms rollouts=1 failed=0
+19:40:32 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (23,) could not be broadcast to indexing result of shape (79,)
+19:40:32    INFO [de20e825] Starting episode env=rd-triviaqa idx=110
+19:40:32    INFO [de20e825/b2db85fb agent] Finished rollout in 383ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=382ms finalize=0ms score=1ms teardown=0ms)
+19:40:32    INFO [de20e825] Finished episode in 384ms rollouts=1 failed=0
+19:40:32 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:32    INFO [664c63a9] Starting episode env=rd-triviaqa idx=111
+19:40:33    INFO [664c63a9/670eeb4d agent] Finished rollout in 566ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=167 output=11) timing=(boot=0ms setup=0ms agent=565ms finalize=0ms score=0ms teardown=0ms)
+19:40:33    INFO [664c63a9] Finished episode in 566ms rollouts=1 failed=0
+19:40:33 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:33    INFO [79bda5ff] Starting episode env=rd-triviaqa idx=112
+19:40:33    INFO [79bda5ff/4fe3fa2f agent] Finished rollout in 477ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=153 output=9) timing=(boot=0ms setup=0ms agent=476ms finalize=0ms score=1ms teardown=0ms)
+19:40:33    INFO [79bda5ff] Finished episode in 478ms rollouts=1 failed=0
+19:40:34 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:40:34    INFO [1ffc8385] Starting episode env=rd-triviaqa idx=113
+19:40:34    INFO [1ffc8385/76f150ff agent] Finished rollout in 443ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=155 output=9) timing=(boot=0ms setup=0ms agent=441ms finalize=0ms score=1ms teardown=0ms)
+19:40:34    INFO [1ffc8385] Finished episode in 444ms rollouts=1 failed=0
+19:40:34 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:40:34    INFO [aed9737c] Starting episode env=rd-triviaqa idx=114
+19:40:35    INFO [aed9737c/743e557a agent] Finished rollout in 505ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=162 output=10) timing=(boot=0ms setup=0ms agent=504ms finalize=0ms score=1ms teardown=0ms)
+19:40:35    INFO [aed9737c] Finished episode in 506ms rollouts=1 failed=0
+19:40:35 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:35    INFO [6b8ef0e4] Starting episode env=rd-triviaqa idx=115
+19:40:35    INFO [6b8ef0e4/7ca38adb agent] Finished rollout in 464ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=160 output=13) timing=(boot=0ms setup=0ms agent=463ms finalize=0ms score=0ms teardown=0ms)
+19:40:35    INFO [6b8ef0e4] Finished episode in 465ms rollouts=1 failed=0
+19:40:36 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:36    INFO [124cd887] Starting episode env=rd-triviaqa idx=116
+19:40:36    INFO [124cd887/a7264496 agent] Finished rollout in 457ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=12) timing=(boot=0ms setup=0ms agent=456ms finalize=0ms score=0ms teardown=0ms)
+19:40:36    INFO [124cd887] Finished episode in 458ms rollouts=1 failed=0
+19:40:36 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:36    INFO [ee3048b1] Starting episode env=rd-triviaqa idx=117
+19:40:37    INFO [ee3048b1/82fe7417 agent] Finished rollout in 416ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=415ms finalize=0ms score=1ms teardown=0ms)
+19:40:37    INFO [ee3048b1] Finished episode in 417ms rollouts=1 failed=0
+19:40:37 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:37    INFO [f3d1affb] Starting episode env=rd-triviaqa idx=118
+19:40:37    INFO Cancelled run on client request request_id=11dee548af144b978254054b995d4ee9
+19:40:38    INFO [5cb63051] Starting episode env=rd-triviaqa idx=119
+19:40:38    INFO [5cb63051/5b8db9a2 agent] Finished rollout in 393ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=11) timing=(boot=0ms setup=0ms agent=391ms finalize=0ms score=1ms teardown=0ms)
+19:40:38    INFO [5cb63051] Finished episode in 394ms rollouts=1 failed=0
+19:40:38 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:38    INFO [4b3d4a8f] Starting episode env=rd-triviaqa idx=120
+19:40:39    INFO [4b3d4a8f/922e2009 agent] Finished rollout in 511ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=23) timing=(boot=0ms setup=0ms agent=509ms finalize=0ms score=1ms teardown=0ms)
+19:40:39    INFO [4b3d4a8f] Finished episode in 511ms rollouts=1 failed=0
+19:40:39 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (23,) could not be broadcast to indexing result of shape (79,)
+19:40:39    INFO [7f833cde] Starting episode env=rd-triviaqa idx=121
+19:40:39    INFO [7f833cde/8ab7ee74 agent] Finished rollout in 372ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=370ms finalize=0ms score=1ms teardown=0ms)
+19:40:39    INFO [7f833cde] Finished episode in 373ms rollouts=1 failed=0
+19:40:39 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:40    INFO [d8e416ad] Starting episode env=rd-triviaqa idx=122
+19:40:40    INFO [d8e416ad/fc051a28 agent] Finished rollout in 395ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=13) timing=(boot=0ms setup=0ms agent=394ms finalize=0ms score=0ms teardown=0ms)
+19:40:40    INFO [d8e416ad] Finished episode in 396ms rollouts=1 failed=0
+19:40:40 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:40    INFO [51b0182d] Starting episode env=rd-triviaqa idx=123
+19:40:40    INFO [51b0182d/4f2b4964 agent] Finished rollout in 401ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=13) timing=(boot=0ms setup=0ms agent=399ms finalize=0ms score=1ms teardown=0ms)
+19:40:40    INFO [51b0182d] Finished episode in 401ms rollouts=1 failed=0
+19:40:40 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:41    INFO [cb9f8b3a] Starting episode env=rd-triviaqa idx=124
+19:40:41    INFO [cb9f8b3a/993d6cae agent] Finished rollout in 410ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=161 output=13) timing=(boot=0ms setup=0ms agent=409ms finalize=0ms score=1ms teardown=0ms)
+19:40:41    INFO [cb9f8b3a] Finished episode in 411ms rollouts=1 failed=0
+19:40:41 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:41    INFO [3ff80322] Starting episode env=rd-triviaqa idx=125
+19:40:41    INFO [3ff80322/badd19b5 agent] Finished rollout in 364ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=149 output=9) timing=(boot=0ms setup=0ms agent=362ms finalize=0ms score=0ms teardown=0ms)
+19:40:41    INFO [3ff80322] Finished episode in 365ms rollouts=1 failed=0
+19:40:42 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:40:42    INFO [283bda1b] Starting episode env=rd-triviaqa idx=126
+19:40:42    INFO [283bda1b/cd43f10c agent] Finished rollout in 430ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=16) timing=(boot=0ms setup=0ms agent=429ms finalize=0ms score=1ms teardown=0ms)
+19:40:42    INFO [283bda1b] Finished episode in 431ms rollouts=1 failed=0
+19:40:42 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (16,) could not be broadcast to indexing result of shape (72,)
+19:40:42    INFO [8f67b600] Starting episode env=rd-triviaqa idx=127
+19:40:43    INFO [8f67b600/514b54c7 agent] Finished rollout in 543ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=10) timing=(boot=0ms setup=0ms agent=542ms finalize=0ms score=0ms teardown=0ms)
+19:40:43    INFO [8f67b600] Finished episode in 544ms rollouts=1 failed=0
+19:40:43 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:43    INFO [9200200f] Starting episode env=rd-triviaqa idx=128
+19:40:43    INFO [e7219046] Starting episode env=rd-triviaqa idx=129
+19:40:43    INFO [9200200f/a0317f75 agent] Finished rollout in 504ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=503ms finalize=0ms score=0ms teardown=0ms)
+19:40:43    INFO [9200200f] Finished episode in 505ms rollouts=1 failed=0
+19:40:43 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:43    INFO [eeed7156] Starting episode env=rd-triviaqa idx=130
+19:40:44    INFO [e7219046/3b695ad2 agent] Finished rollout in 594ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=592ms finalize=0ms score=1ms teardown=0ms)
+19:40:44    INFO [e7219046] Finished episode in 595ms rollouts=1 failed=0
+19:40:44    INFO [eeed7156/e31ab0fe agent] Finished rollout in 544ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=156 output=11) timing=(boot=0ms setup=0ms agent=543ms finalize=0ms score=1ms teardown=0ms)
+19:40:44    INFO [eeed7156] Finished episode in 545ms rollouts=1 failed=0
+19:40:44 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:44    INFO [c1a92f44] Starting episode env=rd-triviaqa idx=131
+19:40:44 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:44    INFO [478cb7f7] Starting episode env=rd-triviaqa idx=132
+19:40:45    INFO [c1a92f44/1e3b771b agent] Finished rollout in 556ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=554ms finalize=0ms score=1ms teardown=0ms)
+19:40:45    INFO [c1a92f44] Finished episode in 557ms rollouts=1 failed=0
+19:40:45 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:45    INFO [dcd55bc6] Starting episode env=rd-triviaqa idx=133
+19:40:45    INFO [478cb7f7/2316259a agent] Finished rollout in 577ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=576ms finalize=0ms score=0ms teardown=0ms)
+19:40:45    INFO [478cb7f7] Finished episode in 578ms rollouts=1 failed=0
+19:40:45 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:45    INFO [1b8befe8] Starting episode env=rd-triviaqa idx=134
+19:40:45    INFO [dcd55bc6/b2e7f4e2 agent] Finished rollout in 499ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=144 output=10) timing=(boot=0ms setup=0ms agent=498ms finalize=0ms score=1ms teardown=0ms)
+19:40:45    INFO [dcd55bc6] Finished episode in 500ms rollouts=1 failed=0
+19:40:45 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:45    INFO [e4692b41] Starting episode env=rd-triviaqa idx=135
+19:40:46    INFO [1b8befe8/37d8f80a agent] Finished rollout in 532ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=530ms finalize=0ms score=1ms teardown=0ms)
+19:40:46    INFO [1b8befe8] Finished episode in 532ms rollouts=1 failed=0
+19:40:46 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:46    INFO [ba39d959] Starting episode env=rd-triviaqa idx=136
+19:40:46    INFO [ba39d959/137759b3 agent] Finished rollout in 526ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=12) timing=(boot=0ms setup=0ms agent=524ms finalize=0ms score=1ms teardown=0ms)
+19:40:46    INFO [ba39d959] Finished episode in 527ms rollouts=1 failed=0
+19:40:46    INFO [e4692b41/2ca59429 agent] Finished rollout in 897ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=31) timing=(boot=0ms setup=0ms agent=896ms finalize=0ms score=1ms teardown=0ms)
+19:40:46    INFO [e4692b41] Finished episode in 898ms rollouts=1 failed=0
+19:40:46 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:47    INFO [4a604a29] Starting episode env=rd-triviaqa idx=137
+19:40:47 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (31,) could not be broadcast to indexing result of shape (87,)
+19:40:47    INFO [1ff56c4e] Starting episode env=rd-triviaqa idx=138
+19:40:47    INFO [4a604a29/61567969 agent] Finished rollout in 500ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=499ms finalize=0ms score=1ms teardown=0ms)
+19:40:47    INFO [4a604a29] Finished episode in 501ms rollouts=1 failed=0
+19:40:47    INFO [1ff56c4e/80cc4ea6 agent] Finished rollout in 440ms stop=agent_completed turns=1 branches=1 reward=5.834 rewards=(rd_reward=5.834) metrics=(correct=1 format_ok=1 confidence=0.1) tokens=(input=144 output=9) timing=(boot=0ms setup=0ms agent=439ms finalize=0ms score=0ms teardown=0ms)
+19:40:47    INFO [1ff56c4e] Finished episode in 441ms rollouts=1 failed=0
+19:40:47 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:47    INFO [a8b9c54b] Starting episode env=rd-triviaqa idx=139
+19:40:47 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:40:47    INFO [6a341e52] Starting episode env=rd-triviaqa idx=140
+19:40:47    INFO Cancelled run on client request request_id=40743840d3d0437191f52ff6c8ab5ccb
+19:40:47    INFO Cancelled run on client request request_id=b904cba0aeb9454eb43566cf1a87f75e
+19:40:47    INFO [a8b9c54b/f71354e3 agent] Cancelled the streamed turn after 94ms
+19:40:48    INFO [229244a4] Starting episode env=rd-triviaqa idx=141
+19:40:49    INFO [229244a4/9b068f06 agent] Finished rollout in 368ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=153 output=9) timing=(boot=0ms setup=0ms agent=367ms finalize=0ms score=0ms teardown=0ms)
+19:40:49    INFO [229244a4] Finished episode in 369ms rollouts=1 failed=0
+19:40:49 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:40:49    INFO [7337d9f0] Starting episode env=rd-triviaqa idx=142
+19:40:49    INFO [7337d9f0/45235921 agent] Finished rollout in 378ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=156 output=11) timing=(boot=0ms setup=0ms agent=376ms finalize=0ms score=0ms teardown=0ms)
+19:40:49    INFO [7337d9f0] Finished episode in 378ms rollouts=1 failed=0
+19:40:49 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:49    INFO [5c1f43f1] Starting episode env=rd-triviaqa idx=143
+19:40:50    INFO [5c1f43f1/57e85e9f agent] Finished rollout in 366ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=364ms finalize=0ms score=1ms teardown=0ms)
+19:40:50    INFO [5c1f43f1] Finished episode in 366ms rollouts=1 failed=0
+19:40:50 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:50    INFO [aaedf626] Starting episode env=rd-triviaqa idx=144
+19:40:50    INFO [aaedf626/69b51c8d agent] Finished rollout in 389ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=387ms finalize=0ms score=1ms teardown=0ms)
+19:40:50    INFO [aaedf626] Finished episode in 390ms rollouts=1 failed=0
+19:40:50 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:50    INFO [f3fe639e] Starting episode env=rd-triviaqa idx=145
+19:40:51    INFO [f3fe639e/0b1feb7e agent] Finished rollout in 405ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=144 output=13) timing=(boot=0ms setup=0ms agent=403ms finalize=0ms score=0ms teardown=0ms)
+19:40:51    INFO [f3fe639e] Finished episode in 405ms rollouts=1 failed=0
+19:40:51 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:51    INFO [65cfcea8] Starting episode env=rd-triviaqa idx=146
+19:40:51    INFO [65cfcea8/8e9b4fde agent] Finished rollout in 378ms stop=agent_completed turns=1 branches=1 reward=-30.000 rewards=(rd_reward=-30.000) metrics=(correct=0 format_ok=0 confidence=-1) tokens=(input=156 output=11) timing=(boot=0ms setup=0ms agent=377ms finalize=0ms score=0ms teardown=0ms)
+19:40:51    INFO [65cfcea8] Finished episode in 379ms rollouts=1 failed=0
+19:40:51 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:51    INFO [14375f5d] Starting episode env=rd-triviaqa idx=147
+19:40:52    INFO [14375f5d/d9925add agent] Finished rollout in 389ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=152 output=11) timing=(boot=0ms setup=0ms agent=387ms finalize=0ms score=1ms teardown=0ms)
+19:40:52    INFO [14375f5d] Finished episode in 389ms rollouts=1 failed=0
+19:40:52 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:52    INFO [1bce08aa] Starting episode env=rd-triviaqa idx=148
+19:40:52    INFO [1bce08aa/ea0f55fc agent] Finished rollout in 364ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=156 output=9) timing=(boot=0ms setup=0ms agent=362ms finalize=0ms score=1ms teardown=0ms)
+19:40:52    INFO [1bce08aa] Finished episode in 364ms rollouts=1 failed=0
+19:40:52 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:40:52    INFO [8ea85e1b] Starting episode env=rd-triviaqa idx=149
+19:40:53    INFO [8ea85e1b/09e3d762 agent] Finished rollout in 381ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=380ms finalize=0ms score=0ms teardown=0ms)
+19:40:53    INFO [8ea85e1b] Finished episode in 382ms rollouts=1 failed=0
+19:40:53 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:53    INFO [20d358f8] Starting episode env=rd-triviaqa idx=150
+19:40:53    INFO [20d358f8/ffa0da51 agent] Finished rollout in 534ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=532ms finalize=0ms score=1ms teardown=0ms)
+19:40:53    INFO [20d358f8] Finished episode in 535ms rollouts=1 failed=0
+19:40:53 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:53    INFO [54302e39] Starting episode env=rd-triviaqa idx=151
+19:40:54    INFO [54302e39/6140b02d agent] Finished rollout in 525ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=153 output=12) timing=(boot=0ms setup=0ms agent=524ms finalize=0ms score=0ms teardown=0ms)
+19:40:54    INFO [54302e39] Finished episode in 526ms rollouts=1 failed=0
+19:40:54 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:54    INFO [a307539f] Starting episode env=rd-triviaqa idx=152
+19:40:55    INFO [a307539f/f0789104 agent] Finished rollout in 529ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=144 output=14) timing=(boot=0ms setup=0ms agent=527ms finalize=0ms score=0ms teardown=0ms)
+19:40:55    INFO [a307539f] Finished episode in 529ms rollouts=1 failed=0
+19:40:55 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:40:55    INFO [d5362316] Starting episode env=rd-triviaqa idx=153
+19:40:55    INFO [d5362316/09f1b37f agent] Finished rollout in 490ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=158 output=13) timing=(boot=0ms setup=0ms agent=489ms finalize=0ms score=0ms teardown=0ms)
+19:40:55    INFO [d5362316] Finished episode in 491ms rollouts=1 failed=0
+19:40:55 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:40:55    INFO [61262da6] Starting episode env=rd-triviaqa idx=154
+19:40:56    INFO [61262da6/22d7786c agent] Finished rollout in 420ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=419ms finalize=0ms score=0ms teardown=0ms)
+19:40:56    INFO [61262da6] Finished episode in 421ms rollouts=1 failed=0
+19:40:56 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:56    INFO [cbeaa280] Starting episode env=rd-triviaqa idx=155
+19:40:57    INFO [cbeaa280/1c463e3e agent] Finished rollout in 424ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=423ms finalize=0ms score=0ms teardown=0ms)
+19:40:57    INFO [cbeaa280] Finished episode in 425ms rollouts=1 failed=0
+19:40:57 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:40:57    INFO [0a3e32c1] Starting episode env=rd-triviaqa idx=156
+19:40:57    INFO [0a3e32c1/27eaa475 agent] Finished rollout in 439ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=438ms finalize=0ms score=0ms teardown=0ms)
+19:40:57    INFO [0a3e32c1] Finished episode in 440ms rollouts=1 failed=0
+19:40:57 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:57    INFO [3e099bfb] Starting episode env=rd-triviaqa idx=157
+19:40:58    INFO Cancelled run on client request request_id=38aceb3d9cfa42af8ff06be085ac7605
+19:40:58    INFO [5a364c9e] Starting episode env=rd-triviaqa idx=158
+19:40:59    INFO [5a364c9e/218fe004 agent] Finished rollout in 408ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=407ms finalize=0ms score=0ms teardown=0ms)
+19:40:59    INFO [5a364c9e] Finished episode in 409ms rollouts=1 failed=0
+19:40:59 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:40:59    INFO [988c2287] Starting episode env=rd-triviaqa idx=159
+19:40:59    INFO [988c2287/83b8d25f agent] Finished rollout in 388ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=387ms finalize=0ms score=1ms teardown=0ms)
+19:40:59    INFO [988c2287] Finished episode in 389ms rollouts=1 failed=0
+19:40:59 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:40:59    INFO [823ea339] Starting episode env=rd-triviaqa idx=160
+19:41:00    INFO [823ea339/560c101d agent] Finished rollout in 379ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=377ms finalize=0ms score=0ms teardown=0ms)
+19:41:00    INFO [823ea339] Finished episode in 379ms rollouts=1 failed=0
+19:41:00 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:00    INFO [f4444a2c] Starting episode env=rd-triviaqa idx=161
+19:41:00    INFO [f4444a2c/face11c2 agent] Finished rollout in 369ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=367ms finalize=0ms score=0ms teardown=0ms)
+19:41:00    INFO [f4444a2c] Finished episode in 369ms rollouts=1 failed=0
+19:41:00 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:00    INFO [701e7e0f] Starting episode env=rd-triviaqa idx=162
+19:41:01    INFO [701e7e0f/8a186ba0 agent] Finished rollout in 379ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=10) timing=(boot=0ms setup=0ms agent=377ms finalize=0ms score=0ms teardown=0ms)
+19:41:01    INFO [701e7e0f] Finished episode in 380ms rollouts=1 failed=0
+19:41:01 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:01    INFO [a30cc6f3] Starting episode env=rd-triviaqa idx=163
+19:41:01    INFO [a30cc6f3/b847dfd7 agent] Finished rollout in 377ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=375ms finalize=0ms score=0ms teardown=0ms)
+19:41:01    INFO [a30cc6f3] Finished episode in 377ms rollouts=1 failed=0
+19:41:01 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:01    INFO [a5240b4d] Starting episode env=rd-triviaqa idx=164
+19:41:02    INFO [a5240b4d/b97e3c62 agent] Finished rollout in 367ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=143 output=10) timing=(boot=0ms setup=0ms agent=365ms finalize=0ms score=0ms teardown=0ms)
+19:41:02    INFO [a5240b4d] Finished episode in 368ms rollouts=1 failed=0
+19:41:02 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:02    INFO [49261042] Starting episode env=rd-triviaqa idx=165
+19:41:02    INFO [49261042/1cf1b6ab agent] Finished rollout in 369ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=153 output=9) timing=(boot=0ms setup=0ms agent=368ms finalize=0ms score=1ms teardown=0ms)
+19:41:02    INFO [49261042] Finished episode in 370ms rollouts=1 failed=0
+19:41:02 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:02    INFO [1fc6eeba] Starting episode env=rd-triviaqa idx=166
+19:41:03    INFO [1fc6eeba/2ffa2282 agent] Finished rollout in 778ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=777ms finalize=0ms score=0ms teardown=0ms)
+19:41:03    INFO [1fc6eeba] Finished episode in 779ms rollouts=1 failed=0
+19:41:03 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:03    INFO [e9d56d8e] Starting episode env=rd-triviaqa idx=167
+19:41:04    INFO [e9d56d8e/758dea17 agent] Finished rollout in 476ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=475ms finalize=0ms score=0ms teardown=0ms)
+19:41:04    INFO [e9d56d8e] Finished episode in 476ms rollouts=1 failed=0
+19:41:04    INFO [674ae7cb] Starting episode env=rd-triviaqa idx=168
+19:41:04 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:41:04    INFO [59d9d1d7] Starting episode env=rd-triviaqa idx=169
+19:41:04    INFO [674ae7cb/fedd53ef agent] Finished rollout in 487ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=154 output=11) timing=(boot=0ms setup=1ms agent=484ms finalize=0ms score=0ms teardown=0ms)
+19:41:04    INFO [674ae7cb] Finished episode in 488ms rollouts=1 failed=0
+19:41:04 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:04    INFO [54c2d32d] Starting episode env=rd-triviaqa idx=170
+19:41:04    INFO [59d9d1d7/5e14b0ee agent] Finished rollout in 536ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=535ms finalize=0ms score=0ms teardown=0ms)
+19:41:04    INFO [59d9d1d7] Finished episode in 537ms rollouts=1 failed=0
+19:41:05 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:05    INFO [1a18e4ba] Starting episode env=rd-triviaqa idx=171
+19:41:05    INFO [54c2d32d/b996e2fe agent] Finished rollout in 569ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=152 output=12) timing=(boot=0ms setup=0ms agent=568ms finalize=0ms score=1ms teardown=0ms)
+19:41:05    INFO [54c2d32d] Finished episode in 570ms rollouts=1 failed=0
+19:41:05 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:41:05    INFO [bd0551ed] Starting episode env=rd-triviaqa idx=172
+19:41:05    INFO [1a18e4ba/d07bba4f agent] Finished rollout in 523ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=522ms finalize=0ms score=0ms teardown=0ms)
+19:41:05    INFO [1a18e4ba] Finished episode in 524ms rollouts=1 failed=0
+19:41:05 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:05    INFO [96ad3ba5] Starting episode env=rd-triviaqa idx=173
+19:41:06    INFO [bd0551ed/859894f1 agent] Finished rollout in 609ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=144 output=14) timing=(boot=0ms setup=0ms agent=608ms finalize=0ms score=0ms teardown=0ms)
+19:41:06    INFO [bd0551ed] Finished episode in 610ms rollouts=1 failed=0
+19:41:06 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:41:06    INFO [a10de31e] Starting episode env=rd-triviaqa idx=174
+19:41:06    INFO [96ad3ba5/9266271a agent] Finished rollout in 579ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=153 output=14) timing=(boot=0ms setup=0ms agent=578ms finalize=0ms score=0ms teardown=0ms)
+19:41:06    INFO [96ad3ba5] Finished episode in 579ms rollouts=1 failed=0
+19:41:06 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:41:06    INFO [80d2f6c9] Starting episode env=rd-triviaqa idx=175
+19:41:07    INFO [a10de31e/db3b0695 agent] Finished rollout in 666ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=155 output=14) timing=(boot=0ms setup=0ms agent=665ms finalize=0ms score=1ms teardown=0ms)
+19:41:07    INFO [a10de31e] Finished episode in 667ms rollouts=1 failed=0
+19:41:07 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:41:07    INFO [855e9308] Starting episode env=rd-triviaqa idx=176
+19:41:07    INFO [80d2f6c9/ff111442 agent] Finished rollout in 523ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=151 output=11) timing=(boot=0ms setup=0ms agent=522ms finalize=0ms score=0ms teardown=0ms)
+19:41:07    INFO [80d2f6c9] Finished episode in 524ms rollouts=1 failed=0
+19:41:07 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:07    INFO [7ecdd219] Starting episode env=rd-triviaqa idx=177
+19:41:07    INFO [855e9308/258d6b70 agent] Finished rollout in 513ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=511ms finalize=0ms score=1ms teardown=0ms)
+19:41:07    INFO [855e9308] Finished episode in 513ms rollouts=1 failed=0
+19:41:07 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:07    INFO [292ba3bb] Starting episode env=rd-triviaqa idx=178
+19:41:07    INFO [7ecdd219/01c7b4b0 agent] Finished rollout in 520ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=519ms finalize=0ms score=0ms teardown=0ms)
+19:41:07    INFO [7ecdd219] Finished episode in 521ms rollouts=1 failed=0
+19:41:08 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:08    INFO [e004bdad] Starting episode env=rd-triviaqa idx=179
+19:41:08    INFO Cancelled run on client request request_id=3036fd127bf14e30b726935c0662181c
+19:41:08    INFO Cancelled run on client request request_id=78edf7e4cf0140fd9f7a0e7d2d965877
+19:41:09    INFO [4f2dad72] Starting episode env=rd-triviaqa idx=180
+19:41:09    INFO [4f2dad72/d6c3b637 agent] Finished rollout in 388ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=165 output=9) timing=(boot=0ms setup=0ms agent=386ms finalize=0ms score=0ms teardown=0ms)
+19:41:09    INFO [4f2dad72] Finished episode in 389ms rollouts=1 failed=0
+19:41:09 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:09    INFO [5cc844c7] Starting episode env=rd-triviaqa idx=181
+19:41:10    INFO [5cc844c7/039daae4 agent] Finished rollout in 430ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=148 output=16) timing=(boot=0ms setup=0ms agent=429ms finalize=0ms score=0ms teardown=0ms)
+19:41:10    INFO [5cc844c7] Finished episode in 431ms rollouts=1 failed=0
+19:41:10 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (16,) could not be broadcast to indexing result of shape (72,)
+19:41:10    INFO [0053bfa9] Starting episode env=rd-triviaqa idx=182
+19:41:10    INFO [0053bfa9/986755f6 agent] Finished rollout in 365ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=148 output=9) timing=(boot=0ms setup=0ms agent=364ms finalize=0ms score=0ms teardown=0ms)
+19:41:10    INFO [0053bfa9] Finished episode in 366ms rollouts=1 failed=0
+19:41:10 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:10    INFO [974dadc1] Starting episode env=rd-triviaqa idx=183
+19:41:11    INFO [974dadc1/f00a8911 agent] Finished rollout in 401ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=400ms finalize=0ms score=0ms teardown=0ms)
+19:41:11    INFO [974dadc1] Finished episode in 402ms rollouts=1 failed=0
+19:41:11 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (13,) could not be broadcast to indexing result of shape (69,)
+19:41:11    INFO [cd167a26] Starting episode env=rd-triviaqa idx=184
+19:41:11    INFO [cd167a26/b78666cc agent] Finished rollout in 386ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=151 output=11) timing=(boot=0ms setup=0ms agent=384ms finalize=0ms score=1ms teardown=0ms)
+19:41:11    INFO [cd167a26] Finished episode in 387ms rollouts=1 failed=0
+19:41:11 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:11    INFO [15e88cfd] Starting episode env=rd-triviaqa idx=185
+19:41:12    INFO [15e88cfd/6f3b7c77 agent] Finished rollout in 376ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=151 output=10) timing=(boot=0ms setup=0ms agent=374ms finalize=0ms score=1ms teardown=0ms)
+19:41:12    INFO [15e88cfd] Finished episode in 376ms rollouts=1 failed=0
+19:41:12 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:12    INFO [4f139295] Starting episode env=rd-triviaqa idx=186
+19:41:12    INFO [4f139295/af33b1dc agent] Finished rollout in 364ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=147 output=9) timing=(boot=0ms setup=0ms agent=362ms finalize=0ms score=1ms teardown=0ms)
+19:41:12    INFO [4f139295] Finished episode in 364ms rollouts=1 failed=0
+19:41:12 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:12    INFO [09d2f190] Starting episode env=rd-triviaqa idx=187
+19:41:13    INFO [09d2f190/81749e0e agent] Finished rollout in 367ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=146 output=9) timing=(boot=0ms setup=0ms agent=365ms finalize=0ms score=1ms teardown=0ms)
+19:41:13    INFO [09d2f190] Finished episode in 367ms rollouts=1 failed=0
+19:41:13 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:13    INFO [93799aa0] Starting episode env=rd-triviaqa idx=188
+19:41:13    INFO [93799aa0/9c00ffbb agent] Finished rollout in 536ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=151 output=10) timing=(boot=0ms setup=0ms agent=534ms finalize=0ms score=1ms teardown=0ms)
+19:41:13    INFO [93799aa0] Finished episode in 537ms rollouts=1 failed=0
+19:41:13 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:13    INFO [d10b188f] Starting episode env=rd-triviaqa idx=189
+19:41:14    INFO [d10b188f/0391bec9 agent] Finished rollout in 495ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=11) timing=(boot=0ms setup=0ms agent=493ms finalize=0ms score=1ms teardown=0ms)
+19:41:14    INFO [d10b188f] Finished episode in 495ms rollouts=1 failed=0
+19:41:14    INFO [1a99be53] Starting episode env=rd-triviaqa idx=190
+19:41:14 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:14    INFO [79cba04e] Starting episode env=rd-triviaqa idx=191
+19:41:14    INFO [1a99be53/43e35068 agent] Finished rollout in 563ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=144 output=11) timing=(boot=0ms setup=0ms agent=562ms finalize=0ms score=1ms teardown=0ms)
+19:41:14    INFO [1a99be53] Finished episode in 564ms rollouts=1 failed=0
+19:41:15    INFO [79cba04e/76d261ef agent] Finished rollout in 555ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=146 output=11) timing=(boot=0ms setup=0ms agent=553ms finalize=0ms score=1ms teardown=0ms)
+19:41:15    INFO [79cba04e] Finished episode in 555ms rollouts=1 failed=0
+19:41:15 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:15    INFO [2874be7f] Starting episode env=rd-triviaqa idx=192
+19:41:15 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:15    INFO [2d66851b] Starting episode env=rd-triviaqa idx=193
+19:41:15    INFO [2874be7f/b7b1581e agent] Finished rollout in 589ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=150 output=14) timing=(boot=0ms setup=0ms agent=588ms finalize=0ms score=1ms teardown=0ms)
+19:41:15    INFO [2874be7f] Finished episode in 590ms rollouts=1 failed=0
+19:41:15    INFO [2d66851b/ef23146b agent] Finished rollout in 529ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=528ms finalize=0ms score=1ms teardown=0ms)
+19:41:15    INFO [2d66851b] Finished episode in 530ms rollouts=1 failed=0
+19:41:15 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:41:15    INFO [1ac2c64c] Starting episode env=rd-triviaqa idx=194
+19:41:16 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:16    INFO [4b2f6e7f] Starting episode env=rd-triviaqa idx=195
+19:41:16    INFO [1ac2c64c/9002a581 agent] Finished rollout in 501ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=148 output=9) timing=(boot=0ms setup=0ms agent=499ms finalize=0ms score=0ms teardown=0ms)
+19:41:16    INFO [1ac2c64c] Finished episode in 501ms rollouts=1 failed=0
+19:41:16    INFO [4b2f6e7f/cd43f087 agent] Finished rollout in 500ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=148 output=9) timing=(boot=0ms setup=0ms agent=499ms finalize=0ms score=1ms teardown=0ms)
+19:41:16    INFO [4b2f6e7f] Finished episode in 501ms rollouts=1 failed=0
+19:41:16 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:16    INFO [77d8d2bf] Starting episode env=rd-triviaqa idx=196
+19:41:16 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:16    INFO [c87051be] Starting episode env=rd-triviaqa idx=197
+19:41:17    INFO [77d8d2bf/7888adae agent] Finished rollout in 465ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=150 output=9) timing=(boot=0ms setup=0ms agent=464ms finalize=0ms score=1ms teardown=0ms)
+19:41:17    INFO [77d8d2bf] Finished episode in 466ms rollouts=1 failed=0
+19:41:17 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:17    INFO [5812dd9a] Starting episode env=rd-triviaqa idx=198
+19:41:17    INFO [c87051be/ae662167 agent] Finished rollout in 532ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=531ms finalize=0ms score=1ms teardown=0ms)
+19:41:17    INFO [c87051be] Finished episode in 533ms rollouts=1 failed=0
+19:41:17 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:17    INFO [95cf29c9] Starting episode env=rd-triviaqa idx=199
+19:41:17    INFO [5812dd9a/d5551bc2 agent] Finished rollout in 531ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=530ms finalize=0ms score=0ms teardown=0ms)
+19:41:17    INFO [5812dd9a] Finished episode in 532ms rollouts=1 failed=0
+19:41:17 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:17    INFO [3dc9ea7a] Starting episode env=rd-triviaqa idx=200
+19:41:18    INFO [95cf29c9/87cb9c53 agent] Finished rollout in 509ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=150 output=11) timing=(boot=0ms setup=0ms agent=508ms finalize=0ms score=0ms teardown=0ms)
+19:41:18    INFO [95cf29c9] Finished episode in 510ms rollouts=1 failed=0
+19:41:18 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:18    INFO [0f86dcaa] Starting episode env=rd-triviaqa idx=201
+19:41:18    INFO Cancelled run on client request request_id=e8fbf57895ea45309863c52973570faa
+19:41:18    INFO Cancelled run on client request request_id=5df7de23b45c469a9c8c5498e4342cb4
+19:41:18    INFO [3dc9ea7a/4d4dd9e0 agent] Cancelled the streamed turn after 227ms
+19:41:19    INFO [0fa34a12] Starting episode env=rd-triviaqa idx=202
+19:41:19    INFO [0fa34a12/294086ac agent] Finished rollout in 376ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=150 output=9) timing=(boot=0ms setup=0ms agent=374ms finalize=0ms score=1ms teardown=0ms)
+19:41:19    INFO [0fa34a12] Finished episode in 377ms rollouts=1 failed=0
+19:41:19 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:19    INFO [19670626] Starting episode env=rd-triviaqa idx=203
+19:41:20    INFO [19670626/c28adfed agent] Finished rollout in 407ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=153 output=14) timing=(boot=0ms setup=0ms agent=406ms finalize=0ms score=1ms teardown=0ms)
+19:41:20    INFO [19670626] Finished episode in 408ms rollouts=1 failed=0
+19:41:20 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:41:20    INFO [188e653f] Starting episode env=rd-triviaqa idx=204
+19:41:20    INFO [188e653f/99e0e8cf agent] Finished rollout in 369ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=149 output=9) timing=(boot=0ms setup=0ms agent=367ms finalize=0ms score=1ms teardown=0ms)
+19:41:20    INFO [188e653f] Finished episode in 369ms rollouts=1 failed=0
+19:41:20 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:20    INFO [e7f12c28] Starting episode env=rd-triviaqa idx=205
+19:41:21    INFO [e7f12c28/f16e8610 agent] Finished rollout in 363ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=144 output=9) timing=(boot=0ms setup=0ms agent=361ms finalize=0ms score=1ms teardown=0ms)
+19:41:21    INFO [e7f12c28] Finished episode in 364ms rollouts=1 failed=0
+19:41:21 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:21    INFO [e98c5a2c] Starting episode env=rd-triviaqa idx=206
+19:41:21    INFO [e98c5a2c/dba6d9a0 agent] Finished rollout in 508ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=146 output=23) timing=(boot=0ms setup=0ms agent=506ms finalize=0ms score=1ms teardown=0ms)
+19:41:21    INFO [e98c5a2c] Finished episode in 508ms rollouts=1 failed=0
+19:41:22 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (23,) could not be broadcast to indexing result of shape (79,)
+19:41:22    INFO [05af539c] Starting episode env=rd-triviaqa idx=207
+19:41:22    INFO [05af539c/da82fb00 agent] Finished rollout in 397ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=148 output=11) timing=(boot=0ms setup=0ms agent=395ms finalize=0ms score=1ms teardown=0ms)
+19:41:22    INFO [05af539c] Finished episode in 397ms rollouts=1 failed=0
+19:41:22 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:22    INFO [4a71f8b9] Starting episode env=rd-triviaqa idx=208
+19:41:22    INFO [4a71f8b9/29572222 agent] Finished rollout in 390ms stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=156 output=11) timing=(boot=0ms setup=0ms agent=389ms finalize=0ms score=1ms teardown=0ms)
+19:41:22    INFO [4a71f8b9] Finished episode in 391ms rollouts=1 failed=0
+19:41:23 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:23    INFO [a7cccd6b] Starting episode env=rd-triviaqa idx=209
+19:41:23    INFO [a7cccd6b/37b6df4a agent] Finished rollout in 362ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=148 output=9) timing=(boot=0ms setup=0ms agent=360ms finalize=0ms score=1ms teardown=0ms)
+19:41:23    INFO [a7cccd6b] Finished episode in 362ms rollouts=1 failed=0
+19:41:23 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:23    INFO [cc2dcdb3] Starting episode env=rd-triviaqa idx=210
+19:41:24    INFO [cc2dcdb3/9e7eff44 agent] Finished rollout in 562ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=560ms finalize=0ms score=0ms teardown=0ms)
+19:41:24    INFO [cc2dcdb3] Finished episode in 562ms rollouts=1 failed=0
+19:41:24 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:24    INFO [f3d4c994] Starting episode env=rd-triviaqa idx=211
+19:41:24    INFO [d1a5200f] Starting episode env=rd-triviaqa idx=212
+19:41:24    INFO [f3d4c994/0918b667 agent] Finished rollout in 512ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=150 output=12) timing=(boot=0ms setup=0ms agent=511ms finalize=0ms score=0ms teardown=0ms)
+19:41:24    INFO [f3d4c994] Finished episode in 513ms rollouts=1 failed=0
+19:41:24 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:41:24    INFO [20aeff42] Starting episode env=rd-triviaqa idx=213
+19:41:25    INFO [d1a5200f/30ae777a agent] Finished rollout in 561ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=153 output=11) timing=(boot=0ms setup=0ms agent=559ms finalize=0ms score=1ms teardown=0ms)
+19:41:25    INFO [d1a5200f] Finished episode in 562ms rollouts=1 failed=0
+19:41:25 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:25    INFO [a86e4e32] Starting episode env=rd-triviaqa idx=214
+19:41:25    INFO [20aeff42/49bcf7cd agent] Finished rollout in 689ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=154 output=14) timing=(boot=0ms setup=0ms agent=688ms finalize=0ms score=0ms teardown=0ms)
+19:41:25    INFO [20aeff42] Finished episode in 690ms rollouts=1 failed=0
+19:41:25 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (14,) could not be broadcast to indexing result of shape (70,)
+19:41:25    INFO [f8c00f4e] Starting episode env=rd-triviaqa idx=215
+19:41:26    INFO [a86e4e32/214876cf agent] Finished rollout in 553ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=156 output=10) timing=(boot=0ms setup=0ms agent=551ms finalize=0ms score=1ms teardown=0ms)
+19:41:26    INFO [a86e4e32] Finished episode in 554ms rollouts=1 failed=0
+19:41:26 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:26    INFO [b4ec3229] Starting episode env=rd-triviaqa idx=216
+19:41:26    INFO [f8c00f4e/e41a051a agent] Finished rollout in 495ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=147 output=9) timing=(boot=0ms setup=0ms agent=493ms finalize=0ms score=0ms teardown=0ms)
+19:41:26    INFO [f8c00f4e] Finished episode in 495ms rollouts=1 failed=0
+19:41:26 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:26    INFO [eb4ecbad] Starting episode env=rd-triviaqa idx=217
+19:41:26    INFO [b4ec3229/c1a6c4a4 agent] Finished rollout in 554ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=159 output=12) timing=(boot=0ms setup=0ms agent=553ms finalize=0ms score=1ms teardown=0ms)
+19:41:26    INFO [b4ec3229] Finished episode in 555ms rollouts=1 failed=0
+19:41:26 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (12,) could not be broadcast to indexing result of shape (68,)
+19:41:26    INFO [f38ecab5] Starting episode env=rd-triviaqa idx=218
+19:41:27    INFO [eb4ecbad/03462162 agent] Finished rollout in 609ms stop=agent_completed turns=1 branches=1 reward=7.995 rewards=(rd_reward=7.995) metrics=(correct=0 format_ok=1 confidence=0.5) tokens=(input=158 output=16) timing=(boot=0ms setup=0ms agent=608ms finalize=0ms score=0ms teardown=0ms)
+19:41:27    INFO [eb4ecbad] Finished episode in 610ms rollouts=1 failed=0
+19:41:27 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (16,) could not be broadcast to indexing result of shape (72,)
+19:41:27    INFO [62768e60] Starting episode env=rd-triviaqa idx=219
+19:41:27    INFO [f38ecab5/3e5a58e3 agent] Finished rollout in 811ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=21) timing=(boot=0ms setup=0ms agent=810ms finalize=0ms score=1ms teardown=0ms)
+19:41:27    INFO [f38ecab5] Finished episode in 812ms rollouts=1 failed=0
+19:41:27    INFO [62768e60/18869498 agent] Finished rollout in 468ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=170 output=10) timing=(boot=0ms setup=0ms agent=467ms finalize=0ms score=0ms teardown=0ms)
+19:41:27    INFO [62768e60] Finished episode in 469ms rollouts=1 failed=0
+19:41:27 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (21,) could not be broadcast to indexing result of shape (77,)
+19:41:27    INFO [2175d443] Starting episode env=rd-triviaqa idx=220
+19:41:28 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (10,) could not be broadcast to indexing result of shape (66,)
+19:41:28    INFO [f7eb8819] Starting episode env=rd-triviaqa idx=221
+19:41:28    INFO [2175d443/2efd9099 agent] Finished rollout in 449ms stop=agent_completed turns=1 branches=1 reward=12.198 rewards=(rd_reward=12.198) metrics=(correct=1 format_ok=1 confidence=0.9) tokens=(input=166 output=9) timing=(boot=0ms setup=0ms agent=448ms finalize=0ms score=1ms teardown=0ms)
+19:41:28    INFO [2175d443] Finished episode in 450ms rollouts=1 failed=0
+19:41:28 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (9,) could not be broadcast to indexing result of shape (65,)
+19:41:28    INFO [e1543ad5] Starting episode env=rd-triviaqa idx=222
+19:41:28    INFO [f7eb8819/83dd7f7c agent] Finished rollout in 529ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=153 output=11) timing=(boot=0ms setup=0ms agent=527ms finalize=0ms score=1ms teardown=0ms)
+19:41:28    INFO [f7eb8819] Finished episode in 529ms rollouts=1 failed=0
+19:41:28 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:41:28    INFO [f3516507] Starting episode env=rd-triviaqa idx=223
+19:41:29    INFO Cancelled run on client request request_id=5028f6b74074439c9894a148c9348952
+19:41:29    INFO Cancelled run on client request request_id=ccf077f7f31d46ac9a03c5ac89c0819a
+19:41:32    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-zpje6ftt/0
+19:41:32    INFO Stopped interception server url=http://127.0.0.1:44741
+19:41:32    INFO The sample server stopped; stopping the env worker pool
+19:41:33    INFO Stopped env worker pool address=tcp://127.0.0.1:40127

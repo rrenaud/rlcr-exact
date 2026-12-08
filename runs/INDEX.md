@@ -430,3 +430,4 @@
 | 2026-12-08 | rlcr-rd-port | run-20261208T032152Z-fc6833b5ad | Qwen2.5-3B memory fit, retry with max_model_len 4096: rd_tree_lr and rd_sampled_lr at probe size (10 real-size steps) | cancelled | — |
 | 2026-12-08 | rlcr-rd-port | run-20261208T033111Z-990b953e44 | matched RD setting smoke at Qwen2.5-3B: rd_match_tree (patch objective + menu KL 0.05) and rd_match_sampled (k=4, TRL KL shaping), 10 steps of 8 questions x 1 answer, sync, T 0.6/top-p 0.9 answers, offload=full | cancelled | — |
 | 2026-12-08 | rlcr-rd-port | run-20261208T033202Z-026e72fd41 | matched RD setting smoke at Qwen2.5-3B (retry: absolute ids path): rd_match_tree and rd_match_sampled, 10 steps of 8 x 1, sync | failed | — |
+| 2026-12-08 | rlcr-rd-port | run-20261208T033419Z-e5ce0130f8 | matched RD setting smoke at Qwen2.5-3B (retry 2: untruncated trained tokens skip the mask check; passes): rd_match_tree, rd_match_sampled, rd_match_tree_p8 (8 optimizer steps per batch), 10 steps each | ok | — |
