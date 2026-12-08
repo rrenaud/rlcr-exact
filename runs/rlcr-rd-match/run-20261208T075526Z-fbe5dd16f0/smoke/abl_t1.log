@@ -1,0 +1,29 @@
+/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/packages/prime-rl-configs/src/prime_rl/configs/components/trainer/base.py:93: UserWarning: Gradient clipping prevents optimizer-in-backward overlap with CPU optimizer offload. Automatically setting optim.max_norm to None (disabled).
+  warnings.warn(
+[2m02:05:27[0m [1m   INFO[0m [1m[22mStarting RL run[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mTraining from scratch, cleaning any stale rollouts and broadcasts[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mPre-downloading model Qwen/Qwen2.5-3B-Instruct[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mConfigs:
+  Command:          /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/command.txt
+  Launch TOML:      /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/rl.toml
+  rl:               /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/resolved/rl.json
+  trainer:          /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/resolved/trainer.json
+  orchestrator:     /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/resolved/orchestrator.json
+  engine:           /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/resolved/engine.json
+  router:           /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/resolved/router.json
+  envs:             /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/resolved/envs/*/*.json
+   rd-triviaqa:     /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/configs/attempt_1/resolved/envs/train/rd-triviaqa.json[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mLogs:
+  Trainer:          tail -F /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/logs/attempt_1/trainer.log
+   All ranks:       tail -F /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/logs/attempt_1/trainer/torchrun/*/*/*/*.log
+  Orchestrator:     tail -F /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/logs/attempt_1/orchestrator.log
+  Inference:        tail -F /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/logs/attempt_1/inference.log
+  Envs:             tail -F /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/logs/attempt_1/envs/*/*.log
+   rd-triviaqa:     tail -F /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-fbe5dd16f0/smoke/abl_t1/rd-triviaqa--qwen2.5-3b-instruct--a8cc9448/logs/attempt_1/envs/train/rd-triviaqa.log[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mUsing local->physical GPU mapping: {0: 'GPU-c758e32a-603a-ca7d-be55-092bfc96fc25', 1: 'GPU-c758e32a-603a-ca7d-be55-092bfc96fc25'}[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mStarting inference on GPU(s) GPU-c758e32a-603a-ca7d-be55-092bfc96fc25[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mStarting rd-triviaqa env worker pool[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m02:05:27[0m [1m   INFO[0m [1m[22mStarting trainer on GPU(s) GPU-c758e32a-603a-ca7d-be55-092bfc96fc25[0m[0m
+[2m02:05:27[0m [32m[1mSUCCESS[0m [32m[1m[22mLauncher complete[0m[0m
+[2m02:06:50[0m [32m[1mSUCCESS[0m [32m[1m[22mTraining finished![0m[0m

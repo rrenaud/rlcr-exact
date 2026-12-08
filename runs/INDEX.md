@@ -440,3 +440,4 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-cd64fb47af | rd_match_tree_p8_s3: matched exact arm, seed 3 (noise floor for the ablations) (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-052d2f0239 | abl_lr8e5: ablation of the exact arm: 1 optimizer step per batch at lr 8e-5 instead of 8 passes at 1e-5 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-b9645e00c1 | abl_alpha32: ablation of the exact arm: default LoRA alpha 32, 1 step per batch, lr 2e-5 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
+| 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-fbe5dd16f0 | abl_t1: ablation of the exact arm: answers at T 1.0 / top-p 1.0 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
