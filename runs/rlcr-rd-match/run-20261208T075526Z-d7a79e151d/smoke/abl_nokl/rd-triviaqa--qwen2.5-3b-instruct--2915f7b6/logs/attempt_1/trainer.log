@@ -1,0 +1,73 @@
+[trainer0]:W1208 02:53:06.389000 552644 .venv/lib/python3.12/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[trainer0]:W1208 02:53:06.389000 552644 .venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[trainer0]:W1208 02:53:06.389000 552644 .venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[trainer0]:W1208 02:53:06.503000 552644 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[trainer0]:W1208 02:53:06.521000 552644 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[trainer0]:[2m02:53:10[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-d7a79e151d/smoke/abl_nokl/rd-triviaqa--qwen2.5-3b-instruct--2915f7b6)[0m[0m
+[trainer0]:[2m02:53:10[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[trainer0]:[2m02:53:10[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[trainer0]:[2m02:53:10[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-d7a79e151d/smoke/abl_nokl/rd-triviaqa--qwen2.5-3b-instruct--2915f7b6)[0m[0m
+[trainer0]:[2m02:53:10[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[trainer0]:[2m02:53:10[0m [1m   INFO[0m [1m[22mUsing Gloo backend for CPU and NCCL backend for GPU[0m[0m
+[trainer0]:[2m02:53:11[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mCPU optimizer uses 32 intra-op threads (32 CPUs in this rank's affinity mask, 1 local ranks)[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='full' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=8.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mLoading model Qwen/Qwen2.5-3B-Instruct using Qwen2ForCausalLM to meta device[0m[0m
+[trainer0]:[2m02:53:11[0m [33m[1mWARNING[0m [33m[1m[22mSkipping runtime model fusions because LoRA targets the unfused projections[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mInjecting chunked LM head with chunk size 8192[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mLoRA enabled: 14,966,784 adapter params on 252 modules (3,100,905,472 total)[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mApplied full activation checkpointing to 36 layers (freq=1)[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mCompiled 36 layers (fullgraph=False, mode=None)[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mBuilding 1-D device mesh with ['dp_shard'], [1][0m[0m
+[trainer0]:[2m02:53:11[0m [33m[1mWARNING[0m [33m[1m[22mModel uses tied word embeddings, so skipping the last-layer no-reshard optimization.[0m[0m
+[trainer0]:[2m02:53:11[0m [1m   INFO[0m [1m[22mLoading weights using HF DCP from /scratch/hf/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mInitializing loss function (type='custom' import_path='rlcr_prime.loss.rlcr_loss' kwargs={'mode': 'tree', 'tree_kl': 0.0} candidate_token_ids=[])[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mInitializing optimizer (lr=1e-05 weight_decay=0.0 max_norm=None passes=8 type='adamw' betas1=0.9 betas2=0.999 eps=1e-08)[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mCPU optimizer step allocated 0.06 GiB of pageable FP32 masters; persistent GPU parameters use configured compute dtypes[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mUsing CPU offload for gradients and the optimizer step[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mLoading native read-only-gradient multi-tensor CPU AdamW kernel[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mNative full offload uses pageable FP32 gradients and bounded mixed-dtype transfer rings (4 D2H slots, 4 H2D slots, 0.11 GiB pinned, 0.06 GiB pageable accumulator)[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mInitializing scheduler (type='constant' start_step=0)[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=1)[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mInitializing data loader (fake=None num_workers=1 pad_to_seq_len=False)[0m[0m
+[trainer0]:[2m02:53:13[0m [33m[1mWARNING[0m [33m[1m[22mPeak FLOPS undefined for `NVIDIA GeForce RTX 4090`. Falling back to A100 (312 TFLOPS)[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mStarting training loop (max_steps=3)[0m[0m
+[trainer0]:[2m02:53:13[0m [1m   INFO[0m [1m[22mBroadcasting startup policy weights (v0) to inference engines[0m[0m
+[trainer0]:[2m02:53:28[0m [1m   INFO[0m [1m[22mWarming up the trainer[0m[0m
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2762: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'norms.py:35'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+[trainer0]:
+[trainer0]:This call originates from:
+[trainer0]:  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/models/layers/norms.py", line 35, in forward
+[trainer0]:    quack_fn = get_quack_rmsnorm() if hidden_states.is_cuda else None
+[trainer0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[trainer0]:
+[trainer0]:  torch._dynamo.utils.warn_once(msg)
+[trainer0]:[rank0]:W1208 02:53:29.166000 552644 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] 
+[trainer0]:[rank0]:W1208 02:53:29.166000 552644 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] Detected that context_fn is passed to torch.utils.checkpoint under torch.compile.
+[trainer0]:[rank0]:W1208 02:53:29.166000 552644 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] Please make sure the checkpointed region does not contain in-place ops (e.g. torch.relu_).
+[trainer0]:[rank0]:W1208 02:53:29.166000 552644 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] 
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:[2m02:53:35[0m [1m   INFO[0m [1m[22mWarmed up the trainer in 7.0s (peak memory 19.6 GiB)[0m[0m
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:[2m02:53:44[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0136 > 1.01 (occurrence 1); inference mass 0.8112, max |log pi - log mu| 0.5776; log pi [-14.732, -13.162, -8.894, -2.692, -4.176, -2.693, -2.787, -1.683, -1.267, -1.12, -4.919]; log mu [-14.75, -9.293, -8.746, -2.464, -4.017, -2.613, -2.801, -1.734, -1.568, -1.698, -5.196][0m[0m
+[trainer0]:[2m02:53:47[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0183 > 1.01 (occurrence 2); inference mass 0.8112, max |log pi - log mu| 0.5313; log pi [-14.941, -12.314, -8.712, -2.49, -4.05, -2.566, -2.819, -1.722, -1.254, -1.167, -5.136]; log mu [-14.75, -9.293, -8.746, -2.464, -4.017, -2.613, -2.801, -1.734, -1.568, -1.698, -5.196][0m[0m
+[trainer0]:[2m02:53:49[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0183 > 1.01 (occurrence 3); inference mass 0.8112, max |log pi - log mu| 0.5638; log pi [-15.0, -11.043, -8.19, -1.9, -3.719, -2.332, -2.648, -1.692, -1.33, -1.509, -5.047]; log mu [-14.75, -9.293, -8.746, -2.464, -4.017, -2.613, -2.801, -1.734, -1.568, -1.698, -5.196][0m[0m
+[trainer0]:[2m02:53:50[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0128 > 1.01 (occurrence 4); inference mass 0.8112, max |log pi - log mu| 0.6012; log pi [-14.987, -10.722, -8.071, -1.863, -3.704, -2.233, -2.702, -1.709, -1.505, -1.383, -5.416]; log mu [-14.75, -9.293, -8.746, -2.464, -4.017, -2.613, -2.801, -1.734, -1.568, -1.698, -5.196][0m[0m
+[trainer0]:[2m02:53:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   38.4s | Loss -481.1819 | Entropy 0.1260 | LR 1.00e-05 | Throughput 1776 tokens/s | MFU 7.2% | MFU 6DN 10.6% | Peak Mem. 19.6 GiB (allocated 19.5)[0m[0m
+[trainer0]:[2m02:53:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m02:54:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   16.4s | Loss -422.2867 | Entropy 0.1197 | LR 1.00e-05 | Throughput 2384 tokens/s | MFU 9.6% | MFU 6DN 14.2% | Peak Mem. 19.6 GiB (allocated 19.5)[0m[0m
+[trainer0]:[2m02:54:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m02:54:17[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0128 > 1.01 (occurrence 5); inference mass 0.9998, max |log pi - log mu| 0.4281; log pi [-14.89, -29.174, -14.907, -12.149, -12.44, -9.268, -8.64, -5.843, -4.067, -2.492, -0.095]; log mu [-14.779, -28.835, -14.879, -11.835, -11.754, -8.804, -7.955, -5.563, -3.639, -2.35, -0.135][0m[0m
+[trainer0]:[2m02:54:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   13.5s | Loss -333.8327 | Entropy 0.1822 | LR 1.00e-05 | Throughput 2923 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 19.6 GiB (allocated 19.5)[0m[0m
+[trainer0]:[2m02:54:22[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m02:54:22[0m [1m   INFO[0m [1m[22mPeak memory: 19.6 GiB[0m[0m
+[trainer0]:[2m02:54:22[0m [32m[1mSUCCESS[0m [32m[1m[22mRL trainer finished at step 3[0m[0m
+[trainer0]:[2m02:54:22[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075526Z-d7a79e151d/smoke/abl_nokl/rd-triviaqa--qwen2.5-3b-instruct--2915f7b6/monitors/file/metrics.jsonl[0m[0m
