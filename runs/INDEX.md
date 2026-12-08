@@ -438,3 +438,4 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T041319Z-4a8cc29309 | held-out eval of the four matched RD runs (steps 100/200/256) and the 3B base: 512 patch eval questions x 4, T 0.6 top-p 0.9, 11-bin ECE | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T074126Z-6a08f643fb | rd_match_tree_p8_s2: matched RD setting at Qwen2.5-3B, 8 optimizer steps per batch, seed 2 (shuffled question order); smoke + stall watchdog | failed | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-cd64fb47af | rd_match_tree_p8_s3: matched exact arm, seed 3 (noise floor for the ablations) (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
+| 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-052d2f0239 | abl_lr8e5: ablation of the exact arm: 1 optimizer step per batch at lr 8e-5 instead of 8 passes at 1e-5 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
