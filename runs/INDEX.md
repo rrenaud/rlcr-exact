@@ -445,3 +445,5 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T075527Z-669faaae9e | abl_async: ablation of the exact arm: async, staleness 1 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-lora-ablation-B | run-20261207T062423Z-bc350490fe | [beast] B2 exact (W 0.0054 s202) at lr 1.2e-4 (half B2: 2x layers), LoRA r4 all layers 0-27, Beast | ok | step600 0.162 / 0.836 |
 | 2026-12-08 | rlcr-rd-match | run-20261208T075735Z-b50d21f48d | abl_notree: ablation of the exact arm: no menu tree, no custom loss (fork mode exact: 11 branch samples per answer, mu-weighted credit, KL in the rewards, stock IPO); 8 passes, matched RD setting otherwise; smoke + stall watchdog | ok | — |
+| 2026-12-08 | rlcr-rd-match | run-20261208T083155Z-cc37a46bfc | rd_match_sampled_p8 rerun with the prefix-cache salt fix (088d7b8): the first run's confidences were sampled under partly stale KV | ok | — |
+| 2026-12-08 | rlcr-rd-match | run-20261208T083155Z-0916a0e49f | held-out eval (step 256) of exact seeds 2-3, six ablations and the salted sampled rerun, with the earlier evals: 512 patch eval questions x 4, RD protocol | ok | — |
