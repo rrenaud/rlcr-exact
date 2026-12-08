@@ -436,3 +436,4 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T034232Z-bd226808e0 | rd_match_tree: Rewarding Doubt minimal_diff setting at Qwen2.5-3B (1,024 questions, 8x1 per step, 256 steps, lr 1e-5, LoRA alpha 8, KL 0.05 to base, sync); smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T034232Z-8cf273352b | rd_match_sampled: Rewarding Doubt minimal_diff setting at Qwen2.5-3B (1,024 questions, 8x1 per step, 256 steps, lr 1e-5, LoRA alpha 8, KL 0.05 to base, sync); smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T041319Z-4a8cc29309 | held-out eval of the four matched RD runs (steps 100/200/256) and the 3B base: 512 patch eval questions x 4, T 0.6 top-p 0.9, 11-bin ECE | ok | — |
+| 2026-12-08 | rlcr-rd-match | run-20261208T074126Z-6a08f643fb | rd_match_tree_p8_s2: matched RD setting at Qwen2.5-3B, 8 optimizer steps per batch, seed 2 (shuffled question order); smoke + stall watchdog | failed | — |
