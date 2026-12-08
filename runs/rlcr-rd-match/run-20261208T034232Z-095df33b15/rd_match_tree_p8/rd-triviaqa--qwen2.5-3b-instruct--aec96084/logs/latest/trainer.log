@@ -1,0 +1,610 @@
+[trainer0]:W1207 19:44:27.749000 3432175 .venv/lib/python3.12/site-packages/torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+[trainer0]:W1207 19:44:27.750000 3432175 .venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+[trainer0]:W1207 19:44:27.750000 3432175 .venv/lib/python3.12/site-packages/torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+[trainer0]:W1207 19:44:27.861000 3432175 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[trainer0]:W1207 19:44:27.879000 3432175 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T034232Z-095df33b15/rd_match_tree_p8/rd-triviaqa--qwen2.5-3b-instruct--aec96084)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T034232Z-095df33b15/rd_match_tree_p8/rd-triviaqa--qwen2.5-3b-instruct--aec96084)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mUsing Gloo backend for CPU and NCCL backend for GPU[0m[0m
+[trainer0]:[2m19:44:32[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mCPU optimizer uses 32 intra-op threads (32 CPUs in this rank's affinity mask, 1 local ranks)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='full' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=8.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mLoading model Qwen/Qwen2.5-3B-Instruct using Qwen2ForCausalLM to meta device[0m[0m
+[trainer0]:[2m19:44:32[0m [33m[1mWARNING[0m [33m[1m[22mSkipping runtime model fusions because LoRA targets the unfused projections[0m[0m
+[trainer0]:[2m19:44:32[0m [1m   INFO[0m [1m[22mInjecting chunked LM head with chunk size 8192[0m[0m
+[trainer0]:[2m19:44:33[0m [1m   INFO[0m [1m[22mLoRA enabled: 14,966,784 adapter params on 252 modules (3,100,905,472 total)[0m[0m
+[trainer0]:[2m19:44:33[0m [1m   INFO[0m [1m[22mApplied full activation checkpointing to 36 layers (freq=1)[0m[0m
+[trainer0]:[2m19:44:33[0m [1m   INFO[0m [1m[22mCompiled 36 layers (fullgraph=False, mode=None)[0m[0m
+[trainer0]:[2m19:44:33[0m [1m   INFO[0m [1m[22mBuilding 1-D device mesh with ['dp_shard'], [1][0m[0m
+[trainer0]:[2m19:44:33[0m [33m[1mWARNING[0m [33m[1m[22mModel uses tied word embeddings, so skipping the last-layer no-reshard optimization.[0m[0m
+[trainer0]:[2m19:44:33[0m [1m   INFO[0m [1m[22mLoading weights using HF DCP from /scratch/hf/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1[0m[0m
+[trainer0]:[2m19:44:34[0m [1m   INFO[0m [1m[22mInitializing loss function (type='custom' import_path='rlcr_prime.loss.rlcr_loss' kwargs={'mode': 'tree', 'tree_kl': 0.05} candidate_token_ids=[])[0m[0m
+[trainer0]:[2m19:44:34[0m [1m   INFO[0m [1m[22mInitializing optimizer (lr=1e-05 weight_decay=0.0 max_norm=None passes=8 type='adamw' betas1=0.9 betas2=0.999 eps=1e-08)[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mCPU optimizer step allocated 0.06 GiB of pageable FP32 masters; persistent GPU parameters use configured compute dtypes[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mUsing CPU offload for gradients and the optimizer step[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mLoading native read-only-gradient multi-tensor CPU AdamW kernel[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mNative full offload uses pageable FP32 gradients and bounded mixed-dtype transfer rings (4 D2H slots, 4 H2D slots, 0.11 GiB pinned, 0.06 GiB pageable accumulator)[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mInitializing scheduler (type='constant' start_step=0)[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mInitializing data loader (fake=None num_workers=1 pad_to_seq_len=False)[0m[0m
+[trainer0]:[2m19:44:35[0m [33m[1mWARNING[0m [33m[1m[22mPeak FLOPS undefined for `NVIDIA GeForce RTX 4090`. Falling back to A100 (312 TFLOPS)[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mStarting training loop (max_steps=256)[0m[0m
+[trainer0]:[2m19:44:35[0m [1m   INFO[0m [1m[22mBroadcasting startup policy weights (v0) to inference engines[0m[0m
+[trainer0]:[2m19:44:50[0m [1m   INFO[0m [1m[22mWarming up the trainer[0m[0m
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2762: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'norms.py:35'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+[trainer0]:
+[trainer0]:This call originates from:
+[trainer0]:  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/trainer/models/layers/norms.py", line 35, in forward
+[trainer0]:    quack_fn = get_quack_rmsnorm() if hidden_states.is_cuda else None
+[trainer0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[trainer0]:
+[trainer0]:  torch._dynamo.utils.warn_once(msg)
+[trainer0]:[rank0]:W1207 19:44:51.467000 3432175 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] 
+[trainer0]:[rank0]:W1207 19:44:51.467000 3432175 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] Detected that context_fn is passed to torch.utils.checkpoint under torch.compile.
+[trainer0]:[rank0]:W1207 19:44:51.467000 3432175 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] Please make sure the checkpointed region does not contain in-place ops (e.g. torch.relu_).
+[trainer0]:[rank0]:W1207 19:44:51.467000 3432175 .venv/lib/python3.12/site-packages/torch/_logging/_internal.py:1394] [0/0] 
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:[2m19:44:57[0m [1m   INFO[0m [1m[22mWarmed up the trainer in 6.9s (peak memory 19.6 GiB)[0m[0m
+[trainer0]:[2m19:45:01[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0105 > 1.01 (occurrence 1); inference mass 0.9990, max |log pi - log mu| 0.0747; log pi [-16.075, -30.599, -17.741, -16.331, -15.937, -13.689, -11.609, -8.307, -6.068, -1.303, -0.306]; log mu [-16.259, -30.421, -18.01, -16.593, -16.188, -13.846, -11.748, -8.389, -6.127, -1.378, -0.295][0m[0m
+[trainer0]:/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/torch/distributed/fsdp/_fully_shard/_fsdp_state.py:336: UserWarning: FSDP2-wrapped module (FSDPQwen2ForCausalLM) returned a view tensor. An in-place op on this view (e.g., `x += y`) will silently drop the pre-backward hook and skip the all-gather, which can cause backward to fail or produce wrong gradients. Use out-of-place ops (`out = out + y`, not `out += y`) or `.clone()` the output before any in-place op.
+[trainer0]:  output = self._register_pre_backward_hook(output)
+[trainer0]:[2m19:45:02[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0105 > 1.01 (occurrence 2); inference mass 0.9990, max |log pi - log mu| 0.0747; log pi [-16.075, -30.599, -17.741, -16.331, -15.937, -13.689, -11.609, -8.307, -6.068, -1.303, -0.306]; log mu [-16.259, -30.421, -18.01, -16.593, -16.188, -13.846, -11.748, -8.389, -6.127, -1.378, -0.295][0m[0m
+[trainer0]:[2m19:45:03[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0202 > 1.01 (occurrence 3); inference mass 0.9990, max |log pi - log mu| 0.2925; log pi [-16.197, -30.212, -17.959, -16.655, -16.301, -14.011, -11.966, -8.643, -6.42, -1.36, -0.272]; log mu [-16.259, -30.421, -18.01, -16.593, -16.188, -13.846, -11.748, -8.389, -6.127, -1.378, -0.295][0m[0m
+[trainer0]:[2m19:45:06[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0120 > 1.01 (occurrence 4); inference mass 0.9990, max |log pi - log mu| 0.1950; log pi [-16.042, -30.043, -17.814, -16.357, -15.944, -13.541, -11.5, -8.204, -5.979, -1.183, -0.353]; log mu [-16.259, -30.421, -18.01, -16.593, -16.188, -13.846, -11.748, -8.389, -6.127, -1.378, -0.295][0m[0m
+[trainer0]:[2m19:45:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   32.6s | Loss -211.4402 | Entropy 0.1196 | LR 1.00e-05 | Throughput 1489 tokens/s | MFU 6.0% | MFU 6DN 8.9% | Peak Mem. 19.3 GiB (allocated 19.2)[0m[0m
+[trainer0]:[2m19:45:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:45:16[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0136 > 1.01 (occurrence 5); inference mass 0.9997, max |log pi - log mu| 0.1092; log pi [-20.432, -36.288, -14.269, -13.074, -12.93, -12.669, -10.197, -7.25, -5.457, -2.208, -0.107]; log mu [-20.281, -36.46, -14.286, -13.177, -12.917, -12.829, -10.327, -7.354, -5.552, -2.317, -0.109][0m[0m
+[trainer0]:[2m19:45:19[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0150 > 1.01 (occurrence 6); inference mass 0.9997, max |log pi - log mu| 0.3277; log pi [-20.64, -36.741, -14.286, -13.274, -13.065, -12.921, -10.516, -7.613, -5.88, -2.519, -0.071]; log mu [-20.281, -36.46, -14.286, -13.177, -12.917, -12.829, -10.327, -7.354, -5.552, -2.317, -0.109][0m[0m
+[trainer0]:[2m19:45:21[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 8.1s for a batch, at least as long as its 5.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m19:45:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   13.8s | Loss -193.7005 | Entropy 0.1411 | LR 1.00e-05 | Throughput 2525 tokens/s | MFU 10.2% | MFU 6DN 15.1% | Peak Mem. 20.1 GiB (allocated 20.1)[0m[0m
+[trainer0]:[2m19:45:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:45:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   10.2s | Loss -208.9056 | Entropy 0.1999 | LR 1.00e-05 | Throughput 2524 tokens/s | MFU 10.2% | MFU 6DN 15.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:45:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:45:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |   10.2s | Loss -218.5337 | Entropy 0.1699 | LR 1.00e-05 | Throughput 2562 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:45:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:45:47[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0130 > 1.01 (occurrence 7); inference mass 0.9984, max |log pi - log mu| 0.1581; log pi [-21.144, -37.239, -15.452, -14.797, -14.891, -13.336, -11.355, -8.249, -6.147, -1.017, -0.432]; log mu [-21.146, -37.246, -15.383, -14.69, -14.923, -13.414, -11.487, -8.372, -6.18, -1.175, -0.375][0m[0m
+[trainer0]:[2m19:45:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 5 |   10.7s | Loss -216.7808 | Entropy 0.1835 | LR 1.00e-05 | Throughput 2621 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:45:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:46:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 6 |   10.2s | Loss -320.7345 | Entropy 0.1015 | LR 1.00e-05 | Throughput 2497 tokens/s | MFU 10.1% | MFU 6DN 14.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:46:02[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:46:11[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0119 > 1.01 (occurrence 8); inference mass 0.9998, max |log pi - log mu| 1.1160; log pi [-16.149, -31.938, -18.299, -15.897, -16.489, -13.276, -12.86, -9.217, -7.571, -0.26, -1.426]; log mu [-16.27, -31.384, -18.101, -15.962, -16.74, -13.557, -13.016, -9.451, -7.812, -1.326, -0.31][0m[0m
+[trainer0]:[2m19:46:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 7 |   10.3s | Loss -318.1233 | Entropy 0.0920 | LR 1.00e-05 | Throughput 2580 tokens/s | MFU 10.4% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:46:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:46:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 8 |   10.6s | Loss -282.1709 | Entropy 0.0616 | LR 1.00e-05 | Throughput 2665 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:46:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:46:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 9 |   10.0s | Loss -291.2280 | Entropy 0.0540 | LR 1.00e-05 | Throughput 2627 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:46:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:46:40[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0298 > 1.01 (occurrence 9); inference mass 0.9539, max |log pi - log mu| 0.7715; log pi [-3.913, -1.886, -4.407, -3.267, -3.691, -2.189, -3.394, -2.108, -2.473, -0.842, -7.319]; log mu [-4.685, -2.1, -4.25, -3.182, -3.617, -2.074, -3.215, -2.023, -2.536, -1.017, -7.26][0m[0m
+[trainer0]:[2m19:46:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 10 |   10.9s | Loss -301.8793 | Entropy 0.1069 | LR 1.00e-05 | Throughput 2511 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:46:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:46:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 11 |   10.0s | Loss -265.3880 | Entropy 0.0934 | LR 1.00e-05 | Throughput 2650 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:46:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:47:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 12 |   10.4s | Loss -264.7339 | Entropy 0.0627 | LR 1.00e-05 | Throughput 2637 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:47:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:47:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 13 |    9.7s | Loss -299.3718 | Entropy 0.0466 | LR 1.00e-05 | Throughput 2640 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:47:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:47:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 14 |   10.2s | Loss -290.8967 | Entropy 0.0772 | LR 1.00e-05 | Throughput 2615 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:47:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:47:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 15 |   10.2s | Loss -282.4542 | Entropy 0.0782 | LR 1.00e-05 | Throughput 2634 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:47:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:47:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 16 |   10.4s | Loss -270.1297 | Entropy 0.1178 | LR 1.00e-05 | Throughput 2534 tokens/s | MFU 10.3% | MFU 6DN 15.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:47:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:47:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 17 |   10.2s | Loss -273.4774 | Entropy 0.0789 | LR 1.00e-05 | Throughput 2676 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:47:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:48:05[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0571 > 1.01 (occurrence 10); inference mass 1.0541, max |log pi - log mu| 1.3276; log pi [-2.267, -3.614, -5.484, -4.379, -4.595, -2.777, -4.11, -3.704, -3.359, -0.273, -8.007]; log mu [-2.957, -4.159, -5.54, -5.707, -5.574, -3.752, -4.901, -4.21, -3.558, -0.105, -7.384][0m[0m
+[trainer0]:[2m19:48:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 18 |   10.4s | Loss -282.5938 | Entropy 0.0659 | LR 1.00e-05 | Throughput 2584 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:48:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:48:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 19 |   10.3s | Loss -290.8523 | Entropy 0.0524 | LR 1.00e-05 | Throughput 2692 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:48:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:48:22[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0141 > 1.01 (occurrence 11); inference mass 0.9993, max |log pi - log mu| 1.0737; log pi [-14.114, -7.693, -6.353, -0.909, -3.299, -2.553, -3.002, -2.367, -2.377, -1.355, -10.222]; log mu [-14.253, -8.0, -5.28, -0.444, -3.085, -2.692, -3.092, -2.777, -3.252, -2.38, -11.283][0m[0m
+[trainer0]:[2m19:48:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 20 |   10.1s | Loss -285.5280 | Entropy 0.0924 | LR 1.00e-05 | Throughput 2630 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:48:26[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:48:36[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0214 > 1.01 (occurrence 12); inference mass 0.9670, max |log pi - log mu| 0.4235; log pi [-5.019, -1.44, -0.378, -2.398, -6.646, -8.678, -9.955, -12.814, -15.599, -15.783, -13.193]; log mu [-5.443, -1.56, -0.431, -2.296, -6.376, -8.081, -9.22, -11.918, -14.521, -14.359, -12.868][0m[0m
+[trainer0]:[2m19:48:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 21 |   10.2s | Loss -298.6345 | Entropy 0.0997 | LR 1.00e-05 | Throughput 2637 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:48:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:48:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 22 |   10.4s | Loss -287.4229 | Entropy 0.1543 | LR 1.00e-05 | Throughput 2648 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:48:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:48:53[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0121 > 1.01 (occurrence 13); inference mass 0.9997, max |log pi - log mu| 0.7008; log pi [-20.263, -23.732, -16.856, -10.745, -8.368, -5.271, -3.792, -1.051, -0.514, -3.3, -16.381]; log mu [-20.418, -25.262, -17.201, -11.47, -8.992, -5.972, -4.227, -1.341, -0.423, -2.724, -16.499][0m[0m
+[trainer0]:[2m19:48:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 23 |   10.3s | Loss -295.6689 | Entropy 0.1093 | LR 1.00e-05 | Throughput 2651 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:48:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:49:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 24 |   10.1s | Loss -288.9667 | Entropy 0.2232 | LR 1.00e-05 | Throughput 2617 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:49:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:49:14[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0310 > 1.01 (occurrence 14); inference mass 0.7345, max |log pi - log mu| 0.8806; log pi [-0.957, -1.284, -2.77, -1.336, -4.144, -4.156, -4.839, -5.517, -7.347, -8.139, -10.493]; log mu [-1.115, -2.004, -3.65, -1.607, -4.35, -4.148, -4.751, -5.135, -6.7, -7.136, -9.987][0m[0m
+[trainer0]:[2m19:49:17[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0208 > 1.01 (occurrence 15); inference mass 0.9998, max |log pi - log mu| 5.9636; log pi [-20.386, -16.419, -12.485, -1.298, -2.384, -0.648, -2.13, -4.395, -6.688, -10.42, -15.694]; log mu [-18.737, -19.908, -13.195, -3.596, -3.64, -1.021, -1.25, -1.707, -2.24, -4.456, -14.178][0m[0m
+[trainer0]:[2m19:49:17[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0129 > 1.01 (occurrence 16); inference mass 0.7345, max |log pi - log mu| 4.3027; log pi [-0.734, -0.946, -3.145, -2.344, -5.834, -6.431, -6.862, -8.215, -11.002, -11.999, -11.705]; log mu [-1.115, -2.004, -3.65, -1.607, -4.35, -4.148, -4.751, -5.135, -6.7, -7.136, -9.987][0m[0m
+[trainer0]:[2m19:49:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 25 |   10.2s | Loss -304.4482 | Entropy 0.2924 | LR 1.00e-05 | Throughput 2609 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:49:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:49:22[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0104 > 1.01 (occurrence 17); inference mass 0.9998, max |log pi - log mu| 0.5671; log pi [-21.509, -20.102, -15.443, -2.037, -4.269, -0.188, -3.755, -4.385, -6.552, -8.384, -17.181]; log mu [-21.342, -20.371, -15.44, -2.385, -4.287, -0.175, -3.492, -3.847, -5.985, -7.73, -16.834][0m[0m
+[trainer0]:[2m19:49:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 26 |   10.3s | Loss -308.9775 | Entropy 0.1706 | LR 1.00e-05 | Throughput 2588 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:49:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:49:33[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0193 > 1.01 (occurrence 18); inference mass 0.9883, max |log pi - log mu| 0.7394; log pi [-23.683, -17.881, -13.873, -0.805, -1.911, -0.957, -3.284, -5.928, -10.578, -14.926, -19.926]; log mu [-23.164, -17.776, -13.801, -0.847, -1.984, -1.004, -2.993, -5.188, -9.759, -13.998, -19.271][0m[0m
+[trainer0]:[2m19:49:34[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0252 > 1.01 (occurrence 19); inference mass 0.9883, max |log pi - log mu| 1.1236; log pi [-23.693, -17.902, -13.834, -0.713, -1.89, -1.043, -3.512, -6.312, -11.187, -15.467, -20.126]; log mu [-23.164, -17.776, -13.801, -0.847, -1.984, -1.004, -2.993, -5.188, -9.759, -13.998, -19.271][0m[0m
+[trainer0]:[2m19:49:37[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0126 > 1.01 (occurrence 20); inference mass 0.9531, max |log pi - log mu| 0.7224; log pi [-0.084, -2.495, -4.688, -6.441, -9.364, -10.38, -10.992, -12.946, -16.686, -17.786, -14.468]; log mu [-0.161, -2.477, -4.237, -5.718, -8.49, -9.288, -9.801, -11.618, -15.265, -16.212, -13.873][0m[0m
+[trainer0]:[2m19:49:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 27 |   10.0s | Loss -307.4585 | Entropy 0.1770 | LR 1.00e-05 | Throughput 2558 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:49:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:49:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 28 |    9.9s | Loss -306.4125 | Entropy 0.1506 | LR 1.00e-05 | Throughput 2654 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:49:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:49:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 29 |   10.6s | Loss -304.2812 | Entropy 0.1131 | LR 1.00e-05 | Throughput 2558 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:49:58[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:50:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 30 |   10.1s | Loss -313.2101 | Entropy 0.1923 | LR 1.00e-05 | Throughput 2694 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:50:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:50:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 31 |   10.4s | Loss -307.4697 | Entropy 0.1624 | LR 1.00e-05 | Throughput 2716 tokens/s | MFU 11.0% | MFU 6DN 16.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:50:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:50:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 32 |   10.2s | Loss -308.8502 | Entropy 0.1599 | LR 1.00e-05 | Throughput 2691 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:50:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:50:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 33 |   10.4s | Loss -304.2606 | Entropy 0.1490 | LR 1.00e-05 | Throughput 2580 tokens/s | MFU 10.4% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:50:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:50:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 34 |   10.0s | Loss -314.7364 | Entropy 0.2172 | LR 1.00e-05 | Throughput 2912 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:50:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:51:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 35 |   10.3s | Loss -307.2277 | Entropy 0.2174 | LR 1.00e-05 | Throughput 2606 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:51:00[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:51:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 36 |   10.3s | Loss -304.6820 | Entropy 0.2579 | LR 1.00e-05 | Throughput 2604 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:51:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:51:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 37 |   10.3s | Loss -316.4012 | Entropy 0.2012 | LR 1.00e-05 | Throughput 2689 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:51:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:51:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 38 |   10.2s | Loss -309.5700 | Entropy 0.2185 | LR 1.00e-05 | Throughput 2632 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:51:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:51:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 39 |   10.3s | Loss -308.8493 | Entropy 0.2151 | LR 1.00e-05 | Throughput 2603 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:51:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:51:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 40 |   10.6s | Loss -300.6311 | Entropy 0.2859 | LR 1.00e-05 | Throughput 2481 tokens/s | MFU 10.0% | MFU 6DN 14.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:51:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:52:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 41 |    9.5s | Loss -307.7065 | Entropy 0.1273 | LR 1.00e-05 | Throughput 2865 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:52:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:52:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 42 |   10.4s | Loss -306.2837 | Entropy 0.0746 | LR 1.00e-05 | Throughput 2642 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:52:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:52:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 43 |   10.1s | Loss -306.6811 | Entropy 0.0859 | LR 1.00e-05 | Throughput 2668 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:52:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:52:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 44 |   10.2s | Loss -307.5408 | Entropy 0.1129 | LR 1.00e-05 | Throughput 2606 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:52:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:52:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 45 |   10.6s | Loss -306.7806 | Entropy 0.1176 | LR 1.00e-05 | Throughput 2540 tokens/s | MFU 10.3% | MFU 6DN 15.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:52:42[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:52:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 46 |   10.1s | Loss -307.0648 | Entropy 0.1442 | LR 1.00e-05 | Throughput 2603 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:52:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:53:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 47 |   10.2s | Loss -310.8177 | Entropy 0.0905 | LR 1.00e-05 | Throughput 2675 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:53:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:53:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 48 |   10.4s | Loss -305.9817 | Entropy 0.1101 | LR 1.00e-05 | Throughput 2614 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:53:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:53:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 49 |   10.2s | Loss -309.5574 | Entropy 0.1606 | LR 1.00e-05 | Throughput 2621 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:53:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:53:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 50 |    9.7s | Loss -308.1836 | Entropy 0.1807 | LR 1.00e-05 | Throughput 2656 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:53:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:53:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 51 |   10.3s | Loss -309.5376 | Entropy 0.1797 | LR 1.00e-05 | Throughput 2710 tokens/s | MFU 11.0% | MFU 6DN 16.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:53:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:53:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 52 |   10.4s | Loss -310.7607 | Entropy 0.1992 | LR 1.00e-05 | Throughput 2570 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:53:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:54:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 53 |   10.1s | Loss -318.9291 | Entropy 0.2088 | LR 1.00e-05 | Throughput 2610 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:54:04[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:54:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 54 |   10.1s | Loss -310.4360 | Entropy 0.2192 | LR 1.00e-05 | Throughput 2660 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:54:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:54:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 55 |   10.3s | Loss -300.5380 | Entropy 0.2709 | LR 1.00e-05 | Throughput 2600 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:54:24[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:54:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 56 |   10.1s | Loss -319.3955 | Entropy 0.1852 | LR 1.00e-05 | Throughput 2640 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:54:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:54:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 57 |   10.3s | Loss -321.1475 | Entropy 0.1908 | LR 1.00e-05 | Throughput 2591 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:54:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:54:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 58 |   10.2s | Loss -295.9613 | Entropy 0.2514 | LR 1.00e-05 | Throughput 2935 tokens/s | MFU 11.9% | MFU 6DN 17.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:54:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:55:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 59 |   10.4s | Loss -304.3051 | Entropy 0.2579 | LR 1.00e-05 | Throughput 2632 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:55:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:55:11[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0425 > 1.01 (occurrence 100); inference mass 0.9985, max |log pi - log mu| 1.9579; log pi [-5.602, -4.16, -0.243, -1.505, -4.153, -7.962, -7.676, -13.588, -19.229, -22.211, -17.188]; log mu [-7.56, -4.932, -0.807, -0.699, -3.104, -6.721, -6.531, -12.338, -18.243, -21.369, -17.397][0m[0m
+[trainer0]:[2m19:55:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 60 |   10.6s | Loss -307.0423 | Entropy 0.1700 | LR 1.00e-05 | Throughput 2459 tokens/s | MFU 10.0% | MFU 6DN 14.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:55:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:55:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 61 |    9.5s | Loss -305.1711 | Entropy 0.1672 | LR 1.00e-05 | Throughput 2684 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:55:26[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:55:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 62 |   10.3s | Loss -306.8892 | Entropy 0.1397 | LR 1.00e-05 | Throughput 2622 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:55:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:55:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 63 |   10.2s | Loss -310.6525 | Entropy 0.0759 | LR 1.00e-05 | Throughput 2562 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:55:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:55:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 64 |   10.1s | Loss -308.0619 | Entropy 0.1632 | LR 1.00e-05 | Throughput 2627 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:55:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:56:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 65 |   10.8s | Loss -307.4227 | Entropy 0.1498 | LR 1.00e-05 | Throughput 2503 tokens/s | MFU 10.1% | MFU 6DN 14.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:56:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:56:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 66 |    9.5s | Loss -309.9472 | Entropy 0.1170 | LR 1.00e-05 | Throughput 2687 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:56:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:56:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 67 |   10.3s | Loss -306.3495 | Entropy 0.1028 | LR 1.00e-05 | Throughput 2697 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:56:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:56:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 68 |   10.0s | Loss -307.3831 | Entropy 0.1048 | LR 1.00e-05 | Throughput 2730 tokens/s | MFU 11.0% | MFU 6DN 16.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:56:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:56:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 69 |   10.4s | Loss -310.2948 | Entropy 0.0793 | LR 1.00e-05 | Throughput 2677 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:56:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:56:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 70 |   10.4s | Loss -309.1352 | Entropy 0.1623 | LR 1.00e-05 | Throughput 2625 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:56:58[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:57:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 71 |   10.5s | Loss -309.7679 | Entropy 0.1498 | LR 1.00e-05 | Throughput 2533 tokens/s | MFU 10.3% | MFU 6DN 15.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:57:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:57:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 72 |   10.0s | Loss -306.8633 | Entropy 0.1998 | LR 1.00e-05 | Throughput 2598 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:57:18[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:57:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 73 |   10.3s | Loss -307.7220 | Entropy 0.1499 | LR 1.00e-05 | Throughput 2545 tokens/s | MFU 10.3% | MFU 6DN 15.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:57:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:57:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 74 |   10.3s | Loss -307.4465 | Entropy 0.1133 | LR 1.00e-05 | Throughput 2563 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:57:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:57:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 75 |   10.1s | Loss -307.3925 | Entropy 0.1819 | LR 1.00e-05 | Throughput 2629 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:57:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:57:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 76 |   10.1s | Loss -306.4804 | Entropy 0.0878 | LR 1.00e-05 | Throughput 2756 tokens/s | MFU 11.2% | MFU 6DN 16.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:57:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:58:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 77 |   10.8s | Loss -306.7465 | Entropy 0.1132 | LR 1.00e-05 | Throughput 2553 tokens/s | MFU 10.3% | MFU 6DN 15.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:58:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:58:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 78 |   10.3s | Loss -306.1339 | Entropy 0.1047 | LR 1.00e-05 | Throughput 2519 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:58:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:58:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 79 |   10.0s | Loss -301.4998 | Entropy 0.1548 | LR 1.00e-05 | Throughput 2617 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:58:30[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:58:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 80 |   10.5s | Loss -303.9703 | Entropy 0.1424 | LR 1.00e-05 | Throughput 2560 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:58:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:58:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 81 |    9.9s | Loss -311.0832 | Entropy 0.1231 | LR 1.00e-05 | Throughput 2603 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:58:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:59:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 82 |   10.3s | Loss -309.7214 | Entropy 0.1856 | LR 1.00e-05 | Throughput 2596 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:59:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:59:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 83 |   10.3s | Loss -306.7876 | Entropy 0.1505 | LR 1.00e-05 | Throughput 2647 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:59:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:59:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 84 |    9.8s | Loss -310.7330 | Entropy 0.0802 | LR 1.00e-05 | Throughput 2839 tokens/s | MFU 11.5% | MFU 6DN 16.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:59:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:59:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 85 |   10.8s | Loss -307.7088 | Entropy 0.1611 | LR 1.00e-05 | Throughput 2484 tokens/s | MFU 10.1% | MFU 6DN 14.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:59:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:59:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 86 |    9.8s | Loss -307.4153 | Entropy 0.1359 | LR 1.00e-05 | Throughput 2634 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:59:42[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m19:59:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 87 |   10.9s | Loss -306.2033 | Entropy 0.1415 | LR 1.00e-05 | Throughput 2450 tokens/s | MFU 9.9% | MFU 6DN 14.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m19:59:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:00:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 88 |   10.1s | Loss -308.2789 | Entropy 0.1502 | LR 1.00e-05 | Throughput 2514 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:00:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:00:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 89 |   10.0s | Loss -308.4000 | Entropy 0.1669 | LR 1.00e-05 | Throughput 2675 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:00:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:00:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 90 |   10.0s | Loss -306.4275 | Entropy 0.1587 | LR 1.00e-05 | Throughput 2652 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:00:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:00:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 91 |   10.3s | Loss -306.8557 | Entropy 0.1394 | LR 1.00e-05 | Throughput 2649 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:00:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:00:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 92 |   10.1s | Loss -308.8214 | Entropy 0.1038 | LR 1.00e-05 | Throughput 2696 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:00:43[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:00:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 93 |   10.5s | Loss -305.9026 | Entropy 0.1479 | LR 1.00e-05 | Throughput 2598 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:00:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:01:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 94 |   10.2s | Loss -308.4939 | Entropy 0.0977 | LR 1.00e-05 | Throughput 2634 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:01:04[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:01:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 95 |   10.3s | Loss -307.5453 | Entropy 0.1251 | LR 1.00e-05 | Throughput 2634 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:01:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:01:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 96 |   10.1s | Loss -310.2195 | Entropy 0.1398 | LR 1.00e-05 | Throughput 2669 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:01:24[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:01:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 97 |   11.0s | Loss -305.0609 | Entropy 0.2065 | LR 1.00e-05 | Throughput 2500 tokens/s | MFU 10.1% | MFU 6DN 14.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:01:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:01:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 98 |    9.6s | Loss -306.9500 | Entropy 0.1130 | LR 1.00e-05 | Throughput 2658 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:01:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:01:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 99 |   10.2s | Loss -307.4893 | Entropy 0.1588 | LR 1.00e-05 | Throughput 2597 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:01:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:02:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 100 |   10.0s | Loss -307.6484 | Entropy 0.1172 | LR 1.00e-05 | Throughput 2755 tokens/s | MFU 11.2% | MFU 6DN 16.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:02:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:02:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 101 |   10.3s | Loss -292.4395 | Entropy 0.0931 | LR 1.00e-05 | Throughput 2602 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:02:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:02:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 102 |   10.1s | Loss -309.1941 | Entropy 0.1339 | LR 1.00e-05 | Throughput 2644 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:02:26[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:02:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 103 |   10.1s | Loss -310.6293 | Entropy 0.1544 | LR 1.00e-05 | Throughput 2693 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:02:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:02:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 104 |   10.0s | Loss -316.9592 | Entropy 0.1776 | LR 1.00e-05 | Throughput 2706 tokens/s | MFU 11.0% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:02:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:02:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 105 |   10.7s | Loss -310.8442 | Entropy 0.1349 | LR 1.00e-05 | Throughput 2605 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:02:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:03:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 106 |   10.6s | Loss -304.9307 | Entropy 0.2674 | LR 1.00e-05 | Throughput 2477 tokens/s | MFU 10.0% | MFU 6DN 14.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:03:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:03:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 107 |    9.7s | Loss -302.5122 | Entropy 0.2222 | LR 1.00e-05 | Throughput 2656 tokens/s | MFU 10.8% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:03:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:03:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 108 |   10.1s | Loss -310.3779 | Entropy 0.1702 | LR 1.00e-05 | Throughput 2629 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:03:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:03:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 109 |   10.1s | Loss -292.5894 | Entropy 0.1155 | LR 1.00e-05 | Throughput 2673 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:03:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:03:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 110 |   11.5s | Loss -309.8174 | Entropy 0.1330 | LR 1.00e-05 | Throughput 2435 tokens/s | MFU 9.9% | MFU 6DN 14.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:03:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:04:03[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 8.7s for a batch, at least as long as its 5.3s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:04:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 111 |   14.0s | Loss -314.2193 | Entropy 0.0890 | LR 1.00e-05 | Throughput 2667 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:04:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:04:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 112 |   10.7s | Loss -313.5131 | Entropy 0.0974 | LR 1.00e-05 | Throughput 2572 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:04:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:04:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 113 |    9.9s | Loss -296.6394 | Entropy 0.1137 | LR 1.00e-05 | Throughput 2622 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:04:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:04:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 114 |   10.4s | Loss -293.8411 | Entropy 0.0934 | LR 1.00e-05 | Throughput 2644 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:04:34[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:04:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 115 |    9.5s | Loss -311.6584 | Entropy 0.1106 | LR 1.00e-05 | Throughput 2892 tokens/s | MFU 11.7% | MFU 6DN 17.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:04:43[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:04:54[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.5s for a batch, at least as long as its 5.3s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:04:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 116 |   10.9s | Loss -312.2139 | Entropy 0.1196 | LR 1.00e-05 | Throughput 2619 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:04:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:05:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 117 |   10.7s | Loss -312.1006 | Entropy 0.1097 | LR 1.00e-05 | Throughput 2476 tokens/s | MFU 10.0% | MFU 6DN 14.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:05:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:05:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 118 |    9.9s | Loss -300.9296 | Entropy 0.2075 | LR 1.00e-05 | Throughput 2673 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:05:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:05:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 119 |   10.2s | Loss -309.1889 | Entropy 0.1802 | LR 1.00e-05 | Throughput 2715 tokens/s | MFU 11.0% | MFU 6DN 16.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:05:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:05:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 120 |    9.9s | Loss -311.4417 | Entropy 0.0906 | LR 1.00e-05 | Throughput 2828 tokens/s | MFU 11.4% | MFU 6DN 16.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:05:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:05:41[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0137 > 1.01 (occurrence 200); inference mass 0.9996, max |log pi - log mu| 0.1971; log pi [-0.644, -3.707, -0.774, -5.803, -9.539, -12.049, -13.053, -15.909, -20.065, -23.229, -16.803]; log mu [-0.841, -3.765, -0.612, -5.773, -9.443, -12.13, -13.178, -15.956, -20.123, -23.173, -17.001][0m[0m
+[trainer0]:[2m20:05:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 121 |   10.6s | Loss -306.7348 | Entropy 0.1592 | LR 1.00e-05 | Throughput 2568 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:05:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:05:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 122 |   10.2s | Loss -294.7214 | Entropy 0.1170 | LR 1.00e-05 | Throughput 2606 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:05:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:06:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 123 |   10.0s | Loss -309.9567 | Entropy 0.0933 | LR 1.00e-05 | Throughput 2639 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:06:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:06:16[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.1s for a batch, at least as long as its 5.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:06:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 124 |   10.1s | Loss -308.9558 | Entropy 0.1242 | LR 1.00e-05 | Throughput 2881 tokens/s | MFU 11.7% | MFU 6DN 17.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:06:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:06:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 125 |   10.4s | Loss -308.8890 | Entropy 0.0940 | LR 1.00e-05 | Throughput 2615 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:06:26[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:06:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 126 |   10.7s | Loss -308.7502 | Entropy 0.1036 | LR 1.00e-05 | Throughput 2465 tokens/s | MFU 10.0% | MFU 6DN 14.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:06:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:06:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 127 |    9.8s | Loss -304.9167 | Entropy 0.1065 | LR 1.00e-05 | Throughput 2593 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:06:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:06:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 128 |   10.1s | Loss -313.4847 | Entropy 0.0795 | LR 1.00e-05 | Throughput 2611 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:06:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:07:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 129 |   10.3s | Loss -312.0680 | Entropy 0.1388 | LR 1.00e-05 | Throughput 2657 tokens/s | MFU 10.8% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:07:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:07:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 130 |   10.1s | Loss -312.1517 | Entropy 0.1009 | LR 1.00e-05 | Throughput 2675 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:07:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:07:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.3s for a batch, at least as long as its 4.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:07:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 131 |   10.1s | Loss -311.7002 | Entropy 0.2169 | LR 1.00e-05 | Throughput 3123 tokens/s | MFU 12.6% | MFU 6DN 18.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:07:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:07:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 132 |   10.5s | Loss -311.8554 | Entropy 0.0707 | LR 1.00e-05 | Throughput 2597 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:07:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:07:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 133 |   10.4s | Loss -311.2406 | Entropy 0.0781 | LR 1.00e-05 | Throughput 2562 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:07:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:07:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 134 |    9.3s | Loss -311.7441 | Entropy 0.0808 | LR 1.00e-05 | Throughput 2954 tokens/s | MFU 12.0% | MFU 6DN 17.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:07:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:08:08[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.5s for a batch, at least as long as its 5.3s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:08:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 135 |   10.9s | Loss -309.1082 | Entropy 0.0745 | LR 1.00e-05 | Throughput 2706 tokens/s | MFU 11.0% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:08:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:08:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 136 |   10.5s | Loss -311.0623 | Entropy 0.0705 | LR 1.00e-05 | Throughput 2659 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:08:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:08:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 137 |   10.0s | Loss -291.4962 | Entropy 0.1105 | LR 1.00e-05 | Throughput 2738 tokens/s | MFU 11.1% | MFU 6DN 16.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:08:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:08:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 138 |    9.9s | Loss -308.2040 | Entropy 0.1004 | LR 1.00e-05 | Throughput 2831 tokens/s | MFU 11.5% | MFU 6DN 16.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:08:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:08:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 139 |   10.6s | Loss -308.5091 | Entropy 0.0932 | LR 1.00e-05 | Throughput 2619 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:08:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:08:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 140 |   10.1s | Loss -312.5211 | Entropy 0.0761 | LR 1.00e-05 | Throughput 2689 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:08:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:09:10[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.3s for a batch, at least as long as its 4.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:09:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 141 |   10.1s | Loss -310.7679 | Entropy 0.1167 | LR 1.00e-05 | Throughput 2990 tokens/s | MFU 12.1% | MFU 6DN 17.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:09:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:09:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 142 |   10.4s | Loss -312.0322 | Entropy 0.0736 | LR 1.00e-05 | Throughput 2642 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:09:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:09:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 143 |   10.2s | Loss -311.2993 | Entropy 0.0680 | LR 1.00e-05 | Throughput 2654 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:09:30[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:09:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 144 |    9.4s | Loss -309.8706 | Entropy 0.0720 | LR 1.00e-05 | Throughput 2970 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:09:40[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:09:51[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.7s for a batch, at least as long as its 5.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:09:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 145 |   11.2s | Loss -317.1198 | Entropy 0.0747 | LR 1.00e-05 | Throughput 2586 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:09:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:10:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 146 |   10.0s | Loss -311.3550 | Entropy 0.1020 | LR 1.00e-05 | Throughput 2673 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:10:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:10:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 147 |   10.4s | Loss -311.7935 | Entropy 0.1405 | LR 1.00e-05 | Throughput 2657 tokens/s | MFU 10.8% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:10:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:10:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 148 |   10.2s | Loss -314.9510 | Entropy 0.1093 | LR 1.00e-05 | Throughput 2604 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:10:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:10:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 149 |   10.2s | Loss -318.2040 | Entropy 0.1331 | LR 1.00e-05 | Throughput 2612 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:10:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:10:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 150 |    9.2s | Loss -303.1687 | Entropy 0.0652 | LR 1.00e-05 | Throughput 2921 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:10:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:10:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 151 |   11.0s | Loss -300.2208 | Entropy 0.1605 | LR 1.00e-05 | Throughput 2512 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:10:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:11:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 152 |   10.1s | Loss -321.3508 | Entropy 0.0996 | LR 1.00e-05 | Throughput 2587 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:11:02[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:11:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 153 |   10.8s | Loss -321.8206 | Entropy 0.0999 | LR 1.00e-05 | Throughput 2446 tokens/s | MFU 9.9% | MFU 6DN 14.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:11:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:11:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 154 |   10.1s | Loss -315.5869 | Entropy 0.0920 | LR 1.00e-05 | Throughput 2617 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:11:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:11:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 155 |   10.2s | Loss -300.2151 | Entropy 0.1445 | LR 1.00e-05 | Throughput 2680 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:11:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:11:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 156 |   10.7s | Loss -322.9051 | Entropy 0.0916 | LR 1.00e-05 | Throughput 2470 tokens/s | MFU 10.0% | MFU 6DN 14.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:11:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:11:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 157 |   10.0s | Loss -309.7615 | Entropy 0.2118 | LR 1.00e-05 | Throughput 2669 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:11:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:12:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 158 |   10.6s | Loss -316.6286 | Entropy 0.1352 | LR 1.00e-05 | Throughput 2581 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:12:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:12:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 159 |    9.7s | Loss -297.2109 | Entropy 0.0795 | LR 1.00e-05 | Throughput 2743 tokens/s | MFU 11.1% | MFU 6DN 16.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:12:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:12:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 160 |   10.5s | Loss -316.9510 | Entropy 0.1031 | LR 1.00e-05 | Throughput 2675 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:12:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:12:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 161 |   10.2s | Loss -307.9066 | Entropy 0.1412 | LR 1.00e-05 | Throughput 2621 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:12:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:12:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 162 |   10.4s | Loss -302.8187 | Entropy 0.0943 | LR 1.00e-05 | Throughput 2635 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:12:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:12:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 163 |   10.2s | Loss -312.0848 | Entropy 0.1035 | LR 1.00e-05 | Throughput 2650 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:12:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:13:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 164 |   10.3s | Loss -304.3279 | Entropy 0.0561 | LR 1.00e-05 | Throughput 2627 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:13:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:13:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 165 |    9.7s | Loss -300.8496 | Entropy 0.1047 | LR 1.00e-05 | Throughput 2932 tokens/s | MFU 11.9% | MFU 6DN 17.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:13:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:13:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 166 |   10.9s | Loss -307.9495 | Entropy 0.1213 | LR 1.00e-05 | Throughput 2612 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:13:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:13:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 167 |   10.2s | Loss -307.6134 | Entropy 0.1620 | LR 1.00e-05 | Throughput 2761 tokens/s | MFU 11.2% | MFU 6DN 16.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:13:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:13:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 168 |   10.7s | Loss -313.6642 | Entropy 0.1142 | LR 1.00e-05 | Throughput 2527 tokens/s | MFU 10.2% | MFU 6DN 15.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:13:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:13:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 169 |    9.9s | Loss -296.0383 | Entropy 0.0826 | LR 1.00e-05 | Throughput 2582 tokens/s | MFU 10.4% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:13:58[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:14:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 170 |   10.1s | Loss -316.0806 | Entropy 0.0479 | LR 1.00e-05 | Throughput 2605 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:14:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:14:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 171 |   10.1s | Loss -296.6905 | Entropy 0.1448 | LR 1.00e-05 | Throughput 2694 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:14:18[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:14:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 172 |   10.2s | Loss -303.2824 | Entropy 0.0969 | LR 1.00e-05 | Throughput 2666 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:14:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:14:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 173 |   10.5s | Loss -305.8973 | Entropy 0.1827 | LR 1.00e-05 | Throughput 2579 tokens/s | MFU 10.4% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:14:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:14:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 174 |   10.4s | Loss -301.6531 | Entropy 0.1596 | LR 1.00e-05 | Throughput 2541 tokens/s | MFU 10.3% | MFU 6DN 15.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:14:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:14:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 175 |    9.8s | Loss -309.8764 | Entropy 0.1234 | LR 1.00e-05 | Throughput 2705 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:14:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:15:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 176 |   10.5s | Loss -305.9944 | Entropy 0.1662 | LR 1.00e-05 | Throughput 2620 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:15:09[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:15:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 177 |   10.3s | Loss -312.3468 | Entropy 0.0821 | LR 1.00e-05 | Throughput 2498 tokens/s | MFU 10.1% | MFU 6DN 14.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:15:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:15:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 178 |    9.8s | Loss -306.6318 | Entropy 0.1303 | LR 1.00e-05 | Throughput 2687 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:15:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:15:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 179 |   11.5s | Loss -311.4567 | Entropy 0.1586 | LR 1.00e-05 | Throughput 2139 tokens/s | MFU 8.7% | MFU 6DN 12.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:15:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:15:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 180 |    9.5s | Loss -309.5938 | Entropy 0.0730 | LR 1.00e-05 | Throughput 2595 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:15:50[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:16:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 181 |   10.0s | Loss -306.0928 | Entropy 0.1392 | LR 1.00e-05 | Throughput 2592 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:16:00[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:16:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 182 |    9.9s | Loss -306.7036 | Entropy 0.1492 | LR 1.00e-05 | Throughput 2712 tokens/s | MFU 11.0% | MFU 6DN 16.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:16:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:16:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 183 |   10.6s | Loss -307.6283 | Entropy 0.1179 | LR 1.00e-05 | Throughput 2693 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:16:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:16:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 184 |   10.6s | Loss -307.6763 | Entropy 0.1260 | LR 1.00e-05 | Throughput 2508 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:16:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:16:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 185 |    9.8s | Loss -310.6762 | Entropy 0.1244 | LR 1.00e-05 | Throughput 2689 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:16:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:16:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 186 |   10.3s | Loss -308.9002 | Entropy 0.1470 | LR 1.00e-05 | Throughput 2589 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:16:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:17:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 187 |   10.0s | Loss -307.1241 | Entropy 0.1760 | LR 1.00e-05 | Throughput 2676 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:17:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:17:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 188 |   10.1s | Loss -308.5517 | Entropy 0.1596 | LR 1.00e-05 | Throughput 2692 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:17:12[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:17:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 189 |    9.9s | Loss -307.2814 | Entropy 0.1242 | LR 1.00e-05 | Throughput 2910 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:17:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:17:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 190 |   10.8s | Loss -307.2891 | Entropy 0.1235 | LR 1.00e-05 | Throughput 2647 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:17:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:17:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 191 |   10.3s | Loss -307.2631 | Entropy 0.0979 | LR 1.00e-05 | Throughput 2749 tokens/s | MFU 11.1% | MFU 6DN 16.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:17:43[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:17:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 192 |   10.3s | Loss -310.6096 | Entropy 0.1171 | LR 1.00e-05 | Throughput 2673 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:17:53[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:18:01[0m [33m[1mWARNING[0m [33m[1m[22mmenu-tree mass 1.0106 > 1.01 (occurrence 300); inference mass 0.9999, max |log pi - log mu| 0.4802; log pi [-22.151, -17.619, -10.467, -0.301, -1.566, -2.846, -5.639, -10.167, -17.802, -23.337, -26.19]; log mu [-21.962, -17.363, -10.345, -0.431, -1.32, -2.564, -5.159, -9.718, -16.808, -22.238, -25.995][0m[0m
+[trainer0]:[2m20:18:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 193 |   10.5s | Loss -305.3270 | Entropy 0.2165 | LR 1.00e-05 | Throughput 2672 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:18:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:18:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 194 |   10.2s | Loss -306.5103 | Entropy 0.1302 | LR 1.00e-05 | Throughput 2625 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:18:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:18:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 195 |   10.7s | Loss -307.4659 | Entropy 0.1732 | LR 1.00e-05 | Throughput 2432 tokens/s | MFU 9.8% | MFU 6DN 14.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:18:24[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:18:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 196 |   10.4s | Loss -307.9003 | Entropy 0.0680 | LR 1.00e-05 | Throughput 2567 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:18:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:18:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 197 |    9.9s | Loss -305.4003 | Entropy 0.1780 | LR 1.00e-05 | Throughput 2530 tokens/s | MFU 10.2% | MFU 6DN 15.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:18:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:18:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 198 |   11.0s | Loss -315.7867 | Entropy 0.1714 | LR 1.00e-05 | Throughput 2297 tokens/s | MFU 9.3% | MFU 6DN 13.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:18:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:19:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 199 |    9.9s | Loss -302.0134 | Entropy 0.1697 | LR 1.00e-05 | Throughput 2654 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:19:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:19:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 200 |    9.8s | Loss -317.7718 | Entropy 0.1398 | LR 1.00e-05 | Throughput 2519 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:19:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:19:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 201 |   10.0s | Loss -311.1705 | Entropy 0.0818 | LR 1.00e-05 | Throughput 2743 tokens/s | MFU 11.1% | MFU 6DN 16.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:19:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:19:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 202 |   10.5s | Loss -307.4452 | Entropy 0.1175 | LR 1.00e-05 | Throughput 2666 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:19:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:19:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 203 |   10.4s | Loss -302.1871 | Entropy 0.1526 | LR 1.00e-05 | Throughput 2647 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:19:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:19:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 204 |   10.1s | Loss -310.9171 | Entropy 0.1480 | LR 1.00e-05 | Throughput 2562 tokens/s | MFU 10.4% | MFU 6DN 15.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:19:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:20:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 205 |   10.0s | Loss -309.8091 | Entropy 0.1152 | LR 1.00e-05 | Throughput 2585 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:20:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:20:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 206 |   10.3s | Loss -312.8861 | Entropy 0.1488 | LR 1.00e-05 | Throughput 2672 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:20:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:20:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 207 |   10.3s | Loss -314.0357 | Entropy 0.0773 | LR 1.00e-05 | Throughput 2581 tokens/s | MFU 10.4% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:20:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:20:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 208 |   10.2s | Loss -311.7423 | Entropy 0.1269 | LR 1.00e-05 | Throughput 2700 tokens/s | MFU 10.9% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:20:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:20:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 209 |    9.8s | Loss -311.8949 | Entropy 0.1254 | LR 1.00e-05 | Throughput 2785 tokens/s | MFU 11.3% | MFU 6DN 16.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:20:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:20:57[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.4s for a batch, at least as long as its 5.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:20:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 210 |   10.4s | Loss -310.4061 | Entropy 0.1089 | LR 1.00e-05 | Throughput 2913 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:20:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:21:08[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.2s for a batch, at least as long as its 4.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:21:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 211 |   10.1s | Loss -316.5826 | Entropy 0.0740 | LR 1.00e-05 | Throughput 2980 tokens/s | MFU 12.1% | MFU 6DN 17.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:21:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:21:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 212 |    9.9s | Loss -311.0650 | Entropy 0.0817 | LR 1.00e-05 | Throughput 2741 tokens/s | MFU 11.1% | MFU 6DN 16.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:21:18[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:21:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 213 |   10.2s | Loss -305.6301 | Entropy 0.1146 | LR 1.00e-05 | Throughput 2741 tokens/s | MFU 11.1% | MFU 6DN 16.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:21:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:21:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 214 |   10.7s | Loss -308.5724 | Entropy 0.0811 | LR 1.00e-05 | Throughput 2500 tokens/s | MFU 10.1% | MFU 6DN 14.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:21:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:21:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 215 |   10.5s | Loss -306.9157 | Entropy 0.1382 | LR 1.00e-05 | Throughput 2457 tokens/s | MFU 9.9% | MFU 6DN 14.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:21:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:21:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 216 |   10.0s | Loss -309.6555 | Entropy 0.1123 | LR 1.00e-05 | Throughput 2483 tokens/s | MFU 10.0% | MFU 6DN 14.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:21:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:22:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 217 |   10.1s | Loss -305.8226 | Entropy 0.1470 | LR 1.00e-05 | Throughput 2648 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:22:09[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:22:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 218 |   10.4s | Loss -320.2364 | Entropy 0.1354 | LR 1.00e-05 | Throughput 2534 tokens/s | MFU 10.3% | MFU 6DN 15.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:22:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:22:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 219 |    9.9s | Loss -312.5606 | Entropy 0.1670 | LR 1.00e-05 | Throughput 2735 tokens/s | MFU 11.1% | MFU 6DN 16.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:22:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:22:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 220 |   10.5s | Loss -306.8784 | Entropy 0.1804 | LR 1.00e-05 | Throughput 2636 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:22:40[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:22:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 221 |   10.3s | Loss -309.7233 | Entropy 0.1551 | LR 1.00e-05 | Throughput 2585 tokens/s | MFU 10.5% | MFU 6DN 15.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:22:50[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:23:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 222 |   10.0s | Loss -306.5220 | Entropy 0.1634 | LR 1.00e-05 | Throughput 2727 tokens/s | MFU 11.0% | MFU 6DN 16.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:23:00[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:23:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 223 |   10.4s | Loss -307.4974 | Entropy 0.1360 | LR 1.00e-05 | Throughput 2642 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:23:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:23:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 224 |   10.4s | Loss -306.3419 | Entropy 0.1395 | LR 1.00e-05 | Throughput 2541 tokens/s | MFU 10.3% | MFU 6DN 15.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:23:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:23:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 225 |   10.4s | Loss -308.9406 | Entropy 0.1559 | LR 1.00e-05 | Throughput 2509 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:23:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:23:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 226 |    9.9s | Loss -309.4798 | Entropy 0.0916 | LR 1.00e-05 | Throughput 2682 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:23:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:23:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 227 |   11.8s | Loss -312.5296 | Entropy 0.2235 | LR 1.00e-05 | Throughput 2392 tokens/s | MFU 9.7% | MFU 6DN 14.3% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:23:53[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:24:07[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 8.9s for a batch, at least as long as its 5.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:24:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 228 |   14.4s | Loss -310.1077 | Entropy 0.0631 | LR 1.00e-05 | Throughput 2609 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:24:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:24:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 229 |   10.1s | Loss -310.2721 | Entropy 0.1437 | LR 1.00e-05 | Throughput 2656 tokens/s | MFU 10.8% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:24:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:24:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 230 |   10.0s | Loss -311.9044 | Entropy 0.0726 | LR 1.00e-05 | Throughput 2658 tokens/s | MFU 10.8% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:24:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:24:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 231 |   10.4s | Loss -312.9184 | Entropy 0.1527 | LR 1.00e-05 | Throughput 2591 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:24:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:24:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 232 |   10.2s | Loss -308.7780 | Entropy 0.0976 | LR 1.00e-05 | Throughput 2613 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:24:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:24:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 233 |   10.0s | Loss -312.1457 | Entropy 0.0714 | LR 1.00e-05 | Throughput 2666 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:24:58[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:25:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 234 |   10.4s | Loss -311.0234 | Entropy 0.1310 | LR 1.00e-05 | Throughput 2638 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:25:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:25:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 235 |   10.3s | Loss -309.9477 | Entropy 0.1012 | LR 1.00e-05 | Throughput 2654 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:25:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:25:29[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.3s for a batch, at least as long as its 4.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:25:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 236 |   10.2s | Loss -312.5994 | Entropy 0.1151 | LR 1.00e-05 | Throughput 2872 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:25:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:25:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 237 |   10.3s | Loss -308.7363 | Entropy 0.1391 | LR 1.00e-05 | Throughput 2765 tokens/s | MFU 11.2% | MFU 6DN 16.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:25:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:25:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 238 |    9.9s | Loss -312.2830 | Entropy 0.1030 | LR 1.00e-05 | Throughput 2639 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:25:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:25:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 239 |   10.2s | Loss -294.4259 | Entropy 0.1341 | LR 1.00e-05 | Throughput 2643 tokens/s | MFU 10.7% | MFU 6DN 15.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:25:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:26:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 240 |   10.1s | Loss -314.5954 | Entropy 0.1533 | LR 1.00e-05 | Throughput 2595 tokens/s | MFU 10.5% | MFU 6DN 15.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:26:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:26:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 241 |   10.4s | Loss -294.6947 | Entropy 0.1435 | LR 1.00e-05 | Throughput 2671 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:26:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:26:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 242 |   10.8s | Loss -311.4295 | Entropy 0.1268 | LR 1.00e-05 | Throughput 2415 tokens/s | MFU 9.8% | MFU 6DN 14.4% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:26:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:26:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 243 |    9.6s | Loss -301.5156 | Entropy 0.1664 | LR 1.00e-05 | Throughput 2664 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:26:40[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:26:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 244 |   10.6s | Loss -310.6228 | Entropy 0.1118 | LR 1.00e-05 | Throughput 2543 tokens/s | MFU 10.3% | MFU 6DN 15.2% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:26:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:27:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 245 |   10.2s | Loss -299.1501 | Entropy 0.0933 | LR 1.00e-05 | Throughput 2614 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:27:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:27:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 246 |   10.1s | Loss -309.8154 | Entropy 0.1154 | LR 1.00e-05 | Throughput 2624 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:27:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:27:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 247 |   10.2s | Loss -314.9633 | Entropy 0.1154 | LR 1.00e-05 | Throughput 2690 tokens/s | MFU 10.9% | MFU 6DN 16.0% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:27:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:27:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 248 |   10.2s | Loss -318.2128 | Entropy 0.1088 | LR 1.00e-05 | Throughput 2626 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:27:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:27:42[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.3s for a batch, at least as long as its 5.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[trainer0]:[2m20:27:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 249 |   10.5s | Loss -303.1733 | Entropy 0.1357 | LR 1.00e-05 | Throughput 2941 tokens/s | MFU 11.9% | MFU 6DN 17.5% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:27:42[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:27:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 250 |   10.1s | Loss -308.0034 | Entropy 0.1219 | LR 1.00e-05 | Throughput 2873 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:27:53[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:28:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 251 |   10.3s | Loss -304.6118 | Entropy 0.1429 | LR 1.00e-05 | Throughput 2624 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:28:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:28:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 252 |    9.9s | Loss -312.7843 | Entropy 0.1203 | LR 1.00e-05 | Throughput 2672 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:28:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:28:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 253 |   10.4s | Loss -305.2788 | Entropy 0.1040 | LR 1.00e-05 | Throughput 2706 tokens/s | MFU 11.0% | MFU 6DN 16.1% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:28:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:28:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 254 |   10.4s | Loss -313.2488 | Entropy 0.1086 | LR 1.00e-05 | Throughput 2660 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:28:34[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:28:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 255 |   10.1s | Loss -305.2485 | Entropy 0.0656 | LR 1.00e-05 | Throughput 2632 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:28:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:28:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 256 |   10.7s | Loss -313.5963 | Entropy 0.0873 | LR 1.00e-05 | Throughput 2481 tokens/s | MFU 10.0% | MFU 6DN 14.8% | Peak Mem. 20.7 GiB (allocated 20.7)[0m[0m
+[trainer0]:[2m20:28:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 1 non-finite value(s) from metrics.jsonl: loss/std[0m[0m
+[trainer0]:[2m20:28:55[0m [1m   INFO[0m [1m[22mPeak memory: 20.7 GiB[0m[0m
+[trainer0]:[2m20:28:55[0m [32m[1mSUCCESS[0m [32m[1m[22mRL trainer finished at step 256[0m[0m
+[trainer0]:[2m20:28:55[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T034232Z-095df33b15/rd_match_tree_p8/rd-triviaqa--qwen2.5-3b-instruct--aec96084/monitors/file/metrics.jsonl[0m[0m

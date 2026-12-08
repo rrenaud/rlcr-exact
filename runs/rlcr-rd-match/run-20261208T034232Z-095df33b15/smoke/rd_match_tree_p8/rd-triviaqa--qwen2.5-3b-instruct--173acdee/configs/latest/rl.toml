@@ -1,0 +1,179 @@
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/base.toml
+# RLCR HotpotQA, exact vs sampled confidence reward. Compose with one arm:
+#   uv run rl @ configs/base.toml @ configs/exact.toml      (or sampled.toml: the rlcr custom loss)
+#   uv run rl @ configs/base.toml @ configs/fork_exact.toml (or fork_sampled_k.toml: stock IPO loss)
+# The arm files own [trainer.loss]; everything else here is shared.
+
+max_steps = 300
+seq_len = 4096
+
+[model]
+name = "Qwen/Qwen2.5-1.5B-Instruct"
+
+[trainer.model.lora]
+rank = 8
+
+[trainer.optim]
+lr = 5e-5
+
+[orchestrator]
+batch_size = 128          # 16 questions x 8 rollouts, as in rlcr-exact Stage B
+# Tokens sampled more than one policy version ago are masked (prime-rl's default is 8). Every arm uses
+# the same bound. It also keeps fork-exact's per-token ratios close to the sequence ratio on
+# multi-token confidence menus (docs/plan.html, "Staleness").
+max_staleness = 1
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "rlcr"             # GRPO, group-mean baseline, no std scaling; marks the confidence token
+
+[orchestrator.train.sampling]
+max_completion_tokens = 1024
+temperature = 1.0
+
+[[orchestrator.train.source]]
+name = "rlcr-hotpot"
+env.taskset.id = "rlcr-hotpot"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+# Qwen2.5-1.5B-Instruct answers without RLCR's <think> block, so under the strict format every
+# rollout scores 0 and every group is dropped (zero advantage). Answer, analysis and confidence
+# are still required in order.
+env.taskset.task.require_think = false
+
+[inference.vllm]
+enable_lora = true
+
+# LoRA runs broadcast adapters through the filesystem; keep every 50th so step 50, 100, ... can be
+# evaluated (eval_calibration.py --adapter <run>/broadcasts/step_N). Patched-in field.
+[weight_broadcast]
+type = "filesystem"
+keep_interval = 50
+
+[orchestrator.renderer]
+name = "default"          # Qwen2.5 has no dedicated renderer; use the model's chat template
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/rd_match_tree.toml
+# The exact-confidence patch's objective (~/rewarding_doubt/patches/exact_confidence.patch), ported: all eleven
+# levels ": k" + end of turn as menu-tree paths after " Confidence", loss -sum_k pi(k) (R(k) - R_off) with R_off = -30,
+# plus beta KL(pi || base) over the menu and the off-menu mass (beta 0.05: the PPO trainer's adaptive coefficient
+# starts there and moves under 1% in 256 steps). The base model is the engine's "-base" name. Only the confidence trains.
+[trainer.loss]
+type = "custom"
+import_path = "rlcr_prime.loss.rlcr_loss"
+
+[trainer.loss.kwargs]
+mode = "tree"
+tree_kl = 0.05
+
+[orchestrator.train.algo]
+mark_confidence = false
+branch_hook = "rlcr_prime.fork.fork_hook"
+branch_kwargs = { mode = "tree", open_tag = " Confidence", train_context = false, ref_model = "Qwen/Qwen2.5-3B-Instruct-base" }
+branch_baseline = "format_failure"
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/env/rd_triviaqa_match.toml
+# Rewarding Doubt's TriviaQA setting as the exact-confidence patch's minimal_diff runs (~/rewarding_doubt README,
+# modal_repro/app.py::minimal_diff): the same 1,024 training questions in the same order (data/rd_minimal_diff_ids.json,
+# the first 1,024 of runs/pilot-20261001T002945Z/data/train.jsonl; "validation" holds its 512 evaluation questions),
+# answers sampled as Train.py's generation_kwargs_prediction (temperature 0.6, top-p 0.9, up to 256 tokens). The fork
+# scores and samples the confidence at temperature 1 (rlcr_prime.fork.fork_hook), as Train.py's PPO generation.
+[[orchestrator.train.source]]
+name = "rd-triviaqa"
+env.taskset.id = "rd-triviaqa"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.taskset.split = "train"
+# Absolute: env workers do not run in the repo.
+env.taskset.question_ids_path = "/home/rrenaud/projects/prime-rl-rlcr/data/rd_minimal_diff_ids.json"
+env.taskset.question_ids_key = "train"
+
+[orchestrator.train.sampling]
+max_completion_tokens = 256
+temperature = 0.6
+top_p = 0.9
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/rd_match.toml
+# The exact-confidence patch's minimal_diff schedule (Train.py --epochs 2 --lr 1e-5 --batchsize 8; unsloth LoRA r 8,
+# alpha 8, all linear projections): 8 questions per step, one answer each, 256 steps = 2 epochs of the 1,024
+# questions, synchronous (every trained token sampled by the weights it trains). Compose after an arm
+# (rd_match_tree / rd_match_sampled) and env/rd_triviaqa_match.toml; Qwen2.5-3B is POST=model_3b.
+# Not matched here: PPO's 4 epochs x 2 minibatches per batch (8 optimizer steps; prime-rl takes 1) and the 4-bit base.
+max_steps = 256
+
+[trainer.model.lora]
+rank = 8
+alpha = 8.0
+
+[trainer.optim]
+lr = 1e-5
+
+[orchestrator]
+batch_size = 8
+max_staleness = 0
+strict_staleness = true
+
+[orchestrator.train]
+group_size = 1
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/rd_passes.toml
+# Rewarding Doubt's update count per batch: TRL PPO takes ppo_epochs 4 x 2 minibatches of 4 = 8 Adam steps per batch of
+# 8 answers. Here 8 optimizer steps over the whole batch (prime-rl packs the 8 short samples into one micro batch, so
+# the minibatch split is not reproduced; the step count and Adam's displacement per batch are).
+[trainer.optim]
+passes = 8
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/smoke.toml
+# Tiny end-to-end check: a few steps, small batches, short completions.
+max_steps = 3
+
+[orchestrator]
+batch_size = 16
+
+[orchestrator.train]
+group_size = 4
+
+[orchestrator.train.sampling]
+max_completion_tokens = 384
+
+# Keep every broadcast, so smoke_all.sh can check the patched keep_interval (step_1 would be deleted).
+[weight_broadcast]
+keep_interval = 1
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/single_gpu.toml
+# One GPU shared by vLLM and the trainer (the 24 GB RTX 4090 on prune, or beast's W7900).
+# Compose last: uv run rl @ configs/base.toml @ configs/exact.toml @ configs/single_gpu.toml
+# LoRA (base.toml), activation checkpointing and optimizer offload keep the trainer small;
+# vLLM takes a fixed slice for the 1.5B weights plus KV cache.
+
+# The dashboard daemon detaches (new session), which would escape gpuq's process tree.
+dashboard = false
+
+[deployment]
+type = "single_node"
+gpus_per_node = 1
+num_train_gpus = 1
+num_infer_gpus = 1
+colocate = true
+
+[inference.vllm]
+gpu_memory_utilization = 0.35
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/model_3b.toml
+# Qwen2.5-3B-Instruct, the size of the exact-confidence patch's reference runs (~/rewarding_doubt README: minimal_diff,
+# the 3,000-step headline). Compose after single_gpu.toml (smoke_all.sh POST=model_3b).
+[model]
+name = "Qwen/Qwen2.5-3B-Instruct"
+
+[trainer.model]
+# FP32 masters, optimizer state and gradient accumulation in CPU RAM; the GPU holds the bf16 weights (6.2 GB rather
+# than 12.4). Disables gradient clipping (as Rewarding Doubt's PPOConfig, max_grad_norm None).
+offload = "full"
+
+[inference.vllm]
+# The fp32 trainer left vLLM 9.5 GB at startup and 0.2 GB of KV cache (12-07 fit test: one episode in flight, then
+# the orchestrator wedged). vLLM's KV check also reserves one request at the model's max length (32k by default).
+gpu_memory_utilization = 0.45
+max_model_len = 4096
