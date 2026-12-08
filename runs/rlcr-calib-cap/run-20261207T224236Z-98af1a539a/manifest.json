@@ -1,0 +1,76 @@
+{
+  "archive_path": null,
+  "cancel_requested": 1,
+  "command": [
+    "/usr/bin/env",
+    "STAGE=sampled_log_cap",
+    "SKIP_GPU_CHECK=1",
+    "/bin/bash",
+    "scripts/tree_run.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "sampled_log_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog",
+  "ended_at": "2026-12-08T00:14:04+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4826,
+      "run_id": "run-20261207T224236Z-98af1a539a",
+      "timestamp": "2026-12-07T22:42:36+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4830,
+      "run_id": "run-20261207T224236Z-98af1a539a",
+      "timestamp": "2026-12-07T22:42:38+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "cancellation_requested",
+      "id": 4835,
+      "run_id": "run-20261207T224236Z-98af1a539a",
+      "timestamp": "2026-12-08T00:14:04+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 130, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 4836,
+      "run_id": "run-20261207T224236Z-98af1a539a",
+      "timestamp": "2026-12-08T00:14:04+00:00"
+    }
+  ],
+  "exit_code": 130,
+  "expected_end": "2026-12-08T02:42:38+00:00",
+  "expected_seconds": 14400.0,
+  "experiment_id": "rlcr-calib-cap",
+  "heartbeat_at": "2026-12-08T00:14:02+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "d2575c0066cdc4ae15e5b2a70e2599ff38700335",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261207T224236Z-98af1a539a",
+  "run_id": "run-20261207T224236Z-98af1a539a",
+  "seq": 1499,
+  "service_result": "exit-code",
+  "started_at": "2026-12-07T22:42:38+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-12-07T22:42:36+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261207T224236Z-98af1a539a.service",
+  "username": "rrenaud"
+}
