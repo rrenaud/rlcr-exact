@@ -1,0 +1,300 @@
+11:07:24    INFO [c7d12a08] Starting episode env=rd-triviaqa idx=141
+11:07:24 WARNING Failed request method=run - URLError: <urlopen error [Errno 24] Too many open files>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1113, in _send_output
+    self.send(msg)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1057, in send
+    self.connect()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1023, in connect
+    self.sock = self._create_connection(
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 845, in create_connection
+    sock = socket(af, socktype, proto)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+OSError: [Errno 24] Too many open files
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 351, in _run
+    await asyncio.shield(asyncio.to_thread(keeping.run, algorithm.action_loss_type))
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 165, in run
+    self.hook.keep(self.episode, action_loss_type)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 535, in keep
+    self.server.put(key, _encoder.encode(body))
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 411, in put
+    _opener.open(urllib.request.Request(f"{self.url}/{key}", data=blob, method="PUT"), timeout=60).close()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 24] Too many open files>
+11:07:24 WARNING [1d777f57/c81dffe7 agent] Failed to clean up prompt file - OSError: [Errno 24] Too many open files
+11:07:24 WARNING [1d777f57/c81dffe7 agent] Failed to clean up prompt file - OSError: [Errno 24] Too many open files
+11:07:24    INFO [1d777f57/c81dffe7 agent] Finished rollout in 3.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=11) timing=(boot=0ms setup=0ms agent=3.2s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [1d777f57] Finished episode in 3.2s rollouts=1 failed=0
+11:07:24    INFO [c78a7504/1ae2ddb5 agent] Finished rollout in 3.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=12) timing=(boot=0ms setup=0ms agent=3.2s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [c78a7504] Finished episode in 3.2s rollouts=1 failed=0
+11:07:24    INFO [ee88f21d/44ef1a2e agent] Finished rollout in 3.3s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=11) timing=(boot=0ms setup=0ms agent=3.3s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [ee88f21d] Finished episode in 3.3s rollouts=1 failed=0
+11:07:24    INFO [d23729dc/8e665b8b agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=17) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [d23729dc] Finished episode in 4.2s rollouts=1 failed=0
+11:07:24    INFO [8d35992e/a2af566a agent] Finished rollout in 3.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=11) timing=(boot=0ms setup=0ms agent=3.2s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [8d35992e] Finished episode in 3.2s rollouts=1 failed=0
+11:07:24    INFO [311286d6/f9a98795 agent] Finished rollout in 4.0s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=3ms agent=4.0s finalize=0ms score=1ms teardown=4ms)
+11:07:24    INFO [311286d6] Finished episode in 4.0s rollouts=1 failed=0
+11:07:24    INFO [d43a12db/4cd211ff agent] Finished rollout in 13.2s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=148 output=61) timing=(boot=3ms setup=0ms agent=13.2s finalize=0ms score=1ms teardown=5ms)
+11:07:24    INFO [d43a12db] Finished episode in 13.2s rollouts=1 failed=0
+11:07:24    INFO [e05edde4/ce598a75 agent] Finished rollout in 3.5s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=156 output=12) timing=(boot=0ms setup=0ms agent=3.5s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [e05edde4] Finished episode in 3.5s rollouts=1 failed=0
+11:07:24    INFO [a6f96ba1/3fbd5463 agent] Finished rollout in 3.5s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=156 output=12) timing=(boot=0ms setup=0ms agent=3.5s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [a6f96ba1] Finished episode in 3.5s rollouts=1 failed=0
+11:07:24    INFO [ebfd7c1a/917373a6 agent] Finished rollout in 3.5s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=11) timing=(boot=0ms setup=0ms agent=3.5s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [ebfd7c1a] Finished episode in 3.5s rollouts=1 failed=0
+11:07:24    INFO [b370234e/f49db6b2 agent] Finished rollout in 3.7s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=12) timing=(boot=0ms setup=0ms agent=3.7s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [b370234e] Finished episode in 3.7s rollouts=1 failed=0
+11:07:24    INFO [8aec7a2c/4078c5c9 agent] Finished rollout in 3.7s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=13) timing=(boot=0ms setup=0ms agent=3.7s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [8aec7a2c] Finished episode in 3.7s rollouts=1 failed=0
+11:07:24    INFO [5268ebf8/d9419312 agent] Finished rollout in 3.7s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=13) timing=(boot=0ms setup=0ms agent=3.7s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [5268ebf8] Finished episode in 3.7s rollouts=1 failed=0
+11:07:24    INFO [85316459/9e3575a0 agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=144 output=14) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [85316459] Finished episode in 3.8s rollouts=1 failed=0
+11:07:24    INFO [cc40b8cd/286db38d agent] Finished rollout in 3.7s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=3.7s finalize=0ms score=0ms teardown=0ms)
+11:07:24    INFO [cc40b8cd] Finished episode in 3.7s rollouts=1 failed=0
+11:07:24    INFO [5201998f/e767edc2 agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=144 output=11) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [5201998f] Finished episode in 3.8s rollouts=1 failed=0
+11:07:24    INFO [d4174f0d/e381b28f agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=13) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=0ms teardown=0ms)
+11:07:24    INFO [d4174f0d] Finished episode in 3.8s rollouts=1 failed=0
+11:07:24    INFO [b6a36705/3b703b5d agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=14) timing=(boot=1ms setup=0ms agent=3.8s finalize=0ms score=0ms teardown=0ms)
+11:07:24    INFO [b6a36705] Finished episode in 3.8s rollouts=1 failed=0
+11:07:24    INFO [d7692c72/06b54cc8 agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=144 output=12) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=1ms teardown=0ms)
+11:07:24    INFO [d7692c72] Finished episode in 3.8s rollouts=1 failed=0
+11:07:25    INFO [04ad7339/e6555ad2 agent] Finished rollout in 3.9s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=13) timing=(boot=0ms setup=0ms agent=3.9s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [04ad7339] Finished episode in 3.9s rollouts=1 failed=0
+11:07:25    INFO [bbae541b/259b1163 agent] Finished rollout in 5.5s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=28) timing=(boot=0ms setup=0ms agent=5.5s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [bbae541b] Finished episode in 5.5s rollouts=1 failed=0
+11:07:25    INFO [13eab81a/7fbedf13 agent] Finished rollout in 4.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=156 output=15) timing=(boot=0ms setup=0ms agent=4.0s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [13eab81a] Finished episode in 4.0s rollouts=1 failed=0
+11:07:25    INFO [3a2fc2a0/67b8728e agent] Finished rollout in 3.9s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=3ms agent=3.9s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [3a2fc2a0] Finished episode in 3.9s rollouts=1 failed=0
+11:07:25    INFO [f1712b4f/670ddf18 agent] Finished rollout in 3.9s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=153 output=13) timing=(boot=0ms setup=0ms agent=3.9s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [f1712b4f] Finished episode in 3.9s rollouts=1 failed=0
+11:07:25    INFO [8969d5a4/eb556e87 agent] Finished rollout in 4.0s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=144 output=14) timing=(boot=0ms setup=0ms agent=4.0s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [8969d5a4] Finished episode in 4.0s rollouts=1 failed=0
+11:07:25    INFO [8806f1dd/faa8b392 agent] Finished rollout in 4.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=13) timing=(boot=0ms setup=0ms agent=4.0s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [8806f1dd] Finished episode in 4.0s rollouts=1 failed=0
+11:07:25    INFO [d50936b1/1b4a7a09 agent] Finished rollout in 4.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=13) timing=(boot=0ms setup=1ms agent=4.0s finalize=0ms score=0ms teardown=0ms)
+11:07:25    INFO [d50936b1] Finished episode in 4.0s rollouts=1 failed=0
+11:07:25    INFO [ee67e1dd/dcb05f21 agent] Finished rollout in 4.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=14) timing=(boot=0ms setup=0ms agent=3.9s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [ee67e1dd] Finished episode in 4.0s rollouts=1 failed=0
+11:07:25    INFO [17edc1f5/0c72a07f agent] Finished rollout in 9.2s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=149 output=45) timing=(boot=0ms setup=0ms agent=9.2s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [17edc1f5] Finished episode in 9.2s rollouts=1 failed=0
+11:07:25    INFO [79d80523/db6ace53 agent] Finished rollout in 5.6s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=28) timing=(boot=0ms setup=0ms agent=5.6s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [79d80523] Finished episode in 5.6s rollouts=1 failed=0
+11:07:25    INFO [aaa56b6c/cdda0b50 agent] Finished rollout in 5.6s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=28) timing=(boot=0ms setup=0ms agent=5.6s finalize=0ms score=0ms teardown=0ms)
+11:07:25    INFO [aaa56b6c] Finished episode in 5.6s rollouts=1 failed=0
+11:07:25    INFO [b01f23ca/134432d2 agent] Finished rollout in 5.6s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=28) timing=(boot=0ms setup=0ms agent=5.6s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [b01f23ca] Finished episode in 5.6s rollouts=1 failed=0
+11:07:25    INFO [87471aad/5b5e9729 agent] Finished rollout in 4.3s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=144 output=14) timing=(boot=0ms setup=0ms agent=4.3s finalize=0ms score=1ms teardown=1ms)
+11:07:25    INFO [87471aad] Finished episode in 4.3s rollouts=1 failed=0
+11:07:25    INFO [f5e395d0/01fd024e agent] Finished rollout in 4.3s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=4.3s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [f5e395d0] Finished episode in 4.3s rollouts=1 failed=0
+11:07:25    INFO [f4dafe03/7510a517 agent] Finished rollout in 4.6s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=4.6s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [f4dafe03] Finished episode in 4.6s rollouts=1 failed=0
+11:07:25    INFO [77ef2a0c/c8909522 agent] Finished rollout in 4.6s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=144 output=12) timing=(boot=4ms setup=0ms agent=4.6s finalize=0ms score=0ms teardown=2ms)
+11:07:25    INFO [77ef2a0c] Finished episode in 4.6s rollouts=1 failed=0
+11:07:25    INFO [18d6f7a6/e657a33e agent] Finished rollout in 4.7s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=144 output=14) timing=(boot=0ms setup=0ms agent=4.7s finalize=0ms score=1ms teardown=0ms)
+11:07:25    INFO [18d6f7a6] Finished episode in 4.7s rollouts=1 failed=0
+11:07:25    INFO [19137036/7b5ef040 agent] Finished rollout in 9.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=46) timing=(boot=15ms setup=0ms agent=9.0s finalize=0ms score=0ms teardown=0ms)
+11:07:25    INFO [19137036] Finished episode in 9.0s rollouts=1 failed=0
+11:07:26    INFO [7f844fac/5e6abcc4 agent] Finished rollout in 4.1s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=4.1s finalize=0ms score=1ms teardown=0ms)
+11:07:26    INFO [7f844fac] Finished episode in 4.1s rollouts=1 failed=0
+11:07:26    INFO [1391a92c/fad7cf66 agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=1ms teardown=1ms)
+11:07:26    INFO [1391a92c] Finished episode in 4.2s rollouts=1 failed=0
+11:07:26    INFO [2f485289/923f7692 agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=0ms teardown=11ms)
+11:07:26    INFO [2f485289] Finished episode in 4.2s rollouts=1 failed=0
+11:07:26    INFO [e5ba3642/7f50375f agent] Finished rollout in 13.9s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=149 output=74) timing=(boot=0ms setup=0ms agent=13.9s finalize=0ms score=0ms teardown=0ms)
+11:07:26    INFO [e5ba3642] Finished episode in 13.9s rollouts=1 failed=0
+11:07:26    INFO [b546f236/8a32610c agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=11) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=0ms teardown=0ms)
+11:07:26    INFO [b546f236] Finished episode in 4.2s rollouts=1 failed=0
+11:07:26    INFO [449013ef/7c5c5651 agent] Finished rollout in 5.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=22) timing=(boot=0ms setup=0ms agent=5.2s finalize=0ms score=1ms teardown=0ms)
+11:07:26    INFO [449013ef] Finished episode in 5.2s rollouts=1 failed=0
+11:07:26    INFO [b8d8c8a9/80ff154d agent] Finished rollout in 5.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=22) timing=(boot=0ms setup=0ms agent=5.2s finalize=0ms score=1ms teardown=0ms)
+11:07:26    INFO [b8d8c8a9] Finished episode in 5.2s rollouts=1 failed=0
+11:07:26    INFO [96ca9b86/15680d7e agent] Finished rollout in 5.3s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=144 output=10) timing=(boot=0ms setup=0ms agent=5.3s finalize=0ms score=1ms teardown=0ms)
+11:07:26    INFO [96ca9b86] Finished episode in 5.3s rollouts=1 failed=0
+11:07:26    INFO [97472775/02fe93f8 agent] Finished rollout in 10.5s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=162 output=54) timing=(boot=0ms setup=0ms agent=10.5s finalize=0ms score=0ms teardown=0ms)
+11:07:26    INFO [97472775] Finished episode in 10.5s rollouts=1 failed=0
+11:07:26    INFO [ddbc3310/9754d500 agent] Finished rollout in 5.4s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=22) timing=(boot=0ms setup=0ms agent=5.4s finalize=0ms score=1ms teardown=0ms)
+11:07:26    INFO [ddbc3310] Finished episode in 5.4s rollouts=1 failed=0
+11:07:26    INFO [57210285/a34dd2b0 agent] Finished rollout in 5.5s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=22) timing=(boot=0ms setup=0ms agent=5.5s finalize=0ms score=1ms teardown=1ms)
+11:07:26    INFO [57210285] Finished episode in 5.5s rollouts=1 failed=0
+11:07:28    INFO [52e71372/db0a8e8a agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [52e71372] Finished episode in 3.8s rollouts=1 failed=0
+11:07:28    INFO [c872be0b/c3527d88 agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [c872be0b] Finished episode in 3.8s rollouts=1 failed=0
+11:07:28    INFO [73f0fc63/fe876c7e agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [73f0fc63] Finished episode in 3.8s rollouts=1 failed=0
+11:07:28    INFO [c7d12a08/dfb5038a agent] Finished rollout in 3.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=3.8s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [c7d12a08] Finished episode in 3.8s rollouts=1 failed=0
+11:07:28    INFO [69c14061/c3bccb33 agent] Finished rollout in 12.0s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=149 output=61) timing=(boot=0ms setup=0ms agent=12.0s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [69c14061] Finished episode in 12.0s rollouts=1 failed=0
+11:07:28    INFO [972598ce/c5e07f02 agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=2ms teardown=2ms)
+11:07:28    INFO [972598ce] Finished episode in 4.2s rollouts=1 failed=0
+11:07:28    INFO [eac374ab/33c39b64 agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=2ms teardown=10ms)
+11:07:28    INFO [eac374ab] Finished episode in 4.2s rollouts=1 failed=0
+11:07:28    INFO [6c3a99f3/ad536d17 agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=5ms teardown=17ms)
+11:07:28    INFO [6c3a99f3] Finished episode in 4.2s rollouts=1 failed=0
+11:07:28    INFO [a02a9faa/988e05b2 agent] Finished rollout in 4.2s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=0ms agent=4.2s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [a02a9faa] Finished episode in 4.2s rollouts=1 failed=0
+11:07:28    INFO [43b931b6/942a9d6c agent] Finished rollout in 7.1s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=147 output=30) timing=(boot=0ms setup=0ms agent=7.1s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [43b931b6] Finished episode in 7.1s rollouts=1 failed=0
+11:07:28    INFO [d5cea0b8/b8b362b9 agent] Finished rollout in 7.2s stop=agent_completed turns=1 branches=1 reward=7.995 rewards=(rd_reward=7.995) metrics=(correct=0 format_ok=1 confidence=0.5) tokens=(input=147 output=32) timing=(boot=0ms setup=3ms agent=7.2s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [d5cea0b8] Finished episode in 7.2s rollouts=1 failed=0
+11:07:28    INFO [8c8e7aee/8a119ab8 agent] Finished rollout in 4.3s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=161 output=14) timing=(boot=0ms setup=0ms agent=4.3s finalize=0ms score=1ms teardown=2ms)
+11:07:28    INFO [8c8e7aee] Finished episode in 4.3s rollouts=1 failed=0
+11:07:28    INFO [868d8ac2/268f2af6 agent] Finished rollout in 10.0s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=144 output=53) timing=(boot=0ms setup=0ms agent=9.9s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [868d8ac2] Finished episode in 10.0s rollouts=1 failed=0
+11:07:28    INFO [7a36bda5/a10a7d32 agent] Finished rollout in 4.3s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=161 output=13) timing=(boot=0ms setup=0ms agent=4.3s finalize=0ms score=5ms teardown=1ms)
+11:07:28    INFO [7a36bda5] Finished episode in 4.3s rollouts=1 failed=0
+11:07:28    INFO [72c91ef2/90ff6bd3 agent] Finished rollout in 15.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=152 output=86) timing=(boot=1ms setup=0ms agent=15.8s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [72c91ef2] Finished episode in 15.8s rollouts=1 failed=0
+11:07:28    INFO [489872f4/3a24bb10 agent] Finished rollout in 4.3s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=161 output=15) timing=(boot=0ms setup=0ms agent=4.3s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [489872f4] Finished episode in 4.3s rollouts=1 failed=0
+11:07:28    INFO [94427f9e/2d784d42 agent] Finished rollout in 4.3s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=161 output=14) timing=(boot=0ms setup=0ms agent=4.3s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [94427f9e] Finished episode in 4.3s rollouts=1 failed=0
+11:07:28    INFO [4103b45c/7b4568a8 agent] Finished rollout in 16.5s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=149 output=87) timing=(boot=4ms setup=0ms agent=16.5s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [4103b45c] Finished episode in 16.5s rollouts=1 failed=0
+11:07:28    INFO [30f4355b/a5e6c355 agent] Finished rollout in 16.6s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=147 output=88) timing=(boot=0ms setup=0ms agent=16.6s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [30f4355b] Finished episode in 16.6s rollouts=1 failed=0
+11:07:28    INFO [9d585cb7/4711f2eb agent] Finished rollout in 7.5s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=156 output=37) timing=(boot=0ms setup=0ms agent=7.5s finalize=0ms score=1ms teardown=0ms)
+11:07:28    INFO [9d585cb7] Finished episode in 7.5s rollouts=1 failed=0
+11:07:28    INFO [82694555/50ad4518 agent] Finished rollout in 12.5s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=160 output=70) timing=(boot=0ms setup=0ms agent=12.5s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [82694555] Finished episode in 12.5s rollouts=1 failed=0
+11:07:28    INFO [b012f72d/64542db8 agent] Finished rollout in 10.6s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=145 output=60) timing=(boot=0ms setup=0ms agent=10.6s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [b012f72d] Finished episode in 10.6s rollouts=1 failed=0
+11:07:28    INFO [864bb982/75a8043c agent] Finished rollout in 12.4s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=148 output=72) timing=(boot=0ms setup=8ms agent=12.4s finalize=0ms score=0ms teardown=0ms)
+11:07:28    INFO [864bb982] Finished episode in 12.4s rollouts=1 failed=0
+11:07:29    INFO [69bfccfb/5be2e1e7 agent] Finished rollout in 12.8s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=149 output=71) timing=(boot=0ms setup=0ms agent=12.8s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [69bfccfb] Finished episode in 12.8s rollouts=1 failed=0
+11:07:29    INFO [27219138/f61e0c9c agent] Finished rollout in 7.9s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=147 output=39) timing=(boot=0ms setup=0ms agent=7.9s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [27219138] Finished episode in 7.9s rollouts=1 failed=0
+11:07:29    INFO [473b20c6/eeea5889 agent] Finished rollout in 10.7s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=150 output=62) timing=(boot=0ms setup=0ms agent=10.7s finalize=0ms score=0ms teardown=0ms)
+11:07:29    INFO [473b20c6] Finished episode in 10.7s rollouts=1 failed=0
+11:07:29    INFO [80e8e842/5da7e9e3 agent] Finished rollout in 10.8s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=144 output=63) timing=(boot=0ms setup=0ms agent=10.8s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [80e8e842] Finished episode in 10.8s rollouts=1 failed=0
+11:07:29    INFO [830e3922/a7935e90 agent] Finished rollout in 10.3s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=147 output=62) timing=(boot=0ms setup=0ms agent=10.3s finalize=0ms score=0ms teardown=0ms)
+11:07:29    INFO [830e3922] Finished episode in 10.3s rollouts=1 failed=0
+11:07:29    INFO [54dc9b68/53d646bb agent] Finished rollout in 8.3s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=153 output=46) timing=(boot=0ms setup=0ms agent=8.3s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [54dc9b68] Finished episode in 8.3s rollouts=1 failed=0
+11:07:29    INFO [3badaa55/fcbb97ac agent] Finished rollout in 13.6s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=160 output=86) timing=(boot=0ms setup=0ms agent=13.6s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [3badaa55] Finished episode in 13.6s rollouts=1 failed=0
+11:07:29    INFO [2a89a128/a014fe8b agent] Finished rollout in 11.3s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=145 output=77) timing=(boot=0ms setup=0ms agent=11.3s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [2a89a128] Finished episode in 11.3s rollouts=1 failed=0
+11:07:29    INFO [8e463c50/088861c6 agent] Finished rollout in 11.6s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=145 output=76) timing=(boot=0ms setup=0ms agent=11.6s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [8e463c50] Finished episode in 11.6s rollouts=1 failed=0
+11:07:29    INFO [b5ce64f2/331128cd agent] Finished rollout in 10.3s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=145 output=69) timing=(boot=0ms setup=0ms agent=10.3s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [db64038b/006b9ce5 agent] Finished rollout in 11.4s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=145 output=73) timing=(boot=0ms setup=0ms agent=11.4s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [b5ce64f2] Finished episode in 10.3s rollouts=1 failed=0
+11:07:29    INFO [db64038b] Finished episode in 11.4s rollouts=1 failed=0
+11:07:29    INFO [5ca32830/8a814506 agent] Finished rollout in 8.6s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=147 output=56) timing=(boot=0ms setup=0ms agent=8.6s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [5ca32830] Finished episode in 8.6s rollouts=1 failed=0
+11:07:29    INFO [84a1064f/99fc55f2 agent] Finished rollout in 10.6s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=149 output=79) timing=(boot=0ms setup=0ms agent=10.6s finalize=0ms score=1ms teardown=0ms)
+11:07:29    INFO [84a1064f] Finished episode in 10.6s rollouts=1 failed=0
+11:07:29    INFO [b3b5cd57/5946fc54 agent] Finished rollout in 23.9s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=144 output=232) timing=(boot=0ms setup=2ms agent=23.9s finalize=0ms score=0ms teardown=0ms)
+11:07:29    INFO [b3b5cd57] Finished episode in 23.9s rollouts=1 failed=0
+11:07:30    INFO [982e038c/df6f1634 agent] Finished rollout in 14.4s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=160 output=116) timing=(boot=0ms setup=0ms agent=14.4s finalize=0ms score=0ms teardown=0ms)
+11:07:30    INFO [982e038c] Finished episode in 14.4s rollouts=1 failed=0
+11:07:30    INFO [05a75cce/defacf82 agent] Finished rollout in 14.2s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=161 output=111) timing=(boot=0ms setup=0ms agent=14.2s finalize=0ms score=1ms teardown=0ms)
+11:07:30    INFO [05a75cce] Finished episode in 14.2s rollouts=1 failed=0
+11:07:31    INFO [dd53fff2/1c877ecb agent] Finished rollout in 30.1s stop=agent_completed turns=1 branches=1 reward=-30.000 rewards=(rd_reward=-30.000) metrics=(correct=0 format_ok=0 confidence=-1) tokens=(input=151 output=384) timing=(boot=0ms setup=0ms agent=30.0s finalize=0ms score=1ms teardown=0ms)
+11:07:31    INFO [dd53fff2] Finished episode in 30.1s rollouts=1 failed=0
+11:07:33    INFO [8cfcccbf/5424423d agent] Finished rollout in 23.2s stop=agent_completed turns=1 branches=1 reward=-30.000 rewards=(rd_reward=-30.000) metrics=(correct=0 format_ok=0 confidence=-1) tokens=(input=146 output=384) timing=(boot=0ms setup=0ms agent=23.2s finalize=0ms score=1ms teardown=0ms)
+11:07:33    INFO [8cfcccbf] Finished episode in 23.2s rollouts=1 failed=0
+11:07:33    INFO [a1d2b36d/02e88387 agent] Finished rollout in 23.2s stop=agent_completed turns=1 branches=1 reward=-30.000 rewards=(rd_reward=-30.000) metrics=(correct=0 format_ok=0 confidence=-1) tokens=(input=146 output=384) timing=(boot=0ms setup=0ms agent=23.2s finalize=0ms score=0ms teardown=0ms)
+11:07:33    INFO [a1d2b36d] Finished episode in 23.2s rollouts=1 failed=0
+11:07:33    INFO [04272987/1fe97a41 agent] Finished rollout in 23.5s stop=agent_completed turns=1 branches=1 reward=-30.000 rewards=(rd_reward=-30.000) metrics=(correct=0 format_ok=0 confidence=-1) tokens=(input=146 output=384) timing=(boot=0ms setup=0ms agent=23.5s finalize=0ms score=0ms teardown=0ms)
+11:07:33    INFO [04272987] Finished episode in 23.5s rollouts=1 failed=0
+11:07:34    INFO [83c5cf1c/f43de942 agent] Finished rollout in 22.7s stop=agent_completed turns=1 branches=1 reward=-30.000 rewards=(rd_reward=-30.000) metrics=(correct=0 format_ok=0 confidence=-1) tokens=(input=152 output=384) timing=(boot=0ms setup=0ms agent=22.7s finalize=0ms score=0ms teardown=0ms)
+11:07:34    INFO [83c5cf1c] Finished episode in 22.7s rollouts=1 failed=0
+11:07:35    INFO [fc3eac43/c3257899 agent] Finished rollout in 16.6s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=150 output=384) timing=(boot=0ms setup=0ms agent=16.6s finalize=0ms score=1ms teardown=0ms)
+11:07:35    INFO [fc3eac43] Finished episode in 16.6s rollouts=1 failed=0
+11:07:48    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-jhvjnzj5/5
+11:07:48    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-jhvjnzj5/6
+11:07:48    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-jhvjnzj5/4
+11:07:48    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-jhvjnzj5/1
+11:07:48    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-jhvjnzj5/3
+11:07:48    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-jhvjnzj5/2
+11:07:48    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-jhvjnzj5/0
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:37577
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:44595
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:44095
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:41773
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:40623
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:34871
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:41247
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:45641
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:45907
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:32769
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:33377
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:45375
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:39185
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:39183
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:32841
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:33551
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:41493
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:40103
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:45689
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:39613
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:37333
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:40083
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:34073
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:39251
+11:07:48    INFO Stopped interception server url=http://127.0.0.1:33799
+11:07:49    INFO The sample server stopped; stopping the env worker pool
+11:07:50    INFO Stopped env worker pool address=tcp://127.0.0.1:35337
