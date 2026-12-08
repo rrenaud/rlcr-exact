@@ -422,3 +422,5 @@
 | 2026-12-07 | rlcr-digit-head-A | run-20261206T181914Z-67d9c4c73d | digit-head@bf82b5c A2r1 exact hd0.01  | ok | step1000 0.164 / 0.843 |
 | 2026-12-08 | rlcr-calib-cap | run-20261207T224236Z-98af1a539a | sampled_log_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog | cancelled | — |
 | 2026-12-08 | rlcr-rd-port | run-20261207T225601Z-84248072eb | Rewarding Doubt TriviaQA port: 3-step GPU smokes of rd_sampled and rd_tree (1.5B) | failed | — |
+| 2026-12-08 | rlcr-calib-cap | run-20261207T225602Z-0f7c0051ef | tree_log_tgt_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog | failed | — |
+| 2026-12-08 | rlcr-rd-port | run-20261208T004334Z-c74e21cfdf | Rewarding Doubt TriviaQA port: rd_tree 3-step GPU smoke after the train-sink admission fix (0ff722c) | ok | — |

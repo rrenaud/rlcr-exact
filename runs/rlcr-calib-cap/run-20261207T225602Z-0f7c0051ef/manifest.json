@@ -1,0 +1,69 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "STAGE=tree_log_tgt_cap",
+    "SKIP_GPU_CHECK=1",
+    "/bin/bash",
+    "scripts/tree_run.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "tree_log_tgt_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog",
+  "ended_at": "2026-12-08T00:42:23+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4834,
+      "run_id": "run-20261207T225602Z-0f7c0051ef",
+      "timestamp": "2026-12-07T22:56:02+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4839,
+      "run_id": "run-20261207T225602Z-0f7c0051ef",
+      "timestamp": "2026-12-08T00:40:00+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 1, \"service_result\": \"exit-code\"}",
+      "event": "failed",
+      "id": 4840,
+      "run_id": "run-20261207T225602Z-0f7c0051ef",
+      "timestamp": "2026-12-08T00:42:23+00:00"
+    }
+  ],
+  "exit_code": 1,
+  "expected_end": "2026-12-08T04:40:00+00:00",
+  "expected_seconds": 14400.0,
+  "experiment_id": "rlcr-calib-cap",
+  "heartbeat_at": "2026-12-08T00:42:21+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261207T224236Z-a54cb161e9",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "46efaf59f5020e13346f68c978a9fb65980097b1",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-calib-cap/run-20261207T225602Z-0f7c0051ef",
+  "run_id": "run-20261207T225602Z-0f7c0051ef",
+  "seq": 1502,
+  "service_result": "exit-code",
+  "started_at": "2026-12-08T00:40:00+00:00",
+  "state": "failed",
+  "submitted_at": "2026-12-07T22:56:02+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261207T225602Z-0f7c0051ef.service",
+  "username": "rrenaud"
+}
