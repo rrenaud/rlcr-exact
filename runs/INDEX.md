@@ -448,3 +448,4 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T083155Z-cc37a46bfc | rd_match_sampled_p8 rerun with the prefix-cache salt fix (088d7b8): the first run's confidences were sampled under partly stale KV | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T083155Z-0916a0e49f | held-out eval (step 256) of exact seeds 2-3, six ablations and the salted sampled rerun, with the earlier evals: 512 patch eval questions x 4, RD protocol | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-77cd45525e | rd_match_sampled_p8_s2: sampled arm (k=4, TRL KL), 8 steps per batch, seed 2 (shuffled order), with the prefix-cache salt fix; smoke + stall watchdog | ok | — |
+| 2026-12-08 | rlcr-perf-beast | run-20261208T194937Z-5198475dd8 | [beast] gradient checkpointing on vs off (layers 21+ / 14+) for the Stage B training fwd+bwd: s per group, peak GB, grad match | ok | — |

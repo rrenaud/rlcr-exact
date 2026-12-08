@@ -1,0 +1,68 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "PROBES=gc",
+    "/bin/bash",
+    "scripts/perf_probe.sh"
+  ],
+  "cwd": "/home/rrenaud/rlcr-perf",
+  "description": "gradient checkpointing on vs off (layers 21+ / 14+) for the Stage B training fwd+bwd: s per group, peak GB, grad match",
+  "ended_at": "2026-12-08T19:53:06+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4658,
+      "run_id": "run-20261208T194937Z-5198475dd8",
+      "timestamp": "2026-12-08T19:49:37+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4661,
+      "run_id": "run-20261208T194937Z-5198475dd8",
+      "timestamp": "2026-12-08T19:49:41+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4663,
+      "run_id": "run-20261208T194937Z-5198475dd8",
+      "timestamp": "2026-12-08T19:53:06+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-08T20:14:41+00:00",
+  "expected_seconds": 1500.0,
+  "experiment_id": "rlcr-perf-beast",
+  "heartbeat_at": "2026-12-08T19:53:03+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "aa0cb22e97678c238185e46aa2de5cfbc1bf2a30",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-perf-beast/run-20261208T194937Z-5198475dd8",
+  "run_id": "run-20261208T194937Z-5198475dd8",
+  "seq": 1415,
+  "service_result": "success",
+  "started_at": "2026-12-08T19:49:41+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-08T19:49:37+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261208T194937Z-5198475dd8.service",
+  "username": "rrenaud"
+}
