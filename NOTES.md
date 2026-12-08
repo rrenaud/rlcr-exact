@@ -1206,3 +1206,16 @@ scoring + backward + update 44 s; every phase ~2.1x Prune, GPU ~99% busy. Probes
   TRITON_ATTN (default) 27.1, ROCM_ATTN 30.5, FLEX_ATTENTION 47.0. Real batches 20.5 / 22.0 / 24.5 / 37.0, same
   format rate and accuracy. Segmented is ~7% faster on rollouts = ~1.6 s of a 79 s step (~2%); not switched on.
   ROCM_OCTAVE skipped: 3-4 bit KV cache changes the policy's samples.
+
+### Beast: gradient checkpointing off (2026-12-08, rlcr-perf-beast run-20261208T194937Z-5198475dd8)
+Stage B training fwd+bwd per group (scripts/perf_gc_probe.py; Qwen2.5-7B + r4 LoRA layers 14-27, trie, no vLLM in
+the probe: training adds ~4 GB KV + workspace). Gradients bit-identical in every mode (rel diff 0.0).
+| checkpointing | typical group (~3.2k tok) | peak | longest (~7.7k tok) | peak |
+|---|---|---|---|---|
+| on everywhere (as training runs) | 2.87 s | 17.0 GB | 8.63 s | 19.0 GB |
+| off for layers 21-27 | 2.61 s (-9%) | 25.9 GB | 7.98 s (-8%) | 34.7 GB |
+| off for layers 14-27 | 2.33 s (-19%) | 35.9 GB | OOM | >46 GB |
+Uncheckpointed layers cost ~0.46 MB/token each. A per-group budget (as many top layers as fit the group's tokens)
+would save ~7-8 s of a 79 s step (~10%); not built: a 13 h run becomes ~12 h (still one per night), and a wrong
+estimate on an untested path (retain_graph multi-term backward, worst-case 8 x 4608-token groups) OOMs hours in.
+Prune (22.6 of 24 GB used) can't do this at all. Revisit if Beast runs many short jobs or a larger model.
