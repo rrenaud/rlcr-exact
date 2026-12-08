@@ -447,3 +447,4 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T075735Z-b50d21f48d | abl_notree: ablation of the exact arm: no menu tree, no custom loss (fork mode exact: 11 branch samples per answer, mu-weighted credit, KL in the rewards, stock IPO); 8 passes, matched RD setting otherwise; smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T083155Z-cc37a46bfc | rd_match_sampled_p8 rerun with the prefix-cache salt fix (088d7b8): the first run's confidences were sampled under partly stale KV | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T083155Z-0916a0e49f | held-out eval (step 256) of exact seeds 2-3, six ablations and the salted sampled rerun, with the earlier evals: 512 patch eval questions x 4, RD protocol | ok | — |
+| 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-77cd45525e | rd_match_sampled_p8_s2: sampled arm (k=4, TRL KL), 8 steps per batch, seed 2 (shuffled order), with the prefix-cache salt fix; smoke + stall watchdog | ok | — |

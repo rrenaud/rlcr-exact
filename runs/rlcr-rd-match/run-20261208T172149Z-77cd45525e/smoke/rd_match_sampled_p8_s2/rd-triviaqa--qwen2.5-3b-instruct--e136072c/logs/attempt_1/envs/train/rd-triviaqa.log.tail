@@ -1,0 +1,300 @@
+OSError: [Errno 24] Too many open files
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 351, in _run
+    await asyncio.shield(asyncio.to_thread(keeping.run, algorithm.action_loss_type))
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 165, in run
+    self.hook.keep(self.episode, action_loss_type)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 535, in keep
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 411, in put
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1347, in do_open
+urllib.error.URLError: <urlopen error [Errno 24] Too many open files>
+09:25:08    INFO [39dfd890/76eec7f5 agent] Finished rollout in 9.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=26) timing=(boot=0ms setup=0ms agent=9.8s finalize=0ms score=1ms teardown=0ms)
+09:25:08    INFO [39dfd890] Finished episode in 9.8s rollouts=1 failed=0
+09:25:08    INFO [1f90618a/f918bd24 agent] Finished rollout in 14.3s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=161 output=55) timing=(boot=0ms setup=0ms agent=14.3s finalize=0ms score=1ms teardown=0ms)
+09:25:08    INFO [1f90618a] Finished episode in 14.3s rollouts=1 failed=0
+09:25:08 WARNING Failed request method=run - URLError: <urlopen error [Errno 24] Too many open files>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1344, in do_open
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1358, in request
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1404, in _send_request
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1353, in endheaders
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1113, in _send_output
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1057, in send
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1023, in connect
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 845, in create_connection
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+OSError: [Errno 24] Too many open files
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 351, in _run
+    await asyncio.shield(asyncio.to_thread(keeping.run, algorithm.action_loss_type))
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 165, in run
+    self.hook.keep(self.episode, action_loss_type)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 535, in keep
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 411, in put
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1347, in do_open
+urllib.error.URLError: <urlopen error [Errno 24] Too many open files>
+09:25:08 WARNING Failed request method=run - OSError: [Errno 24] Too many open files
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 101, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 109, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, task=self._task, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 456, in fork_hook
+    added = await add_confidence_forks(
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 273, in add_confidence_forks
+    branches = list(await asyncio.gather(*(sampled_branch() for _ in range(k))))
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 268, in sampled_branch
+    ref = list(await ref_score(context + tokens, start=len(context)))[-len(tokens) :] if tokens else []
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 312, in score
+    openai = self.openai()
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 281, in openai
+    self._openai = build_async_openai(self.client_config)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/clients/base.py", line 36, in build_async_openai
+    http_client=build_async_httpx(config),
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/clients/base.py", line 24, in build_async_httpx
+    return httpx.AsyncClient(
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1402, in __init__
+    self._transport = self._init_transport(
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1445, in _init_transport
+    return AsyncHTTPTransport(
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 297, in __init__
+    ssl_context = create_ssl_context(verify=verify, cert=cert, trust_env=trust_env)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_config.py", line 40, in create_ssl_context
+    ctx = ssl.create_default_context(cafile=certifi.where())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/ssl.py", line 719, in create_default_context
+    context.load_verify_locations(cafile, capath, cadata)
+OSError: [Errno 24] Too many open files
+09:25:08 WARNING Failed request method=run - OSError: [Errno 24] Too many open files
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 346, in _run
+    await algorithm.finalize_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/base.py", line 101, in finalize_episode
+    await self.score_episode(episode)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/algo/rlcr.py", line 109, in score_episode
+    await import_object(self.branch_hook_path)(episode, *self._rollout, task=self._task, **self.branch_kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 456, in fork_hook
+    added = await add_confidence_forks(
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 273, in add_confidence_forks
+    branches = list(await asyncio.gather(*(sampled_branch() for _ in range(k))))
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/fork.py", line 268, in sampled_branch
+    ref = list(await ref_score(context + tokens, start=len(context)))[-len(tokens) :] if tokens else []
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 312, in score
+    openai = self.openai()
+  File "/home/rrenaud/projects/prime-rl-rlcr/src/rlcr_prime/branches.py", line 281, in openai
+    self._openai = build_async_openai(self.client_config)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/clients/base.py", line 36, in build_async_openai
+    http_client=build_async_httpx(config),
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/clients/base.py", line 24, in build_async_httpx
+    return httpx.AsyncClient(
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1402, in __init__
+    self._transport = self._init_transport(
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1445, in _init_transport
+    return AsyncHTTPTransport(
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 297, in __init__
+    ssl_context = create_ssl_context(verify=verify, cert=cert, trust_env=trust_env)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/lib/python3.12/site-packages/httpx/_config.py", line 40, in create_ssl_context
+    ctx = ssl.create_default_context(cafile=certifi.where())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/ssl.py", line 719, in create_default_context
+    context.load_verify_locations(cafile, capath, cadata)
+OSError: [Errno 24] Too many open files
+09:25:08    INFO [5b20fc0b] Starting episode env=rd-triviaqa idx=527
+09:25:08    INFO [b723a9fc] Starting episode env=rd-triviaqa idx=527
+09:25:08    INFO [7dddaa67] Starting episode env=rd-triviaqa idx=527
+09:25:08    INFO [13d91c4b] Starting episode env=rd-triviaqa idx=527
+09:25:08 WARNING [5b20fc0b/11de2af2 agent] Failed rollout in 8ms turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=0ms setup=0ms agent=5ms teardown=3ms) - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-11de2af2703141bd8e1233e59733b0c7-486bdbe7.txt'
+09:25:08 WARNING [5b20fc0b] Failed episode in 9ms rollouts=1 failed=1 - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-11de2af2703141bd8e1233e59733b0c7-486bdbe7.txt'
+09:25:08 WARNING [b723a9fc/ee6bc44e agent] Failed rollout in 5ms turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=0ms setup=0ms agent=3ms teardown=2ms) - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-ee6bc44e033049c29664f7e0cce83276-b6ff8d1b.txt'
+09:25:08 WARNING [b723a9fc] Failed episode in 8ms rollouts=1 failed=1 - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-ee6bc44e033049c29664f7e0cce83276-b6ff8d1b.txt'
+09:25:08 WARNING [7dddaa67/29e29698 agent] Failed rollout in 5ms turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=0ms setup=0ms agent=3ms teardown=1ms) - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-29e296982a3a49a788cda67626d9f8de-86c2be93.txt'
+09:25:08 WARNING [7dddaa67] Failed episode in 5ms rollouts=1 failed=1 - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-29e296982a3a49a788cda67626d9f8de-86c2be93.txt'
+09:25:08 WARNING [13d91c4b/9390099e agent] Failed rollout in 3ms turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=0ms setup=0ms agent=2ms teardown=1ms) - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-9390099e9e3b445fbce67de82f6fc3c6-3f11c328.txt'
+09:25:08 WARNING [13d91c4b] Failed episode in 6ms rollouts=1 failed=1 - HarnessError: harness 'null': OSError: [Errno 24] Too many open files: '/tmp/system-prompt-9390099e9e3b445fbce67de82f6fc3c6-3f11c328.txt'
+09:25:09    INFO [7221c660/1b78e062 agent] Finished rollout in 15.8s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=161 output=56) timing=(boot=0ms setup=0ms agent=15.8s finalize=0ms score=1ms teardown=0ms)
+09:25:09    INFO [7221c660] Finished episode in 15.8s rollouts=1 failed=0
+09:25:10    INFO [faeedfb9/e935e63a agent] Finished rollout in 12.6s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=161 output=40) timing=(boot=0ms setup=0ms agent=12.6s finalize=0ms score=1ms teardown=0ms)
+09:25:10    INFO [faeedfb9] Finished episode in 12.6s rollouts=1 failed=0
+09:25:10    INFO [befc2b90/7a54658d agent] Finished rollout in 19.1s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=160 output=98) timing=(boot=0ms setup=0ms agent=19.1s finalize=0ms score=0ms teardown=0ms)
+09:25:10    INFO [befc2b90] Finished episode in 19.1s rollouts=1 failed=0
+09:25:10    INFO [7e161d3a/d7e46f86 agent] Finished rollout in 16.7s stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=150 output=73) timing=(boot=9ms setup=0ms agent=16.7s finalize=0ms score=0ms teardown=0ms)
+09:25:10    INFO [7e161d3a] Finished episode in 16.7s rollouts=1 failed=0
+09:25:10    INFO [817eb430/0838d107 agent] Finished rollout in 19.4s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=160 output=108) timing=(boot=0ms setup=0ms agent=19.4s finalize=0ms score=1ms teardown=0ms)
+09:25:10    INFO [817eb430] Finished episode in 19.4s rollouts=1 failed=0
+09:25:11    INFO [a54c949b/9b49fac1 agent] Finished rollout in 27.3s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=162 output=136) timing=(boot=4ms setup=3ms agent=27.3s finalize=0ms score=1ms teardown=0ms)
+09:25:11    INFO [a54c949b] Finished episode in 27.3s rollouts=1 failed=0
+09:25:11    INFO [84f24a90/dd93b293 agent] Finished rollout in 20.2s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=160 output=137) timing=(boot=1ms setup=0ms agent=20.2s finalize=0ms score=1ms teardown=0ms)
+09:25:11    INFO [84f24a90] Finished episode in 20.2s rollouts=1 failed=0
+09:25:14    INFO [d206604d/d62b5ef1 agent] Finished rollout in 27.0s stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=146 output=384) timing=(boot=0ms setup=0ms agent=27.0s finalize=0ms score=0ms teardown=0ms)
+09:25:14    INFO [d206604d] Finished episode in 27.0s rollouts=1 failed=0
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/2
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/5
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/0
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/1
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/7
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/9
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/4
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/8
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/3
+09:25:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-1pupcb82/6
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:36603
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:40713
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:42121
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:39447
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:40341
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:45779
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:44785
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:43999
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:34465
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:41119
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:46215
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:40267
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:44609
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:40905
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:42057
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:45167
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:43425
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:36605
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:35699
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:35419
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:34651
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:42979
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:45371
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:35301
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:40939
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:45147
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:35681
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:42725
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:40053
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:46493
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:46153
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:37359
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:43007
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:43907
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:36773
+09:25:33    INFO Stopped interception server url=http://127.0.0.1:38183
+09:25:34    INFO The sample server stopped; stopping the env worker pool
+09:25:36    INFO Stopped env worker pool address=tcp://127.0.0.1:45909
