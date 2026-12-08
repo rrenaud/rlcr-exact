@@ -1,0 +1,70 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "STAGE=abl_async",
+    "POST=model_3b",
+    "SKIP_GPU_CHECK=1",
+    "/bin/bash",
+    "scripts/tree_run.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "abl_async: ablation of the exact arm: async, staleness 1 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog",
+  "ended_at": "2026-12-08T12:03:39+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4939,
+      "run_id": "run-20261208T075527Z-669faaae9e",
+      "timestamp": "2026-12-08T07:55:27+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4957,
+      "run_id": "run-20261208T075527Z-669faaae9e",
+      "timestamp": "2026-12-08T11:39:29+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4958,
+      "run_id": "run-20261208T075527Z-669faaae9e",
+      "timestamp": "2026-12-08T12:03:39+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-08T12:34:29+00:00",
+  "expected_seconds": 3300.0,
+  "experiment_id": "rlcr-rd-match",
+  "heartbeat_at": "2026-12-08T12:03:39+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "088d7b80c5d841aff5366c1ab6cbc903c80a43f4",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075527Z-669faaae9e",
+  "run_id": "run-20261208T075527Z-669faaae9e",
+  "seq": 1530,
+  "service_result": "success",
+  "started_at": "2026-12-08T11:39:29+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-08T07:55:27+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261208T075527Z-669faaae9e.service",
+  "username": "rrenaud"
+}

@@ -1,0 +1,97 @@
+{
+  "env": {
+    "taskset": {
+      "task": {
+        "judges": [],
+        "stops": {},
+        "metrics": {},
+        "rewards": {},
+        "grading": "em"
+      },
+      "system_prompt": null,
+      "id": "rd-triviaqa",
+      "split": "train",
+      "limit": null,
+      "question_ids_path": "/home/rrenaud/projects/prime-rl-rlcr/data/rd_minimal_diff_ids.json",
+      "question_ids_key": "train"
+    },
+    "timeout": {
+      "episode": null,
+      "finalize": null
+    },
+    "retries": {
+      "max_retries": 0,
+      "rules": []
+    },
+    "max_concurrent_agents": 1,
+    "interception": {
+      "type": "elastic",
+      "multiplex": 32
+    },
+    "id": "",
+    "agent": {
+      "harness": {
+        "id": "null",
+        "env": {},
+        "forward_env": [],
+        "mcp_header_env": {},
+        "tool_timeout": 600.0,
+        "disabled_tools": null,
+        "dialect": "chat_completions",
+        "skills": [],
+        "compaction": null
+      },
+      "runtime": {
+        "type": "subprocess"
+      },
+      "scoring": {},
+      "deployment": {
+        "mode": "colocated",
+        "trust_compose": false
+      },
+      "model": null,
+      "client": null,
+      "sampling": null,
+      "max_turns": null,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_turn_tokens": null,
+      "timeout": {
+        "setup": null,
+        "rollout": null,
+        "finalize": null,
+        "scoring": null
+      },
+      "retries": {
+        "max_retries": 0,
+        "rules": []
+      },
+      "checkpoint": {
+        "interval": null,
+        "keep": "last"
+      },
+      "network_notice": true
+    }
+  },
+  "serve": {
+    "pool": {
+      "type": "elastic",
+      "max_workers": null,
+      "multiplex": 128
+    },
+    "address": null,
+    "max_concurrent": null,
+    "scoring": {
+      "max_concurrent": null,
+      "attempts": 3
+    }
+  },
+  "address_file": null,
+  "store_dir": null,
+  "log": {
+    "level": "info",
+    "json_logging": false
+  },
+  "output_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075527Z-669faaae9e/abl_async/rd-triviaqa--qwen2.5-3b-instruct--760394c4"
+}

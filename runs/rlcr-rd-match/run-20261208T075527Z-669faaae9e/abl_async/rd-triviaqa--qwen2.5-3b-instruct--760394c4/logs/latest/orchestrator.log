@@ -1,0 +1,945 @@
+W1208 03:40:52.044000 680230 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 03:40:52.044000 680230 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 03:40:52.044000 680230 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1208 03:40:52.152000 680230 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1208 03:40:52.170000 680230 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m03:40:56[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075527Z-669faaae9e/abl_async/rd-triviaqa--qwen2.5-3b-instruct--760394c4)[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rd-triviaqa[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m03:40:56[0m [1m   INFO[0m [1m[22mLoading train environments (rd-triviaqa)[0m[0m
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'unfiltered.nocontext' at /scratch/hf/datasets/mandarjoshi___trivia_qa/unfiltered.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Mon Dec  7 14:49:55 2026).
+[2m03:40:57[0m [1m   INFO[0m [1m[22mEnv rd-triviaqa ready in 591ms (num_tasks=1024)[0m[0m
+[2m03:40:57[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 754ms[0m[0m
+[2m03:40:57[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m03:41:13[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 16.1s[0m[0m
+[2m03:41:13[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m03:41:13[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m03:41:13[0m [1m   INFO[0m [1m[22mDerived initial max inflight 17 - 69.6K KV cache tokens / 4.1K tokens per episode[0m[0m
+[2m03:41:13[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m03:41:13[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=256)[0m[0m
+[2m03:41:13[0m [1m   INFO[0m [1m[22mFroze 1,341,294 startup objects; full garbage collection every 50 steps[0m[0m
+[2m03:41:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |    6.7s | Reward -4.3772 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:23[0m [1m   INFO[0m [1m[22mStep 2 shipping for 1.2s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m03:41:29[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v1 (currently v0)[0m[0m
+[2m03:41:29[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 6.3s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:41:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |    2.1s | Reward -2.1886 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:29[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v1)[0m[0m
+[2m03:41:33[0m [1m   INFO[0m [1m[22mStep 3 shipping for 4.9s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:41:34[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v2 (currently v1)[0m[0m
+[2m03:41:34[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 4.9s for policy updates, at least as long as its 1.3s active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:41:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |    6.3s | Reward -1.5643 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:34[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v2)[0m[0m
+[2m03:41:37[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v3 (currently v2)[0m[0m
+[2m03:41:37[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 3.8s for policy updates, at least as long as its 1.1s active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:41:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |    5.0s | Reward 0.1028 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 3 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:37[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v3)[0m[0m
+[2m03:41:41[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v4 (currently v3)[0m[0m
+[2m03:41:41[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 4.0s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:41:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 5 |    3.8s | Reward 9.2081 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 4 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:41[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v4)[0m[0m
+[2m03:41:43[0m [1m   INFO[0m [1m[22mStep 6 collecting for 2.2s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:41:46[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v5 (currently v4)[0m[0m
+[2m03:41:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 6 |    7.4s | Reward 1.7700 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 3 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:46[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v5)[0m[0m
+[2m03:41:52[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v6 (currently v5)[0m[0m
+[2m03:41:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 7 |    5.0s | Reward -5.0014 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:52[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v6)[0m[0m
+[2m03:41:53[0m [1m   INFO[0m [1m[22mStep 8 collecting for 2.0s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:41:57[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v7 (currently v6)[0m[0m
+[2m03:41:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 8 |    5.4s | Reward 3.7535 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:41:57[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v7)[0m[0m
+[2m03:42:02[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v8 (currently v7)[0m[0m
+[2m03:42:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 9 |    5.2s | Reward 4.9909 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:02[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v8)[0m[0m
+[2m03:42:03[0m [1m   INFO[0m [1m[22mStep 10 collecting for 1.9s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:42:07[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v9 (currently v8)[0m[0m
+[2m03:42:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 10 |    5.5s | Reward 6.6581 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:07[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v9)[0m[0m
+[2m03:42:11[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v10 (currently v9)[0m[0m
+[2m03:42:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 11 |    4.1s | Reward 5.1467 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:12[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v10)[0m[0m
+[2m03:42:13[0m [1m   INFO[0m [1m[22mStep 12 collecting for 2.0s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:42:17[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v11 (currently v10)[0m[0m
+[2m03:42:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 12 |    5.7s | Reward 8.1637 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:17[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v11)[0m[0m
+[2m03:42:22[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v12 (currently v11)[0m[0m
+[2m03:42:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 13 |    5.2s | Reward 10.3943 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:22[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v12)[0m[0m
+[2m03:42:23[0m [1m   INFO[0m [1m[22mStep 14 collecting for 1.6s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:42:27[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v13 (currently v12)[0m[0m
+[2m03:42:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 14 |    5.3s | Reward 7.6593 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:27[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v13)[0m[0m
+[2m03:42:32[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v14 (currently v13)[0m[0m
+[2m03:42:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 15 |    5.0s | Reward 10.0173 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:32[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v14)[0m[0m
+[2m03:42:33[0m [1m   INFO[0m [1m[22mStep 16 collecting for 1.3s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:42:37[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v15 (currently v14)[0m[0m
+[2m03:42:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 16 |    5.5s | Reward 8.6275 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:37[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v15)[0m[0m
+[2m03:42:43[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v16 (currently v15)[0m[0m
+[2m03:42:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 17 |    5.0s | Reward 9.4317 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:43[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v16)[0m[0m
+[2m03:42:43[0m [1m   INFO[0m [1m[22mStep 18 collecting for 872ms | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:42:48[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v17 (currently v16)[0m[0m
+[2m03:42:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 18 |    5.0s | Reward 9.9686 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:48[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v17)[0m[0m
+[2m03:42:53[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v18 (currently v17)[0m[0m
+[2m03:42:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 19 |    5.1s | Reward 9.0897 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:53[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v18)[0m[0m
+[2m03:42:53[0m [1m   INFO[0m [1m[22mStep 20 collecting for 725ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:42:58[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v19 (currently v18)[0m[0m
+[2m03:42:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 20 |    5.1s | Reward 9.7164 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:42:58[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v19)[0m[0m
+[2m03:43:03[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v20 (currently v19)[0m[0m
+[2m03:43:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 21 |    5.2s | Reward 6.9827 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:03[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v20)[0m[0m
+[2m03:43:03[0m [1m   INFO[0m [1m[22mStep 22 collecting for 493ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:43:08[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v21 (currently v20)[0m[0m
+[2m03:43:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 22 |    5.2s | Reward 8.4220 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:08[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v21)[0m[0m
+[2m03:43:13[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v22 (currently v21)[0m[0m
+[2m03:43:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 23 |    5.1s | Reward 9.5563 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:13[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v22)[0m[0m
+[2m03:43:13[0m [1m   INFO[0m [1m[22mStep 24 collecting for 163ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:43:18[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v23 (currently v22)[0m[0m
+[2m03:43:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 24 |    4.9s | Reward 8.7231 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:18[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v23)[0m[0m
+[2m03:43:23[0m [1m   INFO[0m [1m[22mStep 25 shipping for 852ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:43:24[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v24 (currently v23)[0m[0m
+[2m03:43:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 25 |    5.3s | Reward 9.4039 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:24[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v24)[0m[0m
+[2m03:43:29[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v25 (currently v24)[0m[0m
+[2m03:43:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 26 |    5.3s | Reward 9.2997 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:29[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v25)[0m[0m
+[2m03:43:33[0m [1m   INFO[0m [1m[22mStep 27 shipping for 698ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:43:34[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v26 (currently v25)[0m[0m
+[2m03:43:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 27 |    4.9s | Reward 9.7457 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:34[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v26)[0m[0m
+[2m03:43:39[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v27 (currently v26)[0m[0m
+[2m03:43:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 28 |    5.6s | Reward 8.9740 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:39[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v27)[0m[0m
+[2m03:43:44[0m [1m   INFO[0m [1m[22mStep 29 collecting for 4.2s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:43:45[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v28 (currently v27)[0m[0m
+[2m03:43:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 29 |    5.9s | Reward 8.5205 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:45[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v28)[0m[0m
+[2m03:43:50[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v29 (currently v28)[0m[0m
+[2m03:43:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 30 |    5.4s | Reward 8.7789 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:50[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v29)[0m[0m
+[2m03:43:54[0m [1m   INFO[0m [1m[22mStep 31 collecting for 3.5s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:43:55[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v30 (currently v29)[0m[0m
+[2m03:43:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 31 |    4.8s | Reward 8.2884 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:43:56[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v30)[0m[0m
+[2m03:44:00[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v31 (currently v30)[0m[0m
+[2m03:44:00[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.5s for policy updates, at least as long as its 928ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:44:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 32 |    3.4s | Reward 8.6557 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:01[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v31)[0m[0m
+[2m03:44:04[0m [1m   INFO[0m [1m[22mStep 33 collecting for 3.1s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:44:06[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v32 (currently v31)[0m[0m
+[2m03:44:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 33 |    6.8s | Reward 8.9448 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:06[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v32)[0m[0m
+[2m03:44:11[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v33 (currently v32)[0m[0m
+[2m03:44:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 34 |    5.3s | Reward 8.6066 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:11[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v33)[0m[0m
+[2m03:44:14[0m [1m   INFO[0m [1m[22mStep 35 collecting for 2.6s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:44:16[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v34 (currently v33)[0m[0m
+[2m03:44:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 35 |    5.4s | Reward 9.4081 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:16[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v34)[0m[0m
+[2m03:44:21[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v35 (currently v34)[0m[0m
+[2m03:44:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 36 |    4.5s | Reward 8.9930 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:21[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v35)[0m[0m
+[2m03:44:24[0m [1m   INFO[0m [1m[22mStep 37 collecting for 2.8s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:44:26[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v36 (currently v35)[0m[0m
+[2m03:44:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 37 |    5.0s | Reward 8.8888 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:26[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v36)[0m[0m
+[2m03:44:31[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v37 (currently v36)[0m[0m
+[2m03:44:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 38 |    5.1s | Reward 9.2495 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:31[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v37)[0m[0m
+[2m03:44:34[0m [1m   INFO[0m [1m[22mStep 39 collecting for 2.7s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:44:36[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v38 (currently v37)[0m[0m
+[2m03:44:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 39 |    4.9s | Reward 9.0298 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:36[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v38)[0m[0m
+[2m03:44:41[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v39 (currently v38)[0m[0m
+[2m03:44:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 40 |    5.4s | Reward 9.1625 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:41[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v39)[0m[0m
+[2m03:44:44[0m [1m   INFO[0m [1m[22mStep 41 collecting for 2.4s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:44:46[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v40 (currently v39)[0m[0m
+[2m03:44:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 41 |    5.2s | Reward 9.0706 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:46[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v40)[0m[0m
+[2m03:44:51[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v41 (currently v40)[0m[0m
+[2m03:44:51[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 1.9s for policy updates, at least as long as its 1.6s active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:44:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 42 |    3.5s | Reward 9.0101 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:51[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v41)[0m[0m
+[2m03:44:54[0m [1m   INFO[0m [1m[22mStep 43 collecting for 2.6s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:44:56[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v42 (currently v41)[0m[0m
+[2m03:44:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 43 |    6.0s | Reward 9.3026 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:44:56[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v42)[0m[0m
+[2m03:45:01[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v43 (currently v42)[0m[0m
+[2m03:45:01[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.3s for policy updates, at least as long as its 1.3s active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:45:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 44 |    3.6s | Reward 9.1142 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:01[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v43)[0m[0m
+[2m03:45:04[0m [1m   INFO[0m [1m[22mStep 45 collecting for 2.6s | Train batch 7/8 (87.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:45:06[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v44 (currently v43)[0m[0m
+[2m03:45:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 45 |    5.1s | Reward 9.3404 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:06[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v44)[0m[0m
+[2m03:45:11[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v45 (currently v44)[0m[0m
+[2m03:45:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 46 |    5.3s | Reward 9.3036 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:11[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v45)[0m[0m
+[2m03:45:14[0m [1m   INFO[0m [1m[22mStep 47 collecting for 2.5s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:45:16[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v46 (currently v45)[0m[0m
+[2m03:45:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 47 |    6.1s | Reward 9.2011 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:16[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v46)[0m[0m
+[2m03:45:21[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v47 (currently v46)[0m[0m
+[2m03:45:21[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.0s for policy updates, at least as long as its 1.9s active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:45:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 48 |    3.9s | Reward 9.2011 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:21[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v47)[0m[0m
+[2m03:45:24[0m [1m   INFO[0m [1m[22mStep 49 collecting for 2.4s | Train batch 6/8 (75.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:45:26[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v48 (currently v47)[0m[0m
+[2m03:45:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 49 |    5.2s | Reward 9.4266 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:26[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v48)[0m[0m
+[2m03:45:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 50 |    4.8s | Reward 9.3923 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:31[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 716 objects in 1ms[0m[0m
+[2m03:45:34[0m [1m   INFO[0m [1m[22mStep 51 collecting for 2.5s | Train batch 5/8 (62.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:45:36[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v50 (currently v49)[0m[0m
+[2m03:45:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 51 |    5.2s | Reward 8.7535 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:36[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v50)[0m[0m
+[2m03:45:41[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v51 (currently v50)[0m[0m
+[2m03:45:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 52 |    6.0s | Reward 9.3356 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:41[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v51)[0m[0m
+[2m03:45:44[0m [1m   INFO[0m [1m[22mStep 53 collecting for 2.8s | Train batch 4/8 (50.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:45:46[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v52 (currently v51)[0m[0m
+[2m03:45:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 53 |    4.5s | Reward 9.2390 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:46[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v52)[0m[0m
+[2m03:45:51[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v53 (currently v52)[0m[0m
+[2m03:45:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 54 |    5.1s | Reward 9.2390 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:51[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v53)[0m[0m
+[2m03:45:54[0m [1m   INFO[0m [1m[22mStep 55 collecting for 2.1s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:45:56[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v54 (currently v53)[0m[0m
+[2m03:45:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 55 |    4.9s | Reward 9.3620 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:45:56[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v54)[0m[0m
+[2m03:46:01[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v55 (currently v54)[0m[0m
+[2m03:46:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 56 |    5.0s | Reward 9.2873 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:01[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v55)[0m[0m
+[2m03:46:04[0m [1m   INFO[0m [1m[22mStep 57 collecting for 2.3s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:46:06[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v56 (currently v55)[0m[0m
+[2m03:46:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 57 |    5.2s | Reward 9.3677 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:06[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v56)[0m[0m
+[2m03:46:11[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v57 (currently v56)[0m[0m
+[2m03:46:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 58 |    5.1s | Reward 9.3555 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:11[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v57)[0m[0m
+[2m03:46:14[0m [1m   INFO[0m [1m[22mStep 59 collecting for 2.5s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:46:16[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v58 (currently v57)[0m[0m
+[2m03:46:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 59 |    5.3s | Reward 9.2390 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:16[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v58)[0m[0m
+[2m03:46:21[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v59 (currently v58)[0m[0m
+[2m03:46:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 60 |    5.0s | Reward 9.2505 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:21[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v59)[0m[0m
+[2m03:46:24[0m [1m   INFO[0m [1m[22mStep 61 collecting for 2.2s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:46:27[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v60 (currently v59)[0m[0m
+[2m03:46:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 61 |    5.4s | Reward 9.5333 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:27[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v60)[0m[0m
+[2m03:46:32[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v61 (currently v60)[0m[0m
+[2m03:46:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 62 |    5.3s | Reward 9.3241 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:32[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v61)[0m[0m
+[2m03:46:34[0m [1m   INFO[0m [1m[22mStep 63 collecting for 1.4s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:46:37[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v62 (currently v61)[0m[0m
+[2m03:46:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 63 |    5.1s | Reward 9.2873 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:37[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v62)[0m[0m
+[2m03:46:42[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v63 (currently v62)[0m[0m
+[2m03:46:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 64 |    5.2s | Reward 9.4045 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:43[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v63)[0m[0m
+[2m03:46:44[0m [1m   INFO[0m [1m[22mStep 65 collecting for 1.1s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:46:48[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v64 (currently v63)[0m[0m
+[2m03:46:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 65 |    6.1s | Reward 9.6252 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:48[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v64)[0m[0m
+[2m03:46:53[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v65 (currently v64)[0m[0m
+[2m03:46:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 66 |    5.4s | Reward 9.8392 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:53[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v65)[0m[0m
+[2m03:46:54[0m [1m   INFO[0m [1m[22mStep 67 collecting for 458ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:46:59[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v66 (currently v65)[0m[0m
+[2m03:46:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 67 |    4.5s | Reward 9.7104 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:46:59[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v66)[0m[0m
+[2m03:47:03[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v67 (currently v66)[0m[0m
+[2m03:47:03[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.8s for policy updates, at least as long as its 361ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:47:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 68 |    3.2s | Reward 7.1972 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:03[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v67)[0m[0m
+[2m03:47:04[0m [1m   INFO[0m [1m[22mStep 69 collecting for 163ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:47:08[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v68 (currently v67)[0m[0m
+[2m03:47:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 69 |    6.8s | Reward 7.2708 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:08[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v68)[0m[0m
+[2m03:47:13[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v69 (currently v68)[0m[0m
+[2m03:47:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 70 |    5.1s | Reward 9.5333 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:13[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v69)[0m[0m
+[2m03:47:14[0m [1m   INFO[0m [1m[22mStep 71 collecting for 197ms | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:47:19[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v70 (currently v69)[0m[0m
+[2m03:47:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 71 |    5.3s | Reward 8.9872 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:19[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v70)[0m[0m
+[2m03:47:24[0m [1m   INFO[0m [1m[22mStep 72 shipping for 711ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m03:47:24[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v71 (currently v70)[0m[0m
+[2m03:47:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 72 |    5.1s | Reward 9.2873 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:24[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v71)[0m[0m
+[2m03:47:29[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v72 (currently v71)[0m[0m
+[2m03:47:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 73 |    5.0s | Reward 9.2988 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:29[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v72)[0m[0m
+[2m03:47:34[0m [1m   INFO[0m [1m[22mStep 74 shipping for 600ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:47:34[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v73 (currently v72)[0m[0m
+[2m03:47:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 74 |    5.1s | Reward 9.1160 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:34[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v73)[0m[0m
+[2m03:47:39[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v74 (currently v73)[0m[0m
+[2m03:47:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 75 |    5.0s | Reward 9.0659 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:39[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v74)[0m[0m
+[2m03:47:44[0m [1m   INFO[0m [1m[22mStep 76 shipping for 451ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:47:44[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v75 (currently v74)[0m[0m
+[2m03:47:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 76 |    5.1s | Reward 8.4175 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:44[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v75)[0m[0m
+[2m03:47:49[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v76 (currently v75)[0m[0m
+[2m03:47:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 77 |    5.1s | Reward 9.1651 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:49[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v76)[0m[0m
+[2m03:47:54[0m [1m   INFO[0m [1m[22mStep 78 shipping for 183ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:47:54[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v77 (currently v76)[0m[0m
+[2m03:47:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 78 |    5.1s | Reward 9.7835 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:47:54[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v77)[0m[0m
+[2m03:48:00[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v78 (currently v77)[0m[0m
+[2m03:48:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 79 |    5.3s | Reward 8.4737 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:00[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v78)[0m[0m
+[2m03:48:04[0m [1m   INFO[0m [1m[22mStep 80 collecting for 3.9s | Train batch 7/8 (87.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:48:05[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v79 (currently v78)[0m[0m
+[2m03:48:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 80 |    5.1s | Reward 9.1257 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:05[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v79)[0m[0m
+[2m03:48:10[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v80 (currently v79)[0m[0m
+[2m03:48:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 81 |    5.0s | Reward 9.2754 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:10[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v80)[0m[0m
+[2m03:48:14[0m [1m   INFO[0m [1m[22mStep 82 collecting for 3.7s | Train batch 7/8 (87.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:48:15[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v81 (currently v80)[0m[0m
+[2m03:48:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 82 |    5.1s | Reward 10.3321 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:15[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v81)[0m[0m
+[2m03:48:20[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v82 (currently v81)[0m[0m
+[2m03:48:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 83 |    5.2s | Reward 9.0764 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:20[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v82)[0m[0m
+[2m03:48:24[0m [1m   INFO[0m [1m[22mStep 84 collecting for 3.5s | Train batch 6/8 (75.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:48:25[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v83 (currently v82)[0m[0m
+[2m03:48:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 84 |    4.9s | Reward 10.0138 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:25[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v83)[0m[0m
+[2m03:48:30[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v84 (currently v83)[0m[0m
+[2m03:48:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 85 |    5.2s | Reward 7.8774 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:30[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v84)[0m[0m
+[2m03:48:34[0m [1m   INFO[0m [1m[22mStep 86 collecting for 3.4s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:48:35[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v85 (currently v84)[0m[0m
+[2m03:48:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 86 |    5.0s | Reward 8.5082 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:35[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v85)[0m[0m
+[2m03:48:40[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v86 (currently v85)[0m[0m
+[2m03:48:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 87 |    5.0s | Reward 9.4881 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:40[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v86)[0m[0m
+[2m03:48:44[0m [1m   INFO[0m [1m[22mStep 88 collecting for 3.3s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:48:46[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v87 (currently v86)[0m[0m
+[2m03:48:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 88 |    5.4s | Reward 9.1338 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:46[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v87)[0m[0m
+[2m03:48:51[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v88 (currently v87)[0m[0m
+[2m03:48:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 89 |    5.1s | Reward 9.2815 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:51[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v88)[0m[0m
+[2m03:48:54[0m [1m   INFO[0m [1m[22mStep 90 collecting for 2.7s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:48:56[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v89 (currently v88)[0m[0m
+[2m03:48:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 90 |    5.0s | Reward 9.2827 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:48:56[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v89)[0m[0m
+[2m03:49:01[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v90 (currently v89)[0m[0m
+[2m03:49:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 91 |    5.0s | Reward 9.2669 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:01[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v90)[0m[0m
+[2m03:49:04[0m [1m   INFO[0m [1m[22mStep 92 collecting for 2.6s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:49:06[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v91 (currently v90)[0m[0m
+[2m03:49:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 92 |    5.1s | Reward 9.3158 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:06[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v91)[0m[0m
+[2m03:49:11[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v92 (currently v91)[0m[0m
+[2m03:49:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 93 |    5.1s | Reward 9.2979 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:11[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v92)[0m[0m
+[2m03:49:14[0m [1m   INFO[0m [1m[22mStep 94 collecting for 2.4s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:49:16[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v93 (currently v92)[0m[0m
+[2m03:49:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 94 |    5.1s | Reward 9.4603 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:16[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v93)[0m[0m
+[2m03:49:21[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v94 (currently v93)[0m[0m
+[2m03:49:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 95 |    5.3s | Reward 9.1941 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:22[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v94)[0m[0m
+[2m03:49:24[0m [1m   INFO[0m [1m[22mStep 96 collecting for 2.0s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:49:27[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v95 (currently v94)[0m[0m
+[2m03:49:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 96 |    5.3s | Reward 9.6529 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:27[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v95)[0m[0m
+[2m03:49:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 97 |    7.7s | Reward 9.0043 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:34[0m [1m   INFO[0m [1m[22mStep 98 collecting for 50ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:49:40[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v97 (currently v96)[0m[0m
+[2m03:49:40[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 3.3s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:49:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 98 |    3.0s | Reward 6.4576 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 1 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:40[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v97)[0m[0m
+[2m03:49:44[0m [1m   INFO[0m [1m[22mStep 99 shipping for 3.7s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m03:49:44[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v98 (currently v97)[0m[0m
+[2m03:49:44[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 4.0s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:49:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 99 |    3.3s | Reward 9.0978 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:44[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v98)[0m[0m
+[2m03:49:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 100 |    7.4s | Reward 9.8068 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 3 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:49[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 799 objects in 1ms[0m[0m
+[2m03:49:54[0m [1m   INFO[0m [1m[22mStep 101 shipping for 1.1s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m03:49:54[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v100 (currently v99)[0m[0m
+[2m03:49:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 101 |    5.2s | Reward 9.2569 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:54[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v100)[0m[0m
+[2m03:49:59[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v101 (currently v100)[0m[0m
+[2m03:49:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 102 |    5.0s | Reward 8.9371 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:49:59[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v101)[0m[0m
+[2m03:50:04[0m [1m   INFO[0m [1m[22mStep 103 shipping for 583ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:50:04[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v102 (currently v101)[0m[0m
+[2m03:50:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 103 |    5.4s | Reward 8.9533 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:04[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v102)[0m[0m
+[2m03:50:09[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v103 (currently v102)[0m[0m
+[2m03:50:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 104 |    4.9s | Reward 9.5444 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:09[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v103)[0m[0m
+[2m03:50:14[0m [1m   INFO[0m [1m[22mStep 105 shipping for 295ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:50:14[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v104 (currently v103)[0m[0m
+[2m03:50:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 105 |    5.4s | Reward 9.1804 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:14[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v104)[0m[0m
+[2m03:50:19[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v105 (currently v104)[0m[0m
+[2m03:50:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 106 |    5.2s | Reward 9.3496 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:19[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v105)[0m[0m
+[2m03:50:24[0m [1m   INFO[0m [1m[22mStep 107 shipping for 120ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:50:24[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v106 (currently v105)[0m[0m
+[2m03:50:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 107 |    5.0s | Reward 9.1027 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:25[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v106)[0m[0m
+[2m03:50:29[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v107 (currently v106)[0m[0m
+[2m03:50:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 108 |    5.1s | Reward 9.2072 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:29[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v107)[0m[0m
+[2m03:50:34[0m [1m   INFO[0m [1m[22mStep 109 shipping for 141ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:50:34[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v108 (currently v107)[0m[0m
+[2m03:50:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 109 |    4.9s | Reward 9.2815 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:34[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v108)[0m[0m
+[2m03:50:40[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v109 (currently v108)[0m[0m
+[2m03:50:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 110 |    5.1s | Reward 9.2920 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:40[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v109)[0m[0m
+[2m03:50:44[0m [1m   INFO[0m [1m[22mStep 111 collecting for 4.0s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:50:45[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v110 (currently v109)[0m[0m
+[2m03:50:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 111 |    5.3s | Reward 9.2437 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:45[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v110)[0m[0m
+[2m03:50:50[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v111 (currently v110)[0m[0m
+[2m03:50:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 112 |    5.1s | Reward 8.9674 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:50[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v111)[0m[0m
+[2m03:50:54[0m [1m   INFO[0m [1m[22mStep 113 collecting for 3.7s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:50:55[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v112 (currently v111)[0m[0m
+[2m03:50:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 113 |    5.0s | Reward 9.6678 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:50:55[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v112)[0m[0m
+[2m03:51:00[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v113 (currently v112)[0m[0m
+[2m03:51:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 114 |    5.3s | Reward 9.0471 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:00[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v113)[0m[0m
+[2m03:51:04[0m [1m   INFO[0m [1m[22mStep 115 collecting for 3.5s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:51:05[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v114 (currently v113)[0m[0m
+[2m03:51:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 115 |    5.0s | Reward 9.0471 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:05[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v114)[0m[0m
+[2m03:51:10[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v115 (currently v114)[0m[0m
+[2m03:51:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 116 |    5.1s | Reward 9.2610 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:10[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v115)[0m[0m
+[2m03:51:14[0m [1m   INFO[0m [1m[22mStep 117 collecting for 3.4s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:51:15[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v116 (currently v115)[0m[0m
+[2m03:51:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 117 |    5.0s | Reward 9.7584 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:15[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v116)[0m[0m
+[2m03:51:20[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v117 (currently v116)[0m[0m
+[2m03:51:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 118 |    5.1s | Reward 9.2249 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:20[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v117)[0m[0m
+[2m03:51:24[0m [1m   INFO[0m [1m[22mStep 119 collecting for 3.2s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:51:26[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v118 (currently v117)[0m[0m
+[2m03:51:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 119 |    5.2s | Reward 9.1998 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:26[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v118)[0m[0m
+[2m03:51:31[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v119 (currently v118)[0m[0m
+[2m03:51:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 120 |    5.0s | Reward 9.1265 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:31[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v119)[0m[0m
+[2m03:51:34[0m [1m   INFO[0m [1m[22mStep 121 collecting for 3.0s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:51:36[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v120 (currently v119)[0m[0m
+[2m03:51:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 121 |    5.0s | Reward 9.1748 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:36[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v120)[0m[0m
+[2m03:51:41[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v121 (currently v120)[0m[0m
+[2m03:51:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 122 |    5.2s | Reward 9.1616 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:41[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v121)[0m[0m
+[2m03:51:44[0m [1m   INFO[0m [1m[22mStep 123 collecting for 2.8s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:51:46[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v122 (currently v121)[0m[0m
+[2m03:51:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 123 |    5.1s | Reward 8.6864 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:46[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v122)[0m[0m
+[2m03:51:51[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v123 (currently v122)[0m[0m
+[2m03:51:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 124 |    5.2s | Reward 9.4076 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:51[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v123)[0m[0m
+[2m03:51:54[0m [1m   INFO[0m [1m[22mStep 125 collecting for 2.5s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:51:56[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v124 (currently v123)[0m[0m
+[2m03:51:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 125 |    5.2s | Reward 9.2922 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:51:56[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v124)[0m[0m
+[2m03:52:02[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v125 (currently v124)[0m[0m
+[2m03:52:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 126 |    5.2s | Reward 9.2010 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:02[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v125)[0m[0m
+[2m03:52:04[0m [1m   INFO[0m [1m[22mStep 127 collecting for 2.1s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:52:07[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v126 (currently v125)[0m[0m
+[2m03:52:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 127 |    5.2s | Reward 9.3651 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:07[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v126)[0m[0m
+[2m03:52:12[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v127 (currently v126)[0m[0m
+[2m03:52:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 128 |    5.5s | Reward 8.8954 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:12[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v127)[0m[0m
+[2m03:52:14[0m [1m   INFO[0m [1m[22mStep 129 collecting for 1.5s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:52:17[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v128 (currently v127)[0m[0m
+[2m03:52:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 129 |    5.1s | Reward 9.2495 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:17[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v128)[0m[0m
+[2m03:52:22[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v129 (currently v128)[0m[0m
+[2m03:52:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 130 |    4.9s | Reward 9.4406 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:22[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v129)[0m[0m
+[2m03:52:24[0m [1m   INFO[0m [1m[22mStep 131 collecting for 1.5s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:52:27[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v130 (currently v129)[0m[0m
+[2m03:52:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 131 |    5.2s | Reward 9.2430 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:28[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v130)[0m[0m
+[2m03:52:33[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v131 (currently v130)[0m[0m
+[2m03:52:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 132 |    5.1s | Reward 9.7897 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:33[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v131)[0m[0m
+[2m03:52:34[0m [1m   INFO[0m [1m[22mStep 133 collecting for 1.1s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:52:38[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v132 (currently v131)[0m[0m
+[2m03:52:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 133 |    5.1s | Reward 9.1336 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:38[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v132)[0m[0m
+[2m03:52:43[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v133 (currently v132)[0m[0m
+[2m03:52:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 134 |    5.0s | Reward 8.5397 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:43[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v133)[0m[0m
+[2m03:52:44[0m [1m   INFO[0m [1m[22mStep 135 collecting for 1.0s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:52:48[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v134 (currently v133)[0m[0m
+[2m03:52:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 135 |    5.3s | Reward 9.5325 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:48[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v134)[0m[0m
+[2m03:52:53[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v135 (currently v134)[0m[0m
+[2m03:52:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 136 |    5.1s | Reward 9.4636 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:53[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v135)[0m[0m
+[2m03:52:54[0m [1m   INFO[0m [1m[22mStep 137 collecting for 476ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:52:58[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v136 (currently v135)[0m[0m
+[2m03:52:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 137 |    5.2s | Reward 9.0298 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:52:58[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v136)[0m[0m
+[2m03:53:03[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v137 (currently v136)[0m[0m
+[2m03:53:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 138 |    5.0s | Reward 9.4095 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:03[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v137)[0m[0m
+[2m03:53:04[0m [1m   INFO[0m [1m[22mStep 139 collecting for 285ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:53:08[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v138 (currently v137)[0m[0m
+[2m03:53:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 139 |    5.2s | Reward 9.3291 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:09[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v138)[0m[0m
+[2m03:53:13[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v139 (currently v138)[0m[0m
+[2m03:53:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 140 |    5.2s | Reward 9.2803 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:13[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v139)[0m[0m
+[2m03:53:14[0m [1m   INFO[0m [1m[22mStep 141 collecting for 552ms | Train batch 2/8 (25.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:53:19[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v140 (currently v139)[0m[0m
+[2m03:53:19[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 3.2s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:53:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 141 |    3.2s | Reward 9.4653 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:19[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v140)[0m[0m
+[2m03:53:23[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v141 (currently v140)[0m[0m
+[2m03:53:23[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 4.0s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:53:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 142 |    3.2s | Reward 9.2600 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:23[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v141)[0m[0m
+[2m03:53:24[0m [1m   INFO[0m [1m[22mStep 143 collecting for 485ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:53:28[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v142 (currently v141)[0m[0m
+[2m03:53:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 143 |    8.0s | Reward 10.3544 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 3 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:28[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v142)[0m[0m
+[2m03:53:33[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v143 (currently v142)[0m[0m
+[2m03:53:33[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.3s for policy updates, at least as long as its 1.4s active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:53:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 144 |    3.7s | Reward 9.2306 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:33[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v143)[0m[0m
+[2m03:53:34[0m [1m   INFO[0m [1m[22mStep 145 collecting for 488ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:53:38[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v144 (currently v143)[0m[0m
+[2m03:53:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 145 |    5.2s | Reward 10.2429 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:38[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v144)[0m[0m
+[2m03:53:43[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v145 (currently v144)[0m[0m
+[2m03:53:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 146 |    5.2s | Reward 9.7950 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:43[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v145)[0m[0m
+[2m03:53:44[0m [1m   INFO[0m [1m[22mStep 147 collecting for 526ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:53:48[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v146 (currently v145)[0m[0m
+[2m03:53:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 147 |    6.0s | Reward 9.6179 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:48[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v146)[0m[0m
+[2m03:53:53[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v147 (currently v146)[0m[0m
+[2m03:53:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 148 |    4.0s | Reward 9.7089 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:53[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v147)[0m[0m
+[2m03:53:54[0m [1m   INFO[0m [1m[22mStep 149 collecting for 333ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:53:58[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v148 (currently v147)[0m[0m
+[2m03:53:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 149 |    5.0s | Reward 9.0469 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:53:58[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v148)[0m[0m
+[2m03:54:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 150 |    4.9s | Reward 9.0895 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:04[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 588 objects in 1ms[0m[0m
+[2m03:54:04[0m [1m   INFO[0m [1m[22mStep 151 collecting for 8ms | Train batch 2/8 (25.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m03:54:08[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v150 (currently v149)[0m[0m
+[2m03:54:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 151 |    5.3s | Reward 10.5069 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:08[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v150)[0m[0m
+[2m03:54:13[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v151 (currently v150)[0m[0m
+[2m03:54:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 152 |    5.1s | Reward 10.2752 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:13[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v151)[0m[0m
+[2m03:54:14[0m [1m   INFO[0m [1m[22mStep 153 collecting for 398ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:54:18[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v152 (currently v151)[0m[0m
+[2m03:54:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 153 |    5.0s | Reward 10.1870 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:18[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v152)[0m[0m
+[2m03:54:23[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v153 (currently v152)[0m[0m
+[2m03:54:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 154 |    5.0s | Reward 9.7040 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:23[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v153)[0m[0m
+[2m03:54:24[0m [1m   INFO[0m [1m[22mStep 155 collecting for 467ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:54:28[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v154 (currently v153)[0m[0m
+[2m03:54:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 155 |    5.7s | Reward 9.0289 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:28[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v154)[0m[0m
+[2m03:54:34[0m [1m   INFO[0m [1m[22mStep 156 shipping for 1.2s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m03:54:34[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v155 (currently v154)[0m[0m
+[2m03:54:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 156 |    5.1s | Reward 8.6304 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:34[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v155)[0m[0m
+[2m03:54:39[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v156 (currently v155)[0m[0m
+[2m03:54:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 157 |    5.2s | Reward 9.6349 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:39[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v156)[0m[0m
+[2m03:54:44[0m [1m   INFO[0m [1m[22mStep 158 shipping for 865ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m03:54:44[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v157 (currently v156)[0m[0m
+[2m03:54:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 158 |    5.1s | Reward 9.3404 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:44[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v157)[0m[0m
+[2m03:54:49[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v158 (currently v157)[0m[0m
+[2m03:54:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 159 |    5.2s | Reward 8.6509 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:49[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v158)[0m[0m
+[2m03:54:54[0m [1m   INFO[0m [1m[22mStep 160 shipping for 364ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:54:54[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v159 (currently v158)[0m[0m
+[2m03:54:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 160 |    5.3s | Reward 9.2986 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:54[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v159)[0m[0m
+[2m03:54:59[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v160 (currently v159)[0m[0m
+[2m03:54:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 161 |    5.2s | Reward 8.7106 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:54:59[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v160)[0m[0m
+[2m03:55:04[0m [1m   INFO[0m [1m[22mStep 162 shipping for 118ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:55:04[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v161 (currently v160)[0m[0m
+[2m03:55:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 162 |    5.1s | Reward 10.2190 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:04[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v161)[0m[0m
+[2m03:55:09[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v162 (currently v161)[0m[0m
+[2m03:55:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 163 |    5.6s | Reward 9.5553 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:09[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v162)[0m[0m
+[2m03:55:14[0m [1m   INFO[0m [1m[22mStep 164 collecting for 4.3s | Train batch 6/8 (75.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:55:15[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v163 (currently v162)[0m[0m
+[2m03:55:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 164 |    4.7s | Reward 8.9674 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:15[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v163)[0m[0m
+[2m03:55:20[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v164 (currently v163)[0m[0m
+[2m03:55:20[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.7s for policy updates, at least as long as its 378ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:55:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 165 |    3.1s | Reward 9.8585 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:20[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v164)[0m[0m
+[2m03:55:24[0m [1m   INFO[0m [1m[22mStep 166 shipping for 91ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:55:24[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v165 (currently v164)[0m[0m
+[2m03:55:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 166 |    6.6s | Reward 9.3677 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:25[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v165)[0m[0m
+[2m03:55:30[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v166 (currently v165)[0m[0m
+[2m03:55:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 167 |    5.1s | Reward 9.2314 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:30[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v166)[0m[0m
+[2m03:55:34[0m [1m   INFO[0m [1m[22mStep 168 collecting for 4.1s | Train batch 7/8 (87.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:55:35[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v167 (currently v166)[0m[0m
+[2m03:55:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 168 |    5.1s | Reward 9.7228 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:35[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v167)[0m[0m
+[2m03:55:40[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v168 (currently v167)[0m[0m
+[2m03:55:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 169 |    5.3s | Reward 9.6244 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:40[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v168)[0m[0m
+[2m03:55:44[0m [1m   INFO[0m [1m[22mStep 170 collecting for 3.6s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:55:45[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v169 (currently v168)[0m[0m
+[2m03:55:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 170 |    5.1s | Reward 9.3800 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:45[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v169)[0m[0m
+[2m03:55:50[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v170 (currently v169)[0m[0m
+[2m03:55:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 171 |    5.0s | Reward 8.6197 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:50[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v170)[0m[0m
+[2m03:55:54[0m [1m   INFO[0m [1m[22mStep 172 collecting for 3.6s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:55:56[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v171 (currently v170)[0m[0m
+[2m03:55:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 172 |    5.4s | Reward 9.7482 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:55:56[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v171)[0m[0m
+[2m03:56:01[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v172 (currently v171)[0m[0m
+[2m03:56:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 173 |    5.2s | Reward 9.9803 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:01[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v172)[0m[0m
+[2m03:56:04[0m [1m   INFO[0m [1m[22mStep 174 collecting for 2.9s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:56:06[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v173 (currently v172)[0m[0m
+[2m03:56:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 174 |    5.2s | Reward 9.6436 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:06[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v173)[0m[0m
+[2m03:56:11[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v174 (currently v173)[0m[0m
+[2m03:56:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 175 |    5.2s | Reward 9.2807 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:11[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v174)[0m[0m
+[2m03:56:14[0m [1m   INFO[0m [1m[22mStep 176 collecting for 2.5s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:56:16[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v175 (currently v174)[0m[0m
+[2m03:56:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 176 |    5.1s | Reward 9.1717 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:16[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v175)[0m[0m
+[2m03:56:21[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v176 (currently v175)[0m[0m
+[2m03:56:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 177 |    5.2s | Reward 9.8032 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:21[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v176)[0m[0m
+[2m03:56:24[0m [1m   INFO[0m [1m[22mStep 178 collecting for 2.3s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:56:26[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v177 (currently v176)[0m[0m
+[2m03:56:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 178 |    5.1s | Reward 9.9008 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:26[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v177)[0m[0m
+[2m03:56:31[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v178 (currently v177)[0m[0m
+[2m03:56:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 179 |    5.0s | Reward 9.2996 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:31[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v178)[0m[0m
+[2m03:56:34[0m [1m   INFO[0m [1m[22mStep 180 collecting for 2.1s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:56:37[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v179 (currently v178)[0m[0m
+[2m03:56:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 180 |    5.1s | Reward 9.0298 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:37[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v179)[0m[0m
+[2m03:56:42[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v180 (currently v179)[0m[0m
+[2m03:56:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 181 |    5.2s | Reward 9.4473 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:42[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v180)[0m[0m
+[2m03:56:44[0m [1m   INFO[0m [1m[22mStep 182 collecting for 1.9s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:56:47[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v181 (currently v180)[0m[0m
+[2m03:56:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 182 |    5.0s | Reward 9.8450 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:47[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v181)[0m[0m
+[2m03:56:52[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v182 (currently v181)[0m[0m
+[2m03:56:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 183 |    5.0s | Reward 9.5382 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:52[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v182)[0m[0m
+[2m03:56:54[0m [1m   INFO[0m [1m[22mStep 184 collecting for 1.9s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:56:57[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v183 (currently v182)[0m[0m
+[2m03:56:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 184 |    5.2s | Reward 10.2616 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:56:57[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v183)[0m[0m
+[2m03:57:02[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v184 (currently v183)[0m[0m
+[2m03:57:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 185 |    5.1s | Reward 9.8032 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:02[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v184)[0m[0m
+[2m03:57:04[0m [1m   INFO[0m [1m[22mStep 186 collecting for 1.7s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:57:07[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v185 (currently v184)[0m[0m
+[2m03:57:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 186 |    4.9s | Reward 9.3489 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:07[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v185)[0m[0m
+[2m03:57:12[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v186 (currently v185)[0m[0m
+[2m03:57:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 187 |    5.1s | Reward 9.0610 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:12[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v186)[0m[0m
+[2m03:57:14[0m [1m   INFO[0m [1m[22mStep 188 collecting for 1.5s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:57:17[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v187 (currently v186)[0m[0m
+[2m03:57:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 188 |    5.1s | Reward 9.2438 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:17[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v187)[0m[0m
+[2m03:57:22[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v188 (currently v187)[0m[0m
+[2m03:57:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 189 |    5.1s | Reward 8.7231 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:22[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v188)[0m[0m
+[2m03:57:24[0m [1m   INFO[0m [1m[22mStep 190 collecting for 1.2s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:57:28[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v189 (currently v188)[0m[0m
+[2m03:57:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 190 |    5.4s | Reward 8.4106 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:28[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v189)[0m[0m
+[2m03:57:33[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v190 (currently v189)[0m[0m
+[2m03:57:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 191 |    4.8s | Reward 9.2815 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:33[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v190)[0m[0m
+[2m03:57:34[0m [1m   INFO[0m [1m[22mStep 192 collecting for 1.1s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:57:38[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v191 (currently v190)[0m[0m
+[2m03:57:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 192 |    5.5s | Reward 8.8623 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:38[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v191)[0m[0m
+[2m03:57:43[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v192 (currently v191)[0m[0m
+[2m03:57:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 193 |    5.6s | Reward 9.3299 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:43[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v192)[0m[0m
+[2m03:57:44[0m [1m   INFO[0m [1m[22mStep 194 collecting for 654ms | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:57:48[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v193 (currently v192)[0m[0m
+[2m03:57:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 194 |    5.2s | Reward 9.2266 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:49[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v193)[0m[0m
+[2m03:57:54[0m [1m   INFO[0m [1m[22mStep 195 shipping for 2.7s | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:57:54[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v194 (currently v193)[0m[0m
+[2m03:57:54[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 3.6s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:57:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 195 |    3.0s | Reward 9.9491 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:55[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v194)[0m[0m
+[2m03:57:59[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v195 (currently v194)[0m[0m
+[2m03:57:59[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 4.0s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m03:57:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 196 |    3.6s | Reward 9.7096 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:57:59[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v195)[0m[0m
+[2m03:58:04[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v196 (currently v195)[0m[0m
+[2m03:58:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 197 |    7.5s | Reward 9.4815 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 3 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:04[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v196)[0m[0m
+[2m03:58:04[0m [1m   INFO[0m [1m[22mStep 198 collecting for 64ms | Train batch 2/8 (25.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m03:58:09[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v197 (currently v196)[0m[0m
+[2m03:58:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 198 |    5.7s | Reward 8.8338 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:09[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v197)[0m[0m
+[2m03:58:14[0m [1m   INFO[0m [1m[22mStep 199 shipping for 537ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:58:14[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v198 (currently v197)[0m[0m
+[2m03:58:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 199 |    5.4s | Reward 8.9191 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:14[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v198)[0m[0m
+[2m03:58:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 200 |    5.0s | Reward 9.8802 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:20[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 582 objects in 1ms[0m[0m
+[2m03:58:24[0m [1m   INFO[0m [1m[22mStep 201 shipping for 46ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:58:25[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v200 (currently v199)[0m[0m
+[2m03:58:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 201 |    5.4s | Reward 9.4635 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:25[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v200)[0m[0m
+[2m03:58:30[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v201 (currently v200)[0m[0m
+[2m03:58:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 202 |    5.1s | Reward 9.7835 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:30[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v201)[0m[0m
+[2m03:58:34[0m [1m   INFO[0m [1m[22mStep 203 collecting for 4.0s | Train batch 7/8 (87.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m03:58:35[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v202 (currently v201)[0m[0m
+[2m03:58:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 203 |    5.1s | Reward 9.2069 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:35[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v202)[0m[0m
+[2m03:58:40[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v203 (currently v202)[0m[0m
+[2m03:58:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 204 |    5.0s | Reward 10.0295 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:40[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v203)[0m[0m
+[2m03:58:44[0m [1m   INFO[0m [1m[22mStep 205 collecting for 3.9s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:58:45[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v204 (currently v203)[0m[0m
+[2m03:58:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 205 |    5.0s | Reward 9.1782 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:45[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v204)[0m[0m
+[2m03:58:50[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v205 (currently v204)[0m[0m
+[2m03:58:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 206 |    5.3s | Reward 9.7835 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:50[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v205)[0m[0m
+[2m03:58:54[0m [1m   INFO[0m [1m[22mStep 207 collecting for 3.6s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:58:55[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v206 (currently v205)[0m[0m
+[2m03:58:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 207 |    5.0s | Reward 9.3972 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:58:55[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v206)[0m[0m
+[2m03:59:00[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v207 (currently v206)[0m[0m
+[2m03:59:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 208 |    5.2s | Reward 9.4045 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:00[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v207)[0m[0m
+[2m03:59:04[0m [1m   INFO[0m [1m[22mStep 209 collecting for 3.5s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:59:05[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v208 (currently v207)[0m[0m
+[2m03:59:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 209 |    5.3s | Reward 9.3358 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:05[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v208)[0m[0m
+[2m03:59:10[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v209 (currently v208)[0m[0m
+[2m03:59:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 210 |    5.0s | Reward 9.3300 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:10[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v209)[0m[0m
+[2m03:59:14[0m [1m   INFO[0m [1m[22mStep 211 collecting for 3.2s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:59:16[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v210 (currently v209)[0m[0m
+[2m03:59:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 211 |    5.2s | Reward 7.3512 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:16[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v210)[0m[0m
+[2m03:59:21[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v211 (currently v210)[0m[0m
+[2m03:59:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 212 |    5.0s | Reward 10.0657 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:21[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v211)[0m[0m
+[2m03:59:24[0m [1m   INFO[0m [1m[22mStep 213 collecting for 3.1s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:59:26[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v212 (currently v211)[0m[0m
+[2m03:59:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 213 |    5.4s | Reward 9.6621 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:26[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v212)[0m[0m
+[2m03:59:31[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v213 (currently v212)[0m[0m
+[2m03:59:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 214 |    5.1s | Reward 8.9061 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:31[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v213)[0m[0m
+[2m03:59:34[0m [1m   INFO[0m [1m[22mStep 215 collecting for 2.5s | Train batch 5/8 (62.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:59:36[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v214 (currently v213)[0m[0m
+[2m03:59:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 215 |    5.2s | Reward 9.4907 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:36[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v214)[0m[0m
+[2m03:59:41[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v215 (currently v214)[0m[0m
+[2m03:59:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 216 |    5.2s | Reward 8.8035 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:42[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v215)[0m[0m
+[2m03:59:44[0m [1m   INFO[0m [1m[22mStep 217 collecting for 2.1s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:59:47[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v216 (currently v215)[0m[0m
+[2m03:59:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 217 |    5.3s | Reward 9.6621 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:47[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v216)[0m[0m
+[2m03:59:52[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v217 (currently v216)[0m[0m
+[2m03:59:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 218 |    5.1s | Reward 9.4463 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:52[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v217)[0m[0m
+[2m03:59:54[0m [1m   INFO[0m [1m[22mStep 219 collecting for 1.7s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m03:59:57[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v218 (currently v217)[0m[0m
+[2m03:59:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 219 |    5.2s | Reward 9.0002 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m03:59:57[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v218)[0m[0m
+[2m04:00:02[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v219 (currently v218)[0m[0m
+[2m04:00:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 220 |    5.2s | Reward 9.9747 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:02[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v219)[0m[0m
+[2m04:00:04[0m [1m   INFO[0m [1m[22mStep 221 collecting for 1.3s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:00:07[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v220 (currently v219)[0m[0m
+[2m04:00:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 221 |    5.1s | Reward 9.5998 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:07[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v220)[0m[0m
+[2m04:00:13[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v221 (currently v220)[0m[0m
+[2m04:00:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 222 |    5.1s | Reward 10.3297 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:13[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v221)[0m[0m
+[2m04:00:14[0m [1m   INFO[0m [1m[22mStep 223 collecting for 1.1s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:00:18[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v222 (currently v221)[0m[0m
+[2m04:00:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 223 |    5.6s | Reward 7.8397 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:18[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v222)[0m[0m
+[2m04:00:23[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v223 (currently v222)[0m[0m
+[2m04:00:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 224 |    4.6s | Reward 9.9549 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:23[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v223)[0m[0m
+[2m04:00:24[0m [1m   INFO[0m [1m[22mStep 225 collecting for 880ms | Train batch 4/8 (50.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m04:00:28[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v224 (currently v223)[0m[0m
+[2m04:00:28[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.7s for policy updates, at least as long as its 346ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m04:00:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 225 |    3.1s | Reward 9.0231 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:28[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v224)[0m[0m
+[2m04:00:33[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v225 (currently v224)[0m[0m
+[2m04:00:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 226 |    6.9s | Reward 7.4742 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:33[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v225)[0m[0m
+[2m04:00:34[0m [1m   INFO[0m [1m[22mStep 227 collecting for 1.0s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:00:38[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v226 (currently v225)[0m[0m
+[2m04:00:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 227 |    5.3s | Reward 9.5874 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:38[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v226)[0m[0m
+[2m04:00:43[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v227 (currently v226)[0m[0m
+[2m04:00:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 228 |    5.2s | Reward 10.4094 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:43[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v227)[0m[0m
+[2m04:00:44[0m [1m   INFO[0m [1m[22mStep 229 collecting for 441ms | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:00:48[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v228 (currently v227)[0m[0m
+[2m04:00:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 229 |    5.1s | Reward 9.3127 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:48[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v228)[0m[0m
+[2m04:00:54[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v229 (currently v228)[0m[0m
+[2m04:00:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 230 |    5.3s | Reward 9.3726 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:54[0m [1m   INFO[0m [1m[22mStep 231 collecting for 65ms | Train batch 2/8 (25.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m04:00:54[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v229)[0m[0m
+[2m04:00:59[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v230 (currently v229)[0m[0m
+[2m04:00:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 231 |    5.2s | Reward 8.9427 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:00:59[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v230)[0m[0m
+[2m04:01:04[0m [1m   INFO[0m [1m[22mStep 232 shipping for 604ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:01:04[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v231 (currently v230)[0m[0m
+[2m04:01:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 232 |    5.2s | Reward 9.6907 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:04[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v231)[0m[0m
+[2m04:01:09[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v232 (currently v231)[0m[0m
+[2m04:01:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 233 |    5.2s | Reward 9.7654 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:09[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v232)[0m[0m
+[2m04:01:14[0m [1m   INFO[0m [1m[22mStep 234 shipping for 224ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m04:01:14[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v233 (currently v232)[0m[0m
+[2m04:01:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 234 |    5.2s | Reward 9.6907 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:14[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v233)[0m[0m
+[2m04:01:20[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v234 (currently v233)[0m[0m
+[2m04:01:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 235 |    5.2s | Reward 9.5620 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:20[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v234)[0m[0m
+[2m04:01:24[0m [1m   INFO[0m [1m[22mStep 236 collecting for 4.1s | Train batch 7/8 (87.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m04:01:25[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v235 (currently v234)[0m[0m
+[2m04:01:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 236 |    5.2s | Reward 9.3497 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:25[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v235)[0m[0m
+[2m04:01:30[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v236 (currently v235)[0m[0m
+[2m04:01:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 237 |    5.6s | Reward 9.6621 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:30[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v236)[0m[0m
+[2m04:01:34[0m [1m   INFO[0m [1m[22mStep 238 shipping for 1.3s | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m04:01:36[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v237 (currently v236)[0m[0m
+[2m04:01:36[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 3.2s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m04:01:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 238 |    2.9s | Reward 9.6300 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:36[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v237)[0m[0m
+[2m04:01:39[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v238 (currently v237)[0m[0m
+[2m04:01:39[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 3.9s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m04:01:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 239 |    3.2s | Reward 9.8392 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:40[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v238)[0m[0m
+[2m04:01:44[0m [1m   INFO[0m [1m[22mStep 240 collecting for 4.2s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:01:45[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v239 (currently v238)[0m[0m
+[2m04:01:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 240 |    8.1s | Reward 9.4512 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 3 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:45[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v239)[0m[0m
+[2m04:01:50[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v240 (currently v239)[0m[0m
+[2m04:01:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 241 |    5.1s | Reward 9.5506 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:50[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v240)[0m[0m
+[2m04:01:54[0m [1m   INFO[0m [1m[22mStep 242 collecting for 4.0s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:01:55[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v241 (currently v240)[0m[0m
+[2m04:01:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 242 |    5.0s | Reward 9.3481 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:01:55[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v241)[0m[0m
+[2m04:02:00[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v242 (currently v241)[0m[0m
+[2m04:02:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 243 |    4.9s | Reward 8.4410 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:00[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v242)[0m[0m
+[2m04:02:04[0m [1m   INFO[0m [1m[22mStep 244 collecting for 4.0s | Train batch 7/8 (87.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:02:05[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v243 (currently v242)[0m[0m
+[2m04:02:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 244 |    5.3s | Reward 9.7523 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:05[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v243)[0m[0m
+[2m04:02:10[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v244 (currently v243)[0m[0m
+[2m04:02:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 245 |    5.0s | Reward 10.0903 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:10[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v244)[0m[0m
+[2m04:02:14[0m [1m   INFO[0m [1m[22mStep 246 collecting for 3.7s | Train batch 6/8 (75.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:02:15[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v245 (currently v244)[0m[0m
+[2m04:02:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 246 |    5.3s | Reward 9.6783 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:15[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v245)[0m[0m
+[2m04:02:20[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v246 (currently v245)[0m[0m
+[2m04:02:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 247 |    5.3s | Reward 9.7286 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:20[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v246)[0m[0m
+[2m04:02:24[0m [1m   INFO[0m [1m[22mStep 248 shipping for 559ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m04:02:26[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v247 (currently v246)[0m[0m
+[2m04:02:26[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 2.7s for policy updates, at least as long as its 689ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m04:02:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 248 |    3.4s | Reward 9.3036 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:26[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v247)[0m[0m
+[2m04:02:30[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v248 (currently v247)[0m[0m
+[2m04:02:30[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator waited 3.9s for policy updates, at least as long as its 0ms active step time. Train-inference compute is imbalanced; add more trainer nodes.[0m[0m
+[2m04:02:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 249 |    2.9s | Reward 9.8516 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:30[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v248)[0m[0m
+[2m04:02:34[0m [1m   INFO[0m [1m[22mStep 250 shipping for 921ms | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m04:02:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 250 |    6.8s | Reward 9.3602 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:35[0m [1m   INFO[0m [1m[22mScheduled full garbage collection freed 490 objects in 1ms[0m[0m
+[2m04:02:40[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v250 (currently v249)[0m[0m
+[2m04:02:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 251 |    5.1s | Reward 9.8712 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:40[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v250)[0m[0m
+[2m04:02:44[0m [1m   INFO[0m [1m[22mStep 252 shipping for 659ms | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m04:02:45[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v251 (currently v250)[0m[0m
+[2m04:02:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 252 |    5.2s | Reward 9.7908 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:45[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v251)[0m[0m
+[2m04:02:50[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v252 (currently v251)[0m[0m
+[2m04:02:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 253 |    6.3s | Reward 9.4644 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:50[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v252)[0m[0m
+[2m04:02:54[0m [1m   INFO[0m [1m[22mStep 254 shipping for 270ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m04:02:55[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v253 (currently v252)[0m[0m
+[2m04:02:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 254 |    4.1s | Reward 9.9320 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:02:55[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v253)[0m[0m
+[2m04:03:00[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v254 (currently v253)[0m[0m
+[2m04:03:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 255 |    4.6s | Reward 8.9322 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:03:00[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v254)[0m[0m
+[2m04:03:04[0m [1m   INFO[0m [1m[22mStep 256 shipping for 337ms | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m04:03:05[0m [1m   INFO[0m [1m[22mPausing dispatcher until inference applies policy v255 (currently v254)[0m[0m
+[2m04:03:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 256 |    5.3s | Reward 8.5214 | Trainable 8/8 (100.0%) | Turns 1.0 | Branches 1.0 | Max Staleness 2 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m04:03:05[0m [1m   INFO[0m [1m[22mWaiting for inference to apply policy v256 before shutdown[0m[0m
+[2m04:03:05[0m [1m   INFO[0m [1m[22mResuming dispatcher (policy v255)[0m[0m
+[2m04:03:10[0m [1m   INFO[0m [1m[22mShipped the final batch — draining pipeline (cancelled 1 outstanding train episode(s); any in-flight evals will complete)[0m[0m
+[2m04:03:10[0m [1m   INFO[0m [1m[22mPipeline drained, exiting main loop[0m[0m
+[2m04:03:10[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator step loop done in 21m 57s[0m[0m
+[2m04:03:10[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261208T075527Z-669faaae9e/abl_async/rd-triviaqa--qwen2.5-3b-instruct--760394c4/monitors/file/metrics.jsonl[0m[0m
+[2m04:03:10[0m [1m   INFO[0m [1m[22mStopping orchestrator components[0m[0m
+[2m04:03:10[0m [32m[1mSUCCESS[0m [32m[1m[22mOrchestrator finished[0m[0m
