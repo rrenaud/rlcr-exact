@@ -443,3 +443,4 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-fbe5dd16f0 | abl_t1: ablation of the exact arm: answers at T 1.0 / top-p 1.0 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T075526Z-d7a79e151d | abl_nokl: ablation of the exact arm: no KL to the base (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T075527Z-669faaae9e | abl_async: ablation of the exact arm: async, staleness 1 (Qwen2.5-3B, matched RD setting otherwise); smoke + stall watchdog | ok | — |
+| 2026-12-08 | rlcr-lora-ablation-B | run-20261207T062423Z-bc350490fe | [beast] B2 exact (W 0.0054 s202) at lr 1.2e-4 (half B2: 2x layers), LoRA r4 all layers 0-27, Beast | ok | step600 0.162 / 0.836 |
