@@ -1,0 +1,60 @@
+{
+  "server": {
+    "host": null,
+    "port": 8100,
+    "liveness_timeout_seconds": 30.0,
+    "admin_token_var": "PRIME_RL_ADMIN_TOKEN",
+    "require_admin_token": true
+  },
+  "vllm": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "max_model_len": 4096,
+    "chat_template": null,
+    "tool_call_parser": null,
+    "reasoning_parser": null,
+    "rope_scaling": null,
+    "tensor_parallel_size": 1,
+    "data_parallel_size": 1,
+    "data_parallel_size_local": null,
+    "data_parallel_rpc_port": 13345,
+    "api_server_count": 1,
+    "gpu_memory_utilization": 0.4,
+    "enable_prefix_caching": null,
+    "quantization": null,
+    "enable_lora": true,
+    "max_lora_rank": 8,
+    "lora_target_modules": null,
+    "enable_expert_parallel": false,
+    "enable_eplb": false,
+    "enable_ep_weight_filter": true,
+    "enable_return_routed_experts": false,
+    "tokenizer": null,
+    "load_format": null,
+    "speculative_config": null,
+    "quantization_config": null,
+    "moe_backend": null,
+    "pipeline_parallel_size": 1,
+    "headless": false,
+    "data_parallel_start_rank": null,
+    "data_parallel_address": null
+  },
+  "log": {
+    "level": "info",
+    "json_logging": false
+  },
+  "env_vars": {},
+  "use_deep_gemm": false,
+  "kv_cache_offload": null,
+  "hisparse": null,
+  "kv_load_failure_policy": null,
+  "enable_return_sampling_mask": false,
+  "sampling_support_capacity": 16777216,
+  "routed_experts_in_kv_cache": false,
+  "enable_fp32_lm_head": true,
+  "enable_fp32_router_logits": true,
+  "weight_broadcast": {
+    "type": "filesystem"
+  },
+  "pd_kv_transfer": null,
+  "pd_sidecar": null
+}

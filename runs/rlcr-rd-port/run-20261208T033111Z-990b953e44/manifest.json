@@ -1,0 +1,78 @@
+{
+  "archive_path": null,
+  "cancel_requested": 1,
+  "command": [
+    "/usr/bin/env",
+    "SIZE=probe",
+    "STAGES=rd_match_tree rd_match_sampled",
+    "POST=model_3b",
+    "STAGE_TIMEOUT=1200",
+    "/bin/bash",
+    "scripts/smoke_all.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "matched RD setting smoke at Qwen2.5-3B: rd_match_tree (patch objective + menu KL 0.05) and rd_match_sampled (k=4, TRL KL shaping), 10 steps of 8 questions x 1 answer, sync, T 0.6/top-p 0.9 answers, offload=full",
+  "ended_at": "2026-12-08T03:32:01+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4881,
+      "run_id": "run-20261208T033111Z-990b953e44",
+      "timestamp": "2026-12-08T03:31:11+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4884,
+      "run_id": "run-20261208T033111Z-990b953e44",
+      "timestamp": "2026-12-08T03:31:17+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "cancellation_requested",
+      "id": 4885,
+      "run_id": "run-20261208T033111Z-990b953e44",
+      "timestamp": "2026-12-08T03:32:00+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 130, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 4886,
+      "run_id": "run-20261208T033111Z-990b953e44",
+      "timestamp": "2026-12-08T03:32:01+00:00"
+    }
+  ],
+  "exit_code": 130,
+  "expected_end": "2026-12-08T03:56:17+00:00",
+  "expected_seconds": 1500.0,
+  "experiment_id": "rlcr-rd-port",
+  "heartbeat_at": "2026-12-08T03:32:00+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "cd932b5bf3e3a3f63507b7f4bcc1f53c717a5706",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-port/run-20261208T033111Z-990b953e44",
+  "run_id": "run-20261208T033111Z-990b953e44",
+  "seq": 1512,
+  "service_result": "exit-code",
+  "started_at": "2026-12-08T03:31:17+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-12-08T03:31:11+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261208T033111Z-990b953e44.service",
+  "username": "rrenaud"
+}

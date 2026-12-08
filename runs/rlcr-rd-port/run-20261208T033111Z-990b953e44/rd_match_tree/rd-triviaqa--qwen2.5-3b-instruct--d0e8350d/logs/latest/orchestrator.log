@@ -1,0 +1,59 @@
+W1207 19:31:28.039000 3407156 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 19:31:28.039000 3407156 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 19:31:28.040000 3407156 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 19:31:28.151000 3407156 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 19:31:28.169000 3407156 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m19:31:32[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-port/run-20261208T033111Z-990b953e44/rd_match_tree/rd-triviaqa--qwen2.5-3b-instruct--d0e8350d)[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rd-triviaqa[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m19:31:32[0m [1m   INFO[0m [1m[22mLoading train environments (rd-triviaqa)[0m[0m
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'unfiltered.nocontext' at /scratch/hf/datasets/mandarjoshi___trivia_qa/unfiltered.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Mon Dec  7 14:49:55 2026).
+[2m19:31:33[0m [31m[1m  ERROR[0m [31m[1m[22mFatal error in run_orchestrator[0m[0m
+[33m[1mTraceback (most recent call last):[0m
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/bin/orchestrator", line 10, in <module>
+    sys.exit(main())
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/components/[0m[32m[1morchestrator.py[0m", line [33m25[0m, in [35mmain[0m
+    [1masyncio[0m[35m[1m.[0m[1mrun[0m[1m([0m[1mrun_orchestrator[0m[1m([0m[1mconfig[0m[1m)[0m[1m)[0m
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/utils/[0m[32m[1mutils.py[0m", line [33m39[0m, in [35masync_wrapper[0m
+    [1mret[0m [35m[1m=[0m [35m[1mawait[0m [1mfunc[0m[1m([0m[35m[1m*[0m[1margs[0m[1m,[0m [35m[1m**[0m[1mkwargs[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m1635[0m, in [35mrun_orchestrator[0m
+    [35m[1mawait[0m [1mOrchestrator[0m[1m([0m[1mconfig[0m[1m)[0m[35m[1m.[0m[1mstart[0m[1m([0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m490[0m, in [35mstart[0m
+    [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1msetup[0m[1m([0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m332[0m, in [35msetup[0m
+    [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1mtrain_envs[0m[35m[1m.[0m[1mstart[0m[1m([0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1menvs.py[0m", line [33m381[0m, in [35mstart[0m
+    [35m[1mawait[0m [1masyncio[0m[35m[1m.[0m[1mgather[0m[1m([0m[35m[1m*[0m[1m([0m[1menv[0m[35m[1m.[0m[1mstart[0m[1m([0m[1m)[0m [35m[1mfor[0m [1menv[0m [35m[1min[0m [1mself[0m[1m)[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1menvs.py[0m", line [33m127[0m, in [35mstart[0m
+    [1mmaterialized[0m [35m[1m=[0m [35m[1mawait[0m [1masyncio[0m[35m[1m.[0m[1mto_thread[0m[1m([0m[35m[1mlambda[0m[1m:[0m [1mlist[0m[1m([0m[1mtaskset[0m[1m)[0m[1m)[0m
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1menvs.py[0m", line [33m127[0m, in [35m<lambda>[0m
+    [1mmaterialized[0m [35m[1m=[0m [35m[1mawait[0m [1masyncio[0m[35m[1m.[0m[1mto_thread[0m[1m([0m[35m[1mlambda[0m[1m:[0m [1mlist[0m[1m([0m[1mtaskset[0m[1m)[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/[0m[32m[1mtaskset.py[0m", line [33m91[0m, in [35m__iter__[0m
+    [1mtask[0m[35m[1m.[0m[1mwith_data[0m[1m([0m[1midx[0m[35m[1m=[0m[1midx[0m[1m,[0m [35m[1m**[0m[1mupdate[0m[1m)[0m [35m[1mfor[0m [1midx[0m[1m,[0m [1mtask[0m [35m[1min[0m [1menumerate[0m[1m([0m[1mself[0m[35m[1m.[0m[1mload[0m[1m([0m[1m)[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/environments/rd_triviaqa/rd_triviaqa/[0m[32m[1mtaskset.py[0m", line [33m197[0m, in [35mload[0m
+    [35m[1mfor[0m [1mr[0m [35m[1min[0m [1m_rows[0m[1m([0m[1mself[0m[35m[1m.[0m[1mconfig[0m[1m)[0m[1m:[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/environments/rd_triviaqa/rd_triviaqa/[0m[32m[1mtaskset.py[0m", line [33m177[0m, in [35m_rows[0m
+    [1mids[0m [35m[1m=[0m [1mjson[0m[35m[1m.[0m[1mload[0m[1m([0m[1mopen[0m[1m([0m[1mconfig[0m[35m[1m.[0m[1mquestion_ids_path[0m[1m)[0m[1m)[0m
+[31m[1mFileNotFoundError[0m:[1m [Errno 2] No such file or directory: 'data/rd_minimal_diff_ids.json'[0m

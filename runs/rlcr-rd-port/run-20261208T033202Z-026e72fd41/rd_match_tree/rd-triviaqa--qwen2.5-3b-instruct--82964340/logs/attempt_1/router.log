@@ -1,0 +1,24 @@
+DEBUG: Server startup function called
+DEBUG: Initializing logging
+DEBUG: Logging initialized
+DEBUG: Initializing Prometheus metrics
+DEBUG: Prometheus metrics initialized
+[2m2026-12-08 03:32:20[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1364:[0m Starting router on 0.0.0.0:8000 | mode: Regular { worker_urls: ["http://localhost:8100"] } | policy: StickyLeastLoaded | kv_connector: Nixl | max_payload: 512MB
+DEBUG: Creating HTTP client
+DEBUG: HTTP client created
+DEBUG: Creating AppContext
+[2m2026-12-08 03:32:20[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m233:[0m SLL: session expiration 7200s, active window 7200s, rebalance ratio 0
+DEBUG: AppContext created
+[2m2026-12-08 03:32:20[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1462:[0m Single router mode (enable_igw=false)
+[2m2026-12-08 03:32:20[0m [32m INFO[0m [2mvllm_router_rs::routers::http::router[0m[2m:[0m [2msrc/routers/http/router.rs[0m[2m:[0m[2m304:[0m Waiting for 1 unique hosts (representing 1 workers) to become healthy (timeout: 4200s)
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::routers::http::router[0m[2m:[0m [2msrc/routers/http/router.rs[0m[2m:[0m[2m374:[0m 1 out of 1 unique hosts are healthy (representing 1 workers)
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::routers::http::router[0m[2m:[0m [2msrc/routers/http/router.rs[0m[2m:[0m[2m143:[0m Discovered model 'Qwen/Qwen2.5-3B-Instruct-base' on worker http://localhost:8100
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::policies::registry[0m[2m:[0m [2msrc/policies/registry.rs[0m[2m:[0m[2m84:[0m Assigning policy sticky_least_loaded to new model Qwen/Qwen2.5-3B-Instruct-base
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1474:[0m Started health checker for workers with 20s interval
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1489:[0m Started request queue with size: 100, timeout: 60s
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1525:[0m Router ready | workers: ["http://localhost:8100"]
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::middleware[0m[2m:[0m [2msrc/middleware.rs[0m[2m:[0m[2m421:[0m Starting concurrency queue processor
+[2m2026-12-08 03:32:47[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1554:[0m Starting server on 0.0.0.0:8000
+[2m2026-12-08 03:32:51[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '7cbf65626f2a43c2ae26759ecf39dbec' -> replica 'http://localhost:8100' (active sessions on replica: 1)
+[2m2026-12-08 03:32:53[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m668:[0m SLL: finished session '7cbf65626f2a43c2ae26759ecf39dbec' on replica 'http://localhost:8100'
+[2m2026-12-08 03:32:54[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1587:[0m Received terminate signal, starting graceful shutdown

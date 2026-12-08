@@ -1,0 +1,24 @@
+19:32:24    INFO Started sample server store=http://127.0.0.1:38559 address=ipc:///tmp/prl-sample-server-41gbfuxd/socket
+19:32:24    INFO Started env worker pool address=tcp://127.0.0.1:34713 pool=elastic workers=1 max_workers=inf multiplex=128
+19:32:26    INFO Started env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-v_y0_9xn/0
+19:32:26    INFO Started interception server url=http://127.0.0.1:42001
+19:32:26    INFO Grew interception pool to 1 server(s) multiplex=32
+19:32:49    INFO [ead4ec20] Starting episode env=rd-triviaqa idx=0
+19:32:49 WARNING [ead4ec20] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
+19:32:51    INFO Grew renderer pool to 1 renderer(s) multiplex=256
+19:32:52    INFO [ead4ec20/7cbf6562 agent] Finished rollout in 3.1s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=1ms setup=215ms agent=2.9s finalize=0ms score=1ms teardown=0ms)
+19:32:52    INFO [ead4ec20] Finished episode in 3.1s rollouts=1 failed=0
+W1207 19:32:52.253000 3408192 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 19:32:52.253000 3408192 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 19:32:52.253000 3408192 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 19:32:52.696000 3408192 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 19:32:52.710000 3408192 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+19:32:53    INFO [3d59ea4d] Starting episode env=rd-triviaqa idx=1
+19:32:53 WARNING Not keeping the sampling mask and top-k head of branch 0: shape mismatch: value array of shape (11,) could not be broadcast to indexing result of shape (67,)
+19:32:53    INFO [c73ebbff] Starting episode env=rd-triviaqa idx=2
+19:32:53    INFO Cancelled run on client request request_id=2c64ab442189483eae72c8fce0c05b75
+19:32:53    INFO Cancelled run on client request request_id=71a36d0152bc445597008a69dba742e7
+19:32:54    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-v_y0_9xn/0
+19:32:54    INFO Stopped interception server url=http://127.0.0.1:42001
+19:32:55    INFO The sample server stopped; stopping the env worker pool
+19:32:55    INFO Stopped env worker pool address=tcp://127.0.0.1:34713

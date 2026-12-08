@@ -1,0 +1,66 @@
+W1207 19:33:05.092000 3409176 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 19:33:05.092000 3409176 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 19:33:05.093000 3409176 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 19:33:05.201000 3409176 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 19:33:05.219000 3409176 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m19:33:09[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-port/run-20261208T033202Z-026e72fd41/rd_match_sampled/rd-triviaqa--qwen2.5-3b-instruct--7719d36f)[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rd-triviaqa[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m19:33:09[0m [1m   INFO[0m [1m[22mLoading train environments (rd-triviaqa)[0m[0m
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'unfiltered.nocontext' at /scratch/hf/datasets/mandarjoshi___trivia_qa/unfiltered.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Mon Dec  7 14:49:55 2026).
+[2m19:33:10[0m [1m   INFO[0m [1m[22mEnv rd-triviaqa ready in 446ms (num_tasks=1024)[0m[0m
+[2m19:33:10[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 607ms[0m[0m
+[2m19:33:10[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m19:33:28[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 18.0s[0m[0m
+[2m19:33:28[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m19:33:28[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m19:33:28[0m [1m   INFO[0m [1m[22mDerived initial max inflight 17 - 69.6K KV cache tokens / 4.1K tokens per episode[0m[0m
+[2m19:33:28[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m19:33:28[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=10)[0m[0m
+[2m19:33:28[0m [1m   INFO[0m [1m[22mFroze 1,341,290 startup objects; full garbage collection every 50 steps[0m[0m
+[2m19:33:32[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator interrupted after 4.5s — forcing cleanup (not a clean exit)[0m[0m
+[2m19:33:32[0m [1m   INFO[0m [1m[22mStopping orchestrator components[0m[0m
+[2m19:33:32[0m [33m[1mWARNING[0m [33m[1m[22mOrchestrator cleanup complete (forced)[0m[0m
+[2m19:33:32[0m [31m[1m  ERROR[0m [31m[1m[22mFatal error in run_orchestrator[0m[0m
+[33m[1mTraceback (most recent call last):[0m
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv/bin/orchestrator", line 10, in <module>
+    sys.exit(main())
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/components/[0m[32m[1morchestrator.py[0m", line [33m25[0m, in [35mmain[0m
+    [1masyncio[0m[35m[1m.[0m[1mrun[0m[1m([0m[1mrun_orchestrator[0m[1m([0m[1mconfig[0m[1m)[0m[1m)[0m
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/utils/[0m[32m[1mutils.py[0m", line [33m39[0m, in [35masync_wrapper[0m
+    [1mret[0m [35m[1m=[0m [35m[1mawait[0m [1mfunc[0m[1m([0m[35m[1m*[0m[1margs[0m[1m,[0m [35m[1m**[0m[1mkwargs[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m1635[0m, in [35mrun_orchestrator[0m
+    [35m[1mawait[0m [1mOrchestrator[0m[1m([0m[1mconfig[0m[1m)[0m[35m[1m.[0m[1mstart[0m[1m([0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m535[0m, in [35mstart[0m
+    [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1mmain_loop[0m[1m([0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m616[0m, in [35mmain_loop[0m
+    [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1mcollect[0m[1m([0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m641[0m, in [35mcollect[0m
+    [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1mingest[0m[1m([0m[1mself[0m[35m[1m.[0m[1mstaged[0m[35m[1m.[0m[1mpopleft[0m[1m([0m[1m)[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1morchestrator.py[0m", line [33m682[0m, in [35mingest[0m
+    [1mtrain_batch[0m [35m[1m=[0m [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1mtrain_sink[0m[35m[1m.[0m[1madd[0m[1m([0m[1mepisode[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1mtrain_sink.py[0m", line [33m276[0m, in [35madd[0m
+    [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1mprocess_group[0m[1m([0m[1mgroup_id[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1mtrain_sink.py[0m", line [33m372[0m, in [35mprocess_group[0m
+    [35m[1mawait[0m [1mself[0m[35m[1m.[0m[1m_process_group[0m[1m([0m[1mgroup_id[0m[1m)[0m
+  File "[32m/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/orchestrator/[0m[32m[1mtrain_sink.py[0m", line [33m457[0m, in [35m_process_group[0m
+    [35m[1mraise[0m [1mRuntimeError[0m[1m([0m
+[31m[1mRuntimeError[0m:[1m env 'rd-triviaqa' samples with truncation (top_p/top_k) but its rollouts carry no sampling masks. Set `enable_return_sampling_mask = true` on the inference server config (the rl entrypoint does this automatically) - it requires vLLM's native sampling-mask capture (>= 0.28). Serve the env with prime-rl's `env-worker-pool` entrypoint, which keeps them for the trainer, and check its log for arrays it could not keep.[0m

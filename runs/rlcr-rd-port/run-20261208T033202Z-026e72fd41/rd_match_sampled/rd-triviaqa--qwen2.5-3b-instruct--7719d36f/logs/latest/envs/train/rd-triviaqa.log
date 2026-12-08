@@ -1,0 +1,21 @@
+19:33:03    INFO Started sample server store=http://127.0.0.1:35509 address=ipc:///tmp/prl-sample-server-a_z7nx2w/socket
+19:33:03    INFO Started env worker pool address=tcp://127.0.0.1:41731 pool=elastic workers=1 max_workers=inf multiplex=128
+19:33:06    INFO Started env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-0xodhbd1/0
+19:33:06    INFO Started interception server url=http://127.0.0.1:34791
+19:33:06    INFO Grew interception pool to 1 server(s) multiplex=32
+19:33:28    INFO [13a712f3] Starting episode env=rd-triviaqa idx=0
+19:33:28 WARNING [13a712f3] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
+19:33:31    INFO Grew renderer pool to 1 renderer(s) multiplex=256
+19:33:31    INFO [13a712f3/5eee8205 agent] Finished rollout in 2.5s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=88ms agent=2.4s finalize=0ms score=1ms teardown=0ms)
+19:33:31    INFO [13a712f3] Finished episode in 2.5s rollouts=1 failed=0
+W1207 19:33:31.610000 3409285 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1207 19:33:31.610000 3409285 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1207 19:33:31.611000 3409285 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1207 19:33:32.138000 3409285 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1207 19:33:32.153000 3409285 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+19:33:32    INFO [ed443ec6] Starting episode env=rd-triviaqa idx=1
+19:33:32    INFO Cancelled run on client request request_id=1e8b5835af1a4dbcb3eca4a7b575c5a6
+19:33:33    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-0xodhbd1/0
+19:33:33    INFO Stopped interception server url=http://127.0.0.1:34791
+19:33:33    INFO The sample server stopped; stopping the env worker pool
+19:33:34    INFO Stopped env worker pool address=tcp://127.0.0.1:41731
