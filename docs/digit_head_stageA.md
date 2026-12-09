@@ -37,3 +37,11 @@ Submit: `scripts/digit_head_submit.sh smoke`, then `main` (~2.3 GPU-h each, 3 ru
 **Read.** Per checkpoint: dev Brier, AUROC, ECE, accuracy (prereg_eval) against the paired rlcr11 run; the first
 checkpoint with AUROC > 0.7; delta norms over training. Accuracy drop > 1 point at k = 0.01 means the shared rows hurt
 answers and the confidence-position-only variant is the next step.
+
+## Outcome (closed 2026-12-08): negative
+
+All three main runs tie their paired no-head runs (late-window dev Brier 0.174 vs 0.170, 0.167 vs 0.167, and at
+k = 0.1 0.174 vs 0.170; AUROC within 0.007). Against the predictions: "no difference" held; AUROC did not pass 0.7
+earlier; k = 0.1 did not lose accuracy or overshoot calibration (it learned an 8.5× larger copy of the same bias);
+the delta is a fixed + on 2–4 / − on 7–9 tilt, not concentrated on particular level digits. The `extra` seed was not
+run. Write-up and analysis: [failed_experiments/digit_head_stageA](../failed_experiments/digit_head_stageA/).

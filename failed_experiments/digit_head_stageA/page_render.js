@@ -30,12 +30,13 @@ const sv = D.svals; document.getElementById("sv-lo").textContent = sv[sv.length 
 document.getElementById("sv-hi").textContent = sv[0].toFixed(2); document.getElementById("sv-cond").textContent = (sv[0] / sv[sv.length - 1]).toFixed(2);
 document.getElementById("cos-seed").textContent = D.cos_seed.toFixed(2);
 bars("c-svals", sv.map((_, i) => "σ" + (i + 1)), [{ name: "singular value", values: sv, color: C1 }], { height: 200, aria: "Singular values of centered digit rows" });
-bars("c-u1", digits, [{ name: "seed 102 @1000", values: D.u1.s102_1000, color: C1 }, { name: "seed 1102 @800", values: D.u1.s1102_800, color: C2 }],
+bars("c-u1", digits, [{ name: "seed 102 @1000", values: D.u1.s102_1000, color: C1 }, { name: "seed 1102 @1000", values: D.u1.s1102_1000, color: C2 }],
   { height: 230, catName: "digit ", digits: 4, tickFmt: t => t.toFixed(4).replace(/0+$/, "").replace(/\.$/, ""), aria: "Per-digit weight of top component" });
 heat("c-heat", D.delta_cos, digits, { aria: "Cosine between delta rows" });
 const ds = s => D.deltas.filter(d => d.seed === s);
 lines("c-cap", [{ name: "seed 102", pts: ds("s102").map(d => [d.step, d.mean_abs_over_cap]), color: C1, markers: true },
-  { name: "seed 1102", pts: ds("s1102").map(d => [d.step, d.mean_abs_over_cap]), color: C2, markers: true }],
+  { name: "seed 1102", pts: ds("s1102").map(d => [d.step, d.mean_abs_over_cap]), color: C2, markers: true },
+  { name: "seed 102, lr × 0.1", pts: ds("x0.1").map(d => [d.step, d.mean_abs_over_cap]), color: C3, markers: true }],
   { height: 230, yDomain: [0, 0.25], yFmt: t => Math.round(t * 100) + "%", digits: 3, xLabel: "step" });
 bars("c-inc", D.cos_inc.map((_, i) => String((i + 2) * 100)), [{ name: "cos(increment before, increment after)", values: D.cos_inc, color: C1 }],
   { height: 230, domain: [-0.3, 0.3], digits: 2, catName: "at step ", aria: "Cosine between consecutive increments" });
@@ -43,6 +44,18 @@ const tr = k => D.train[k].filter(r => r.auroc != null).map(r => [r.step, r.auro
 lines("c-tr102", [{ name: "head", pts: tr("head s102"), color: C1 }, { name: "no head", pts: tr("base s102"), color: C2, dash: "5 4" }], { height: 220, yDomain: [0.4, 0.9], xLabel: "step" });
 lines("c-tr1102", [{ name: "head", pts: tr("head s1102"), color: C1 }, { name: "no head", pts: tr("base s1102"), color: C2, dash: "5 4" }], { height: 220, yDomain: [0.4, 0.9], xLabel: "step" });
 
+document.getElementById("cos-lr").textContent = D.cos_lr.toFixed(2);
+const nx = D.deltas.find(d => d.seed === "x0.1" && d.step === 1000).norm / D.deltas.find(d => d.seed === "s102" && d.step === 1000).norm;
+bars("c-u1-lr", digits, [{ name: "lr × 0.01", values: D.u1.s102_1000, color: C1 }, { name: "lr × 0.1 (÷ " + nx.toFixed(1) + ")", values: D.u1["x0.1_1000"].map(v => v / nx), color: C3 }],
+  { height: 230, catName: "digit ", digits: 4, tickFmt: t => t.toFixed(4).replace(/0+$/, "").replace(/\.$/, ""), aria: "Top component per digit, two learning rates" });
+{
+  const late = k => { const r = D.dev[k].filter(x => x.step >= 600 && x.step <= 1000), m = f => r.reduce((a, x) => a + x[f], 0) / r.length; return [m("brier"), m("auroc"), m("acc")]; };
+  const at = k => D.dev[k].find(x => x.step === 1000);
+  const rows = [["seed 102, head lr × 0.01", "head s102"], ["seed 102, head lr × 0.1", "head x0.1 s102"], ["seed 102, no head", "base s102"], ["seed 1102, head lr × 0.01", "head s1102"], ["seed 1102, no head", "base s1102"]];
+  document.getElementById("dev-table").innerHTML = `<div class="tablewrap"><table><tr><th>run (dev, 500 questions)</th><th>late Brier</th><th>late AUROC</th><th>late acc</th><th>Brier @1000</th><th>AUROC @1000</th></tr>` +
+    rows.map(([n, k]) => { const [b, a, c] = late(k), e = at(k); return `<tr><td>${n}</td><td>${b.toFixed(4)}</td><td>${a.toFixed(3)}</td><td>${c.toFixed(3)}</td><td>${e.brier.toFixed(4)}</td><td>${e.auroc.toFixed(3)}</td></tr>`; }).join("") +
+    `</table></div><p class="note">"Late" is the mean over the five checkpoints at steps 600–1000. Single checkpoints swing by more than the head/no-head gaps: seed 102 at step 1000 has Brier 0.153 without the head, 0.160 at × 0.01 and 0.154 at × 0.1.</p>`;
+}
 const A = D.anat, box = document.getElementById("anat-section");
 if (!A) {
   box.innerHTML = `<p class="note">Activation-level measurements (the size of δ·h next to the LoRA's change at the decimal slot, a head ablation, and a linear-probe ceiling on h) are running on CPU over 200 dev rows and will be added here.</p>`;

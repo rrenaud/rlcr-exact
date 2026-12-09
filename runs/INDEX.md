@@ -419,7 +419,7 @@
 | 2026-12-07 | rlcr-calib-evals | run-20261207T192424Z-28c904dcdb | held-out hotpot calibration: tree-exact + entropy bonus 0.05 (run-20261207T171123Z-ae93601ab2) steps 50-300, compared with Rewarding Doubt and plain exact evals from run-20261207T102553Z-a61bd2c351 | ok | — |
 | 2026-12-07 | rlcr-calib-tree | run-20261207T192425Z-859ec13edc | tree-exact + adaptive menu-entropy (target 0.7 nats), log, digit, 300 steps, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; stall watchdog | cancelled | — |
 | 2026-12-07 | rlcr-calib-evals | run-20261207T211321Z-47af8dfbe0 | held-out hotpot calibration: tree-exact + adaptive entropy target 0.7 (run-20261207T192425Z-859ec13edc) steps 50-300, with all earlier evals | failed | — |
-| 2026-12-07 | rlcr-digit-head-A | run-20261206T181914Z-67d9c4c73d | digit-head@bf82b5c A2r1 exact hd0.01  | ok | step1000 0.164 / 0.843 |
+| 2026-12-07 | rlcr-digit-head-A | run-20261206T181914Z-67d9c4c73d | A2r1 exact s1102 head lr x0.01 @bf82b5c | ok | late (600-1000) 0.167 / 0.832 vs rlcr11 A2r1 0.167 / 0.832; @1000 0.164 / 0.843 |
 | 2026-12-08 | rlcr-calib-cap | run-20261207T224236Z-98af1a539a | sampled_log_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog | cancelled | — |
 | 2026-12-08 | rlcr-rd-port | run-20261207T225601Z-84248072eb | Rewarding Doubt TriviaQA port: 3-step GPU smokes of rd_sampled and rd_tree (1.5B) | failed | — |
 | 2026-12-08 | rlcr-calib-cap | run-20261207T225602Z-0f7c0051ef | tree_log_tgt_cap: digit/log, 300 steps, max_importance_ratio 5, same seed/setup as Rewarding Doubt run-20261207T060504Z-bacd6cc6b2; smoke + stall watchdog | failed | — |
@@ -451,5 +451,5 @@
 | 2026-12-08 | rlcr-perf-beast | run-20261208T194937Z-5198475dd8 | [beast] gradient checkpointing on vs off (layers 21+ / 14+) for the Stage B training fwd+bwd: s per group, peak GB, grad match | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-2f9e6d3475 | rd_match_sampled_p8_s3: sampled arm (k=4, TRL KL), 8 steps per batch, seed 3 (shuffled order), with the prefix-cache salt fix; smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-af814e8165 | held-out eval (step 256) of salted sampled seeds 2-3: 512 patch eval questions x 4, RD protocol | ok | — |
-| 2026-12-08 | rlcr-digit-head-A | run-20261206T181915Z-864ea1444f | digit-head@bf82b5c A2 exact hd0.1  | ok | step1000 0.154 / 0.848 |
+| 2026-12-08 | rlcr-digit-head-A | run-20261206T181915Z-864ea1444f | A2 exact s102 head lr x0.1 @bf82b5c | ok | late (600-1000) 0.174 / 0.833 vs rlcr11 A2 0.170 / 0.837; @1000 0.154 / 0.848. Digit head closed negative: failed_experiments/digit_head_stageA |
 | 2026-12-09 | bitwise-conf-stageB | run-20261206T184520Z-027c7e6bc6 | bits4 Stage B exact B2 + F=0.02, continue 150->400, dev eval every 50; abort if fresh AUROC (mean steps 280-300) < .70 @ab40203 | ok | step400 0.182 / 0.792 |

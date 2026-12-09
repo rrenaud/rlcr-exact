@@ -8,7 +8,8 @@ def recs(d):
     return R
 P = '/data/gpuq-runs/rrenaud'
 runs = {'head s102': f'{P}/rlcr-digit-head-A/run-20261206T181914Z-0b99fc9254', 'base s102': f'{P}/rlcr-prereg-A/run-20261103T222844Z-9d2314faca',
-        'head s1102': f'{P}/rlcr-digit-head-A/run-20261206T181914Z-67d9c4c73d', 'base s1102': f'{P}/rlcr-prereg-A/run-20261110T212237Z-3e9453e9de'}
+        'head s1102': f'{P}/rlcr-digit-head-A/run-20261206T181914Z-67d9c4c73d', 'base s1102': f'{P}/rlcr-prereg-A/run-20261110T212237Z-3e9453e9de',
+        'head x0.1 s102': f'{P}/rlcr-digit-head-A/run-20261206T181915Z-864ea1444f'}
 L = {k: recs(v) for k, v in runs.items()}
 for k, R in L.items(): print(k, len(R), min(R), max(R), [x for x in R[max(R)] if x.startswith('fresh')][:3])
 out = {}

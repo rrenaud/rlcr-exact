@@ -17,7 +17,9 @@ B = dict(
   deltas=W['deltas'], cos_seed=W['cos_seed_s800'], cos_inc=W['cos_consecutive_increments'],
   u1={k: v['u1'] for k, v in RK.items()}, energy={k: v['energy'][:3] for k, v in RK.items()},
   train={k: [dict(step=r['step'], auroc=r['auroc'], mean=r['mean']) for r in v] for k, v in L.items()},
-  dev={'head s102': ev(f'{R}/rlcr-digit-head-A/run-20261206T181914Z-0b99fc9254'), 'base s102': ev(f'{R}/rlcr-prereg-A/run-20261103T222844Z-9d2314faca')},
+  dev={'head s102': ev(f'{R}/rlcr-digit-head-A/run-20261206T181914Z-0b99fc9254'), 'base s102': ev(f'{R}/rlcr-prereg-A/run-20261103T222844Z-9d2314faca'),
+       'head s1102': ev(f'{R}/rlcr-digit-head-A/run-20261206T181914Z-67d9c4c73d'), 'base s1102': ev(f'{R}/rlcr-prereg-A/run-20261110T212237Z-3e9453e9de'),
+       'head x0.1 s102': ev(f'{R}/rlcr-digit-head-A/run-20261206T181915Z-864ea1444f')}, cos_lr=W['cos_lr'],
   anat=None if A is None else ({k: v for k, v in A.items() if k not in ('y',)} | {'variants': {k: {kk: vv for kk, vv in v.items() if kk != 'conf'} for k, v in A['variants'].items()}}),
   probe=P)
 import torch, glob as G
