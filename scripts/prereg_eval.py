@@ -95,7 +95,9 @@ def main():
     assert args.limit or len(qs) == hi - lo, f"{path}: {len(qs)} questions in rows {lo}:{hi}"
     ids = [q["id"] for q in qs]
     base = {q["id"]: q for q in map(json.loads, open(path))}
-    llm = LLM(model=args.model, enable_lora=True, max_lora_rank=8, max_loras=1, max_model_len=4096 + args.max_new,
+    # the adapters' LoRA rank (vLLM's default cap of 8 refuses a larger one)
+    rank = max([8] + [json.load(open(os.path.join(l.lora_path, "adapter_config.json")))["r"] for _, l in todo if l])
+    llm = LLM(model=args.model, enable_lora=True, max_lora_rank=rank, max_loras=1, max_model_len=4096 + args.max_new,
               gpu_memory_utilization=0.85, enable_prefix_caching=True, seed=0)
     roller = Roller(llm, args.rlcr, k=1, max_new=args.max_new)
     head_w, head_orig = None, {}
