@@ -462,3 +462,4 @@
 | 2026-12-09 | rlcr-lora-ablation-B | run-20261208T191122Z-d59ccd7280 | [beast] B2 exact (W 0.0054 s202) at lr 1.2e-4 (half B2: alpha=r gives r8 2x the step), LoRA r8 layers 14-27, Beast | ok | step600 0.167 / 0.821 |
 | 2026-12-09 | rlcr-rd-match | run-20261209T094042Z-ea3d9d1a4d | rd_k1_s3 (retry): sampled k=1 (one confidence per answer, running-mean baseline, TRL KL), 8 passes, matched RD setting, Qwen2.5-3B; compute-matched baseline for the exact arm; smoke + stall watchdog; colocated launch now loads the trainer before vLLM | ok | — |
 | 2026-12-09 | rlcr-rd-match | run-20261209T094043Z-147640353d | held-out eval (step 256) of sampled k=1 seeds 1-3: 512 patch eval questions x 4, RD protocol | ok | — |
+| 2026-12-09 | rlcr-rarefact | run-20261209T060539Z-084b3f0ba2 | base rollouts: unique prompt, thinking off (dev 1000, train 64x8, flat tests); resubmit after host OOM kill | ok | — |
