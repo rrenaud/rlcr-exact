@@ -9,7 +9,7 @@ graded n/15, scored exactly over the tree) give better confidence than decimal r
 | | bits4 | rlcr11 |
 |---|---|---|
 | Stage A, A2 settings, AUROC @1000 (s102 / s1102) | .820 / .820 | .839 / .833 |
-| Stage A, tuned (g3: lr 2.5e-4, F .02 / g1), late AUROC | ~.845 | .841 (A2 lr; never re-run at 2.5e-4) |
+| Stage A, tuned (g3: lr 2.5e-4, F .02 / g1), late AUROC | ~.845 | .841 (A2 lr); .844–.847 at lr 2.5e-4, F .02 |
 | Stage B, B2 settings, dev Brier / AUROC @400 | .182 / .792 (F .02) | .174 / .826 (s202), .178 / .810 (s1202) |
 
 - **pause8 = rlcr11** on both seeds (AUROC ~.836): compute before the decision via inert tokens does nothing.
@@ -19,8 +19,12 @@ graded n/15, scored exactly over the tree) give better confidence than decimal r
   recovered (830 steps, ~8.5 GPU-h, no dev eval). F = 0.02 (a deviation knob) prevents it.
 - **Why it can't win:** consistent with rlcr21 (0.05 grid, no gain; explainer https://rrenaud.github.io/rlcr-exact/brier/): Brier is limited by
   discrimination, and the format doesn't change what the model knows about its answer.
-- **Untested, cheap:** rlcr11 in Stage A at bits4's best settings (lr 2.5e-4, F .02). If it also gains, bits4's
-  small Stage A edge was tuning.
+- **Matched control (run 2026-12-09, experiment `rlcr11-stageA-bits4best`, runs 1548a6984a s102 / bcbf7d6d73 s1102):**
+  rlcr11 at bits4's best settings (lr 2.5e-4, F .02, 1600 steps) gains too, so bits4's small Stage A edge was tuning.
+  Dev mean over steps 500–1000 vs rlcr11 A2 (Brier/AUROC): s102 .181/.829 vs .186/.825, s1102 .176/.830 vs .185/.825.
+  Late mean 1000–1600: .167/.844 (s102), .168/.847 (s1102), vs bits4 g3 .169/.842. Answer KL unchanged (~.76–.90 at
+  800–1000). Small, same direction on both seeds; part of the late gain is the extra 600 steps (no rlcr11 A2 1600-step
+  run without warm-ce exists; g7 with warm-ce .1 reaches .174/.839).
 
 ## Files
 
