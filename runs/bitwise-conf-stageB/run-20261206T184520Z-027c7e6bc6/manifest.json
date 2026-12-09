@@ -1,0 +1,113 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "F=0.02",
+    "STEPS=400",
+    "CONTINUE=/data/gpuq-runs/rrenaud/bitwise-conf-stageB/run-20261206T052913Z-cd72dcd7a3",
+    "/bin/bash",
+    "scripts/stageB_run.sh",
+    "exact"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact/bitwise-conf",
+  "description": "bits4 Stage B exact B2 + F=0.02, continue 150->400, dev eval every 50; abort if fresh AUROC (mean steps 280-300) < .70 @ab40203",
+  "ended_at": "2026-12-09T02:41:36+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 4636,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-06T18:45:20+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4993,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-08T22:16:40+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261208T232736Z-5b51d94a0b\", \"uid\": 1000}",
+      "event": "preemption_requested",
+      "id": 4995,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-08T23:27:36+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 1, \"unit\": \"gpuq-run-20261206T184520Z-027c7e6bc6-r1.service\"}",
+      "event": "requeued",
+      "id": 4996,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-08T23:27:45+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5006,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-09T00:29:27+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261209T003500Z-17b337d3a4\", \"uid\": 1000}",
+      "event": "preemption_requested",
+      "id": 5008,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-09T00:35:00+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 2, \"unit\": \"gpuq-run-20261206T184520Z-027c7e6bc6-r2.service\"}",
+      "event": "requeued",
+      "id": 5009,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-09T00:35:40+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5012,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-09T00:48:02+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 5015,
+      "run_id": "run-20261206T184520Z-027c7e6bc6",
+      "timestamp": "2026-12-09T02:41:36+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-09T03:58:02+00:00",
+  "expected_seconds": 11400.0,
+  "experiment_id": "bitwise-conf-stageB",
+  "heartbeat_at": "2026-12-09T02:41:35+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261206T052913Z-cd72dcd7a3",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "ab40203fef2e8d96b2cc5df8fe7694cdf68e3943",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 2,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/bitwise-conf-stageB/run-20261206T184520Z-027c7e6bc6",
+  "run_id": "run-20261206T184520Z-027c7e6bc6",
+  "seq": 1444,
+  "service_result": "success",
+  "started_at": "2026-12-09T00:48:02+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-06T18:45:20+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261206T184520Z-027c7e6bc6-r2.service",
+  "username": "rrenaud"
+}

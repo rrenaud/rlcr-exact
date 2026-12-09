@@ -452,3 +452,4 @@
 | 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-2f9e6d3475 | rd_match_sampled_p8_s3: sampled arm (k=4, TRL KL), 8 steps per batch, seed 3 (shuffled order), with the prefix-cache salt fix; smoke + stall watchdog | ok | — |
 | 2026-12-08 | rlcr-rd-match | run-20261208T172149Z-af814e8165 | held-out eval (step 256) of salted sampled seeds 2-3: 512 patch eval questions x 4, RD protocol | ok | — |
 | 2026-12-08 | rlcr-digit-head-A | run-20261206T181915Z-864ea1444f | digit-head@bf82b5c A2 exact hd0.1  | ok | step1000 0.154 / 0.848 |
+| 2026-12-09 | bitwise-conf-stageB | run-20261206T184520Z-027c7e6bc6 | bits4 Stage B exact B2 + F=0.02, continue 150->400, dev eval every 50; abort if fresh AUROC (mean steps 280-300) < .70 @ab40203 | ok | step400 0.182 / 0.792 |
