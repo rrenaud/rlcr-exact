@@ -464,3 +464,4 @@
 | 2026-12-09 | rlcr-rd-match | run-20261209T094043Z-147640353d | held-out eval (step 256) of sampled k=1 seeds 1-3: 512 patch eval questions x 4, RD protocol | ok | — |
 | 2026-12-09 | rlcr-rarefact | run-20261209T060539Z-084b3f0ba2 | base rollouts: unique prompt, thinking off (dev 1000, train 64x8, flat tests); resubmit after host OOM kill | ok | — |
 | 2026-12-09 | rlcr-lora-ablation-B | run-20261209T130503Z-7945aa875d | [beast] B2 exact (W 0.0054 s202) at lr 1.5e-5 (r8 lr 1.2e-4 / 8: alpha=r gives r64 8x the r8 step), LoRA r64 layers 14-27, Beast | cancelled | — |
+| 2026-12-09 | rlcr11-stageA-bits4best | run-20261209T060540Z-1548a6984a | rlcr11 Stage A at bits4-best lr2.5e-4 F.02 s102 (1600 steps) | ok | — |
