@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>bits4 Hparam Sweep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a summary table, then four small-multiple panels by question, then the prereg lr chart. */
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --fg: #17181a; --fg2: #4e5157; --muted: #7d8087; --rule: #e3e4e6; --grid: #eeeff1;
+  --s-blue: #2a78d6; --s-orange: #eb6834; --s-aqua: #1baf7a; --s-violet: #6250d6; --s-ref: #8a8d93; --band: rgba(138,141,147,.16);
+  --good: #1c7c3a;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141517; --surface: #1b1c1f; --fg: #eeeff1; --fg2: #b9bcc2; --muted: #8b8e95; --rule: #2d2f33; --grid: #25272a;
+  --s-blue: #3987e5; --s-orange: #d95926; --s-aqua: #199e70; --s-violet: #9085e9; --s-ref: #9a9da3; --band: rgba(154,157,163,.18);
+  --good: #4cc070; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141517; --surface: #1b1c1f; --fg: #eeeff1; --fg2: #b9bcc2; --muted: #8b8e95; --rule: #2d2f33; --grid: #25272a;
+  --s-blue: #3987e5; --s-orange: #d95926; --s-aqua: #199e70; --s-violet: #9085e9; --s-ref: #9a9da3; --band: rgba(154,157,163,.18);
+  --good: #4cc070; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+h1 { font-size: 1.75rem; font-weight: 600; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.lede { color: var(--fg2); max-width: 68ch; margin: 6px 0 0; }
+.eyebrow { font: 500 .72rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 14px; min-width: 0; }
+.note { color: var(--fg2); max-width: 70ch; margin: 0; font-size: .92rem; }
+.tablebox { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+th { font: 500 .72rem var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+tr:last-child td { border-bottom: 0; }
+td.mono { font-family: var(--font-mono); font-size: .82rem; }
+td.best { color: var(--good); font-weight: 600; }
+.swatch { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 8px; }
+.pending { color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { font: 500 .85rem var(--font-body); padding: 6px 14px; border: 0; background: var(--surface); color: var(--fg2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button:focus-visible { outline: 2px solid var(--s-blue); outline-offset: -2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr)); gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 14px 10px; display: grid; gap: 6px; min-width: 0; }
+.panel h3 { margin: 0; font-size: .98rem; font-weight: 600; }
+.panel p { margin: 0; color: var(--fg2); font-size: .86rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--fg2); }
+.legend span { display: inline-flex; align-items: center; }
+.legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid; margin-right: 6px; }
+.legend i.band { height: 10px; border: 0; background: var(--band); }
+.chart { position: relative; height: 280px; }
+.chart.tall { height: 340px; }
+footer { color: var(--muted); font-size: .82rem; }
+code { font-family: var(--font-mono); font-size: .85em; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">bitwise-conf · Stage A sweep + Stage B · RLVR-hotpot</div>
+    <h1>bits4 hyperparameter sweep and Stage B</h1>
+    <p class="lede">Binary confidence (4 bits, 16 levels n/15) against decimal rlcr11. Everything trains on frozen cached rollouts with seed 102 unless noted.
+      lr is the knob that matters: at 2.5e-4 bits4 leaves its plateau ~200 steps earlier and catches rlcr11. 4e-4 buys nothing more and drifts the answers further. Lowering the floor to F 0.02 gives the best Brier. All 8 sweep runs are done.
+      Single seeds; seed noise is about ±0.01 AUROC and ±0.015 Brier.</p>
+  </header>
+
+  <section>
+    <h2>Verdict: bits4 works, but no better than rlcr11</h2>
+    <p class="note">Tuned, bits4 ties decimal rlcr11 in both stages: Stage A late AUROC .845 vs .841 (rlcr11 never re-run at bits4's lr), Stage B step 400 Brier .182 vs .174/.178.
+      It costs more to get there: it needs a support floor in Stage B (without one it collapses to a single level by step 30), and it plateaus for hundreds of steps before it starts to rank answers.
+      Fits the rlcr21 finding that Brier is limited by discrimination, not by how confidence is written down. Not worth more Stage B GPU. One cheap check left: rlcr11 in Stage A at bits4's best settings (lr 2.5e-4, F .02).</p>
+  </section>
+
+  <section>
+    <h2>Summary by run (Stage A, teacher-forced dev)</h2>
+    <div class="tablebox"><table id="summary"></table></div>
+    <p class="note"><b>Escape</b> = first dev eval with AUROC ≥ 0.70 (the end of the early plateau). Steps after 1000 are a second pass over the 4k training questions.
+      Best value in each column in green. Pending runs are queued at low priority.</p>
+  </section>
+
+  <section>
+    <div class="controls">
+      <h2 style="margin-right:auto">Dev curves, one question per panel</h2>
+      <div class="seg" role="group" aria-label="Metric">
+        <button id="m-auroc" aria-pressed="true">AUROC (higher is better)</button>
+        <button id="m-brier" aria-pressed="false">Expected Brier (lower is better)</button>
+      </div>
+    </div>
+    <p class="note">Color is the learning rate everywhere (blue 1.6e-4, orange 2.5e-4, aqua 4e-4; grey is decimal rlcr11). Dashed adds the empirical-correctness term (warm-ce 0.1, annealed over the run); dotted lowers the floor to F 0.02.
+      The grey band spans the two rlcr11 A2 seeds. The vertical rule marks step 1000, where epoch 2 starts.</p>
+    <div class="grid" id="panels"></div>
+  </section>
+
+  <section>
+    <h2>Stage B: online rollouts, prereg B2 settings</h2>
+    <p class="note">16 fresh questions × 8 rollouts per step, lr 2.4e-4, W 0.0054, seed 202. Greedy-generated dev, 500 questions (not comparable in level to the Stage A panels).
+      With no support floor (the prereg default) bits4 collapsed to one confidence level by step 30 and never recovered; it was stopped at step 830 with no dev evals.
+      With a floor of 0.02 it stays spread out and escapes late, between steps 350 and 400, landing next to both rlcr11 seeds. One bits4 seed; the two rlcr11 seeds escape 200 steps apart.</p>
+    <div class="grid">
+      <div class="panel"><h3>Dev AUROC (higher is better)</h3><div class="legend" id="sb-legend"></div><div class="chart"><canvas id="sb-auroc" aria-label="Stage B dev AUROC by step"></canvas></div></div>
+      <div class="panel"><h3>Dev Brier (lower is better)</h3><div class="legend" id="sb-legend2"></div><div class="chart"><canvas id="sb-brier" aria-label="Stage B dev Brier by step"></canvas></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the earlier prereg sweep said about lr</h2>
+    <p class="note">Prereg fair sweep, exact arm, greedy-generated dev Brier (a different metric from the panels above, so compare shapes, not levels).
+      Each config is a vertical segment from its best checkpoint (dot) to its last (ring). Long segments mean the run peaked and then got worse: that happens at high lr in both stages.
+      Stage A and B drew their configs independently, so no single config was tested in both.</p>
+    <div class="panel"><div class="legend" id="pre-legend"></div><div class="chart tall"><canvas id="prereg" aria-label="Prereg best and last dev Brier by learning rate"></canvas></div></div>
+  </section>
+
+  <footer>Sources: gpuq experiments <code>bitwise-conf-stageA</code>, <code>bitwise-conf-sweep</code>, <code>bitwise-conf-stageB</code>, <code>rlcr-prereg-A</code>/<code>-B</code>; notes in <code>~/rlcr-exact/bitwise-conf/docs/bitwise_conf.md</code>. Data as of Tue 2026-12-08 10:00 PM PT.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const DATA = {"runs": [{"id": "rlcr11-s102", "group": "ref", "label": "rlcr11 A2, seed 102", "scorer": "rlcr11", "lr": 0.00016, "F": 0.063, "warm": 0, "curve": [[0, 0.4104, 0.5888], [100, 0.2316, 0.7221], [200, 0.2246, 0.764], [300, 0.2069, 0.7839], [400, 0.1995, 0.7952], [500, 0.1968, 0.8027], [600, 0.1821, 0.8222], [700, 0.1812, 0.823], [800, 0.1828, 0.8309], [900, 0.1997, 0.8327], [1000, 0.1743, 0.8391]]}, {"id": "rlcr11-s1102", "group": "ref", "label": "rlcr11 A2, seed 1102", "scorer": "rlcr11", "lr": 0.00016, "F": 0.063, "warm": 0, "curve": [[0, 0.4104, 0.5888], [100, 0.2339, 0.712], [200, 0.2323, 0.7373], [300, 0.2083, 0.8046], [400, 0.2085, 0.8009], [500, 0.1894, 0.8097], [600, 0.1788, 0.8223], [700, 0.184, 0.8226], [800, 0.1899, 0.8284], [900, 0.1815, 0.8327], [1000, 0.1884, 0.8325]]}, {"id": "pause8-s102", "group": "pause", "label": "pause8 A2, seed 102", "scorer": "pause8", "lr": 0.00016, "F": 0.063, "warm": 0, "curve": [[0, 0.3803, 0.6317], [100, 0.2387, 0.7019], [200, 0.2301, 0.7323], [300, 0.2074, 0.7744], [400, 0.2008, 0.7989], [500, 0.1951, 0.8063], [600, 0.1883, 0.8188], [700, 0.1832, 0.8204], [800, 0.1832, 0.8309], [900, 0.203, 0.8336], [1000, 0.1755, 0.8381]]}, {"id": "pause8-s1102", "group": "pause", "label": "pause8 A2, seed 1102", "scorer": "pause8", "lr": 0.00016, "F": 0.063, "warm": 0, "curve": [[0, 0.3803, 0.6317], [100, 0.2282, 0.7404], [200, 0.2256, 0.7786], [300, 0.2124, 0.8063], [400, 0.2088, 0.8068], [500, 0.1914, 0.8079], [600, 0.1802, 0.8311], [700, 0.181, 0.8251], [800, 0.1829, 0.8323], [900, 0.1782, 0.8379], [1000, 0.1863, 0.8327]]}, {"id": "bits4-s102", "group": "bits", "label": "bits4 A2, seed 102 (+g0 continuation)", "scorer": "bits4", "lr": 0.00016, "F": 0.063, "warm": 0, "curve": [[0, 0.2778, 0.6013], [100, 0.2464, 0.6163], [200, 0.2492, 0.5982], [300, 0.2438, 0.6179], [400, 0.2409, 0.6111], [500, 0.2391, 0.6292], [600, 0.2359, 0.7179], [700, 0.2012, 0.7838], [800, 0.1902, 0.8069], [900, 0.2239, 0.7999], [1000, 0.1818, 0.82], [1100, 0.1839, 0.8132], [1200, 0.1864, 0.8213], [1300, 0.1869, 0.8248], [1400, 0.1913, 0.8193], [1500, 0.1836, 0.8315], [1600, 0.1761, 0.8329]]}, {"id": "bits4-s1102", "group": "bits", "label": "bits4 A2, seed 1102", "scorer": "bits4", "lr": 0.00016, "F": 0.063, "warm": 0, "curve": [[0, 0.2778, 0.6013], [100, 0.2442, 0.6035], [200, 0.2449, 0.6127], [300, 0.2459, 0.6125], [400, 0.2442, 0.6046], [500, 0.2414, 0.6217], [600, 0.2297, 0.7059], [700, 0.2059, 0.7756], [800, 0.2105, 0.7874], [900, 0.194, 0.8091], [1000, 0.1992, 0.8198]]}, {"id": "g1", "group": "sweep", "label": "g1: bits4 lr 0.00025, F 0.063", "scorer": "bits4", "lr": 0.00025, "F": 0.063, "warm": 0, "curve": [[0, 0.2778, 0.6013], [100, 0.249, 0.589], [200, 0.2468, 0.5958], [300, 0.2419, 0.6092], [400, 0.233, 0.6884], [500, 0.2155, 0.7672], [600, 0.2039, 0.7916], [700, 0.1956, 0.8095], [800, 0.1935, 0.8244], [900, 0.2117, 0.8048], [1000, 0.1749, 0.8362], [1100, 0.1813, 0.8267], [1200, 0.175, 0.835], [1300, 0.1861, 0.8366], [1400, 0.1917, 0.8488], [1500, 0.1678, 0.8501], [1600, 0.1752, 0.8495]]}, {"id": "g5", "group": "sweep", "label": "g5: bits4 lr 0.00016, F 0.063, warm-ce 0.1", "scorer": "bits4", "lr": 0.00016, "F": 0.063, "warm": 0.1, "curve": [[0, 0.2778, 0.6013], [100, 0.2549, 0.6133], [200, 0.2475, 0.592], [300, 0.2436, 0.6109], [400, 0.2411, 0.6279], [500, 0.2372, 0.6606], [600, 0.2184, 0.7698], [700, 0.1903, 0.7972], [800, 0.1824, 0.8168], [900, 0.2106, 0.8075], [1000, 0.1719, 0.8279], [1100, 0.1758, 0.8197], [1200, 0.173, 0.8306], [1300, 0.1785, 0.8366], [1400, 0.1835, 0.8387], [1500, 0.1696, 0.8415], [1600, 0.1782, 0.841]]}, {"id": "g7", "group": "sweep", "label": "g7: rlcr11 lr 0.00016, F 0.063, warm-ce 0.1", "scorer": "rlcr11", "lr": 0.00016, "F": 0.063, "warm": 0.1, "curve": [[0, 0.4104, 0.5888], [100, 0.222, 0.7353], [200, 0.2213, 0.7708], [300, 0.2019, 0.7866], [400, 0.1919, 0.7962], [500, 0.1875, 0.8122], [600, 0.1783, 0.8239], [700, 0.1764, 0.8271], [800, 0.1767, 0.831], [900, 0.1897, 0.8364], [1000, 0.1699, 0.8366], [1100, 0.171, 0.8333], [1200, 0.169, 0.8375], [1300, 0.1779, 0.8381], [1400, 0.1847, 0.8398], [1500, 0.1693, 0.8418], [1600, 0.1739, 0.8458]]}, {"id": "g6", "group": "sweep", "label": "g6: bits4 lr 0.00025, F 0.063, warm-ce 0.1", "scorer": "bits4", "lr": 0.00025, "F": 0.063, "warm": 0.1, "curve": [[0, 0.2778, 0.6013], [100, 0.2486, 0.6155], [200, 0.249, 0.6019], [300, 0.2375, 0.639], [400, 0.2217, 0.7264], [500, 0.2056, 0.7915], [600, 0.1991, 0.8093], [700, 0.1822, 0.8196], [800, 0.1804, 0.8273], [900, 0.1997, 0.824], [1000, 0.1677, 0.8387], [1100, 0.1723, 0.8304], [1200, 0.1737, 0.8369], [1300, 0.1774, 0.8427], [1400, 0.1871, 0.8491], [1500, 0.1667, 0.8495], [1600, 0.1745, 0.8485]]}, {"id": "g3", "group": "sweep", "label": "g3: bits4 lr 0.00025, F 0.02", "scorer": "bits4", "lr": 0.00025, "F": 0.02, "warm": 0, "curve": [[0, 0.2778, 0.6013], [100, 0.2515, 0.6107], [200, 0.2436, 0.602], [300, 0.2403, 0.6297], [400, 0.2253, 0.7098], [500, 0.1967, 0.795], [600, 0.205, 0.8063], [700, 0.1789, 0.8177], [800, 0.1812, 0.8266], [900, 0.2128, 0.8211], [1000, 0.1646, 0.8377], [1100, 0.1687, 0.8316], [1200, 0.1693, 0.8376], [1300, 0.169, 0.8464], [1400, 0.1816, 0.8498], [1500, 0.1615, 0.8451], [1600, 0.1638, 0.8469]]}, {"id": "g2", "group": "sweep", "label": "g2: bits4 lr 0.0004, F 0.063", "scorer": "bits4", "lr": 0.0004, "F": 0.063, "warm": 0, "curve": [[0, 0.2778, 0.6013], [100, 0.25, 0.5782], [200, 0.2472, 0.5912], [300, 0.2424, 0.6042], [400, 0.2344, 0.6806], [500, 0.2094, 0.7807], [600, 0.2076, 0.7892], [700, 0.201, 0.798], [800, 0.2084, 0.7864], [900, 0.2152, 0.8186], [1000, 0.1957, 0.8312], [1100, 0.187, 0.8366], [1200, 0.1757, 0.8377], [1300, 0.1915, 0.8284], [1400, 0.1757, 0.8507], [1500, 0.171, 0.8423], [1600, 0.1766, 0.8461]]}, {"id": "g4", "group": "sweep", "label": "g4: bits4 lr 0.0004, F 0.02", "scorer": "bits4", "lr": 0.0004, "F": 0.02, "warm": 0, "curve": [[0, 0.2778, 0.6013], [100, 0.2492, 0.614], [200, 0.2494, 0.5794], [300, 0.2413, 0.6274], [400, 0.2356, 0.7235], [500, 0.2031, 0.7897], [600, 0.2006, 0.7963], [700, 0.18, 0.8087], [800, 0.18, 0.8164], [900, 0.209, 0.8231], [1000, 0.17, 0.835], [1100, 0.1687, 0.8366], [1200, 0.1724, 0.827], [1300, 0.1837, 0.8443], [1400, 0.1823, 0.8378], [1500, 0.1622, 0.8459], [1600, 0.1641, 0.84]]}], "prereg": [{"cid": "A0", "stage": "A", "arm": "exact", "lr": 0.00037, "W": 0.02, "F": 0.053, "best": 0.16824, "best_step": 500, "last": 0.17992, "last_step": 1000}, {"cid": "A0", "stage": "A", "arm": "sampled", "lr": 0.00037, "W": 0.02, "F": 0.053, "best": 0.18346, "best_step": 500, "last": 0.22540000000000002, "last_step": 1000}, {"cid": "A1", "stage": "A", "arm": "exact", "lr": 0.0001, "W": 0.012, "F": 0.019, "best": 0.15822, "best_step": 900, "last": 0.16440000000000002, "last_step": 1000}, {"cid": "A1", "stage": "A", "arm": "sampled", "lr": 0.0001, "W": 0.012, "F": 0.019, "best": 0.16496, "best_step": 1000, "last": 0.16496, "last_step": 1000}, {"cid": "A2", "stage": "A", "arm": "sampled", "lr": 0.00016, "W": 0.016, "F": 0.063, "best": 0.16982000000000003, "best_step": 700, "last": 0.19182, "last_step": 1000}, {"cid": "A3", "stage": "A", "arm": "exact", "lr": 0.00062, "W": 0.094, "F": 0.041, "best": 0.16876, "best_step": 1000, "last": 0.16876, "last_step": 1000}, {"cid": "A4", "stage": "A", "arm": "exact", "lr": 0.00089, "W": 0.025, "F": 0.014, "best": 0.16, "best_step": 700, "last": 0.20826, "last_step": 1000}, {"cid": "A5", "stage": "A", "arm": "exact", "lr": 0.00023, "W": 0.039, "F": 0.032, "best": 0.16989999999999997, "best_step": 900, "last": 0.186, "last_step": 1000}, {"cid": "A3", "stage": "A", "arm": "sampled", "lr": 0.00062, "W": 0.094, "F": 0.041, "best": 0.16172000000000003, "best_step": 1000, "last": 0.16172000000000003, "last_step": 1000}, {"cid": "A2", "stage": "A", "arm": "exact", "lr": 0.00016, "W": 0.016, "F": 0.063, "best": 0.15338, "best_step": 1000, "last": 0.15338, "last_step": 1000}, {"cid": "A5", "stage": "A", "arm": "sampled", "lr": 0.00023, "W": 0.039, "F": 0.032, "best": 0.17142000000000002, "best_step": 700, "last": 0.17574, "last_step": 1000}, {"cid": "A6", "stage": "A", "arm": "sampled", "lr": 0.00038, "W": 0.0052, "F": 0.15, "best": 0.17596000000000003, "best_step": 800, "last": 0.17764, "last_step": 1000}, {"cid": "A6", "stage": "A", "arm": "exact", "lr": 0.00038, "W": 0.0052, "F": 0.15, "best": 0.16288, "best_step": 1000, "last": 0.16288, "last_step": 1000}, {"cid": "B3", "stage": "B", "arm": "exact", "lr": 0.00032, "W": 0.03, "F": 0.0, "best": 0.16652, "best_step": 500, "last": 0.19, "last_step": 600}, {"cid": "B0", "stage": "B", "arm": "exact", "lr": 0.0001, "W": 0.02, "F": 0.0, "best": 0.16392, "best_step": 400, "last": 0.17842000000000002, "last_step": 600}, {"cid": "B4", "stage": "B", "arm": "exact", "lr": 0.00012, "W": 0.018, "F": 0.0, "best": 0.16134, "best_step": 550, "last": 0.16212000000000001, "last_step": 600}, {"cid": "B2", "stage": "B", "arm": "exact", "lr": 0.00024, "W": 0.0054, "F": 0.0, "best": 0.15791999999999998, "best_step": 600, "last": 0.15791999999999998, "last_step": 600}, {"cid": "B3", "stage": "B", "arm": "sampled", "lr": 0.00032, "W": 0.03, "F": 0.0, "best": 0.249, "best_step": 200, "last": 0.2495, "last_step": 600}, {"cid": "B1", "stage": "B", "arm": "exact", "lr": 5.6e-05, "W": 0.091, "F": 0.0, "best": 0.17232, "best_step": 600, "last": 0.17232, "last_step": 600}, {"cid": "B0", "stage": "B", "arm": "sampled", "lr": 0.0001, "W": 0.02, "F": 0.0, "best": 0.17826000000000003, "best_step": 550, "last": 0.19816000000000003, "last_step": 600}, {"cid": "B2", "stage": "B", "arm": "sampled", "lr": 0.00024, "W": 0.0054, "F": 0.0, "best": 0.17836000000000002, "best_step": 600, "last": 0.17836000000000002, "last_step": 600}, {"cid": "B1", "stage": "B", "arm": "sampled", "lr": 5.6e-05, "W": 0.091, "F": 0.0, "best": 0.20498000000000002, "best_step": 600, "last": 0.20498000000000002, "last_step": 600}, {"cid": "B4", "stage": "B", "arm": "sampled", "lr": 0.00012, "W": 0.018, "F": 0.0, "best": 0.21364, "best_step": 600, "last": 0.21364, "last_step": 600}]};
+const byId = Object.fromEntries(DATA.runs.map(r => [r.id, r]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const lrColor = r => r.scorer !== 'bits4' ? '--s-ref' : r.lr < 2e-4 ? '--s-blue' : r.lr < 3e-4 ? '--s-orange' : '--s-aqua';
+const dashOf = r => r.warm ? [7, 4] : r.F < 0.05 ? [2, 3] : [];
+const at = (r, s, i) => { const p = r.curve.find(x => x[0] === s); return p ? p[i] : null; };
+const escape = r => { const p = r.curve.find(x => x[2] >= 0.70); return p ? p[0] : null; };
+
+// ---- summary table
+const rows = [
+  ['rlcr11-s102', 'rlcr11 A2 · s102'], ['rlcr11-s1102', 'rlcr11 A2 · s1102'], ['pause8-s102', 'pause8 A2 · s102'], ['pause8-s1102', 'pause8 A2 · s1102'],
+  ['g7', 'rlcr11 + warm-ce'],
+  ['bits4-s102', 'bits4 A2 · s102 (+g0)'], ['bits4-s1102', 'bits4 A2 · s1102'], ['g5', 'bits4 + warm-ce'],
+  ['g1', 'bits4 lr 2.5e-4'], ['g6', 'bits4 lr 2.5e-4 + warm-ce'], ['g3', 'bits4 lr 2.5e-4, F .02'],
+  ['g2', 'bits4 lr 4e-4'], ['g4', 'bits4 lr 4e-4, F .02'],
+];
+const cols = [
+  ['Escape', r => escape(r), 'min', v => v], ['AUROC @1000', r => at(r, 1000, 2), 'max', v => v.toFixed(3)], ['AUROC @1600', r => at(r, 1600, 2), 'max', v => v.toFixed(3)],
+  ['Brier @1000', r => at(r, 1000, 1), 'min', v => v.toFixed(3)], ['Brier @1600', r => at(r, 1600, 1), 'min', v => v.toFixed(3)],
+];
+function buildTable() {
+  const best = cols.map(([, f, dir]) => { const v = rows.map(([id]) => f(byId[id])).filter(x => x != null); return v.length ? (dir === 'min' ? Math.min(...v) : Math.max(...v)) : null; });
+  let h = '<thead><tr><th>Run</th><th>lr · F · warm</th>' + cols.map(c => `<th>${c[0]}</th>`).join('') + '</tr></thead><tbody>';
+  for (const [id, name] of rows) {
+    const r = byId[id], c = css(lrColor(r)), d = dashOf(r);
+    const style = `border-top-color:${c};border-top-style:${d.length ? (d[0] > 3 ? 'dashed' : 'dotted') : 'solid'}`;
+    const last = r.curve.length ? r.curve[r.curve.length - 1][0] : null;
+    h += `<tr><td><span class="swatch" style="${style}"></span>${name}${r.curve.length && last < 1000 && r.group === 'sweep' ? ` <span class="pending">(running, step ${last})</span>` : !r.curve.length ? ' <span class="pending">(queued)</span>' : ''}</td>`;
+    h += `<td class="mono">${r.lr.toExponential(1)} · ${r.F} · ${r.warm || '–'}</td>`;
+    cols.forEach(([, f, , fmt], i) => { const v = f(r); h += v == null ? '<td class="pending">–</td>' : `<td class="${v === best[i] ? 'best' : ''}">${fmt(v)}</td>`; });
+    h += '</tr>';
+  }
+  document.getElementById('summary').innerHTML = h + '</tbody>';
+}
+
+// ---- panels
+const PANELS = [
+  { title: 'Learning rate', text: 'Higher lr shortens the bits4 plateau. lr 2.5e-4 matches rlcr11 by step 1000. lr 4e-4 escapes no earlier than 2.5e-4, wobbles at step 800, and moves the answer distribution almost twice as far (answer KL .39 vs .24).', ids: ['bits4-s102', 'bits4-s1102', 'g1', 'g2'] },
+  { title: 'Empirical-correctness term (warm-ce)', text: 'Dashed vs solid of the same color. A small, consistent gain late in training. It barely moves the plateau.', ids: ['bits4-s102', 'g5', 'g1', 'g6', 'rlcr11-s102', 'g7'], noBand: true },
+  { title: 'Support floor', text: 'F 0.02 vs 0.063 at the same lr. The lower floor lowers Brier and ECE at both lrs. lr 2.5e-4 with F 0.02 (g3) has the best late Brier of any run (0.169 averaged over steps 1200-1600).', ids: ['g1', 'g3', 'g2', 'g4'] },
+  { title: 'Pause tokens (8 forced dots)', text: 'Decimal with and without pauses, two seeds each. They track each other within seed noise.', ids: ['rlcr11-s102', 'rlcr11-s1102', 'pause8-s102', 'pause8-s1102'], pause: true, noBand: true },
+];
+const nameOf = Object.fromEntries(rows);
+let metric = 2, charts = [];
+function band() {
+  const a = byId['rlcr11-s102'].curve, b = byId['rlcr11-s1102'].curve;
+  return a.map((p, i) => ({ x: p[0], lo: Math.min(p[metric], b[i][metric]), hi: Math.max(p[metric], b[i][metric]) }));
+}
+const epochLine = {
+  id: 'epochLine',
+  afterDraw(c) { const x = c.scales.x.getPixelForValue(1000), { top, bottom } = c.chartArea, g = c.ctx;
+    g.save(); g.strokeStyle = css('--muted'); g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); g.moveTo(x, top); g.lineTo(x, bottom); g.stroke();
+    g.setLineDash([]); g.fillStyle = css('--muted'); g.font = `11px ${css('--font-mono')}`; g.fillText('epoch 2 →', x + 4, top + 11); g.restore(); }
+};
+function seriesFor(id, p) {
+  const r = byId[id];
+  let color = css(lrColor(r)); if (p.pause && r.scorer === 'pause8') color = css('--s-violet');
+  const thin = id.endsWith('s1102');
+  return { label: nameOf[id], data: r.curve.map(q => ({ x: q[0], y: q[metric] })), borderColor: color, backgroundColor: color,
+    borderDash: dashOf(r), borderWidth: thin ? 1.5 : 2, pointRadius: 0, pointHoverRadius: 5, pointHitRadius: 10, tension: 0, _r: r, _color: color, _thin: thin };
+}
+function axisOpts(yTitle) {
+  const grid = css('--grid'), ink = css('--muted'), font = { family: css('--font-mono'), size: 11 };
+  return {
+    x: { type: 'linear', min: 0, max: 1600, ticks: { stepSize: 200, color: ink, font }, grid: { color: grid }, border: { color: css('--rule') }, title: { display: true, text: 'training step', color: ink, font } },
+    y: { ticks: { color: ink, font, maxTicksLimit: 6 }, grid: { color: grid }, border: { display: false }, title: { display: true, text: yTitle, color: ink, font } },
+  };
+}
+function tooltipOpts() {
+  return { backgroundColor: css('--surface'), titleColor: css('--fg'), bodyColor: css('--fg2'), borderColor: css('--rule'), borderWidth: 1,
+    titleFont: { family: css('--font-body'), weight: '600' }, bodyFont: { family: css('--font-mono'), size: 11 }, padding: 10, boxPadding: 4, usePointStyle: false,
+    callbacks: { title: it => `step ${it[0].parsed.x}`, label: it => ` ${it.dataset.label}: ${it.parsed.y.toFixed(3)}` },
+    filter: it => !it.dataset._band };
+}
+function renderPanels() {
+  charts.forEach(c => c.destroy()); charts = [];
+  const host = document.getElementById('panels'); host.innerHTML = '';
+  const yTitle = metric === 2 ? 'dev AUROC' : 'dev expected Brier';
+  for (const p of PANELS) {
+    const el = document.createElement('div'); el.className = 'panel';
+    const sets = p.ids.filter(id => byId[id].curve.length).map(id => seriesFor(id, p));
+    const pending = p.ids.filter(id => !byId[id].curve.length);
+    el.innerHTML = `<h3>${p.title}</h3><p>${p.text}</p><div class="legend">${sets.map(s => `<span><i style="border-top-color:${s._color};border-top-style:${s.borderDash.length ? (s.borderDash[0] > 3 ? 'dashed' : 'dotted') : 'solid'};border-top-width:${s._thin ? 1.5 : 2}px"></i>${s.label}</span>`).join('')}${p.noBand ? '' : '<span><i class="band"></i>rlcr11 A2, 2 seeds</span>'}${pending.map(id => `<span class="pending">${nameOf[id]}: queued</span>`).join('')}</div><div class="chart"><canvas aria-label="${p.title}: ${yTitle} by step"></canvas></div>`;
+    host.appendChild(el);
+    const ds = [...sets];
+    if (!p.noBand) {
+      const b = band();
+      ds.unshift({ _band: true, label: 'rlcr11 hi', data: b.map(q => ({ x: q.x, y: q.hi })), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: css('--band') },
+                 { _band: true, label: 'rlcr11 lo', data: b.map(q => ({ x: q.x, y: q.lo })), borderWidth: 0, pointRadius: 0, fill: false });
+    }
+    const opts = axisOpts(yTitle);
+    if (metric === 2) { opts.y.min = 0.55; opts.y.max = 0.87; } else { opts.y.min = 0.15; opts.y.max = 0.30; }
+    charts.push(new Chart(el.querySelector('canvas'), { type: 'line', data: { datasets: ds }, plugins: [epochLine],
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: opts, plugins: { legend: { display: false }, tooltip: tooltipOpts() } } }));
+  }
+}
+
+// ---- prereg lr chart
+let preChart;
+function renderPrereg() {
+  if (preChart) preChart.destroy();
+  const ex = DATA.prereg.filter(p => p.arm === 'exact');
+  const mk = (stage, colorVar) => {
+    const c = css(colorVar), pts = ex.filter(p => p.stage === stage);
+    return [
+      { label: `Stage ${stage} best`, data: pts.map(p => ({ x: p.lr, y: p.best, p })), showLine: false, pointRadius: 5, pointHoverRadius: 7, backgroundColor: c, borderColor: css('--surface'), borderWidth: 2, _kind: 'best' },
+      { label: `Stage ${stage} last`, data: pts.map(p => ({ x: p.lr, y: p.last, p })), showLine: false, pointRadius: 5, pointHoverRadius: 7, backgroundColor: css('--surface'), borderColor: c, borderWidth: 2, _kind: 'last', _c: c },
+    ];
+  };
+  const ds = [...mk('A', '--s-blue'), ...mk('B', '--s-orange')];
+  document.getElementById('pre-legend').innerHTML =
+    `<span><i style="border-top-color:${css('--s-blue')}"></i>Stage A (frozen rollouts, 1000 steps)</span><span><i style="border-top-color:${css('--s-orange')}"></i>Stage B (online, 600 steps)</span><span>● best checkpoint · ○ last checkpoint</span>`;
+  const segs = { id: 'segs', beforeDatasetsDraw(c) {
+    const g = c.ctx, xs = c.scales.x, ys = c.scales.y;
+    for (const p of ex) { g.save(); g.strokeStyle = css(p.stage === 'A' ? '--s-blue' : '--s-orange'); g.lineWidth = 2;
+      g.beginPath(); g.moveTo(xs.getPixelForValue(p.lr), ys.getPixelForValue(p.best)); g.lineTo(xs.getPixelForValue(p.lr), ys.getPixelForValue(p.last)); g.stroke();
+      g.fillStyle = css('--fg2'); g.font = `11px ${css('--font-mono')}`; g.fillText(p.cid, xs.getPixelForValue(p.lr) + 7, ys.getPixelForValue(Math.max(p.best, p.last)) + 4); g.restore(); }
+  } };
+  const opts = axisOpts('dev Brier (greedy generation)');
+  Object.assign(opts.x, { type: 'logarithmic', min: 4e-5, max: 1.2e-3, title: { display: true, text: 'learning rate (log scale)', color: css('--muted'), font: { family: css('--font-mono'), size: 11 } },
+    ticks: { color: css('--muted'), font: { family: css('--font-mono'), size: 11 }, callback: v => [5e-5, 1e-4, 2e-4, 5e-4, 1e-3].some(t => Math.abs(t - v) / t < 1e-6) ? v.toExponential(0) : '' } });
+  Object.assign(opts.y, { min: 0.145, max: 0.215 });
+  const tt = tooltipOpts();
+  tt.callbacks = { title: it => { const p = it[0].raw.p; return `${p.cid} · lr ${p.lr.toExponential(1)} · W ${p.W} · F ${p.F}`; },
+    label: it => { const p = it.raw.p; return it.dataset._kind === 'best' ? ` best ${p.best.toFixed(3)} @ step ${p.best_step}` : ` last ${p.last.toFixed(3)} @ step ${p.last_step}`; } };
+  tt.mode = 'nearest'; tt.intersect = true;
+  preChart = new Chart(document.getElementById('prereg'), { type: 'scatter', data: { datasets: ds }, plugins: [segs],
+    options: { responsive: true, maintainAspectRatio: false, animation: false, scales: opts, plugins: { legend: { display: false }, tooltip: tt } } });
+}
+
+const STAGEB = [
+  { label: 'bits4, floor 0.02', color: '--s-orange', w: 2.5, dash: [], curve: [[50,0.2431,0.5683],[100,0.2351,0.6436],[150,0.237,0.623],[200,0.2291,0.6635],[250,0.2406,0.5979],[300,0.2328,0.6403],[350,0.2235,0.6872],[400,0.1817,0.7918]] },
+  { label: 'rlcr11 B2, seed 202', color: '--s-ref', w: 2, dash: [], curve: [[50,0.2383,0.5848],[100,0.2196,0.7123],[150,0.1882,0.7895],[200,0.1735,0.8223],[250,0.2026,0.8049],[300,0.163,0.8318],[350,0.1589,0.8451],[400,0.1738,0.8262],[450,0.1657,0.8381],[500,0.1689,0.8304],[550,0.1663,0.8284],[600,0.1579,0.8459]] },
+  { label: 'rlcr11 B2, seed 1202', color: '--s-ref', w: 1.5, dash: [5, 4], curve: [[50,0.25,0.5],[100,0.2495,0.5022],[150,0.2495,0.5022],[200,0.25,0.5],[250,0.243,0.5892],[300,0.2202,0.7257],[350,0.2011,0.7911],[400,0.1779,0.8103],[450,0.1699,0.8204],[500,0.1669,0.8242],[550,0.1827,0.8129],[600,0.1724,0.8225]] },
+];
+let sbCharts = [];
+function renderStageB() {
+  sbCharts.forEach(c => c.destroy()); sbCharts = [];
+  const leg = STAGEB.map(d => `<span><i style="border-top-color:${css(d.color)};border-top-style:${d.dash.length ? 'dashed' : 'solid'};border-top-width:${d.w}px"></i>${d.label}</span>`).join('');
+  document.getElementById('sb-legend').innerHTML = leg; document.getElementById('sb-legend2').innerHTML = leg;
+  for (const [id, m, yTitle, lo, hi] of [['sb-auroc', 2, 'dev AUROC (greedy)', 0.45, 0.87], ['sb-brier', 1, 'dev Brier (greedy)', 0.15, 0.26]]) {
+    const ds = STAGEB.map(d => ({ label: d.label, data: d.curve.map(q => ({ x: q[0], y: q[m] })), borderColor: css(d.color), backgroundColor: css(d.color),
+      borderDash: d.dash, borderWidth: d.w, pointRadius: 3, pointHoverRadius: 6, pointHitRadius: 10, tension: 0 }));
+    const opts = axisOpts(yTitle); Object.assign(opts.x, { min: 0, max: 600, ticks: { ...opts.x.ticks, stepSize: 100 } }); opts.y.min = lo; opts.y.max = hi;
+    sbCharts.push(new Chart(document.getElementById(id), { type: 'line', data: { datasets: ds },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: opts, plugins: { legend: { display: false }, tooltip: tooltipOpts() } } }));
+  }
+}
+function renderAll() { buildTable(); renderPanels(); renderStageB(); renderPrereg(); }
+function setMetric(m) { metric = m; document.getElementById('m-auroc').setAttribute('aria-pressed', m === 2); document.getElementById('m-brier').setAttribute('aria-pressed', m === 1); renderPanels(); }
+document.getElementById('m-auroc').onclick = () => setMetric(2);
+document.getElementById('m-brier').onclick = () => setMetric(1);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(renderAll);
+</script>
+
+</body></html>
