@@ -1,0 +1,82 @@
+{
+  "archive_path": null,
+  "cancel_requested": 1,
+  "command": [
+    "/usr/bin/env",
+    "RLCR_DATA=/home/rrenaud/prune-data/gpuq-runs/rrenaud",
+    "VLLM_PY=/home/rrenaud/envs/vllm-rocm/bin/python",
+    "HF_HUB_CACHE=/home/rrenaud/.cache/huggingface/hub",
+    "PYTHONPATH=src",
+    "LR=0.000015",
+    "EXTRA_ARGS=--lora-r 64 --lora-first-layer 14",
+    "/bin/bash",
+    "scripts/prereg_run.sh",
+    "B2",
+    "exact"
+  ],
+  "cwd": "/home/rrenaud/rlcr-continue",
+  "description": "B2 exact (W 0.0054 s202) at lr 1.5e-5 (r8 lr 1.2e-4 / 8: alpha=r gives r64 8x the r8 step), LoRA r64 layers 14-27, Beast",
+  "ended_at": "2026-12-09T17:49:24+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 4689,
+      "run_id": "run-20261209T130503Z-7945aa875d",
+      "timestamp": "2026-12-09T13:05:03+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4692,
+      "run_id": "run-20261209T130503Z-7945aa875d",
+      "timestamp": "2026-12-09T13:05:07+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "cancellation_requested",
+      "id": 4700,
+      "run_id": "run-20261209T130503Z-7945aa875d",
+      "timestamp": "2026-12-09T17:49:24+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 130, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 4701,
+      "run_id": "run-20261209T130503Z-7945aa875d",
+      "timestamp": "2026-12-09T17:49:24+00:00"
+    }
+  ],
+  "exit_code": 130,
+  "expected_end": "2026-12-10T04:05:07+00:00",
+  "expected_seconds": 54000.0,
+  "experiment_id": "rlcr-lora-ablation-B",
+  "heartbeat_at": "2026-12-09T17:49:23+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "89a36e065f2f243d5304f57b3b9c1ee82f138a15",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-lora-ablation-B/run-20261209T130503Z-7945aa875d",
+  "run_id": "run-20261209T130503Z-7945aa875d",
+  "seq": 1424,
+  "service_result": "exit-code",
+  "started_at": "2026-12-09T13:05:07+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-12-09T13:05:03+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261209T130503Z-7945aa875d.service",
+  "username": "rrenaud"
+}
