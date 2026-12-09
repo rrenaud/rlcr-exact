@@ -1,0 +1,34 @@
+[2m01:35:12[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261209T093305Z-7e84881ac4/smoke/rd_k1_s2/rd-triviaqa--qwen2.5-3b-instruct--bdc14039)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261209T093305Z-7e84881ac4/smoke/rd_k1_s2/rd-triviaqa--qwen2.5-3b-instruct--bdc14039)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mUsing Gloo backend for CPU and NCCL backend for GPU[0m[0m
+[2m01:35:12[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mCPU optimizer uses 32 intra-op threads (32 CPUs in this rank's affinity mask, 1 local ranks)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='full' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=8.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mLoading model Qwen/Qwen2.5-3B-Instruct using Qwen2ForCausalLM to meta device[0m[0m
+[2m01:35:12[0m [33m[1mWARNING[0m [33m[1m[22mSkipping runtime model fusions because LoRA targets the unfused projections[0m[0m
+[2m01:35:12[0m [1m   INFO[0m [1m[22mInjecting chunked LM head with chunk size 8192[0m[0m
+[2m01:35:13[0m [1m   INFO[0m [1m[22mLoRA enabled: 14,966,784 adapter params on 252 modules (3,100,905,472 total)[0m[0m
+[2m01:35:13[0m [1m   INFO[0m [1m[22mApplied full activation checkpointing to 36 layers (freq=1)[0m[0m
+[2m01:35:13[0m [1m   INFO[0m [1m[22mCompiled 36 layers (fullgraph=False, mode=None)[0m[0m
+[2m01:35:13[0m [1m   INFO[0m [1m[22mBuilding 1-D device mesh with ['dp_shard'], [1][0m[0m
+[2m01:35:13[0m [33m[1mWARNING[0m [33m[1m[22mModel uses tied word embeddings, so skipping the last-layer no-reshard optimization.[0m[0m
+[2m01:35:13[0m [1m   INFO[0m [1m[22mLoading weights using HF DCP from /scratch/hf/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1[0m[0m
+[2m01:35:19[0m [1m   INFO[0m [1m[22mInitializing loss function (type='custom' import_path='rlcr_prime.loss.rlcr_loss' kwargs={'mode': 'sampled'} candidate_token_ids=[])[0m[0m
+[2m01:35:19[0m [1m   INFO[0m [1m[22mInitializing optimizer (lr=1e-05 weight_decay=0.0 max_norm=None passes=8 type='adamw' betas1=0.9 betas2=0.999 eps=1e-08)[0m[0m
+[2m01:35:19[0m [1m   INFO[0m [1m[22mCPU optimizer step allocated 0.06 GiB of pageable FP32 masters; persistent GPU parameters use configured compute dtypes[0m[0m
+[2m01:35:19[0m [1m   INFO[0m [1m[22mUsing CPU offload for gradients and the optimizer step[0m[0m
+[2m01:35:19[0m [1m   INFO[0m [1m[22mLoading native read-only-gradient multi-tensor CPU AdamW kernel[0m[0m
+[2m01:35:20[0m [1m   INFO[0m [1m[22mNative full offload uses pageable FP32 gradients and bounded mixed-dtype transfer rings (4 D2H slots, 4 H2D slots, 0.11 GiB pinned, 0.06 GiB pageable accumulator)[0m[0m
+[2m01:35:20[0m [1m   INFO[0m [1m[22mInitializing scheduler (type='constant' start_step=0)[0m[0m
+[2m01:35:20[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m01:35:20[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=1)[0m[0m
+[2m01:35:20[0m [1m   INFO[0m [1m[22mInitializing data loader (fake=None num_workers=1 pad_to_seq_len=False)[0m[0m
+[2m01:35:20[0m [33m[1mWARNING[0m [33m[1m[22mPeak FLOPS undefined for `NVIDIA GeForce RTX 4090`. Falling back to A100 (312 TFLOPS)[0m[0m
+[2m01:35:20[0m [1m   INFO[0m [1m[22mStarting training loop (max_steps=3)[0m[0m
+[2m01:35:20[0m [1m   INFO[0m [1m[22mBroadcasting startup policy weights (v0) to inference engines[0m[0m

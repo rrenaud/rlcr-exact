@@ -1,0 +1,24 @@
+W1209 01:37:01.522000 1223418 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 01:37:01.523000 1223418 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 01:37:01.523000 1223418 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1209 01:37:01.648000 1223418 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 01:37:01.667000 1223418 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m01:37:07[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261209T093531Z-62f9b012e1/smoke/rd_k1/rd-triviaqa--qwen2.5-3b-instruct--aa1bc2e0)[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rd-triviaqa[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m01:37:07[0m [1m   INFO[0m [1m[22mLoading train environments (rd-triviaqa)[0m[0m
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'unfiltered.nocontext' at /scratch/hf/datasets/mandarjoshi___trivia_qa/unfiltered.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Mon Dec  7 14:49:55 2026).
+[2m01:37:08[0m [1m   INFO[0m [1m[22mEnv rd-triviaqa ready in 1.1s (num_tasks=1024)[0m[0m
+[2m01:37:08[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 1.3s[0m[0m
+[2m01:37:08[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m01:37:36[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 27.1s[0m[0m
+[2m01:37:36[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=1)[0m[0m
+[2m01:37:36[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m01:37:36[0m [1m   INFO[0m [1m[22mDerived initial max inflight 17 - 69.6K KV cache tokens / 4.1K tokens per episode[0m[0m
+[2m01:37:36[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
