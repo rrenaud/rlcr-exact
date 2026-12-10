@@ -468,3 +468,4 @@
 | 2026-12-09 | rlcr11-stageA-bits4best | run-20261209T060542Z-bcbf7d6d73 | rlcr11 Stage A at bits4-best lr2.5e-4 F.02 s1102 (1600 steps) | ok | — |
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T062211Z-a660b79598 | smoke: Stage A/B start eval script, 4 dev questions, 3B-Instruct, GEN + TABC_LONG prompts | ok | — |
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T062425Z-10ffcd9d6f | Stage A/B start: Qwen2.5-3B base vs Instruct under RLCR GEN and TABC_LONG prompts, rlcr-exact dev[:500], greedy, 1536 tokens | ok | — |
+| 2026-12-10 | rlcr-lora-ablation-B | run-20261209T174924Z-6deb9ccec4 | [beast] B2 exact (W 0.0054 s202) at lr 4.2e-5 (r8 lr 1.2e-4 x sqrt(8/64): Adam LoRA update grows ~sqrt(r); lr/8 under-trained), LoRA r64 layers 14-27, Beast | ok | step600 0.164 / 0.839 |
