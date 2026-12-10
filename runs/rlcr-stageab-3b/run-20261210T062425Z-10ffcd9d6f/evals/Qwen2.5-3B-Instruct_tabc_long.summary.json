@@ -1,0 +1,75 @@
+{
+ "labels": {
+  "model": "Qwen2.5-3B-Instruct",
+  "prompt": "tabc_long"
+ },
+ "meta": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "adapter": null,
+  "taskset": "calib_qa.taskset:CalibQATaskset",
+  "taskset_kwargs": {
+   "dataset": "hotpot_fresh",
+   "split": "dev",
+   "limit": 500,
+   "task": {
+    "confidence_format": "rlcr11",
+    "prompt_style": "rlcr_tabc_long"
+   }
+  },
+  "n_questions": 500,
+  "n": 1,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 1536,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T062425Z-10ffcd9d6f/evals/Qwen2.5-3B-Instruct_tabc_long.jsonl",
+  "generate_seconds": 87.4,
+  "argv": [
+   "--model",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "--taskset",
+   "calib_qa.taskset:CalibQATaskset",
+   "--taskset-kwargs",
+   "{\"dataset\":\"hotpot_fresh\",\"split\":\"dev\",\"limit\":500,\"task\":{\"confidence_format\":\"rlcr11\",\"prompt_style\":\"rlcr_tabc_long\"}}",
+   "--n",
+   "1",
+   "--temperature",
+   "0",
+   "--max-tokens",
+   "1536",
+   "--max-model-len",
+   "4608",
+   "--label",
+   "model=Qwen2.5-3B-Instruct,prompt=tabc_long",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T062425Z-10ffcd9d6f/evals/Qwen2.5-3B-Instruct_tabc_long.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 500,
+  "n_calib": 1,
+  "accuracy": 0.0,
+  "format_rate": 0.002,
+  "brier": 0.0,
+  "log_loss": 0.0010005003335835335,
+  "ece": 0.0,
+  "ece_adaptive": 0.0,
+  "auroc": NaN,
+  "mean_confidence": 0.0,
+  "overconfidence": 0.0,
+  "accuracy_calib": 0.0,
+  "reliability": [
+   {
+    "bin": 0,
+    "lo": 0.0,
+    "hi": 0.1,
+    "count": 1,
+    "confidence": 0.0,
+    "accuracy": 0.0
+   }
+  ],
+  "reward": 0.002,
+  "truncated_rate": 0.016
+ }
+}
