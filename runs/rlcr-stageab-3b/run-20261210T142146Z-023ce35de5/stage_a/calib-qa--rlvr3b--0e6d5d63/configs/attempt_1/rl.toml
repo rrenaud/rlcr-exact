@@ -1,0 +1,188 @@
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/base.toml
+# RLCR HotpotQA, exact vs sampled confidence reward. Compose with one arm:
+#   uv run rl @ configs/base.toml @ configs/exact.toml      (or sampled.toml: the rlcr custom loss)
+#   uv run rl @ configs/base.toml @ configs/fork_exact.toml (or fork_sampled_k.toml: stock IPO loss)
+# The arm files own [trainer.loss]; everything else here is shared.
+
+max_steps = 300
+seq_len = 4096
+
+[model]
+name = "Qwen/Qwen2.5-1.5B-Instruct"
+
+[trainer.model.lora]
+rank = 8
+
+[trainer.optim]
+lr = 5e-5
+
+[orchestrator]
+batch_size = 128          # 16 questions x 8 rollouts, as in rlcr-exact Stage B
+# Tokens sampled more than one policy version ago are masked (prime-rl's default is 8). Every arm uses
+# the same bound. It also keeps fork-exact's per-token ratios close to the sequence ratio on
+# multi-token confidence menus (docs/plan.html, "Staleness").
+max_staleness = 1
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "rlcr"             # GRPO, group-mean baseline, no std scaling; marks the confidence token
+
+[orchestrator.train.sampling]
+max_completion_tokens = 1024
+temperature = 1.0
+
+[[orchestrator.train.source]]
+name = "rlcr-hotpot"
+env.taskset.id = "rlcr-hotpot"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+# Qwen2.5-1.5B-Instruct answers without RLCR's <think> block, so under the strict format every
+# rollout scores 0 and every group is dropped (zero advantage). Answer, analysis and confidence
+# are still required in order.
+env.taskset.task.require_think = false
+
+[inference.vllm]
+enable_lora = true
+
+# LoRA runs broadcast adapters through the filesystem; keep every 50th so step 50, 100, ... can be
+# evaluated (eval_calibration.py --adapter <run>/broadcasts/step_N). Patched-in field.
+[weight_broadcast]
+type = "filesystem"
+keep_interval = 50
+
+[orchestrator.renderer]
+name = "default"          # Qwen2.5 has no dedicated renderer; use the model's chat template
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/stageab/stage_a.toml
+# rlcr-exact Stage A at 3B: answers from the RLVR checkpoint, only the confidence trains (exact, menu tree), with
+# rlcr-exact's answer KL W KL(pi || pi_0) to the untrained model, here online (answers drawn from the current policy,
+# rlcr-exact's --refresh-every 1 variant, which its B0 rung must reproduce).
+# rlcr-exact (NOTES.md, prereg A0): LoRA r 4 alpha 4 on every linear layer of the top half (14-27 of Qwen2.5-7B's 28),
+# 4 questions x 8 rollouts per step, lr 3.7e-4 constant Adam, W 0.02, 1,000 steps = one pass over the 4k fresh train
+# split; reward RLCR's 0.5 format + 0.5 EM + 0.5 Brier over the 11-level menu, off-menu 0.
+# Differences, and why:
+#  - Online answers at temperature 1 (rlcr-exact Stage A: cached RLVR rollouts at T 0.7). The answer KL's importance
+#    ratio and the fork's untempered menu need the trainer's and the sampler's temperatures equal.
+#  - The answer KL is prime-rl's ref_kl component (rlcr_prime.fork answer_kl): per sampled token, the reverse KL to
+#    the untrained model (the engine's "-base" name: the RLVR weights without this LoRA) as the policy-gradient
+#    signal, where rlcr-exact sums the full-vocabulary KL over the reference's top 64. The trainer divides ref_kl by its
+#    token count and leaves the tree term a sum over rollouts (no rl weights), so answer_kl = W * N, N the answer tokens
+#    per step: 0.02 * 32 rollouts * ~112 tokens before <confidence> (the merged RLVR step-300 checkpoint at T 1, Stage A
+#    smoke run-20261210T141850Z-e81e41974f: 124, 108, 103; greedy dev mean 94).
+#  - No support floor (F 0.053 in A0): the menu tree trains every level's probability directly.
+#  - Format failures train nothing (train_unforked = false), as a failed cached row has no confidence to train.
+# Compose: base stageab/stage_a <size> single_gpu stageab/model stageab/rlvr_model (smoke_all.sh stage stage_a).
+max_steps = 1000
+seq_len = 4608
+
+[trainer.model.lora]
+rank = 4
+alpha = 4.0
+# Qwen2.5-3B has 36 layers: the top half is 18-35.
+target_modules = ['layers\.(1[89]|2\d|3[0-5])\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)$']
+
+[trainer.optim]
+lr = 3.7e-4
+
+[trainer.loss]
+type = "custom"
+import_path = "rlcr_prime.loss.rlcr_loss"
+
+[trainer.loss.kwargs]
+mode = "tree"
+
+[orchestrator]
+batch_size = 32           # 4 questions x 8 rollouts
+max_staleness = 1
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "rlcr"
+mark_confidence = false
+branch_hook = "rlcr_prime.fork.fork_hook"
+branch_kwargs = { mode = "tree", train_context = false, train_unforked = false, ref_model = "/home/rrenaud/projects/prime-rl-rlcr/checkpoints/rlvr3b-base", answer_kl = 72.0 }
+branch_baseline = "format_failure"
+
+[orchestrator.train.sampling]
+max_completion_tokens = 1536
+temperature = 1.0
+
+[[orchestrator.train.source]]
+name = "calib-qa"
+env.taskset.id = "calib-qa"
+env.taskset.dataset = "hotpot_fresh"
+env.taskset.split = "train"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+env.taskset.task.prompt_style = "rlcr_tabc_long"
+# The menu is "0.d</confidence>" (format "decimal": with prompt_style rlcr_tabc_long it differs from "rlcr11" only in
+# the menu, same parse regex). rlcr-exact's rlcr11 menu " 0.d </confidence>" spells the levels as its RLVR model did;
+# ours writes "<confidence>0.9</confidence>" (500 of 500 dev completions), and the spaced menu had mass ~1e-4.
+env.taskset.task.confidence_format = "decimal"
+env.taskset.task.scoring_rule = "brier"
+
+[weight_broadcast]
+keep_interval = 100
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/smoke.toml
+# Tiny end-to-end check: a few steps, small batches, short completions.
+max_steps = 3
+
+[orchestrator]
+batch_size = 16
+
+[orchestrator.train]
+group_size = 4
+
+[orchestrator.train.sampling]
+max_completion_tokens = 384
+
+# Keep every broadcast, so smoke_all.sh can check the patched keep_interval (step_1 would be deleted).
+[weight_broadcast]
+keep_interval = 1
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/single_gpu.toml
+# One GPU shared by vLLM and the trainer (the 24 GB RTX 4090 on prune, or beast's W7900).
+# Compose last: uv run rl @ configs/base.toml @ configs/exact.toml @ configs/single_gpu.toml
+# LoRA (base.toml), activation checkpointing and optimizer offload keep the trainer small;
+# vLLM takes a fixed slice for the 1.5B weights plus KV cache.
+
+# The dashboard daemon detaches (new session), which would escape gpuq's process tree.
+dashboard = false
+
+[deployment]
+type = "single_node"
+gpus_per_node = 1
+num_train_gpus = 1
+num_infer_gpus = 1
+colocate = true
+
+[inference.vllm]
+gpu_memory_utilization = 0.35
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/stageab/model.toml
+# rlcr-exact Stage A/B at 3B on one 4090: the model overlay, composed last (smoke_all.sh POST=stageab/model).
+# Qwen2.5-3B base, as RLCR's RLVR runs start from a base model (Qwen2.5-7B there). Stage A/B replace the name with the
+# merged RLVR checkpoint.
+[model]
+name = "Qwen/Qwen2.5-3B"
+
+[trainer.model]
+# FP32 masters and optimizer state in CPU RAM (configs/model_3b.toml): the GPU holds the bf16 weights only.
+offload = "full"
+
+[inference.vllm]
+gpu_memory_utilization = 0.45
+# RLCR's prompts run ~1,600 tokens (max 2,888 on the fresh train split) plus up to 1,536 new tokens.
+max_model_len = 4608
+
+# @ /home/rrenaud/projects/prime-rl-rlcr/configs/stageab/rlvr_model.toml
+# The model overlay for Stage A/B: our merged 3B RLVR checkpoint (scripts/merge_lora.py of the chosen
+# configs/stageab/rlvr.toml adapter; checkpoints/ is gitignored, its merged_from.json names the adapter).
+# Compose last, after stageab/model (smoke_all.sh POST="stageab/model stageab/rlvr_model").
+[model]
+name = "/home/rrenaud/projects/prime-rl-rlcr/checkpoints/rlvr3b"

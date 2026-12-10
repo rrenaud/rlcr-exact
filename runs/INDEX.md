@@ -471,3 +471,6 @@
 | 2026-12-10 | rlcr-lora-ablation-B | run-20261209T174924Z-6deb9ccec4 | [beast] B2 exact (W 0.0054 s202) at lr 4.2e-5 (r8 lr 1.2e-4 x sqrt(8/64): Adam LoRA update grows ~sqrt(r); lr/8 under-trained), LoRA r64 layers 14-27, Beast | ok | step600 0.164 / 0.839 |
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T063401Z-c8c4944df5 | rlvr3b: our 3B RLVR checkpoint for Stage A/B (Qwen2.5-3B base, TABC_LONG, reward 0.5 format + 0.5 EM, 16q x 8, T 0.7, 1536 tok, LoRA r32, 300 steps); smoke + stall watchdog | ok | — |
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T075449Z-df3539ad48 | smoke: Stage A pipeline (tree exact, confidence only, answer KL via ref_kl, unforked untrained) on Qwen2.5-3B base, 3 tiny steps | ok | — |
+| 2026-12-10 | rlcr-stageab-3b | run-20261210T140700Z-42354b94cf | RLVR 3B checkpoint selection: steps 50-300 on dev[:500] greedy TABC_LONG | ok | — |
+| 2026-12-10 | rlcr-stageab-3b | run-20261210T141850Z-e81e41974f | Stage A smoke on merged RLVR step 300 (ref = rlvr3b-base); measures answer tokens | ok | — |
+| 2026-12-10 | rlcr-stageab-3b | run-20261210T142146Z-023ce35de5 | Stage A smoke, decimal menu, answer_kl 72 | ok | — |

@@ -1,0 +1,74 @@
+{
+ "labels": {
+  "rlvr_step": "250"
+ },
+ "meta": {
+  "model": "Qwen/Qwen2.5-3B",
+  "adapter": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T063401Z-c8c4944df5/rlvr3b/calib-qa--qwen2.5-3b--d27360f4/broadcasts/step_250",
+  "taskset": "calib_qa.taskset:CalibQATaskset",
+  "taskset_kwargs": {
+   "dataset": "hotpot_fresh",
+   "split": "dev",
+   "limit": 500,
+   "task": {
+    "confidence_format": "rlcr11",
+    "prompt_style": "rlcr_tabc_long"
+   }
+  },
+  "n_questions": 500,
+  "n": 1,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 1536,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T140700Z-42354b94cf/evals/step_250.jsonl",
+  "generate_seconds": 90.4,
+  "argv": [
+   "--adapter",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T063401Z-c8c4944df5/rlvr3b/calib-qa--qwen2.5-3b--d27360f4/broadcasts/step_250",
+   "--taskset",
+   "calib_qa.taskset:CalibQATaskset",
+   "--taskset-kwargs",
+   "{\"dataset\":\"hotpot_fresh\",\"split\":\"dev\",\"limit\":500,\"task\":{\"confidence_format\":\"rlcr11\",\"prompt_style\":\"rlcr_tabc_long\"}}",
+   "--n",
+   "1",
+   "--temperature",
+   "0",
+   "--max-tokens",
+   "1536",
+   "--max-model-len",
+   "4608",
+   "--label",
+   "rlvr_step=250",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T140700Z-42354b94cf/evals/step_250.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 500,
+  "n_calib": 498,
+  "accuracy": 0.432,
+  "format_rate": 0.996,
+  "brier": 0.46301204819277114,
+  "log_loss": 1.349572023306047,
+  "ece": 0.4662650602409641,
+  "ece_adaptive": 0.4662650602409638,
+  "auroc": 0.5,
+  "mean_confidence": 0.9000000000000002,
+  "overconfidence": 0.4662650602409641,
+  "accuracy_calib": 0.43373493975903615,
+  "reliability": [
+   {
+    "bin": 9,
+    "lo": 0.9,
+    "hi": 1.0,
+    "count": 498,
+    "confidence": 0.9000000000000002,
+    "accuracy": 0.43373493975903615
+   }
+  ],
+  "reward": 0.9814200000000001,
+  "truncated_rate": 0.004
+ }
+}
