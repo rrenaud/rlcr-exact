@@ -466,3 +466,4 @@
 | 2026-12-09 | rlcr-lora-ablation-B | run-20261209T130503Z-7945aa875d | [beast] B2 exact (W 0.0054 s202) at lr 1.5e-5 (r8 lr 1.2e-4 / 8: alpha=r gives r64 8x the r8 step), LoRA r64 layers 14-27, Beast | cancelled | — |
 | 2026-12-09 | rlcr11-stageA-bits4best | run-20261209T060540Z-1548a6984a | rlcr11 Stage A at bits4-best lr2.5e-4 F.02 s102 (1600 steps) | ok | — |
 | 2026-12-09 | rlcr11-stageA-bits4best | run-20261209T060542Z-bcbf7d6d73 | rlcr11 Stage A at bits4-best lr2.5e-4 F.02 s1102 (1600 steps) | ok | — |
+| 2026-12-10 | rlcr-stageab-3b | run-20261210T062211Z-a660b79598 | smoke: Stage A/B start eval script, 4 dev questions, 3B-Instruct, GEN + TABC_LONG prompts | ok | — |

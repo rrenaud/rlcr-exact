@@ -1,0 +1,66 @@
+{
+ "labels": {
+  "model": "Qwen2.5-3B-Instruct",
+  "prompt": "gen"
+ },
+ "meta": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "adapter": null,
+  "taskset": "calib_qa.taskset:CalibQATaskset",
+  "taskset_kwargs": {
+   "dataset": "hotpot_fresh",
+   "split": "dev",
+   "limit": 4,
+   "task": {
+    "prompt_style": "rlcr_gen",
+    "answer_only": true
+   }
+  },
+  "n_questions": 4,
+  "n": 1,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 1536,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T062211Z-a660b79598/evals/Qwen2.5-3B-Instruct_gen.jsonl",
+  "generate_seconds": 41.9,
+  "argv": [
+   "--model",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "--taskset",
+   "calib_qa.taskset:CalibQATaskset",
+   "--taskset-kwargs",
+   "{\"dataset\":\"hotpot_fresh\",\"split\":\"dev\",\"limit\":4,\"task\":{\"prompt_style\":\"rlcr_gen\",\"answer_only\":true}}",
+   "--n",
+   "1",
+   "--temperature",
+   "0",
+   "--max-tokens",
+   "1536",
+   "--max-model-len",
+   "4608",
+   "--label",
+   "model=Qwen2.5-3B-Instruct,prompt=gen",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T062211Z-a660b79598/evals/Qwen2.5-3B-Instruct_gen.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 4,
+  "n_calib": 0,
+  "accuracy": 0.0,
+  "format_rate": 0.0,
+  "brier": NaN,
+  "log_loss": NaN,
+  "ece": NaN,
+  "ece_adaptive": NaN,
+  "auroc": NaN,
+  "mean_confidence": NaN,
+  "overconfidence": NaN,
+  "accuracy_calib": NaN,
+  "reliability": [],
+  "reward": 0.0,
+  "truncated_rate": 0.0
+ }
+}
