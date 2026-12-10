@@ -1,0 +1,71 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "STAGE=rlvr3b",
+    "POST=stageab/model",
+    "SKIP_GPU_CHECK=1",
+    "STAGE_TIMEOUT=43200",
+    "/bin/bash",
+    "scripts/tree_run.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "rlvr3b: our 3B RLVR checkpoint for Stage A/B (Qwen2.5-3B base, TABC_LONG, reward 0.5 format + 0.5 EM, 16q x 8, T 0.7, 1536 tok, LoRA r32, 300 steps); smoke + stall watchdog",
+  "ended_at": "2026-12-10T14:05:56+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 5194,
+      "run_id": "run-20261210T063401Z-c8c4944df5",
+      "timestamp": "2026-12-10T06:34:01+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5197,
+      "run_id": "run-20261210T063401Z-c8c4944df5",
+      "timestamp": "2026-12-10T06:34:48+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 5204,
+      "run_id": "run-20261210T063401Z-c8c4944df5",
+      "timestamp": "2026-12-10T14:05:56+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-10T16:34:48+00:00",
+  "expected_seconds": 36000.0,
+  "experiment_id": "rlcr-stageab-3b",
+  "heartbeat_at": "2026-12-10T14:05:56+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "c8ee1d9a418b3b3f8ab060649d740dc134e8842f",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T063401Z-c8c4944df5",
+  "run_id": "run-20261210T063401Z-c8c4944df5",
+  "seq": 1601,
+  "service_result": "success",
+  "started_at": "2026-12-10T06:34:48+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-10T06:34:01+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261210T063401Z-c8c4944df5.service",
+  "username": "rrenaud"
+}

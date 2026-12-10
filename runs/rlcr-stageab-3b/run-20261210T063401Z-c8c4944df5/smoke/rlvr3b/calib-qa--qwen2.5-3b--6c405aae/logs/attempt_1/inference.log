@@ -1,0 +1,1244 @@
+[2m22:35:05[0m [1m   INFO[0m [1m[22mStarting inference on http://0.0.0.0:8100/v1
+[0m[0m
+W1209 22:35:06.011000 4165951 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 22:35:06.012000 4165951 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 22:35:06.012000 4165951 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1209 22:35:07.763000 4165951 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:35:07.777000 4165951 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Patched Scheduler._update_from_kv_xfer_finished to tolerate freed (aborted) KV-transfer reqs.
+NIXL is not available
+NIXL agent config is not available
+(APIServer pid=4165951) INFO 12-09 22:35:10 [model.py:761] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=4165951) INFO 12-09 22:35:10 [model.py:2214] Using max model len 4608
+(APIServer pid=4165951) INFO 12-09 22:35:10 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=4165951) INFO 12-09 22:35:12 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1209 22:35:12.756000 4176256 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1209 22:35:12.756000 4176256 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1209 22:35:12.757000 4176256 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1209 22:35:14.587000 4176256 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1209 22:35:14.601000 4176256 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+(EngineCore pid=4176256) WARNING 12-09 22:35:16 [patches.py:793] Patched Scheduler._update_from_kv_xfer_finished to tolerate freed (aborted) KV-transfer reqs.
+(EngineCore pid=4176256) INFO 12-09 22:35:16 [patches.py:1227] Chat requests return routed experts only for their completions.
+(EngineCore pid=4176256) WARNING 12-09 22:35:17 [nixl_utils.py:63] NIXL is not available
+(EngineCore pid=4176256) WARNING 12-09 22:35:17 [nixl_utils.py:65] NIXL agent config is not available
+(EngineCore pid=4176256) INFO 12-09 22:35:17 [__init__.py:113] Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+(EngineCore pid=4176256) INFO 12-09 22:35:17 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/scratch/hf/hub/models--Qwen--Qwen2.5-3B/snapshots/3aab1f1954e9cc14eb9509a215f9e5ca08227a9b', speculative_config=None, tokenizer='/scratch/hf/hub/models--Qwen--Qwen2.5-3B/snapshots/3aab1f1954e9cc14eb9509a215f9e5ca08227a9b', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4608, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-3B-base, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=4176256) INFO 12-09 22:35:17 [worker_base.py:347] Injected <class 'prime_rl.inference.vllm.worker.filesystem.FileSystemWeightUpdateWorker'> into <class 'vllm.v1.worker.gpu_worker.Worker'> for extended collective_rpc calls ['get_weight_fingerprint', 'liveness_probe', 'update_draft_weights', 'update_weights_from_path']
+(EngineCore pid=4176256) INFO 12-09 22:35:17 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_5e087044c8e64392a0e38a08d9ec7ac2 backend=nccl
+(EngineCore pid=4176256) INFO 12-09 22:35:17 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=4176256) INFO 12-09 22:35:18 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=4176256) INFO 12-09 22:35:18 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=4176256) INFO 12-09 22:35:18 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=4176256) INFO 12-09 22:35:18 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=4176256) INFO 12-09 22:35:18 [base_loader.py:95] Initializing model took 0.141980 seconds
+(EngineCore pid=4176256) INFO 12-09 22:35:18 [weight_utils.py:1154] Filesystem type for checkpoints: XFS. Checkpoint size: 5.75 GiB. Available RAM: 64.86 GiB.
+(EngineCore pid=4176256) INFO 12-09 22:35:18 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  3.70it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  4.22it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  4.13it/s]
+
+(EngineCore pid=4176256) INFO 12-09 22:35:19 [default_loader.py:543] Loading weights took 0.51 seconds
+(EngineCore pid=4176256) INFO 12-09 22:35:20 [punica_selector.py:20] Using PunicaWrapperGPU.
+(EngineCore pid=4176256) INFO 12-09 22:35:21 [model_runner.py:441] Model loading took 5.9 GiB memory and 2.750292 seconds
+(EngineCore pid=4176256) INFO 12-09 22:35:21 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=4176256) INFO 12-09 22:35:21 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=4176256) INFO 12-09 22:35:21 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=4176256) INFO 12-09 22:35:27 [backends.py:1110] [backbone] Using cache directory: /tmp/.vllm-cache-1002/torch_compile_cache/2dadf4dad9/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=4176256) INFO 12-09 22:35:27 [backends.py:1167] [backbone] Dynamo bytecode transform time: 5.50 s
+(EngineCore pid=4176256) INFO 12-09 22:35:30 [backends.py:421] [backbone] Compiling a graph for compile range (1, 2048) takes 2.53 s
+(EngineCore pid=4176256) INFO 12-09 22:35:33 [backends.py:952] collected artifacts: 37 entries, 3 artifacts, 4082747 bytes total
+(EngineCore pid=4176256) INFO 12-09 22:35:33 [decorators.py:752] [backbone] saved AOT compiled function to /tmp/.vllm-cache-1002/torch_compile_cache/torch_aot_compile/3a3cdf0ee22aeecdaec54a28ba4b9988c200733fec4046fdbafeb173e6800d36/rank_0_0/model
+(EngineCore pid=4176256) INFO 12-09 22:35:33 [monitor.py:62] [backbone] torch.compile took 11.44 s in total
+(EngineCore pid=4176256) WARNING 12-09 22:35:33 [utils.py:276] Using default LoRA kernel configs
+(EngineCore pid=4176256) INFO 12-09 22:35:34 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.86 s
+(EngineCore pid=4176256) INFO 12-09 22:35:35 [gpu_worker.py:795] Available KV cache memory: 3.86 GiB
+(EngineCore pid=4176256) INFO 12-09 22:35:35 [kernel_warmup.py:294] JIT kernel warmup starting.
+(EngineCore pid=4176256) INFO 12-09 22:35:35 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/102 [00:00<?, ?it/s]
+Capturing CUDA graphs (PIECEWISE):   2%|▏         | 2/102 [00:00<00:05, 17.39it/s]
+Capturing CUDA graphs (PIECEWISE):   4%|▍         | 4/102 [00:00<00:05, 18.36it/s]
+Capturing CUDA graphs (PIECEWISE):   6%|▌         | 6/102 [00:00<00:05, 18.76it/s]
+Capturing CUDA graphs (PIECEWISE):   8%|▊         | 8/102 [00:00<00:04, 18.97it/s]
+Capturing CUDA graphs (PIECEWISE):  10%|▉         | 10/102 [00:00<00:04, 19.08it/s]
+Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 12/102 [00:00<00:04, 19.25it/s]
+Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 14/102 [00:00<00:04, 19.23it/s]
+Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 16/102 [00:00<00:04, 19.35it/s]
+Capturing CUDA graphs (PIECEWISE):  19%|█▊        | 19/102 [00:00<00:04, 20.20it/s]
+Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 22/102 [00:01<00:03, 20.19it/s]
+Capturing CUDA graphs (PIECEWISE):  25%|██▍       | 25/102 [00:01<00:03, 20.61it/s]
+Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 28/102 [00:01<00:03, 20.52it/s]
+Capturing CUDA graphs (PIECEWISE):  30%|███       | 31/102 [00:01<00:03, 21.00it/s]
+Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 34/102 [00:01<00:03, 21.48it/s]
+Capturing CUDA graphs (PIECEWISE):  36%|███▋      | 37/102 [00:02<00:08,  7.82it/s]
+Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 40/102 [00:02<00:06,  9.85it/s]
+Capturing CUDA graphs (PIECEWISE):  42%|████▏     | 43/102 [00:02<00:04, 12.28it/s]
+Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 46/102 [00:02<00:03, 14.56it/s]
+Capturing CUDA graphs (PIECEWISE):  48%|████▊     | 49/102 [00:03<00:03, 17.13it/s]
+Capturing CUDA graphs (PIECEWISE):  51%|█████     | 52/102 [00:03<00:02, 19.13it/s]
+Capturing CUDA graphs (PIECEWISE):  54%|█████▍    | 55/102 [00:03<00:02, 21.24it/s]
+Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 58/102 [00:03<00:01, 22.55it/s]
+Capturing CUDA graphs (PIECEWISE):  61%|██████    | 62/102 [00:03<00:01, 24.49it/s]
+Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 66/102 [00:03<00:01, 24.99it/s]
+Capturing CUDA graphs (PIECEWISE):  68%|██████▊   | 69/102 [00:04<00:02, 11.94it/s]
+Capturing CUDA graphs (PIECEWISE):  71%|███████   | 72/102 [00:04<00:03,  8.52it/s]
+Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 76/102 [00:05<00:02, 11.25it/s]
+Capturing CUDA graphs (PIECEWISE):  77%|███████▋  | 79/102 [00:05<00:01, 13.53it/s]
+Capturing CUDA graphs (PIECEWISE):  80%|████████  | 82/102 [00:05<00:01, 15.66it/s]
+Capturing CUDA graphs (PIECEWISE):  83%|████████▎ | 85/102 [00:05<00:00, 18.12it/s]
+Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 88/102 [00:05<00:00, 20.17it/s]
+Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 92/102 [00:05<00:00, 22.62it/s]
+Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 96/102 [00:05<00:00, 24.41it/s]
+Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 100/102 [00:05<00:00, 25.84it/s]
+Capturing CUDA graphs (PIECEWISE): 100%|██████████| 102/102 [00:07<00:00, 14.57it/s]
+
+Capturing CUDA graphs (FULL):   0%|          | 0/70 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   6%|▌         | 4/70 [00:00<00:01, 35.08it/s]
+Capturing CUDA graphs (FULL):  11%|█▏        | 8/70 [00:00<00:01, 34.88it/s]
+Capturing CUDA graphs (FULL):  17%|█▋        | 12/70 [00:00<00:01, 35.35it/s]
+Capturing CUDA graphs (FULL):  23%|██▎       | 16/70 [00:00<00:01, 35.91it/s]
+Capturing CUDA graphs (FULL):  29%|██▊       | 20/70 [00:00<00:01, 36.61it/s]
+Capturing CUDA graphs (FULL):  34%|███▍      | 24/70 [00:00<00:01, 37.07it/s]
+Capturing CUDA graphs (FULL):  40%|████      | 28/70 [00:00<00:01, 37.67it/s]
+Capturing CUDA graphs (FULL):  46%|████▌     | 32/70 [00:00<00:01, 37.54it/s]
+Capturing CUDA graphs (FULL):  51%|█████▏    | 36/70 [00:00<00:00, 37.71it/s]
+Capturing CUDA graphs (FULL):  57%|█████▋    | 40/70 [00:01<00:00, 37.15it/s]
+Capturing CUDA graphs (FULL):  63%|██████▎   | 44/70 [00:01<00:00, 37.06it/s]
+Capturing CUDA graphs (FULL):  69%|██████▊   | 48/70 [00:01<00:00, 37.61it/s]
+Capturing CUDA graphs (FULL):  76%|███████▌  | 53/70 [00:01<00:00, 40.18it/s]
+Capturing CUDA graphs (FULL):  83%|████████▎ | 58/70 [00:01<00:00, 40.26it/s]
+Capturing CUDA graphs (FULL):  90%|█████████ | 63/70 [00:01<00:00, 42.37it/s]
+Capturing CUDA graphs (FULL):  97%|█████████▋| 68/70 [00:01<00:00, 43.26it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 70/70 [00:01<00:00, 39.19it/s]
+(EngineCore pid=4176256) INFO 12-09 22:35:46 [model_runner.py:1216] Graph capturing finished in 10 secs, took 1.28 GiB
+(EngineCore pid=4176256) INFO 12-09 22:35:46 [gpu_worker.py:1175] Free memory on device (16.35/23.6 GiB) on startup. Desired GPU memory utilization is (0.45, 10.62 GiB). Actual usage is 6.24 GiB for consumed memory (weights + non-torch), 0.52 GiB for peak activation, and 1.28 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=2614664909` (2.44 GiB) to fit into requested memory, or `--kv-cache-memory=8764756480` (8.16 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.86 GiB.
+(EngineCore pid=4176256) INFO 12-09 22:35:46 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=4176256) INFO 12-09 22:35:47 [extensible_kv_cache.py:693] Memory after warmup: 8.76 GiB free, 0.07 GiB committed to the KV cache, 0.79 GiB kept for transient activations (0.59 GiB allocated at peak, 0.79 GiB of torch reservation growth); 1024 KV cache blocks (2.25 GiB) fit within the requested 10.62 GiB. Torch may reserve up to 12.4 GiB.
+(EngineCore pid=4176256) INFO 12-09 22:35:47 [kv_cache_utils.py:1168] GPU KV cache size: 65,536 tokens, Maximum concurrency for 4,608 tokens per request: 14.22x
+(EngineCore pid=4176256) INFO 12-09 22:35:47 [extensible_kv_cache.py:536] Extended KV cache to 1024 blocks (2.25 GiB).
+(EngineCore pid=4176256) INFO 12-09 22:35:47 [core.py:451] init engine (profile, create kv cache, warmup model) took 26.06 s (compilation: 11.44 s)
+(EngineCore pid=4176256) INFO 12-09 22:35:47 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=4165951) INFO 12-09 22:35:47 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=4165951) WARNING 12-09 22:35:47 [api_router.py:33] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development!
+(APIServer pid=4165951) INFO 12-09 22:35:47 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=4165951) WARNING 12-09 22:35:47 [model.py:1931] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'max_tokens': 2048}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=4165951) INFO 12-09 22:35:48 [entry.py:139] Starting vLLM server on http://0.0.0.0:8100
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:188] Available routes are:
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /liveness, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /pause, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /resume, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /update_weights, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /update_weights_from_modelexpress, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /update_draft_weights, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /weight_fingerprint/{target}, Methods: GET
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /load_lora_adapter, Methods: POST
+(APIServer pid=4165951) INFO 12-09 22:35:48 [launcher.py:197] Route: /init_broadcaster, Methods: POST
+INFO:     Started server process [4165951]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:40672 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40684 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40690 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40698 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40702 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40714 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40720 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:35:48 [serving.py:229] Loaded new LoRA adapter: name 'Qwen/Qwen2.5-3B', path '/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T063401Z-c8c4944df5/smoke/rlvr3b/calib-qa--qwen2.5-3b--6c405aae/broadcasts/step_0'
+INFO:     127.0.0.1:40722 - "POST /load_lora_adapter?weight_version=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=4165951) WARNING 12-09 22:35:52 [input_processor.py:277] vLLM has deprecated support for supporting different tokenizers for different LoRAs. By default, vLLM uses base model's tokenizer. If you are using a LoRA with its own tokenizer, consider specifying `--tokenizer [lora_path]` to use the LoRA tokenizer.
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:35:58 [loggers.py:335] Engine 000: Avg prompt throughput: 317.6 tokens/s, Avg generation throughput: 192.8 tokens/s, Running: 7 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.8%, Prefix cache hit rate: 79.1%
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42906 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43078 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:36:08 [loggers.py:335] Engine 000: Avg prompt throughput: 1020.0 tokens/s, Avg generation throughput: 650.0 tokens/s, Running: 11 reqs, Waiting: 0 reqs, GPU KV cache usage: 13.5%, Prefix cache hit rate: 78.0%
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43106 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39028 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:36:18 [loggers.py:335] Engine 000: Avg prompt throughput: 1451.9 tokens/s, Avg generation throughput: 1078.0 tokens/s, Running: 12 reqs, Waiting: 0 reqs, GPU KV cache usage: 14.3%, Prefix cache hit rate: 79.4%
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39040 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59398 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:36:28 [loggers.py:335] Engine 000: Avg prompt throughput: 1808.7 tokens/s, Avg generation throughput: 1409.8 tokens/s, Running: 20 reqs, Waiting: 0 reqs, GPU KV cache usage: 20.4%, Prefix cache hit rate: 79.3%
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59542 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49728 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:36:38 [loggers.py:335] Engine 000: Avg prompt throughput: 3216.4 tokens/s, Avg generation throughput: 2306.1 tokens/s, Running: 38 reqs, Waiting: 0 reqs, GPU KV cache usage: 35.8%, Prefix cache hit rate: 79.8%
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49812 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49860 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49852 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58080 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49826 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49832 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49860 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:36:48 [loggers.py:335] Engine 000: Avg prompt throughput: 3883.2 tokens/s, Avg generation throughput: 2737.7 tokens/s, Running: 54 reqs, Waiting: 0 reqs, GPU KV cache usage: 52.4%, Prefix cache hit rate: 79.6%
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58166 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49852 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49826 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49832 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34018 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58172 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58206 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58204 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49852 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49860 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58220 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58224 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58236 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58206 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34038 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34086 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:36:58 [loggers.py:335] Engine 000: Avg prompt throughput: 3672.9 tokens/s, Avg generation throughput: 3340.8 tokens/s, Running: 66 reqs, Waiting: 0 reqs, GPU KV cache usage: 60.1%, Prefix cache hit rate: 79.7%
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34056 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34096 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58172 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58204 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34082 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49832 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58224 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41536 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49826 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34152 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58204 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58204 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49860 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58206 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34086 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34144 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:08 [loggers.py:335] Engine 000: Avg prompt throughput: 2413.5 tokens/s, Avg generation throughput: 1517.0 tokens/s, Running: 83 reqs, Waiting: 0 reqs, GPU KV cache usage: 73.1%, Prefix cache hit rate: 79.7%
+INFO:     127.0.0.1:58220 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41588 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34030 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34054 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:09 [serving.py:229] Loaded new LoRA adapter: name 'Qwen/Qwen2.5-3B', path '/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T063401Z-c8c4944df5/smoke/rlvr3b/calib-qa--qwen2.5-3b--6c405aae/broadcasts/step_1'
+INFO:     127.0.0.1:41598 - "POST /load_lora_adapter?weight_version=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34068 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34144 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41548 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58224 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49852 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34082 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34152 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58206 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34132 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49826 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58236 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41618 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34056 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34120 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34086 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41582 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34030 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34068 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55418 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34038 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41730 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58172 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41742 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41674 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55520 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41690 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49832 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34164 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34132 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:18 [loggers.py:335] Engine 000: Avg prompt throughput: 3489.9 tokens/s, Avg generation throughput: 2302.7 tokens/s, Running: 107 reqs, Waiting: 0 reqs, GPU KV cache usage: 90.6%, Prefix cache hit rate: 79.6%
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55554 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41662 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41604 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41660 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34086 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41754 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41698 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49860 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41668 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41548 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58206 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49832 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41728 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41568 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41574 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41584 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:22 [serving.py:229] Loaded new LoRA adapter: name 'Qwen/Qwen2.5-3B', path '/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T063401Z-c8c4944df5/smoke/rlvr3b/calib-qa--qwen2.5-3b--6c405aae/broadcasts/step_2'
+INFO:     127.0.0.1:46028 - "POST /load_lora_adapter?weight_version=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58172 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58204 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49852 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41582 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41632 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58220 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34164 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41648 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34054 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34030 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46044 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34056 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55508 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34144 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41604 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55578 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55566 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55536 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41690 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41662 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58224 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55466 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41634 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34068 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41712 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34082 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41618 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41742 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34120 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58236 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49826 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41730 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34152 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55444 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55496 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55536 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55486 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55472 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34038 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:28 [loggers.py:335] Engine 000: Avg prompt throughput: 4248.0 tokens/s, Avg generation throughput: 2561.2 tokens/s, Running: 135 reqs, Waiting: 0 reqs, GPU KV cache usage: 85.3%, Prefix cache hit rate: 79.5%
+INFO:     127.0.0.1:55454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41674 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55520 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46240 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34030 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55444 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34132 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41698 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41604 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55508 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34086 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34082 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41568 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34056 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34068 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41632 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41660 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46166 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41690 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55578 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49860 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42920 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49852 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46220 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46050 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58172 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46170 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46216 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41618 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41668 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34120 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49832 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46058 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41584 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59442 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59554 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41690 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58220 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58236 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58206 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46178 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46052 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46116 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59494 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41648 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59598 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55520 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41634 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41548 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41730 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41660 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58172 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59462 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41754 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49826 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44448 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59590 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55496 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34132 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34152 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46200 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41712 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55466 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58224 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41662 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55566 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34144 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34054 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46138 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59572 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41742 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46162 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55578 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41674 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49860 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34030 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55486 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55536 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34068 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34038 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34164 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41582 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58204 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41574 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41728 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:38 [loggers.py:335] Engine 000: Avg prompt throughput: 3724.5 tokens/s, Avg generation throughput: 3999.6 tokens/s, Running: 110 reqs, Waiting: 18 reqs, GPU KV cache usage: 97.0%, Prefix cache hit rate: 79.5%
+INFO:     127.0.0.1:49768 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34144 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46072 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46104 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46130 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46154 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46180 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46186 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46228 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44458 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49798 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55496 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59488 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49784 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46178 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49746 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55538 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58140 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42842 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58236 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42838 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46216 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41584 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41698 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42938 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55508 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41668 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41604 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34086 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55444 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58136 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49832 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55486 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41632 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34038 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34082 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46166 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34144 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34106 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55466 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41712 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46162 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34056 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42944 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34164 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41674 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34132 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41446 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46058 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41634 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46050 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58188 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46180 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41618 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41742 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34030 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49740 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59424 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46156 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46130 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46088 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42854 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41556 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46170 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42828 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41648 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55578 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34054 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59414 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58092 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49848 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55454 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43084 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42882 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59472 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41582 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46112 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46052 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58224 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46138 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42928 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46104 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59428 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41730 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41754 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46228 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41728 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59522 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41574 - "POST /inference/v1/generate HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:47 [serving.py:229] Loaded new LoRA adapter: name 'Qwen/Qwen2.5-3B', path '/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261210T063401Z-c8c4944df5/smoke/rlvr3b/calib-qa--qwen2.5-3b--6c405aae/broadcasts/step_3'
+INFO:     127.0.0.1:41450 - "POST /load_lora_adapter?weight_version=3 HTTP/1.1" 200 OK
+(APIServer pid=4165951) INFO 12-09 22:37:48 [loggers.py:335] Engine 000: Avg prompt throughput: 1304.7 tokens/s, Avg generation throughput: 2371.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 79.6%
+INFO:     127.0.0.1:40674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40674 - "GET /v1/models HTTP/1.1" 200 OK
+(EngineCore pid=4176256) INFO 12-09 22:37:53 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=4165951) INFO 12-09 22:37:53 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=4165951) INFO 12-09 22:37:53 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(EngineCore pid=4176256) INFO 12-09 22:37:53 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=4176256) INFO 12-09 22:37:53 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4176256) INFO 12-09 22:37:53 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=4165951) INFO 12-09 22:37:53 [core_client.py:822] [shutdown] MPClient: start timeout=0s
+(APIServer pid=4165951) INFO 12-09 22:37:53 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(APIServer pid=4165951) INFO 12-09 22:37:53 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=4165951) WARNING 12-09 22:37:53 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=4165951) WARNING 12-09 22:37:53 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 4176256
+(APIServer pid=4165951) INFO 12-09 22:37:53 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=4165951) INFO 12-09 22:37:53 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=4165951) INFO 12-09 22:37:53 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=4165951) INFO 12-09 22:37:53 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=4165951) INFO 12-09 22:37:53 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=4165951) INFO 12-09 22:37:53 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
