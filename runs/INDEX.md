@@ -478,3 +478,4 @@
 | 2026-12-11 | rlcr-rarefact | run-20261210T231323Z-0b46918952 | smoke: E0 probe eval (forced answers at thinking cuts), 8 rollouts per set, base Qwen3-8B unique+think | ok | — |
 | 2026-12-11 | rlcr-rarefact | run-20261211T042721Z-d7930da3c8 | smoke 2: E0 probe eval + first-token diagnostics, 8 rollouts per set, base Qwen3-8B unique+think | ok | — |
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T043029Z-fcf612dea6 | Stage A smoke with support floor 0.053 | ok | — |
+| 2026-12-11 | rlcr-rarefact | run-20261211T050340Z-97192b6b7d | E0 probe eval: forced answers + confidence at thinking cuts, base Qwen3-8B unique+think, dev + seen/heldout flat (4220 rollouts) | ok | — |
