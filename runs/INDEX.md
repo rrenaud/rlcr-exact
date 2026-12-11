@@ -484,3 +484,4 @@
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T085650Z-b4d5b707b7 | Stage A (floor) step 600 on test 500, greedy | ok | — |
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T085650Z-fedf8dac30 | Stage A diagnostic: no answer KL, 300 steps (KL-noise hypothesis) | ok | — |
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T101712Z-b6e7cf769c | Stage A no-KL diagnostic: dev[:500] eval of steps 100/200/300 | ok | — |
+| 2026-12-11 | rlcr-stageab-3b | run-20261211T102408Z-50fbf35119 | Stage B smoke: exact (floor 0, seed1 shuffle) and k=1, 3 tiny steps | ok | — |
