@@ -487,3 +487,4 @@
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T102408Z-50fbf35119 | Stage B smoke: exact (floor 0, seed1 shuffle) and k=1, 3 tiny steps | ok | — |
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T102825Z-2e2aea8426 | Stage B stage_b_exact, 300 steps (exact vs RLCR k=1) | cancelled | — |
 | 2026-12-11 | rlcr-lora-ablation-B | run-20261211T011956Z-ea42ced708 | [beast] B2 exact (lr 2.4e-4 W 0.0054 s202) baseline r4 layers 14-27 on Beast: same-host reference for the LoRA ablations (Prune run 924698fd06) | ok | step600 0.163 / 0.842 |
+| 2026-12-11 | rlcr-stageab-3b | run-20261211T102825Z-780d7e3746 | Stage B stage_b_k1, 300 steps (exact vs RLCR k=1) | failed | — |
