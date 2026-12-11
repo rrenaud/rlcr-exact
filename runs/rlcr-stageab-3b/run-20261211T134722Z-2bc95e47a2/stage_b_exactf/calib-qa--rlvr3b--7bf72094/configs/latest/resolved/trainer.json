@@ -1,0 +1,150 @@
+{
+  "model": {
+    "name": "/home/rrenaud/projects/prime-rl-rlcr/checkpoints/rlvr3b",
+    "trust_remote_code": false,
+    "vlm": null,
+    "conversion_dir": null,
+    "init": {
+      "type": "pretrained"
+    },
+    "seq_len": 4608,
+    "attn": "auto",
+    "compile": {
+      "fullgraph": false,
+      "mode": null
+    },
+    "fusions": {
+      "enabled": [
+        "gate_up",
+        "qkv"
+      ],
+      "shard_fused_on_dim1": false
+    },
+    "ac": {
+      "mode": "full",
+      "freq": 1,
+      "targets": null,
+      "token_chunk_size": null
+    },
+    "ac_offloading": {
+      "max_inflight_activations": 5
+    },
+    "offload": "full",
+    "reshard_after_forward": true,
+    "dp_replicate": 1,
+    "ep": "auto",
+    "moe": {
+      "compute": {
+        "apply_to": "all",
+        "type": "bf16",
+        "backend": "torch"
+      },
+      "dispatch": {
+        "type": "torch",
+        "transport": "bf16"
+      }
+    },
+    "cp": 1,
+    "optimization_dtype": "float32",
+    "reduce_dtype": "float32",
+    "reduce_scatter_max_input_buffers": 1,
+    "quantization": null,
+    "dsa_backend": "cudnn_flashmla",
+    "dsv4_kv_precision": "fp8",
+    "dsv4_compressor_backend": "cudnn",
+    "freeze_moe_router": true,
+    "freeze_engram_tables": false,
+    "lora": {
+      "rank": 4,
+      "alpha": 4.0,
+      "dropout": 0.0,
+      "target_modules": [
+        "layers\\.(1[89]|2\\d|3[0-5])\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)$"
+      ]
+    },
+    "debug": {
+      "num_layers": null,
+      "force_balanced_routing": false
+    },
+    "fused_lm_head_token_chunk_size": 8192
+  },
+  "tokenizer": {
+    "name": "/home/rrenaud/projects/prime-rl-rlcr/checkpoints/rlvr3b",
+    "trust_remote_code": false,
+    "chat_template": null
+  },
+  "optim": {
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "max_norm": null,
+    "passes": 1,
+    "type": "adamw",
+    "betas1": 0.9,
+    "betas2": 0.999,
+    "eps": 1e-08
+  },
+  "scheduler": {
+    "type": "constant",
+    "start_step": 0
+  },
+  "log": {
+    "level": "info",
+    "json_logging": false,
+    "ranks_filter": [
+      0
+    ]
+  },
+  "matmul_precision": "high",
+  "memory_profiler_path": null,
+  "gc": {
+    "interval": 50
+  },
+  "trace_path": null,
+  "dist_timeout_seconds": 900,
+  "heartbeat": null,
+  "control": null,
+  "env_vars": {},
+  "ckpt": null,
+  "max_steps": 300,
+  "data": {
+    "fake": null,
+    "num_workers": 1,
+    "pad_to_seq_len": false
+  },
+  "loss": {
+    "type": "custom",
+    "import_path": "rlcr_prime.loss.rlcr_loss",
+    "kwargs": {
+      "mode": "tree",
+      "tree_floor": 0.053
+    },
+    "candidate_token_ids": []
+  },
+  "annotations": true,
+  "warmup": true,
+  "enable_router_replay": false,
+  "resume": null,
+  "rollout_transport": {
+    "host": "localhost",
+    "port": 5555,
+    "retain": false
+  },
+  "monitors": {
+    "wandb": null,
+    "file": {
+      "path": "metrics.jsonl",
+      "chunk_bytes": 5368709120,
+      "compress": true,
+      "float_decimals": 4,
+      "live": true,
+      "trace_sample": 1.0
+    },
+    "prime": null
+  },
+  "weight_broadcast": {
+    "timeout": 3600,
+    "type": "filesystem",
+    "keep_interval": 50
+  },
+  "output_dir": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T134722Z-2bc95e47a2/stage_b_exactf/calib-qa--rlvr3b--7bf72094"
+}
