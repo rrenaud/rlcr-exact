@@ -474,3 +474,5 @@
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T140700Z-42354b94cf | RLVR 3B checkpoint selection: steps 50-300 on dev[:500] greedy TABC_LONG | ok | — |
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T141850Z-e81e41974f | Stage A smoke on merged RLVR step 300 (ref = rlvr3b-base); measures answer tokens | ok | — |
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T142146Z-023ce35de5 | Stage A smoke, decimal menu, answer_kl 72 | ok | — |
+| 2026-12-11 | rlcr-stageab-3b | run-20261210T142507Z-7718763663 | Stage A 3B: 1000 steps, menu tree, answer KL W 0.02, from RLVR step 300 | failed | — |
+| 2026-12-11 | rlcr-rarefact | run-20261210T231323Z-0b46918952 | smoke: E0 probe eval (forced answers at thinking cuts), 8 rollouts per set, base Qwen3-8B unique+think | ok | — |

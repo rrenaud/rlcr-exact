@@ -1,0 +1,300 @@
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 165, in run
+    self.hook.keep(self.episode, action_loss_type)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 535, in keep
+    self.server.put(key, _encoder.encode(body))
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 411, in put
+    _opener.open(urllib.request.Request(f"{self.url}/{key}", data=blob, method="PUT"), timeout=60).close()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+20:26:01 WARNING [025fda06/2dd0b397 agent] Failed rollout in 2.8s turns=1 branches=1 tokens=(input=1672 output=100) timing=(boot=0ms setup=0ms agent=2.8s teardown=33ms) - HarnessError: harness 'null' exited -15: <no output>
+20:26:01 WARNING [025fda06] Failed episode in 2.8s rollouts=1 failed=1 - HarnessError: harness 'null' exited -15: <no output>
+20:26:01 WARNING [14ffe7ac/2c8f8ac4 agent] Failed rollout in 1.0s turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=0ms setup=0ms agent=1.0s teardown=33ms) - ProviderError: Connection error.
+20:26:01 WARNING [14ffe7ac] Failed episode in 1.0s rollouts=1 failed=1 - ProviderError: Connection error.
+20:26:01 WARNING Failed request method=run - URLError: <urlopen error [Errno 111] Connection refused>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1113, in _send_output
+    self.send(msg)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1057, in send
+    self.connect()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1023, in connect
+    self.sock = self._create_connection(
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 351, in _run
+    await asyncio.shield(asyncio.to_thread(keeping.run, algorithm.action_loss_type))
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 165, in run
+    self.hook.keep(self.episode, action_loss_type)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 535, in keep
+    self.server.put(key, _encoder.encode(body))
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 411, in put
+    _opener.open(urllib.request.Request(f"{self.url}/{key}", data=blob, method="PUT"), timeout=60).close()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+Task exception was never retrieved
+future: <Task finished name='Task-31472666' coro=<HarnessSession.turn() done, defined at /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/harness.py:403> exception=KeyboardInterrupt()>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/harness.py", line 416, in turn
+    result = await self._run(messages)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/harness.py", line 444, in _run
+    return await self.harness.launch(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/harnesses/null/harness.py", line 52, in launch
+    return await launch_chat_program(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/harnesses/utils/launch.py", line 120, in launch_chat_program
+    path = await stage_text(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/harnesses/utils/launch.py", line 89, in stage_text
+    await runtime.write(path, text.encode())
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/runtimes/runtime.py", line 148, in write
+    await self.backend.write(self, path, data)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/deps/verifiers/verifiers/v1/runtimes/backends/subprocess.py", line 192, in write
+    await asyncio.to_thread(target.write_bytes, data)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 867, in run_in_executor
+    executor.submit(func, *args), loop=self)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 176, in submit
+    f = _base.Future()
+        ^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 328, in __init__
+    def __init__(self):
+    
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 81, in on_sigterm
+    raise KeyboardInterrupt
+KeyboardInterrupt
+20:26:01 WARNING Failed request method=run - URLError: <urlopen error [Errno 111] Connection refused>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1113, in _send_output
+    self.send(msg)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1057, in send
+    self.connect()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1023, in connect
+    self.sock = self._create_connection(
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 351, in _run
+    await asyncio.shield(asyncio.to_thread(keeping.run, algorithm.action_loss_type))
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 165, in run
+    self.hook.keep(self.episode, action_loss_type)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 535, in keep
+    self.server.put(key, _encoder.encode(body))
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 411, in put
+    _opener.open(urllib.request.Request(f"{self.url}/{key}", data=blob, method="PUT"), timeout=60).close()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+20:26:01 WARNING Failed request method=run - URLError: <urlopen error [Errno 111] Connection refused>
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1113, in _send_output
+    self.send(msg)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1057, in send
+    self.connect()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1023, in connect
+    self.sock = self._create_connection(
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/pool.py", line 394, in run_env_worker
+    asyncio.run(EnvWorker(resolve_env_config(config_data), address, max_concurrent).run())
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 1999, in _run_once
+    handle._run()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+> File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 453, in _handle
+    response = await self._run(RunRequest.model_validate(raw), client_id, request_id)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 351, in _run
+    await asyncio.shield(asyncio.to_thread(keeping.run, algorithm.action_loss_type))
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/env/worker.py", line 165, in run
+    self.hook.keep(self.episode, action_loss_type)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 535, in keep
+    self.server.put(key, _encoder.encode(body))
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/transports/payload.py", line 411, in put
+    _opener.open(urllib.request.Request(f"{self.url}/{key}", data=blob, method="PUT"), timeout=60).close()
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/home/rrenaud/projects/prime-rl-rlcr/.uv-python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+20:26:01 WARNING [bfedaccb/48dbde19 agent] Model call failed - ProviderError: Connection error.
+20:26:01 WARNING [bfedaccb/48dbde19 agent] Model call failed - ProviderError: Connection error.
+20:26:02 WARNING [bfedaccb/48dbde19 agent] Model call failed - ProviderError: Connection error.
+20:26:02 WARNING [bfedaccb/48dbde19 agent] Failed rollout in 2.3s turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=0ms setup=0ms agent=2.3s teardown=0ms) - ProviderError: Connection error.
+20:26:02 WARNING [bfedaccb] Failed episode in 2.3s rollouts=1 failed=1 - ProviderError: Connection error.
+20:26:11    INFO Stopped env worker pool address=tcp://127.0.0.1:43393
