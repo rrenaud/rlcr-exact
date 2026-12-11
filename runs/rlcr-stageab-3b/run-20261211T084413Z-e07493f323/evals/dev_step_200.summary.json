@@ -1,0 +1,91 @@
+{
+ "labels": {
+  "step": "200",
+  "split": "dev"
+ },
+ "meta": {
+  "model": "/home/rrenaud/projects/prime-rl-rlcr/checkpoints/rlvr3b",
+  "adapter": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T050500Z-d153516c7b/stage_a/calib-qa--rlvr3b--c6f1c6c9/broadcasts/step_200",
+  "taskset": "calib_qa.taskset:CalibQATaskset",
+  "taskset_kwargs": {
+   "dataset": "hotpot_fresh",
+   "split": "dev",
+   "limit": 500,
+   "task": {
+    "confidence_format": "rlcr11",
+    "prompt_style": "rlcr_tabc_long"
+   }
+  },
+  "n_questions": 500,
+  "n": 1,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 1536,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T084413Z-e07493f323/evals/dev_step_200.jsonl",
+  "generate_seconds": 79.8,
+  "argv": [
+   "--adapter",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T050500Z-d153516c7b/stage_a/calib-qa--rlvr3b--c6f1c6c9/broadcasts/step_200",
+   "--taskset",
+   "calib_qa.taskset:CalibQATaskset",
+   "--taskset-kwargs",
+   "{\"dataset\":\"hotpot_fresh\",\"split\":\"dev\",\"limit\":500,\"task\":{\"confidence_format\":\"rlcr11\",\"prompt_style\":\"rlcr_tabc_long\"}}",
+   "--n",
+   "1",
+   "--temperature",
+   "0",
+   "--max-tokens",
+   "1536",
+   "--max-model-len",
+   "4608",
+   "--label",
+   "step=200,split=dev",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T084413Z-e07493f323/evals/dev_step_200.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 500,
+  "n_calib": 500,
+  "accuracy": 0.444,
+  "format_rate": 1.0,
+  "brier": 0.24716000000000002,
+  "log_loss": 0.6873945347315793,
+  "ece": 0.052800000000000034,
+  "ece_adaptive": 0.0808,
+  "auroc": 0.5287769784172662,
+  "mean_confidence": 0.4968,
+  "overconfidence": 0.052800000000000014,
+  "accuracy_calib": 0.444,
+  "reliability": [
+   {
+    "bin": 4,
+    "lo": 0.4,
+    "hi": 0.5,
+    "count": 17,
+    "confidence": 0.4,
+    "accuracy": 0.0
+   },
+   {
+    "bin": 5,
+    "lo": 0.5,
+    "hi": 0.6,
+    "count": 482,
+    "confidence": 0.5,
+    "accuracy": 0.4605809128630705
+   },
+   {
+    "bin": 6,
+    "lo": 0.6,
+    "hi": 0.7,
+    "count": 1,
+    "confidence": 0.6,
+    "accuracy": 0.0
+   }
+  ],
+  "reward": 1.0984200000000002,
+  "truncated_rate": 0.0
+ }
+}
