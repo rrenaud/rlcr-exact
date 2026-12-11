@@ -476,3 +476,5 @@
 | 2026-12-10 | rlcr-stageab-3b | run-20261210T142146Z-023ce35de5 | Stage A smoke, decimal menu, answer_kl 72 | ok | — |
 | 2026-12-11 | rlcr-stageab-3b | run-20261210T142507Z-7718763663 | Stage A 3B: 1000 steps, menu tree, answer KL W 0.02, from RLVR step 300 | failed | — |
 | 2026-12-11 | rlcr-rarefact | run-20261210T231323Z-0b46918952 | smoke: E0 probe eval (forced answers at thinking cuts), 8 rollouts per set, base Qwen3-8B unique+think | ok | — |
+| 2026-12-11 | rlcr-rarefact | run-20261211T042721Z-d7930da3c8 | smoke 2: E0 probe eval + first-token diagnostics, 8 rollouts per set, base Qwen3-8B unique+think | ok | — |
+| 2026-12-11 | rlcr-stageab-3b | run-20261211T043029Z-fcf612dea6 | Stage A smoke with support floor 0.053 | ok | — |
