@@ -1,0 +1,78 @@
+{
+  "archive_path": null,
+  "cancel_requested": 1,
+  "command": [
+    "/usr/bin/env",
+    "STAGES=stage_b_exact",
+    "SIZE=full",
+    "STAGE_TIMEOUT=14400",
+    "POST=stageab/model stageab/rlvr_model",
+    "/bin/bash",
+    "scripts/smoke_all.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "Stage B stage_b_exact, 300 steps (exact vs RLCR k=1)",
+  "ended_at": "2026-12-11T11:50:19+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 5282,
+      "run_id": "run-20261211T102825Z-2e2aea8426",
+      "timestamp": "2026-12-11T10:28:25+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5288,
+      "run_id": "run-20261211T102825Z-2e2aea8426",
+      "timestamp": "2026-12-11T10:29:42+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "cancellation_requested",
+      "id": 5289,
+      "run_id": "run-20261211T102825Z-2e2aea8426",
+      "timestamp": "2026-12-11T11:50:19+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 130, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 5290,
+      "run_id": "run-20261211T102825Z-2e2aea8426",
+      "timestamp": "2026-12-11T11:50:19+00:00"
+    }
+  ],
+  "exit_code": 130,
+  "expected_end": "2026-12-11T12:04:42+00:00",
+  "expected_seconds": 5700.0,
+  "experiment_id": "rlcr-stageab-3b",
+  "heartbeat_at": "2026-12-11T11:50:18+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "a80a005f2ccff9d1e6b6426faca8af24efb6a4f7",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T102825Z-2e2aea8426",
+  "run_id": "run-20261211T102825Z-2e2aea8426",
+  "seq": 1622,
+  "service_result": "exit-code",
+  "started_at": "2026-12-11T10:29:42+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-12-11T10:28:25+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261211T102825Z-2e2aea8426.service",
+  "username": "rrenaud"
+}
