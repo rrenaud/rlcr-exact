@@ -29,7 +29,7 @@ if [ "$stage" = A ]; then  # offline: one pass over the 4k cached questions (4 p
     $([ -n "${HEAD_LR_MULT:-}" ] && echo --digit-head-lr-mult $HEAD_LR_MULT) \
     || exit $?
 else  # online (B, C): 16 questions x 8 fresh rollouts per step from the same 4k questions
-  steps=$(seq -s, 50 50 600) n=600
+  n=${STEPS:-600}; steps=$(seq -s, 50 50 $n)  # STEPS: shorter run (e.g. matched compute at 32 questions/step; not registered)
   [ "${PREREG_SMOKE:-0}" = 1 ] && steps=1,2 n=2
   PY=$VLLM bash scripts/run_frozen.sh $arm $lr $seed --answer-kl $W --steps $n --skip-initial-eval --eval-every 100000 \
     --save-steps $steps --backend vllm --refresh-every 1 --answer-pg 1 --pg-balance rlcr --pg-reward $arm \
