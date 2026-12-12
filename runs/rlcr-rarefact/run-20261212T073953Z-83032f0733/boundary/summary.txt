@@ -1,0 +1,36 @@
+1 rollouts, 63 rows
+51 rollouts, 2868 rows
+101 rollouts, 5619 rows
+151 rollouts, 8451 rows
+201 rollouts, 11135 rows
+251 rollouts, 13947 rows
+301 rollouts, 16753 rows
+351 rollouts, 19552 rows
+401 rollouts, 22475 rows
+451 rollouts, 25221 rows
+501 rollouts, 28004 rows
+551 rollouts, 30679 rows
+
+matched (rollout, target) pairs with all three cut kinds: 1230
+
+          rel_pos  close_logp  p_gold  gold_greedy  own_greedy  own_conf
+cut_kind                                                                
+mid         0.501     -33.920   0.317        0.316       0.775     0.960
+para        0.454     -45.398   0.326        0.325       0.726     0.953
+sent        0.500     -47.552   0.318        0.320       0.800     0.953
+
+paired difference vs sent (mean [95% bootstrap CI]):
+  p_gold     para-sent +0.008 [+0.001, +0.015]
+  p_gold     mid-sent -0.001 [-0.005, +0.003]
+  own_greedy para-sent -0.074 [-0.093, -0.055]
+  own_greedy mid-sent -0.025 [-0.037, -0.012]
+  own_conf   para-sent -0.000 [-0.002, +0.002]
+  own_conf   mid-sent +0.007 [+0.006, +0.009]
+  close_logp para-sent +2.154 [+1.546, +2.742]
+  close_logp mid-sent +13.632 [+12.918, +14.336]
+
+adjacent pairs (paragraph break within 3 tokens of the sentence end): 127
+  p_gold     para-sent +0.001 [-0.002, +0.006]
+  own_greedy para-sent +0.000 [-0.024, +0.024]
+  own_conf   para-sent -0.001 [-0.003, +0.000]
+  close_logp para-sent +3.846 [+1.918, +5.868]

@@ -1,0 +1,147 @@
+{
+ "labels": {
+  "step": "300",
+  "split": "dev"
+ },
+ "meta": {
+  "model": "/home/rrenaud/projects/prime-rl-rlcr/checkpoints/rlvr3b",
+  "adapter": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T134722Z-2bc95e47a2/stage_b_exactf/calib-qa--rlvr3b--7bf72094/broadcasts/step_300",
+  "taskset": "calib_qa.taskset:CalibQATaskset",
+  "taskset_kwargs": {
+   "dataset": "hotpot_fresh",
+   "split": "dev",
+   "limit": 500,
+   "task": {
+    "confidence_format": "rlcr11",
+    "prompt_style": "rlcr_tabc_long"
+   }
+  },
+  "n_questions": 500,
+  "n": 1,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 1536,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261212T074841Z-94c80e5bd9/exactf_s0/evals/dev_step_300.jsonl",
+  "generate_seconds": 79.7,
+  "argv": [
+   "--adapter",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261211T134722Z-2bc95e47a2/stage_b_exactf/calib-qa--rlvr3b--7bf72094/broadcasts/step_300",
+   "--taskset",
+   "calib_qa.taskset:CalibQATaskset",
+   "--taskset-kwargs",
+   "{\"dataset\":\"hotpot_fresh\",\"split\":\"dev\",\"limit\":500,\"task\":{\"confidence_format\":\"rlcr11\",\"prompt_style\":\"rlcr_tabc_long\"}}",
+   "--n",
+   "1",
+   "--temperature",
+   "0",
+   "--max-tokens",
+   "1536",
+   "--max-model-len",
+   "4608",
+   "--label",
+   "step=300,split=dev",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-stageab-3b/run-20261212T074841Z-94c80e5bd9/exactf_s0/evals/dev_step_300.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 500,
+  "n_calib": 500,
+  "accuracy": 0.454,
+  "format_rate": 1.0,
+  "brier": 0.21598,
+  "log_loss": 0.6226139718727204,
+  "ece": 0.09540000000000007,
+  "ece_adaptive": 0.08380000000000003,
+  "auroc": 0.7261783737554662,
+  "mean_confidence": 0.379,
+  "overconfidence": -0.07500000000000001,
+  "accuracy_calib": 0.454,
+  "reliability": [
+   {
+    "bin": 0,
+    "lo": 0.0,
+    "hi": 0.1,
+    "count": 5,
+    "confidence": 0.0,
+    "accuracy": 0.0
+   },
+   {
+    "bin": 1,
+    "lo": 0.1,
+    "hi": 0.2,
+    "count": 57,
+    "confidence": 0.09999999999999999,
+    "accuracy": 0.17543859649122806
+   },
+   {
+    "bin": 2,
+    "lo": 0.2,
+    "hi": 0.3,
+    "count": 135,
+    "confidence": 0.19999999999999996,
+    "accuracy": 0.24444444444444444
+   },
+   {
+    "bin": 3,
+    "lo": 0.3,
+    "hi": 0.4,
+    "count": 37,
+    "confidence": 0.3000000000000001,
+    "accuracy": 0.32432432432432434
+   },
+   {
+    "bin": 4,
+    "lo": 0.4,
+    "hi": 0.5,
+    "count": 71,
+    "confidence": 0.39999999999999986,
+    "accuracy": 0.6338028169014085
+   },
+   {
+    "bin": 5,
+    "lo": 0.5,
+    "hi": 0.6,
+    "count": 89,
+    "confidence": 0.5,
+    "accuracy": 0.6404494382022472
+   },
+   {
+    "bin": 6,
+    "lo": 0.6,
+    "hi": 0.7,
+    "count": 47,
+    "confidence": 0.6000000000000002,
+    "accuracy": 0.5531914893617021
+   },
+   {
+    "bin": 7,
+    "lo": 0.7,
+    "hi": 0.8,
+    "count": 31,
+    "confidence": 0.6999999999999997,
+    "accuracy": 0.7741935483870968
+   },
+   {
+    "bin": 8,
+    "lo": 0.8,
+    "hi": 0.9,
+    "count": 23,
+    "confidence": 0.8000000000000003,
+    "accuracy": 0.7391304347826086
+   },
+   {
+    "bin": 9,
+    "lo": 0.9,
+    "hi": 1.0,
+    "count": 5,
+    "confidence": 0.9,
+    "accuracy": 0.6
+   }
+  ],
+  "reward": 1.11901,
+  "truncated_rate": 0.0
+ }
+}
