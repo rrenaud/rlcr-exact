@@ -493,3 +493,4 @@
 | 2026-12-12 | rlcr-lora-ablation-B | run-20261211T011956Z-cb1f46b08c | [beast] B2r2 exact (W 0.0054, seed 2202) at lr 4.2e-5, LoRA r64 layers 14-27, Beast: second seed of r64 (6deb9ccec4); pairs with Prune B2r2 6b0292e176 | ok | step600 0.159 / 0.845 |
 | 2026-12-12 | rlcr-stageab-3b | run-20261211T134723Z-873fd56b37 | Stage B stage_b_k1_s1, 300 steps (exact + floor 0.053 vs RLCR k=1), ~70 s/step | ok | — |
 | 2026-12-12 | rlcr-stageab-3b | run-20261211T161650Z-2b1b807864 | Stage B k1 seed 0: dev[:500] eval of steps 100/200 | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T071335Z-c16bc4f55d | thinking train cache for Stage A (A0 vs A1): unique+think prompt, 2000 train questions x 8 at T 0.7, base Qwen3-8B | ok | — |
