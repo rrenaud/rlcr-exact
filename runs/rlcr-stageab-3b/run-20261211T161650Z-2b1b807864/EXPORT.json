@@ -1,0 +1,38 @@
+{
+ "exporter_version": 1,
+ "state": "completed",
+ "ended_at": "2026-12-12T07:50:01+00:00",
+ "requeues": 0,
+ "n_missing": 0,
+ "tier1": [
+  "manifest.json",
+  "outcome.json",
+  "evals/dev_step_100.summary.json",
+  "evals/dev_step_200.summary.json",
+  "logs/stderr.log",
+  "logs/stdout.log",
+  "telemetry/summary.json"
+ ],
+ "tier2": [
+  {
+   "file": "evals/dev_step_100.slim.jsonl.gz",
+   "source": "evals/dev_step_100.jsonl",
+   "rows": 500,
+   "dropped": [
+    "completion"
+   ]
+  },
+  {
+   "file": "evals/dev_step_200.slim.jsonl.gz",
+   "source": "evals/dev_step_200.jsonl",
+   "rows": 500,
+   "dropped": [
+    "completion"
+   ]
+  }
+ ],
+ "tier3": [
+  "evals/dev_step_100.jsonl.gz",
+  "evals/dev_step_200.jsonl.gz"
+ ]
+}
