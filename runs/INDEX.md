@@ -501,3 +501,5 @@
 | 2026-12-12 | rlcr-rarefact | run-20261212T094808Z-353c0c8543 | smoke 2: Stage A A1 with group splitting (part tokens 1500), 4 steps, no evals | ok | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T095049Z-ad8f738439 | Stage A A0 seed 0: rarefact thinking cache, exact, 1000 steps x 4q x 8; then free-run dev/flat evals + probe eval | ok | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T095049Z-0efc5c07a6 | Stage A A1 seed 0: rarefact thinking cache, exact, 1000 steps x 4q x 8, early probes 1 cut x 0.5; then free-run dev/flat evals + probe eval | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T172805Z-f5ddb1e27e | SMOKE Stage A G3 (level gain), 4 steps, full eval pipeline, live ref | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T172805Z-83448d2ca7 | SMOKE Stage A G2 (shuffled gold baseline), 4 steps, cached ref_topk, train only | ok | — |
