@@ -1219,3 +1219,24 @@ Uncheckpointed layers cost ~0.46 MB/token each. A per-group budget (as many top 
 would save ~7-8 s of a 79 s step (~10%); not built: a 13 h run becomes ~12 h (still one per night), and a wrong
 estimate on an untested path (retain_graph multi-term backward, worst-case 8 x 4608-token groups) OOMs hours in.
 Prune (22.6 of 24 GB used) can't do this at all. Revisit if Beast runs many short jobs or a larger model.
+
+### Stage B LoRA capacity ablations on Beast (2026-12-07..12, gpuq experiment rlcr-lora-ablation-B)
+B2 exact recipe (W 0.0054), only the adapter / lr changed; dev Brier mean over steps 300-600 (500 dev questions):
+| run | seed | dev Brier 300-600 | AUROC |
+|---|---|---|---|
+| r4 L14-27 lr 2.4e-4, Prune (924698fd06) | 202 | 0.165 | 0.835 |
+| r4 L14-27 lr 2.4e-4, Beast (ea42ced708) | 202 | 0.167 | 0.834 |
+| r8 L14-27 lr 2.4e-4 (c441f7404f) | 202 | 0.173 | 0.829 |
+| r8 L14-27 lr 1.2e-4 (d59ccd7280) | 202 | 0.172 | 0.825 |
+| r4 all layers lr 1.2e-4 (bc350490fe) | 202 | 0.172 | 0.822 |
+| r64 L14-27 lr 4.2e-5 (6deb9ccec4) | 202 | 0.164 | 0.837 |
+| r64 L14-27 lr 4.2e-5 (cb1f46b08c) | 2202 | 0.172 | 0.830 |
+| r4 L14-27 lr 2.4e-4, Prune B2r2 (6b0292e176) | 2202 | 0.168 | 0.832 |
+| r4 L14-27 lr 2.4e-4, Prune B2r1 (905269e6e5) | 1202 | 0.184 | 0.801 |
+Paired bootstrap over questions (checkpoint-averaged per-question Brier): Beast - Prune baseline, same seed +0.0016
+[-0.005, +0.007]: the hosts are interchangeable for Stage B. r64 - r4 same host same seed -0.002 [-0.008, +0.004];
+r64 s2202 - Prune B2r2 +0.004 [-0.003, +0.011]. No adapter variant beats r4 L14-27; seed spread (0.165-0.184) is
+larger than every rank/layer/lr effect. Capacity is not the bottleneck. LR vs rank (alpha = r): lr / (r ratio)
+under-trained r64 (lr 1.5e-5: train AUROC flat at 0.63 for 184 steps, cancelled 7945aa875d); lr * sqrt(r ratio)
+trained normally (with Adam the LoRA update grows ~sqrt(r), not r).
+
