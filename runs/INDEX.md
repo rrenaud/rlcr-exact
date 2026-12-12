@@ -489,3 +489,4 @@
 | 2026-12-11 | rlcr-lora-ablation-B | run-20261211T011956Z-ea42ced708 | [beast] B2 exact (lr 2.4e-4 W 0.0054 s202) baseline r4 layers 14-27 on Beast: same-host reference for the LoRA ablations (Prune run 924698fd06) | ok | step600 0.163 / 0.842 |
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T102825Z-780d7e3746 | Stage B stage_b_k1, 300 steps (exact vs RLCR k=1) | failed | — |
 | 2026-12-11 | rlcr-stageab-3b | run-20261211T134722Z-2bc95e47a2 | Stage B stage_b_exactf, 300 steps (exact + floor 0.053 vs RLCR k=1), ~70 s/step | ok | — |
+| 2026-12-12 | rlcr-stageab-3b | run-20261211T134722Z-4f8cd2a210 | Stage B stage_b_exactf_s1, 300 steps (exact + floor 0.053 vs RLCR k=1), ~70 s/step | ok | — |
