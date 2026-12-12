@@ -500,3 +500,4 @@
 | 2026-12-12 | rlcr-rarefact | run-20261212T091739Z-e53e98cba7 | smoke: Stage A A1 (early probes) on thinking cache, 4 steps + small free-run and probe evals | ok | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T094808Z-353c0c8543 | smoke 2: Stage A A1 with group splitting (part tokens 1500), 4 steps, no evals | ok | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T095049Z-ad8f738439 | Stage A A0 seed 0: rarefact thinking cache, exact, 1000 steps x 4q x 8; then free-run dev/flat evals + probe eval | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T095049Z-0efc5c07a6 | Stage A A1 seed 0: rarefact thinking cache, exact, 1000 steps x 4q x 8, early probes 1 cut x 0.5; then free-run dev/flat evals + probe eval | ok | — |
