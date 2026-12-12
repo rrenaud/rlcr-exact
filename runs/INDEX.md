@@ -507,3 +507,4 @@
 | 2026-12-12 | rlcr-rarefact | run-20261212T174523Z-b57a7859cd | SMOKE on-policy gain G2 retry: 1500-token parts, 2.5GB KV (first try OOM in backward) | ok | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T175331Z-fa6c7ea78a | on-policy gain G0 seed 0: rarefact thinking, 300 steps x 8q x 8, think-pg rlcr, grad-var every 10; then free-run + gold-curve evals | cancelled | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T181751Z-7691505258 | SMOKE on-policy gain G1 with RLCR exact reward on the thinking (prepass for group means), 3 steps, train only | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T182008Z-ae191ba8bc | SMOKE on-policy gain G1, exact Stage B recipe (W 0.02, no floor) + answer-pg equivalence check at step 1, 3 steps, train only | ok | — |
