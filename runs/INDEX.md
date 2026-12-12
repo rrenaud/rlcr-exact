@@ -496,3 +496,6 @@
 | 2026-12-12 | rlcr-rarefact | run-20261212T071335Z-c16bc4f55d | thinking train cache for Stage A (A0 vs A1): unique+think prompt, 2000 train questions x 8 at T 0.7, base Qwen3-8B | ok | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T073953Z-83032f0733 | probe cut-boundary check: paragraph end vs sentence end vs mid-sentence, 600 dev thinking rollouts, base Qwen3-8B | ok | — |
 | 2026-12-12 | rlcr-stageab-3b | run-20261212T074841Z-94c80e5bd9 | Stage B dev[:500] evals: exact+floor s0/s1, k1 s1 at steps 100/200/300 | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T091502Z-3043fe668e | answer-KL reference (untrained Qwen3-8B top-64) on the thinking train cache, for Stage A A0/A1 | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T091739Z-e53e98cba7 | smoke: Stage A A1 (early probes) on thinking cache, 4 steps + small free-run and probe evals | ok | — |
+| 2026-12-12 | rlcr-rarefact | run-20261212T094808Z-353c0c8543 | smoke 2: Stage A A1 with group splitting (part tokens 1500), 4 steps, no evals | ok | — |
