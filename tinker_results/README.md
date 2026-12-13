@@ -25,7 +25,7 @@ x p in {0, 0.3, 0.6, 0.9}).
 | rarefact_rlecrlcr_think_s300 | RLEC + RLCR | sampled |
 | rarefact_rlecrlcr_exact_think_s300 | RLEC + RLCR, drawn path (stopped at step 100) | exact |
 | rarefact_rlecrlcr_exactw_think_s300 / _s301 | RLEC + RLCR, written path | exact |
-| rarefact_rlecrlcr_exactw_g05_think_s300 | RLEC + RLCR, written path, + 0.5·y correctness bonus (`--gamma 0.5`) | exact |
+| rarefact_rlecrlcr_exactw_g05_think_s300 / _g02_think_s300 | RLEC + RLCR, written path, + γ·y correctness bonus (`--gamma 0.5` / `0.2`) | exact |
 
 Resumed runs re-log the steps after a restart; keep the last eval per step.
 
