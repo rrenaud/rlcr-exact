@@ -509,3 +509,4 @@
 | 2026-12-12 | rlcr-rarefact | run-20261212T181751Z-7691505258 | SMOKE on-policy gain G1 with RLCR exact reward on the thinking (prepass for group means), 3 steps, train only | ok | — |
 | 2026-12-12 | rlcr-rarefact | run-20261212T182008Z-ae191ba8bc | SMOKE on-policy gain G1, exact Stage B recipe (W 0.02, no floor) + answer-pg equivalence check at step 1, 3 steps, train only | ok | — |
 | 2026-12-12 | rlcr-lora-ablation-B | run-20261212T071955Z-326b079f0f | [beast] B2 exact (lr 2.4e-4 W 0.0054 s202) r4 L14-27, matched compute: 32 questions/step x 300 steps (baseline 16 x 600); dev at steps 50..300 = baseline 100..600 | ok | step300 0.153 / 0.855 |
+| 2026-12-13 | rlcr-rarefact | run-20261212T182539Z-e8dfeba9f4 | on-policy gain G0 seed 0 (exact Stage B recipe + thinking; arms differ only in baseline): 300 steps x 16q x 8, grad-var /10; then free-run + gold-curve evals | ok | — |
