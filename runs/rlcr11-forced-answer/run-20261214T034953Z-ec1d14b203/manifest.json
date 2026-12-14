@@ -1,0 +1,70 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "scripts/partial_eval_ckpts.sh",
+    "/data/gpuq-runs/rrenaud/rlcr11-stageA-bits4best/run-20261209T060540Z-1548a6984a/checkpoints/rlcr11_exact_lr0.00025_W0.016_s102_F0.02/step1000",
+    "/data/gpuq-runs/rrenaud/rlcr11-stageA-bits4best/run-20261209T060540Z-1548a6984a/checkpoints/rlcr11_exact_lr0.00025_W0.016_s102_F0.02/step1600",
+    "/data/gpuq-runs/rrenaud/rlcr11-stageA-bits4best/run-20261209T060542Z-bcbf7d6d73/checkpoints/rlcr11_exact_lr0.00025_W0.016_s1102_F0.02/step1000",
+    "/data/gpuq-runs/rrenaud/rlcr11-stageA-bits4best/run-20261209T060542Z-bcbf7d6d73/checkpoints/rlcr11_exact_lr0.00025_W0.016_s1102_F0.02/step1600"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact/forced-answer",
+  "description": "partial eval of rlcr11 lr2.5e-4 F.02 control ckpts (s102/s1102 x step1000/1600)",
+  "ended_at": "2026-12-14T08:47:49+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 5447,
+      "run_id": "run-20261214T034953Z-ec1d14b203",
+      "timestamp": "2026-12-14T03:49:53+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5453,
+      "run_id": "run-20261214T034953Z-ec1d14b203",
+      "timestamp": "2026-12-14T08:19:36+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 5456,
+      "run_id": "run-20261214T034953Z-ec1d14b203",
+      "timestamp": "2026-12-14T08:47:49+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-14T09:29:36+00:00",
+  "expected_seconds": 4200.0,
+  "experiment_id": "rlcr11-forced-answer",
+  "heartbeat_at": "2026-12-14T08:47:48+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "65c87d0a96e44a4f384171bd37526bee4fc3aa7d",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr11-forced-answer/run-20261214T034953Z-ec1d14b203",
+  "run_id": "run-20261214T034953Z-ec1d14b203",
+  "seq": 1662,
+  "service_result": "success",
+  "started_at": "2026-12-14T08:19:36+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-14T03:49:53+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261214T034953Z-ec1d14b203.service",
+  "username": "rrenaud"
+}
