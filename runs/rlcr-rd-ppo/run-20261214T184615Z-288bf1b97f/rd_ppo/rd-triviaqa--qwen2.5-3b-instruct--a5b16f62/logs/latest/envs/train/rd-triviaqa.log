@@ -1,0 +1,463 @@
+12:20:56    INFO Started sample server store=http://127.0.0.1:45439 address=ipc:///tmp/prl-sample-server-420l7qvt/socket
+12:20:56    INFO Started env worker pool address=tcp://127.0.0.1:43325 pool=elastic workers=1 max_workers=inf multiplex=128
+12:20:58    INFO Started env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-cwbu6t3r/0
+12:20:58    INFO Started interception server url=http://127.0.0.1:35143
+12:20:58    INFO Grew interception pool to 1 server(s) multiplex=32
+12:21:34    INFO [591fe855] Starting episode env=rd-triviaqa idx=0
+12:21:34 WARNING [591fe855] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
+12:21:34    INFO [9dddfa78] Starting episode env=rd-triviaqa idx=0
+12:21:34    INFO [87699414] Starting episode env=rd-triviaqa idx=0
+12:21:34    INFO [0a61fdf5] Starting episode env=rd-triviaqa idx=0
+12:21:37    INFO Grew renderer pool to 1 renderer(s) multiplex=256
+12:21:37    INFO [591fe855/75fd9f95 agent] Finished rollout in 2.8s stop=agent_completed turns=1 branches=1 reward=6.516 rewards=(rd_reward=6.516) metrics=(correct=0 format_ok=1 confidence=0.7) tokens=(input=154 output=11) timing=(boot=0ms setup=188ms agent=2.6s finalize=0ms score=1ms teardown=0ms)
+12:21:37    INFO [591fe855] Finished episode in 2.8s rollouts=1 failed=0
+12:21:37    INFO [9dddfa78/956c39d4 agent] Finished rollout in 3.0s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=186ms agent=2.8s finalize=0ms score=1ms teardown=1ms)
+12:21:37    INFO [9dddfa78] Finished episode in 3.0s rollouts=1 failed=0
+12:21:37    INFO [0a61fdf5/20556012 agent] Finished rollout in 2.9s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=185ms agent=2.8s finalize=0ms score=1ms teardown=1ms)
+12:21:37    INFO [0a61fdf5] Finished episode in 2.9s rollouts=1 failed=0
+12:21:37    INFO [87699414/fb61f802 agent] Finished rollout in 3.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=12) timing=(boot=0ms setup=185ms agent=2.8s finalize=0ms score=1ms teardown=6ms)
+12:21:37    INFO [87699414] Finished episode in 3.0s rollouts=1 failed=0
+W1214 12:21:37.677000 1422966 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 12:21:37.678000 1422966 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 12:21:37.678000 1422966 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 12:21:38.226000 1422966 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1214 12:21:38.243000 1422966 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+12:21:38    INFO [9327f35f] Starting episode env=rd-triviaqa idx=1
+12:21:38    INFO [4b94e712] Starting episode env=rd-triviaqa idx=1
+12:21:38    INFO [72605264] Starting episode env=rd-triviaqa idx=1
+12:21:38    INFO [4834badc] Starting episode env=rd-triviaqa idx=1
+12:21:38    INFO [e6c0be7b] Starting episode env=rd-triviaqa idx=2
+12:21:38    INFO [5e0b854e] Starting episode env=rd-triviaqa idx=2
+12:21:38    INFO [6be64d51] Starting episode env=rd-triviaqa idx=2
+12:21:39    INFO [4834badc/66d27e40 agent] Finished rollout in 694ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=690ms finalize=0ms score=3ms teardown=0ms)
+12:21:39    INFO [4834badc] Finished episode in 694ms rollouts=1 failed=0
+12:21:39    INFO [4b94e712/5a8f0cd0 agent] Finished rollout in 740ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=737ms finalize=0ms score=1ms teardown=0ms)
+12:21:39    INFO [4b94e712] Finished episode in 741ms rollouts=1 failed=0
+12:21:39    INFO [72605264/50837fd4 agent] Finished rollout in 769ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=768ms finalize=0ms score=1ms teardown=0ms)
+12:21:39    INFO [72605264] Finished episode in 770ms rollouts=1 failed=0
+12:21:39    INFO [9327f35f/865bc3d4 agent] Finished rollout in 781ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=779ms finalize=0ms score=1ms teardown=0ms)
+12:21:39    INFO [9327f35f] Finished episode in 782ms rollouts=1 failed=0
+12:21:39    INFO [e6c0be7b/36cbd2d2 agent] Finished rollout in 796ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=150 output=14) timing=(boot=0ms setup=0ms agent=795ms finalize=0ms score=0ms teardown=0ms)
+12:21:39    INFO [e6c0be7b] Finished episode in 796ms rollouts=1 failed=0
+12:21:39    INFO [6be64d51/cbc81d5e agent] Finished rollout in 837ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=15) timing=(boot=0ms setup=0ms agent=836ms finalize=0ms score=1ms teardown=0ms)
+12:21:39    INFO [6be64d51] Finished episode in 837ms rollouts=1 failed=0
+12:21:39    INFO [5e0b854e/7294f887 agent] Finished rollout in 844ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=15) timing=(boot=0ms setup=0ms agent=843ms finalize=0ms score=0ms teardown=0ms)
+12:21:39    INFO [5e0b854e] Finished episode in 845ms rollouts=1 failed=0
+12:21:39    INFO [e0ebc603] Starting episode env=rd-triviaqa idx=2
+12:21:39    INFO [356518d4] Starting episode env=rd-triviaqa idx=3
+12:21:40    INFO [df5ca032] Starting episode env=rd-triviaqa idx=3
+12:21:40    INFO [c867984f] Starting episode env=rd-triviaqa idx=3
+12:21:40    INFO [d40efdd3] Starting episode env=rd-triviaqa idx=3
+12:21:40    INFO [41f483d6] Starting episode env=rd-triviaqa idx=4
+12:21:40    INFO [250d7aec] Starting episode env=rd-triviaqa idx=4
+12:21:40    INFO [356518d4/cd776052 agent] Finished rollout in 637ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=10) timing=(boot=0ms setup=0ms agent=636ms finalize=0ms score=1ms teardown=0ms)
+12:21:40    INFO [356518d4] Finished episode in 638ms rollouts=1 failed=0
+12:21:40    INFO [c867984f/69a96a8f agent] Finished rollout in 642ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=10) timing=(boot=0ms setup=0ms agent=640ms finalize=0ms score=1ms teardown=0ms)
+12:21:40    INFO [c867984f] Finished episode in 645ms rollouts=1 failed=0
+12:21:40    INFO [250d7aec/b8c7203b agent] Finished rollout in 623ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=10) timing=(boot=0ms setup=0ms agent=621ms finalize=0ms score=1ms teardown=0ms)
+12:21:40    INFO [250d7aec] Finished episode in 624ms rollouts=1 failed=0
+12:21:40    INFO [d40efdd3/779c3e8e agent] Finished rollout in 680ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=10) timing=(boot=0ms setup=0ms agent=677ms finalize=0ms score=1ms teardown=1ms)
+12:21:40    INFO [d40efdd3] Finished episode in 680ms rollouts=1 failed=0
+12:21:40    INFO [df5ca032/db3a32e3 agent] Finished rollout in 689ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=10) timing=(boot=0ms setup=0ms agent=684ms finalize=0ms score=1ms teardown=4ms)
+12:21:40    INFO [df5ca032] Finished episode in 690ms rollouts=1 failed=0
+12:21:40    INFO [41f483d6/8631f48a agent] Finished rollout in 696ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=10) timing=(boot=0ms setup=0ms agent=694ms finalize=0ms score=1ms teardown=0ms)
+12:21:40    INFO [41f483d6] Finished episode in 696ms rollouts=1 failed=0
+12:21:40    INFO [e0ebc603/7c852045 agent] Finished rollout in 797ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=15) timing=(boot=0ms setup=0ms agent=796ms finalize=0ms score=1ms teardown=0ms)
+12:21:40    INFO [e0ebc603] Finished episode in 798ms rollouts=1 failed=0
+12:21:40    INFO [e987b106] Starting episode env=rd-triviaqa idx=4
+12:21:41    INFO [25435a93] Starting episode env=rd-triviaqa idx=4
+12:21:41    INFO [a9767a0c] Starting episode env=rd-triviaqa idx=5
+12:21:41    INFO [542b8797] Starting episode env=rd-triviaqa idx=5
+12:21:41    INFO [1448690f] Starting episode env=rd-triviaqa idx=5
+12:21:41    INFO [d64304d5] Starting episode env=rd-triviaqa idx=5
+12:21:41    INFO [56c43eab] Starting episode env=rd-triviaqa idx=6
+12:21:41    INFO [e987b106/66d5f62c agent] Finished rollout in 590ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=10) timing=(boot=0ms setup=0ms agent=588ms finalize=0ms score=1ms teardown=0ms)
+12:21:41    INFO [e987b106] Finished episode in 590ms rollouts=1 failed=0
+12:21:41    INFO [25435a93/b4b3b405 agent] Finished rollout in 590ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=10) timing=(boot=0ms setup=0ms agent=588ms finalize=0ms score=1ms teardown=0ms)
+12:21:41    INFO [25435a93] Finished episode in 591ms rollouts=1 failed=0
+12:21:41    INFO [56c43eab/1b30cbd9 agent] Finished rollout in 578ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=1ms setup=0ms agent=576ms finalize=0ms score=1ms teardown=0ms)
+12:21:41    INFO [56c43eab] Finished episode in 579ms rollouts=1 failed=0
+12:21:41    INFO [d64304d5/5bd0a145 agent] Finished rollout in 611ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=143 output=11) timing=(boot=0ms setup=0ms agent=609ms finalize=0ms score=0ms teardown=0ms)
+12:21:41    INFO [d64304d5] Finished episode in 611ms rollouts=1 failed=0
+12:21:41    INFO [1448690f/3b0f1f47 agent] Finished rollout in 638ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=143 output=12) timing=(boot=0ms setup=0ms agent=637ms finalize=0ms score=0ms teardown=0ms)
+12:21:41    INFO [1448690f] Finished episode in 639ms rollouts=1 failed=0
+12:21:41    INFO [f0591e86] Starting episode env=rd-triviaqa idx=6
+12:21:41    INFO [dba6fca9] Starting episode env=rd-triviaqa idx=6
+12:21:41    INFO [a9767a0c/3f0df6c5 agent] Finished rollout in 758ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=143 output=19) timing=(boot=0ms setup=0ms agent=757ms finalize=0ms score=0ms teardown=0ms)
+12:21:41    INFO [a9767a0c] Finished episode in 759ms rollouts=1 failed=0
+12:21:41    INFO [ffffe703] Starting episode env=rd-triviaqa idx=6
+12:21:41    INFO [542b8797/347e00ea agent] Finished rollout in 759ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=143 output=19) timing=(boot=0ms setup=0ms agent=756ms finalize=0ms score=2ms teardown=1ms)
+12:21:41    INFO [542b8797] Finished episode in 760ms rollouts=1 failed=0
+12:21:41    INFO [d7988d37] Starting episode env=rd-triviaqa idx=7
+12:21:41    INFO [fdf64809] Starting episode env=rd-triviaqa idx=7
+12:21:42    INFO [4c996a8a] Starting episode env=rd-triviaqa idx=7
+12:21:42    INFO [ba31cee3] Starting episode env=rd-triviaqa idx=7
+12:21:42    INFO [dba6fca9/e30dd96c agent] Finished rollout in 703ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=700ms finalize=0ms score=1ms teardown=1ms)
+12:21:42    INFO [dba6fca9] Finished episode in 704ms rollouts=1 failed=0
+12:21:42    INFO [d7988d37/b26aa238 agent] Finished rollout in 652ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=647ms finalize=0ms score=0ms teardown=3ms)
+12:21:42    INFO [d7988d37] Finished episode in 652ms rollouts=1 failed=0
+12:21:42    INFO [fdf64809/f5f10e4a agent] Finished rollout in 657ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=655ms finalize=0ms score=1ms teardown=0ms)
+12:21:42    INFO [fdf64809] Finished episode in 657ms rollouts=1 failed=0
+12:21:42    INFO [f0591e86/e3dac712 agent] Finished rollout in 759ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=754ms finalize=0ms score=1ms teardown=4ms)
+12:21:42    INFO [f0591e86] Finished episode in 760ms rollouts=1 failed=0
+12:21:42    INFO [ffffe703/2df601c6 agent] Finished rollout in 687ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=685ms finalize=0ms score=1ms teardown=0ms)
+12:21:42    INFO [ffffe703] Finished episode in 687ms rollouts=1 failed=0
+12:21:42    INFO [4c996a8a/2886eef2 agent] Finished rollout in 481ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=480ms finalize=0ms score=1ms teardown=0ms)
+12:21:42    INFO [4c996a8a] Finished episode in 482ms rollouts=1 failed=0
+12:21:42    INFO [ba31cee3/9afde1d9 agent] Finished rollout in 543ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=155 output=10) timing=(boot=0ms setup=0ms agent=541ms finalize=0ms score=1ms teardown=0ms)
+12:21:42    INFO [ba31cee3] Finished episode in 543ms rollouts=1 failed=0
+12:21:42    INFO [0cb20e2c] Starting episode env=rd-triviaqa idx=8
+12:21:42    INFO [2b48a24e] Starting episode env=rd-triviaqa idx=8
+12:21:42    INFO [56272c03] Starting episode env=rd-triviaqa idx=8
+12:21:42    INFO [be466594] Starting episode env=rd-triviaqa idx=8
+12:21:42    INFO [5c864a50] Starting episode env=rd-triviaqa idx=9
+12:21:42    INFO [0cf174c9] Starting episode env=rd-triviaqa idx=9
+12:21:42    INFO [4587dfcf] Starting episode env=rd-triviaqa idx=9
+12:21:43    INFO [0cb20e2c/52826eb4 agent] Finished rollout in 580ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=579ms finalize=0ms score=0ms teardown=0ms)
+12:21:43    INFO [0cb20e2c] Finished episode in 581ms rollouts=1 failed=0
+12:21:43    INFO [2b48a24e/46113369 agent] Finished rollout in 629ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=627ms finalize=0ms score=0ms teardown=0ms)
+12:21:43    INFO [2b48a24e] Finished episode in 630ms rollouts=1 failed=0
+12:21:43    INFO [56272c03/0d6d1267 agent] Finished rollout in 658ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=656ms finalize=0ms score=1ms teardown=1ms)
+12:21:43    INFO [56272c03] Finished episode in 659ms rollouts=1 failed=0
+12:21:43    INFO [be466594/00bd9748 agent] Finished rollout in 661ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=652ms finalize=0ms score=4ms teardown=1ms)
+12:21:43    INFO [be466594] Finished episode in 662ms rollouts=1 failed=0
+12:21:43    INFO [0cf174c9/8186c669 agent] Finished rollout in 710ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=708ms finalize=0ms score=1ms teardown=1ms)
+12:21:43    INFO [0cf174c9] Finished episode in 711ms rollouts=1 failed=0
+12:21:43    INFO [5c864a50/48a416c5 agent] Finished rollout in 717ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=712ms finalize=0ms score=0ms teardown=4ms)
+12:21:43    INFO [5c864a50] Finished episode in 717ms rollouts=1 failed=0
+12:21:43    INFO [4587dfcf/8beb6602 agent] Finished rollout in 688ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=0ms setup=0ms agent=687ms finalize=0ms score=0ms teardown=0ms)
+12:21:43    INFO [4587dfcf] Finished episode in 689ms rollouts=1 failed=0
+12:21:43    INFO [49ceedc8] Starting episode env=rd-triviaqa idx=9
+12:21:43    INFO [abf5bae6] Starting episode env=rd-triviaqa idx=10
+12:21:43    INFO [e60cfe86] Starting episode env=rd-triviaqa idx=10
+12:21:43    INFO [7bce72e4] Starting episode env=rd-triviaqa idx=10
+12:21:43    INFO [718a48cf] Starting episode env=rd-triviaqa idx=10
+12:21:43    INFO [e16a831e] Starting episode env=rd-triviaqa idx=11
+12:21:43    INFO [abecdb78] Starting episode env=rd-triviaqa idx=11
+12:21:44    INFO [b05f5b00] Starting episode env=rd-triviaqa idx=11
+12:21:44    INFO [9da9a22b] Starting episode env=rd-triviaqa idx=11
+12:21:44    INFO [738335be] Starting episode env=rd-triviaqa idx=12
+12:21:44    INFO [28006a03] Starting episode env=rd-triviaqa idx=12
+12:21:44    INFO [49ceedc8/f3fefb81 agent] Finished rollout in 653ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=12) timing=(boot=3ms setup=0ms agent=648ms finalize=0ms score=1ms teardown=0ms)
+12:21:44    INFO [49ceedc8] Finished episode in 653ms rollouts=1 failed=0
+12:21:44    INFO [7bce72e4/45200dc0 agent] Finished rollout in 626ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=10) timing=(boot=0ms setup=0ms agent=625ms finalize=0ms score=1ms teardown=0ms)
+12:21:44    INFO [7bce72e4] Finished episode in 627ms rollouts=1 failed=0
+12:21:44    INFO [718a48cf/3e1063a4 agent] Finished rollout in 621ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=11) timing=(boot=0ms setup=0ms agent=620ms finalize=0ms score=1ms teardown=0ms)
+12:21:44    INFO [718a48cf] Finished episode in 622ms rollouts=1 failed=0
+12:21:44    INFO [e16a831e/f76db63d agent] Finished rollout in 618ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=11) timing=(boot=0ms setup=0ms agent=617ms finalize=0ms score=0ms teardown=0ms)
+12:21:44    INFO [e16a831e] Finished episode in 618ms rollouts=1 failed=0
+12:21:44    INFO [e60cfe86/c1d3ef73 agent] Finished rollout in 676ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=11) timing=(boot=0ms setup=0ms agent=673ms finalize=0ms score=1ms teardown=1ms)
+12:21:44    INFO [e60cfe86] Finished episode in 676ms rollouts=1 failed=0
+12:21:44    INFO [abf5bae6/2f96fa87 agent] Finished rollout in 703ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=157 output=11) timing=(boot=0ms setup=0ms agent=699ms finalize=0ms score=1ms teardown=4ms)
+12:21:44    INFO [abf5bae6] Finished episode in 704ms rollouts=1 failed=0
+12:21:44    INFO [abecdb78/4cea52e7 agent] Finished rollout in 722ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=14) timing=(boot=0ms setup=0ms agent=719ms finalize=0ms score=1ms teardown=0ms)
+12:21:44    INFO [abecdb78] Finished episode in 722ms rollouts=1 failed=0
+12:21:44    INFO [48fe4dc5] Starting episode env=rd-triviaqa idx=12
+12:21:44    INFO [b6c2560a] Starting episode env=rd-triviaqa idx=12
+12:21:44    INFO [fff9b820] Starting episode env=rd-triviaqa idx=13
+12:21:44    INFO [3c65311e] Starting episode env=rd-triviaqa idx=13
+12:21:44    INFO [a48e6bde] Starting episode env=rd-triviaqa idx=13
+12:21:44    INFO [511397e7] Starting episode env=rd-triviaqa idx=13
+12:21:44    INFO [1116acfe] Starting episode env=rd-triviaqa idx=14
+12:21:44    INFO [28006a03/690b4b94 agent] Finished rollout in 488ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=486ms finalize=0ms score=1ms teardown=0ms)
+12:21:44    INFO [28006a03] Finished episode in 488ms rollouts=1 failed=0
+12:21:44    INFO [9da9a22b/797623e9 agent] Finished rollout in 505ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=12) timing=(boot=0ms setup=0ms agent=503ms finalize=0ms score=1ms teardown=0ms)
+12:21:44    INFO [9da9a22b] Finished episode in 505ms rollouts=1 failed=0
+12:21:45    INFO [738335be/0540116a agent] Finished rollout in 909ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=14) timing=(boot=0ms setup=0ms agent=906ms finalize=0ms score=1ms teardown=1ms)
+12:21:45    INFO [738335be] Finished episode in 909ms rollouts=1 failed=0
+12:21:45    INFO [b05f5b00/aaa7976c agent] Finished rollout in 917ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=14) timing=(boot=0ms setup=0ms agent=911ms finalize=0ms score=1ms teardown=4ms)
+12:21:45    INFO [b05f5b00] Finished episode in 918ms rollouts=1 failed=0
+12:21:45    INFO [cf9f20b5] Starting episode env=rd-triviaqa idx=14
+12:21:45    INFO [f30a16ad] Starting episode env=rd-triviaqa idx=14
+12:21:45    INFO [48fe4dc5/d8ef953a agent] Finished rollout in 703ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=702ms finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [48fe4dc5] Finished episode in 704ms rollouts=1 failed=0
+12:21:45    INFO [b65b09f4] Starting episode env=rd-triviaqa idx=14
+12:21:45    INFO [21507ed5] Starting episode env=rd-triviaqa idx=15
+12:21:45    INFO [0f483ead] Starting episode env=rd-triviaqa idx=15
+12:21:45    INFO [3c65311e/aab46583 agent] Finished rollout in 977ms stop=agent_completed turns=1 branches=1 reward=5.342 rewards=(rd_reward=5.342) metrics=(correct=0 format_ok=1 confidence=0.8) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=975ms finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [3c65311e] Finished episode in 977ms rollouts=1 failed=0
+12:21:45    INFO [1116acfe/790ff05a agent] Finished rollout in 936ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=934ms finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [1116acfe] Finished episode in 937ms rollouts=1 failed=0
+12:21:45    INFO [fff9b820/2f551c93 agent] Finished rollout in 1.0s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=1.0s finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [fff9b820] Finished episode in 1.0s rollouts=1 failed=0
+12:21:45    INFO [511397e7/338a4d1c agent] Finished rollout in 1.0s stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=1.0s finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [511397e7] Finished episode in 1.0s rollouts=1 failed=0
+12:21:45    INFO [b6c2560a/06af7a78 agent] Finished rollout in 1.1s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=13) timing=(boot=0ms setup=0ms agent=1.1s finalize=0ms score=0ms teardown=0ms)
+12:21:45    INFO [b6c2560a] Finished episode in 1.1s rollouts=1 failed=0
+12:21:45    INFO [a48e6bde/fcecf781 agent] Finished rollout in 1.1s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=1.1s finalize=0ms score=1ms teardown=4ms)
+12:21:45    INFO [a48e6bde] Finished episode in 1.1s rollouts=1 failed=0
+12:21:45    INFO [8c0fcd64] Starting episode env=rd-triviaqa idx=15
+12:21:45    INFO [1775bf1f] Starting episode env=rd-triviaqa idx=15
+12:21:45    INFO [f019d547] Starting episode env=rd-triviaqa idx=16
+12:21:45    INFO [f941ae23] Starting episode env=rd-triviaqa idx=16
+12:21:45    INFO [cf9f20b5/ab3a6bef agent] Finished rollout in 509ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=505ms finalize=0ms score=2ms teardown=2ms)
+12:21:45    INFO [cf9f20b5] Finished episode in 510ms rollouts=1 failed=0
+12:21:45    INFO [f30a16ad/f811afc5 agent] Finished rollout in 519ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=518ms finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [f30a16ad] Finished episode in 520ms rollouts=1 failed=0
+12:21:45    INFO [785040e8] Starting episode env=rd-triviaqa idx=16
+12:21:45    INFO [c26bf0c9] Starting episode env=rd-triviaqa idx=16
+12:21:45    INFO [b65b09f4/6e9eaf05 agent] Finished rollout in 546ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=146 output=10) timing=(boot=0ms setup=0ms agent=545ms finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [b65b09f4] Finished episode in 547ms rollouts=1 failed=0
+12:21:45    INFO [774d07bb] Starting episode env=rd-triviaqa idx=17
+12:21:45    INFO [9df697b8] Starting episode env=rd-triviaqa idx=17
+12:21:45    INFO [21507ed5/215efd0c agent] Finished rollout in 625ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=621ms finalize=0ms score=1ms teardown=0ms)
+12:21:45    INFO [21507ed5] Finished episode in 625ms rollouts=1 failed=0
+12:21:46    INFO [6ee4dd9a] Starting episode env=rd-triviaqa idx=17
+12:21:46    INFO [0f483ead/6f1542cb agent] Finished rollout in 771ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=767ms finalize=0ms score=1ms teardown=3ms)
+12:21:46    INFO [0f483ead] Finished episode in 772ms rollouts=1 failed=0
+12:21:46    INFO [6e40127d] Starting episode env=rd-triviaqa idx=17
+12:21:46    INFO [8c0fcd64/99afd318 agent] Finished rollout in 695ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=691ms finalize=0ms score=0ms teardown=2ms)
+12:21:46    INFO [8c0fcd64] Finished episode in 695ms rollouts=1 failed=0
+12:21:46    INFO [1775bf1f/3bbaabcf agent] Finished rollout in 691ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=690ms finalize=0ms score=0ms teardown=0ms)
+12:21:46    INFO [1775bf1f] Finished episode in 692ms rollouts=1 failed=0
+12:21:46    INFO [f019d547/c1851faf agent] Finished rollout in 755ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=13) timing=(boot=0ms setup=0ms agent=752ms finalize=0ms score=0ms teardown=0ms)
+12:21:46    INFO [f019d547] Finished episode in 756ms rollouts=1 failed=0
+12:21:46    INFO [f941ae23/2eaed30f agent] Finished rollout in 775ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=774ms finalize=0ms score=1ms teardown=0ms)
+12:21:46    INFO [f941ae23] Finished episode in 776ms rollouts=1 failed=0
+12:21:46    INFO [785040e8/71eb9132 agent] Finished rollout in 735ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=13) timing=(boot=0ms setup=0ms agent=732ms finalize=0ms score=1ms teardown=0ms)
+12:21:46    INFO [785040e8] Finished episode in 736ms rollouts=1 failed=0
+12:21:46    INFO [5da47a89] Starting episode env=rd-triviaqa idx=18
+12:21:46    INFO [c26bf0c9/44507dd0 agent] Finished rollout in 757ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=756ms finalize=0ms score=0ms teardown=0ms)
+12:21:46    INFO [c26bf0c9] Finished episode in 758ms rollouts=1 failed=0
+12:21:46    INFO [8a621c5a] Starting episode env=rd-triviaqa idx=18
+12:21:46    INFO [7b3bb875] Starting episode env=rd-triviaqa idx=18
+12:21:46    INFO [6d4df2dc] Starting episode env=rd-triviaqa idx=18
+12:21:46    INFO [5b1afb78] Starting episode env=rd-triviaqa idx=19
+12:21:46    INFO [4a1f6f92] Starting episode env=rd-triviaqa idx=19
+12:21:46    INFO [9df697b8/c5f9bac4 agent] Finished rollout in 679ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=15) timing=(boot=0ms setup=0ms agent=677ms finalize=0ms score=0ms teardown=0ms)
+12:21:46    INFO [9df697b8] Finished episode in 679ms rollouts=1 failed=0
+12:21:46    INFO [4d4a0ef9] Starting episode env=rd-triviaqa idx=19
+12:21:46    INFO [774d07bb/bec6b2bd agent] Finished rollout in 740ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=15) timing=(boot=0ms setup=0ms agent=739ms finalize=0ms score=0ms teardown=0ms)
+12:21:46    INFO [774d07bb] Finished episode in 741ms rollouts=1 failed=0
+12:21:46    INFO [6ee4dd9a/abc27220 agent] Finished rollout in 551ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=15) timing=(boot=0ms setup=0ms agent=550ms finalize=0ms score=1ms teardown=0ms)
+12:21:46    INFO [6ee4dd9a] Finished episode in 552ms rollouts=1 failed=0
+12:21:46    INFO [5a445bc2] Starting episode env=rd-triviaqa idx=19
+12:21:46    INFO [6e40127d/0881162e agent] Finished rollout in 527ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=147 output=15) timing=(boot=0ms setup=0ms agent=526ms finalize=0ms score=0ms teardown=0ms)
+12:21:46    INFO [6e40127d] Finished episode in 528ms rollouts=1 failed=0
+12:21:46    INFO [d9dfb2cd] Starting episode env=rd-triviaqa idx=20
+12:21:47    INFO [4e1684f2] Starting episode env=rd-triviaqa idx=20
+12:21:47    INFO [2f6dff4a] Starting episode env=rd-triviaqa idx=20
+12:21:47    INFO [7b3bb875/1bd98121 agent] Finished rollout in 787ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=786ms finalize=0ms score=1ms teardown=0ms)
+12:21:47    INFO [7b3bb875] Finished episode in 788ms rollouts=1 failed=0
+12:21:47    INFO [5b1afb78/cdb42765 agent] Finished rollout in 783ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=782ms finalize=0ms score=0ms teardown=0ms)
+12:21:47    INFO [5b1afb78] Finished episode in 784ms rollouts=1 failed=0
+12:21:47    INFO [6d4df2dc/952e12be agent] Finished rollout in 820ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=819ms finalize=0ms score=0ms teardown=0ms)
+12:21:47    INFO [6d4df2dc] Finished episode in 821ms rollouts=1 failed=0
+12:21:47    INFO [5da47a89/a3c62f20 agent] Finished rollout in 901ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=900ms finalize=0ms score=1ms teardown=0ms)
+12:21:47    INFO [5da47a89] Finished episode in 902ms rollouts=1 failed=0
+12:21:47    INFO [8a621c5a/9433b192 agent] Finished rollout in 891ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=14) timing=(boot=0ms setup=0ms agent=889ms finalize=0ms score=1ms teardown=1ms)
+12:21:47    INFO [8a621c5a] Finished episode in 892ms rollouts=1 failed=0
+12:21:47    INFO [4a1f6f92/7861d887 agent] Finished rollout in 813ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=808ms finalize=0ms score=1ms teardown=3ms)
+12:21:47    INFO [4a1f6f92] Finished episode in 813ms rollouts=1 failed=0
+12:21:47    INFO [4d4a0ef9/b0c459d4 agent] Finished rollout in 764ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=2ms agent=755ms finalize=0ms score=0ms teardown=6ms)
+12:21:47    INFO [4d4a0ef9] Finished episode in 764ms rollouts=1 failed=0
+12:21:47    INFO [5a445bc2/9bba5621 agent] Finished rollout in 663ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=145 output=11) timing=(boot=0ms setup=0ms agent=662ms finalize=0ms score=0ms teardown=0ms)
+12:21:47    INFO [5a445bc2] Finished episode in 664ms rollouts=1 failed=0
+12:21:47    INFO [4e02fa82] Starting episode env=rd-triviaqa idx=20
+12:21:47    INFO [ad1a48d3] Starting episode env=rd-triviaqa idx=21
+12:21:47    INFO [fb8e5d04] Starting episode env=rd-triviaqa idx=21
+12:21:47    INFO [b3ea21b8] Starting episode env=rd-triviaqa idx=21
+12:21:47    INFO [d5091cba] Starting episode env=rd-triviaqa idx=21
+12:21:47    INFO [a1c77c4f] Starting episode env=rd-triviaqa idx=22
+12:21:47    INFO [a2a854cc] Starting episode env=rd-triviaqa idx=22
+12:21:47    INFO [b4d6b4ce] Starting episode env=rd-triviaqa idx=22
+12:21:47    INFO [2f6dff4a/cb437014 agent] Finished rollout in 544ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=542ms finalize=0ms score=1ms teardown=0ms)
+12:21:47    INFO [2f6dff4a] Finished episode in 545ms rollouts=1 failed=0
+12:21:47    INFO [d9dfb2cd/1890f38b agent] Finished rollout in 1.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=34) timing=(boot=0ms setup=0ms agent=1.0s finalize=0ms score=1ms teardown=0ms)
+12:21:47    INFO [d9dfb2cd] Finished episode in 1.0s rollouts=1 failed=0
+12:21:47    INFO [85dadf5c] Starting episode env=rd-triviaqa idx=22
+12:21:48    INFO [4e02fa82/9a485492 agent] Finished rollout in 666ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=10) timing=(boot=0ms setup=0ms agent=665ms finalize=0ms score=1ms teardown=0ms)
+12:21:48    INFO [4e02fa82] Finished episode in 667ms rollouts=1 failed=0
+12:21:48    INFO [7f5d8f30] Starting episode env=rd-triviaqa idx=23
+12:21:48    INFO [ad1a48d3/50777ffe agent] Finished rollout in 735ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=733ms finalize=0ms score=1ms teardown=0ms)
+12:21:48    INFO [ad1a48d3] Finished episode in 736ms rollouts=1 failed=0
+12:21:48    INFO [b3ea21b8/794ada4b agent] Finished rollout in 758ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=757ms finalize=0ms score=0ms teardown=0ms)
+12:21:48    INFO [b3ea21b8] Finished episode in 759ms rollouts=1 failed=0
+12:21:48    INFO [d5091cba/0da6279c agent] Finished rollout in 750ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=749ms finalize=0ms score=0ms teardown=0ms)
+12:21:48    INFO [d5091cba] Finished episode in 751ms rollouts=1 failed=0
+12:21:48    INFO [fb8e5d04/ccc4544f agent] Finished rollout in 789ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=788ms finalize=0ms score=0ms teardown=0ms)
+12:21:48    INFO [fb8e5d04] Finished episode in 790ms rollouts=1 failed=0
+12:21:48    INFO [b4d6b4ce/9ca3c691 agent] Finished rollout in 845ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=16) timing=(boot=0ms setup=0ms agent=843ms finalize=0ms score=1ms teardown=1ms)
+12:21:48    INFO [b4d6b4ce] Finished episode in 846ms rollouts=1 failed=0
+12:21:48    INFO [a1c77c4f/8db0e106 agent] Finished rollout in 852ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=16) timing=(boot=0ms setup=0ms agent=847ms finalize=0ms score=0ms teardown=4ms)
+12:21:48    INFO [a1c77c4f] Finished episode in 855ms rollouts=1 failed=0
+12:21:48    INFO [a2a854cc/14a1679c agent] Finished rollout in 872ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=16) timing=(boot=0ms setup=0ms agent=871ms finalize=0ms score=0ms teardown=0ms)
+12:21:48    INFO [a2a854cc] Finished episode in 873ms rollouts=1 failed=0
+12:21:48    INFO [939e04f6] Starting episode env=rd-triviaqa idx=23
+12:21:48    INFO [a345bab1] Starting episode env=rd-triviaqa idx=23
+12:21:48    INFO [c841971f] Starting episode env=rd-triviaqa idx=23
+12:21:48    INFO [8abd0ea7] Starting episode env=rd-triviaqa idx=24
+12:21:48    INFO [a9b7e337] Starting episode env=rd-triviaqa idx=24
+12:21:48    INFO [24a3ec0c] Starting episode env=rd-triviaqa idx=24
+12:21:48    INFO [77808d07] Starting episode env=rd-triviaqa idx=24
+12:21:48    INFO [5f940591] Starting episode env=rd-triviaqa idx=25
+12:21:48    INFO [85dadf5c/c95b70be agent] Finished rollout in 774ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=145 output=16) timing=(boot=0ms setup=0ms agent=773ms finalize=0ms score=0ms teardown=0ms)
+12:21:48    INFO [85dadf5c] Finished episode in 775ms rollouts=1 failed=0
+12:21:48    INFO [4e1684f2/c8a398e7 agent] Finished rollout in 1.8s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=150 output=69) timing=(boot=0ms setup=0ms agent=1.8s finalize=0ms score=1ms teardown=0ms)
+12:21:48    INFO [4e1684f2] Finished episode in 1.8s rollouts=1 failed=0
+12:21:48    INFO [453a6dc6] Starting episode env=rd-triviaqa idx=25
+12:21:49    INFO [a345bab1/f5f07098 agent] Finished rollout in 594ms stop=agent_completed turns=1 branches=1 reward=9.698 rewards=(rd_reward=9.698) metrics=(correct=0 format_ok=1 confidence=0.1) tokens=(input=145 output=9) timing=(boot=0ms setup=0ms agent=592ms finalize=0ms score=1ms teardown=0ms)
+12:21:49    INFO [a345bab1] Finished episode in 595ms rollouts=1 failed=0
+12:21:49    INFO [6fc975f5] Starting episode env=rd-triviaqa idx=25
+12:21:49    INFO [f9575eaa] Starting episode env=rd-triviaqa idx=25
+12:21:49    INFO [4eef30ce] Starting episode env=rd-triviaqa idx=26
+12:21:49    INFO [4c1fb0f8] Starting episode env=rd-triviaqa idx=26
+12:21:49    INFO [24a3ec0c/b9aa12aa agent] Finished rollout in 709ms stop=agent_completed turns=1 branches=1 reward=10.000 rewards=(rd_reward=10.000) metrics=(correct=0 format_ok=1 confidence=0) tokens=(input=144 output=11) timing=(boot=0ms setup=0ms agent=708ms finalize=0ms score=1ms teardown=0ms)
+12:21:49    INFO [24a3ec0c] Finished episode in 710ms rollouts=1 failed=0
+12:21:49    INFO [5f940591/86ef7985 agent] Finished rollout in 704ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=147 output=10) timing=(boot=0ms setup=0ms agent=702ms finalize=0ms score=0ms teardown=0ms)
+12:21:49    INFO [5f940591] Finished episode in 705ms rollouts=1 failed=0
+12:21:49    INFO [a9b7e337/c45e0dcf agent] Finished rollout in 773ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=144 output=11) timing=(boot=0ms setup=0ms agent=772ms finalize=0ms score=0ms teardown=0ms)
+12:21:49    INFO [a9b7e337] Finished episode in 773ms rollouts=1 failed=0
+12:21:49    INFO Cancelled run on client request request_id=91d46b87732d48f08027336614315501
+12:21:49    INFO Cancelled run on client request request_id=0979fdc827a94c74becd750cc9345096
+12:21:49    INFO Cancelled run on client request request_id=816bd3716f5044ffb272ed5350bc88bf
+12:21:49    INFO Cancelled run on client request request_id=53e106573b104984807026d32c2ef1ba
+12:21:49    INFO Cancelled run on client request request_id=290c667a889545f6bdc4a6c36d485a0b
+12:21:49    INFO Cancelled run on client request request_id=e0d531314e5048ce95cde70d10cf9c63
+12:21:49    INFO Cancelled run on client request request_id=162979b16d324219b2a1fff29b869084
+12:21:49    INFO Cancelled run on client request request_id=4b93e320352a4f7d937a729a8cef49d1
+12:21:49    INFO Cancelled run on client request request_id=02d2ccd6a0944f6aaa3cf5de475d12a9
+12:21:49    INFO Cancelled run on client request request_id=ebbe811551c04eeab46614a0ef594e9c
+12:21:49    INFO Cancelled run on client request request_id=d7166f8979974e3ca0488b00672643f6
+12:21:49    INFO Cancelled run on client request request_id=80c952e7da89460cbb85fafc1f832e59
+12:21:49    INFO Cancelled run on client request request_id=7649838f35034256be808011634867e3
+12:21:49    INFO [7f5d8f30/9035c805 agent] Cancelled the streamed turn after 958ms
+12:21:49    INFO Cancelled run on client request request_id=b1e30d764b674840bc3f24c7f0d9d32c
+12:21:49    INFO [939e04f6/f043ad63 agent] Cancelled the streamed turn after 614ms
+12:21:49    INFO [c841971f/4f2b84e9 agent] Cancelled the streamed turn after 583ms
+12:21:54    INFO [3aeca57a] Starting episode env=rd-triviaqa idx=27
+12:21:54    INFO [200af093] Starting episode env=rd-triviaqa idx=27
+12:21:54    INFO [2c51f711] Starting episode env=rd-triviaqa idx=27
+12:21:54    INFO [d52a8f88] Starting episode env=rd-triviaqa idx=27
+12:21:54    INFO [200af093/387cd537 agent] Finished rollout in 445ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=157 output=12) timing=(boot=0ms setup=0ms agent=440ms finalize=0ms score=1ms teardown=0ms)
+12:21:54    INFO [200af093] Finished episode in 445ms rollouts=1 failed=0
+12:21:54    INFO [d52a8f88/e7b39b75 agent] Finished rollout in 471ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=157 output=12) timing=(boot=0ms setup=0ms agent=469ms finalize=0ms score=1ms teardown=0ms)
+12:21:54    INFO [d52a8f88] Finished episode in 471ms rollouts=1 failed=0
+12:21:54    INFO [3aeca57a/8b6ceb5d agent] Finished rollout in 494ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=157 output=12) timing=(boot=0ms setup=0ms agent=492ms finalize=0ms score=1ms teardown=1ms)
+12:21:54    INFO [3aeca57a] Finished episode in 495ms rollouts=1 failed=0
+12:21:54    INFO [2c51f711/675db8e2 agent] Finished rollout in 494ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=157 output=12) timing=(boot=0ms setup=0ms agent=493ms finalize=0ms score=1ms teardown=0ms)
+12:21:54    INFO [2c51f711] Finished episode in 495ms rollouts=1 failed=0
+12:21:54    INFO [3e48e200] Starting episode env=rd-triviaqa idx=28
+12:21:54    INFO [250813c3] Starting episode env=rd-triviaqa idx=28
+12:21:54    INFO [d09dc1e2] Starting episode env=rd-triviaqa idx=28
+12:21:54    INFO [6d03f307] Starting episode env=rd-triviaqa idx=28
+12:21:55    INFO [3e48e200/1dfadfe1 agent] Finished rollout in 477ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=16) timing=(boot=0ms setup=0ms agent=475ms finalize=0ms score=1ms teardown=0ms)
+12:21:55    INFO [3e48e200] Finished episode in 478ms rollouts=1 failed=0
+12:21:55    INFO [6d03f307/e46054cf agent] Finished rollout in 457ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=148 output=11) timing=(boot=0ms setup=0ms agent=454ms finalize=0ms score=1ms teardown=1ms)
+12:21:55    INFO [6d03f307] Finished episode in 458ms rollouts=1 failed=0
+12:21:55    INFO [250813c3/07acf747 agent] Finished rollout in 475ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=148 output=11) timing=(boot=0ms setup=0ms agent=473ms finalize=0ms score=1ms teardown=1ms)
+12:21:55    INFO [250813c3] Finished episode in 475ms rollouts=1 failed=0
+12:21:55    INFO [d09dc1e2/207020a6 agent] Finished rollout in 498ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=16) timing=(boot=0ms setup=0ms agent=497ms finalize=0ms score=1ms teardown=0ms)
+12:21:55    INFO [d09dc1e2] Finished episode in 499ms rollouts=1 failed=0
+12:21:55    INFO [508cfe0f] Starting episode env=rd-triviaqa idx=29
+12:21:55    INFO [f1735d94] Starting episode env=rd-triviaqa idx=29
+12:21:55    INFO [287c5772] Starting episode env=rd-triviaqa idx=29
+12:21:55    INFO [b2c2a293] Starting episode env=rd-triviaqa idx=29
+12:21:55    INFO [508cfe0f/703fdf65 agent] Finished rollout in 438ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=13) timing=(boot=0ms setup=0ms agent=437ms finalize=0ms score=1ms teardown=0ms)
+12:21:55    INFO [508cfe0f] Finished episode in 439ms rollouts=1 failed=0
+12:21:55    INFO [8ab86e11] Starting episode env=rd-triviaqa idx=30
+12:21:55    INFO [b2c2a293/d6cd1cb0 agent] Finished rollout in 488ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=13) timing=(boot=0ms setup=0ms agent=486ms finalize=0ms score=1ms teardown=0ms)
+12:21:55    INFO [b2c2a293] Finished episode in 489ms rollouts=1 failed=0
+12:21:55    INFO [f1735d94/f90f9cb6 agent] Finished rollout in 509ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=13) timing=(boot=0ms setup=0ms agent=507ms finalize=0ms score=1ms teardown=1ms)
+12:21:55    INFO [f1735d94] Finished episode in 509ms rollouts=1 failed=0
+12:21:55    INFO [287c5772/6fb5eea2 agent] Finished rollout in 511ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=146 output=13) timing=(boot=0ms setup=0ms agent=505ms finalize=0ms score=0ms teardown=4ms)
+12:21:55    INFO [287c5772] Finished episode in 511ms rollouts=1 failed=0
+12:21:56    INFO [c174f336] Starting episode env=rd-triviaqa idx=30
+12:21:56    INFO [7c26cc01] Starting episode env=rd-triviaqa idx=30
+12:21:56    INFO [ce5a023d] Starting episode env=rd-triviaqa idx=30
+12:21:56    INFO [8ab86e11/8238997f agent] Finished rollout in 407ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=405ms finalize=0ms score=1ms teardown=0ms)
+12:21:56    INFO [8ab86e11] Finished episode in 408ms rollouts=1 failed=0
+12:21:56    INFO [3cb2e1e7] Starting episode env=rd-triviaqa idx=31
+12:21:56    INFO [c174f336/200a6b36 agent] Finished rollout in 418ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=417ms finalize=0ms score=0ms teardown=0ms)
+12:21:56    INFO [c174f336] Finished episode in 419ms rollouts=1 failed=0
+12:21:56    INFO [7c26cc01/57304f8d agent] Finished rollout in 477ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=1ms setup=0ms agent=474ms finalize=0ms score=1ms teardown=1ms)
+12:21:56    INFO [7c26cc01] Finished episode in 478ms rollouts=1 failed=0
+12:21:56    INFO [ce5a023d/4f022522 agent] Finished rollout in 475ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=473ms finalize=0ms score=1ms teardown=1ms)
+12:21:56    INFO [ce5a023d] Finished episode in 476ms rollouts=1 failed=0
+12:21:56    INFO [fa70e800] Starting episode env=rd-triviaqa idx=31
+12:21:56    INFO [10943d9b] Starting episode env=rd-triviaqa idx=31
+12:21:56    INFO [c6aff42d] Starting episode env=rd-triviaqa idx=31
+12:21:56    INFO [3cb2e1e7/33ca011a agent] Finished rollout in 461ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=12) timing=(boot=0ms setup=0ms agent=460ms finalize=0ms score=0ms teardown=0ms)
+12:21:56    INFO [3cb2e1e7] Finished episode in 462ms rollouts=1 failed=0
+12:21:57    INFO [fa70e800/a2e0a5bd agent] Finished rollout in 468ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=12) timing=(boot=0ms setup=0ms agent=466ms finalize=0ms score=1ms teardown=0ms)
+12:21:57    INFO [fa70e800] Finished episode in 468ms rollouts=1 failed=0
+12:21:57    INFO [a03c324b] Starting episode env=rd-triviaqa idx=32
+12:21:57    INFO [352a7aac] Starting episode env=rd-triviaqa idx=32
+12:21:57    INFO [c6aff42d/046d93ed agent] Finished rollout in 490ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=12) timing=(boot=0ms setup=0ms agent=486ms finalize=0ms score=0ms teardown=1ms)
+12:21:57    INFO [c6aff42d] Finished episode in 491ms rollouts=1 failed=0
+12:21:57    INFO [10943d9b/dcb6a22f agent] Finished rollout in 505ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=12) timing=(boot=0ms setup=0ms agent=500ms finalize=0ms score=0ms teardown=4ms)
+12:21:57    INFO [10943d9b] Finished episode in 506ms rollouts=1 failed=0
+12:21:57    INFO [c2c68b4d] Starting episode env=rd-triviaqa idx=32
+12:21:57    INFO [cbc23f39] Starting episode env=rd-triviaqa idx=32
+12:21:57    INFO [a03c324b/a048b695 agent] Finished rollout in 455ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=453ms finalize=0ms score=1ms teardown=0ms)
+12:21:57    INFO [a03c324b] Finished episode in 455ms rollouts=1 failed=0
+12:21:57    INFO [352a7aac/bea2ce9f agent] Finished rollout in 477ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=476ms finalize=0ms score=0ms teardown=0ms)
+12:21:57    INFO [352a7aac] Finished episode in 478ms rollouts=1 failed=0
+12:21:57    INFO [7b4e07dd] Starting episode env=rd-triviaqa idx=33
+12:21:57    INFO [d409ad8a] Starting episode env=rd-triviaqa idx=33
+12:21:57    INFO [cbc23f39/f508ad3f agent] Finished rollout in 482ms stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=148 output=13) timing=(boot=0ms setup=0ms agent=480ms finalize=0ms score=0ms teardown=0ms)
+12:21:57    INFO [cbc23f39] Finished episode in 482ms rollouts=1 failed=0
+12:21:57    INFO [2074aa2e] Starting episode env=rd-triviaqa idx=33
+12:21:58    INFO [c2c68b4d/8fb710fd agent] Finished rollout in 788ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=148 output=40) timing=(boot=0ms setup=0ms agent=786ms finalize=0ms score=1ms teardown=0ms)
+12:21:58    INFO [c2c68b4d] Finished episode in 789ms rollouts=1 failed=0
+12:21:58    INFO [7b4e07dd/b6783a10 agent] Finished rollout in 464ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=462ms finalize=0ms score=1ms teardown=0ms)
+12:21:58    INFO [7b4e07dd] Finished episode in 465ms rollouts=1 failed=0
+12:21:58    INFO [e98d3629] Starting episode env=rd-triviaqa idx=33
+12:21:58    INFO [d409ad8a/cb97066a agent] Finished rollout in 434ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=429ms finalize=0ms score=0ms teardown=1ms)
+12:21:58    INFO [d409ad8a] Finished episode in 435ms rollouts=1 failed=0
+12:21:58    INFO [8f5ab5e8] Starting episode env=rd-triviaqa idx=34
+12:21:58    INFO [ae4caf2e] Starting episode env=rd-triviaqa idx=34
+12:21:58    INFO [2074aa2e/3e77f019 agent] Finished rollout in 458ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=455ms finalize=0ms score=1ms teardown=0ms)
+12:21:58    INFO [2074aa2e] Finished episode in 459ms rollouts=1 failed=0
+12:21:58    INFO [a6d157bb] Starting episode env=rd-triviaqa idx=34
+12:21:58    INFO [e98d3629/d4dbcc43 agent] Finished rollout in 430ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=10) timing=(boot=0ms setup=0ms agent=429ms finalize=0ms score=1ms teardown=0ms)
+12:21:58    INFO [e98d3629] Finished episode in 431ms rollouts=1 failed=0
+12:21:58    INFO [8f5ab5e8/2c09b715 agent] Finished rollout in 449ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=446ms finalize=0ms score=1ms teardown=1ms)
+12:21:58    INFO [8f5ab5e8] Finished episode in 450ms rollouts=1 failed=0
+12:21:58    INFO [ea9034a0] Starting episode env=rd-triviaqa idx=34
+12:21:58    INFO [ae4caf2e/3d4fafd4 agent] Finished rollout in 482ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=481ms finalize=0ms score=0ms teardown=0ms)
+12:21:58    INFO [ae4caf2e] Finished episode in 483ms rollouts=1 failed=0
+12:21:58    INFO [48e02f08] Starting episode env=rd-triviaqa idx=35
+12:21:58    INFO [0cca594a] Starting episode env=rd-triviaqa idx=35
+12:21:58    INFO [a6d157bb/08f40fd3 agent] Finished rollout in 467ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=466ms finalize=0ms score=0ms teardown=0ms)
+12:21:58    INFO [a6d157bb] Finished episode in 468ms rollouts=1 failed=0
+12:21:58    INFO [48299e97] Starting episode env=rd-triviaqa idx=35
+12:21:59    INFO [ea9034a0/2e1e7a54 agent] Finished rollout in 465ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=151 output=12) timing=(boot=0ms setup=0ms agent=464ms finalize=0ms score=1ms teardown=0ms)
+12:21:59    INFO [ea9034a0] Finished episode in 466ms rollouts=1 failed=0
+12:21:59    INFO [48e02f08/f498df0f agent] Finished rollout in 448ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=447ms finalize=0ms score=0ms teardown=0ms)
+12:21:59    INFO [48e02f08] Finished episode in 448ms rollouts=1 failed=0
+12:21:59    INFO [7b06f729] Starting episode env=rd-triviaqa idx=35
+12:21:59    INFO [22594df7] Starting episode env=rd-triviaqa idx=36
+12:21:59    INFO [9c060381] Starting episode env=rd-triviaqa idx=36
+12:21:59    INFO [55c9839d] Starting episode env=rd-triviaqa idx=36
+12:21:59    INFO [0cca594a/3cfa63c7 agent] Finished rollout in 460ms stop=agent_completed turns=1 branches=1 reward=8.970 rewards=(rd_reward=8.970) metrics=(correct=0 format_ok=1 confidence=0.3) tokens=(input=148 output=11) timing=(boot=2ms setup=0ms agent=457ms finalize=0ms score=0ms teardown=0ms)
+12:21:59    INFO [0cca594a] Finished episode in 461ms rollouts=1 failed=0
+12:21:59    INFO [ac0bec11] Starting episode env=rd-triviaqa idx=36
+12:21:59    INFO [00a32e17] Starting episode env=rd-triviaqa idx=37
+12:21:59    INFO [48299e97/1d98279f agent] Finished rollout in 484ms stop=agent_completed turns=1 branches=1 reward=3.334 rewards=(rd_reward=3.334) metrics=(correct=0 format_ok=1 confidence=0.9) tokens=(input=148 output=10) timing=(boot=0ms setup=0ms agent=480ms finalize=0ms score=1ms teardown=0ms)
+12:21:59    INFO [48299e97] Finished episode in 485ms rollouts=1 failed=0
+12:21:59    INFO [7f97c8c3] Starting episode env=rd-triviaqa idx=37
+12:21:59    INFO [55c9839d/7a47adec agent] Finished rollout in 454ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=453ms finalize=0ms score=1ms teardown=0ms)
+12:21:59    INFO [55c9839d] Finished episode in 455ms rollouts=1 failed=0
+12:21:59    INFO [9c060381/9443b299 agent] Finished rollout in 492ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=491ms finalize=0ms score=1ms teardown=0ms)
+12:21:59    INFO [9c060381] Finished episode in 493ms rollouts=1 failed=0
+12:21:59    INFO [22594df7/95a874a8 agent] Finished rollout in 506ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=505ms finalize=0ms score=0ms teardown=0ms)
+12:21:59    INFO [22594df7] Finished episode in 509ms rollouts=1 failed=0
+12:21:59    INFO [ac0bec11/e39dba9b agent] Finished rollout in 478ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=152 output=10) timing=(boot=0ms setup=0ms agent=477ms finalize=0ms score=1ms teardown=0ms)
+12:21:59    INFO [ac0bec11] Finished episode in 479ms rollouts=1 failed=0
+12:21:59    INFO [00a32e17/176053fd agent] Finished rollout in 464ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=462ms finalize=0ms score=1ms teardown=0ms)
+12:21:59    INFO [00a32e17] Finished episode in 465ms rollouts=1 failed=0
+12:21:59    INFO [b90efc5e] Starting episode env=rd-triviaqa idx=37
+12:21:59    INFO [1813e877] Starting episode env=rd-triviaqa idx=37
+12:21:59    INFO [ef6ccf74] Starting episode env=rd-triviaqa idx=38
+12:21:59    INFO [daf32c8d] Starting episode env=rd-triviaqa idx=38
+12:22:00    INFO [b7f0ce07] Starting episode env=rd-triviaqa idx=38
+12:22:00    INFO [7f97c8c3/388dea73 agent] Finished rollout in 500ms stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=149 output=11) timing=(boot=0ms setup=0ms agent=497ms finalize=0ms score=1ms teardown=0ms)
+12:22:00    INFO [7f97c8c3] Finished episode in 501ms rollouts=1 failed=0
+12:22:00    INFO [e0092131] Starting episode env=rd-triviaqa idx=38
+12:22:00    INFO [b90efc5e/d6bbef9d agent] Cancelled the streamed turn after 37ms
+12:22:00    INFO [7b06f729/48a4787f agent] Cancelled the streamed turn after 620ms
+12:22:00    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-cwbu6t3r/0
+12:22:00    INFO Stopped interception server url=http://127.0.0.1:35143
+12:22:00    INFO The sample server stopped; stopping the env worker pool
+12:22:01    INFO Stopped env worker pool address=tcp://127.0.0.1:43325

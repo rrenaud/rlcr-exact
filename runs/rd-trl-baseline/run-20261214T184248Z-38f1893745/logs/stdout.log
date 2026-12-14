@@ -1,0 +1,73 @@
+ids: 1024 train, 512 eval
+=== train seed 3 start 2026-12-14T11:31:49-08:00 on NVIDIA GeForce RTX 4090
+/home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/unsloth/__init__.py:34: UserWarning: Unsloth: 'CUDA_VISIBLE_DEVICES' is currently GPU-c758e32a-603a-ca7d-be55-092bfc96fc25 
+Unsloth currently does not support multi GPU setups - but we are working on it!
+Multiple CUDA devices detected but we require a single device.
+We will override CUDA_VISIBLE_DEVICES to first device: GPU-c758e32a-603a-ca7d-be55-092bfc96fc25.
+  warnings.warn(
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2025.1.5: Fast Qwen2 patching. Transformers: 4.48.0.
+   \\   /|    GPU: NVIDIA GeForce RTX 4090. Max memory: 23.597 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.5.1+cu124. CUDA: 8.9. CUDA Toolkit: 12.4. Triton: 3.1.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.29.post1. FA2 = False]
+ "-____-"     Free Apache license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Unsloth 2025.1.5 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+WARNING:root:The `device_map` argument is not provided. We will override the device_map argument. to set the entire model on the current device. If you want to set the model on multiple devices, please provide a custom `device_map` argument.
+checkpoint at step 32 (0.1 s)
+STABILITY {"step": 40, "flag": "collapsed", "nonfinite": null, "window_mode_share": 0.984251968503937, "window_invalid_rate": 0.0078125, "window_accuracy": 0.21875, "baseline_accuracy": null}
+checkpoint at step 64 (0.1 s)
+checkpoint at step 96 (0.1 s)
+checkpoint at step 128 (0.1 s)
+Finished epoch 0. Average reward: 4.3263178454577425
+checkpoint at step 160 (0.1 s)
+checkpoint at step 192 (0.1 s)
+checkpoint at step 224 (0.1 s)
+checkpoint at step 256 (0.1 s)
+Finished epoch 1. Average reward: 7.9226412028657975
+Finished Training!
+Best avg reward 7.9226412028657975 in epoch 1
+=== train exit 0 2026-12-14T12:20:19-08:00
+/home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/unsloth/__init__.py:34: UserWarning: Unsloth: 'CUDA_VISIBLE_DEVICES' is currently GPU-c758e32a-603a-ca7d-be55-092bfc96fc25 
+Unsloth currently does not support multi GPU setups - but we are working on it!
+Multiple CUDA devices detected but we require a single device.
+We will override CUDA_VISIBLE_DEVICES to first device: GPU-c758e32a-603a-ca7d-be55-092bfc96fc25.
+  warnings.warn(
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2025.1.5: Fast Qwen2 patching. Transformers: 4.48.0.
+   \\   /|    GPU: NVIDIA GeForce RTX 4090. Max memory: 23.597 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.5.1+cu124. CUDA: 8.9. CUDA Toolkit: 12.4. Triton: 3.1.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.29.post1. FA2 = False]
+ "-____-"     Free Apache license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  2.35it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.73it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.66it/s]
+unsloth/qwen2.5-3b-instruct does not have a padding token! Will use pad_token = <|vision_pad|>.
+Unsloth 2025.1.5 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+
+  0%|          | 0/16 [00:00<?, ?it/s]
+  6%|▋         | 1/16 [00:01<00:15,  1.01s/it]
+ 12%|█▎        | 2/16 [00:01<00:13,  1.02it/s]
+ 19%|█▉        | 3/16 [00:02<00:12,  1.02it/s]
+ 25%|██▌       | 4/16 [00:03<00:11,  1.00it/s]
+ 31%|███▏      | 5/16 [00:05<00:11,  1.01s/it]
+ 38%|███▊      | 6/16 [00:06<00:10,  1.02s/it]
+ 44%|████▍     | 7/16 [00:07<00:09,  1.02s/it]
+ 50%|█████     | 8/16 [00:08<00:08,  1.03s/it]
+ 56%|█████▋    | 9/16 [00:09<00:07,  1.03s/it]
+ 62%|██████▎   | 10/16 [00:10<00:06,  1.04s/it]
+ 69%|██████▉   | 11/16 [00:10<00:04,  1.06it/s]
+ 75%|███████▌  | 12/16 [00:11<00:03,  1.11it/s]
+ 81%|████████▏ | 13/16 [00:12<00:02,  1.20it/s]
+ 88%|████████▊ | 14/16 [00:13<00:01,  1.12it/s]
+ 94%|█████████▍| 15/16 [00:14<00:00,  1.07it/s]
+100%|██████████| 16/16 [00:15<00:00,  1.16it/s]
+100%|██████████| 16/16 [00:15<00:00,  1.05it/s]
+{"model": "/data/gpuq-runs/rrenaud/rd-trl-baseline/run-20261214T184248Z-38f1893745/checkpoints/ppo-s3/model_finetuned_epoch2", "n": 512, "wrong_format_rate": 0.015625, "ece": 0.1821419596672058, "accuracy": 0.376984126984127, "auroc": 0.7757039892725444, "brier": 0.215515873015873}
+=== eval exit 0 2026-12-14T12:20:46-08:00: /data/gpuq-runs/rrenaud/rd-trl-baseline/run-20261214T184248Z-38f1893745/checkpoints/ppo-s3/model_finetuned_epoch2
+SUMMARY {"steps": 256, "sec_per_step": 10.402088314294815, "wall_sec_per_step": 11.223729336634278, "n": 512, "ece": 0.1821419596672058, "auroc": 0.7757039892725444, "brier": 0.215515873015873, "accuracy": 0.376984126984127, "wrong_format_rate": 0.015625}

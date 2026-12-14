@@ -1,0 +1,63 @@
+W1214 12:20:57.801000 1416857 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 12:20:57.802000 1416857 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 12:20:57.802000 1416857 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 12:20:57.911000 1416857 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1214 12:20:57.929000 1416857 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m12:21:02[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-ppo/run-20261214T184615Z-288bf1b97f/rd_ppo/rd-triviaqa--qwen2.5-3b-instruct--a5b16f62)[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rd-triviaqa[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mLoading train environments (rd-triviaqa)[0m[0m
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'unfiltered.nocontext' at /scratch/hf/datasets/mandarjoshi___trivia_qa/unfiltered.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Mon Dec  7 14:49:55 2026).
+[2m12:21:02[0m [1m   INFO[0m [1m[22mEnv rd-triviaqa ready in 515ms (num_tasks=1024)[0m[0m
+[2m12:21:02[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 664ms[0m[0m
+[2m12:21:02[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m12:21:32[0m [1m   INFO[0m [1m[22mWaiting for inference server at http://localhost:8000 to start up (30s elapsed)[0m[0m
+[2m12:21:33[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 31.1s[0m[0m
+[2m12:21:33[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=1)[0m[0m
+[2m12:21:33[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m12:21:33[0m [1m   INFO[0m [1m[22mDerived initial max inflight 17 - 69.6K KV cache tokens / 4.1K tokens per episode[0m[0m
+[2m12:21:33[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m12:21:34[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=3)[0m[0m
+[2m12:21:34[0m [1m   INFO[0m [1m[22mFroze 1,341,407 startup objects; full garbage collection every 50 steps[0m[0m
+[2m12:21:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |    6.4s | Reward 0.3017 | Trainable 16/16 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m12:21:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:42[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (1 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m12:21:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:44[0m [1m   INFO[0m [1m[22mStep 2 collecting for 3.5s | Train batch 0/16 (0.0%) (+2 buffered); 11 inflight episodes (train=11, eval=0)[0m[0m
+[2m12:21:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:45[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 32 finalized units (2 zero-output batch equivalents), by drop reason: stale=32[0m[0m
+[2m12:21:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:46[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 48 finalized units (3 zero-output batch equivalents), by drop reason: stale=48[0m[0m
+[2m12:21:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:47[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:47[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:47[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:47[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 64 finalized units (4 zero-output batch equivalents), by drop reason: stale=64[0m[0m
+[2m12:21:48[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:48[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:49[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:49[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 80 finalized units (5 zero-output batch equivalents), by drop reason: stale=76, cancelled=4[0m[0m
+[2m12:21:49[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 16 train episodes dispatched before policy v1 (strict_staleness)[0m[0m
+[2m12:21:54[0m [1m   INFO[0m [1m[22mStep 2 collecting for 13.5s | Train batch 0/16 (0.0%); 4 inflight episodes (train=4, eval=0)[0m[0m
+[2m12:21:56[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 92/108 episodes (85.2%): stale=76, errored=0, cancelled=16, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m12:21:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   15.6s | Reward -1.5643 | Trainable 16/16 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m12:21:57[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m12:21:59[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (1 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m12:21:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 4 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m

@@ -527,3 +527,7 @@
 | 2026-12-14 | rd-trl-baseline | run-20261214T175104Z-cb0aa63a6f | RD released PPO (TRL 0.8.6 + value head), Qwen2.5-3B, 1024 q x 2 epochs (256 steps) + released eval on 512, seed 1 | ok | — |
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T175356Z-30a0b5e96a | prime-rl PPO port: smoke (record pass as warmup: zero-loss backward) | failed | — |
 | 2026-12-14 | rd-trl-baseline | run-20261214T184245Z-711e238a4a | RD released PPO (TRL 0.8.6 + value head), Qwen2.5-3B, 1024 q x 2 epochs (256 steps) + released eval on 512, seed 2 | ok | — |
+| 2026-12-14 | rd-trl-baseline | run-20261214T184248Z-38f1893745 | RD released PPO (TRL 0.8.6 + value head), Qwen2.5-3B, 1024 q x 2 epochs (256 steps) + released eval on 512, seed 3 | ok | — |
+| 2026-12-14 | rlcr-rd-ppo | run-20261214T184615Z-288bf1b97f | prime-rl PPO port: smoke (targets from the first pass, no extra pass) | failed | — |
+| 2026-12-14 | rlcr-rd-ppo | run-20261214T202315Z-1d06f28904 | prime-rl PPO port: smoke (clean_exit decorator fixed) | ok | — |
+| 2026-12-14 | rlcr-rd-ppo | run-20261214T202623Z-6b5dd02ab7 | prime-rl PPO port: smoke (last-pass ratio logging) | ok | — |
