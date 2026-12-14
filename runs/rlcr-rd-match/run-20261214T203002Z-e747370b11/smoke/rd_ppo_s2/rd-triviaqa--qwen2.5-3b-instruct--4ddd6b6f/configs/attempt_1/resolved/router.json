@@ -1,0 +1,19 @@
+{
+  "router": {
+    "type": "vllm-router",
+    "request_timeout_secs": 14400,
+    "policy": "sticky_least_loaded",
+    "pd_turn_retries": 2
+  },
+  "host": "0.0.0.0",
+  "port": 8000,
+  "worker_urls": [
+    "http://localhost:8100"
+  ],
+  "prefill_urls": [],
+  "decode_urls": [],
+  "intra_node_data_parallel_size": 1,
+  "pd_bidirectional_ttl_s": null,
+  "decode_port": null,
+  "prometheus_port": 29000
+}
