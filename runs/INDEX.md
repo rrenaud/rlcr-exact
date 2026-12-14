@@ -518,3 +518,4 @@
 | 2026-12-14 | rlcr-lrdecay-B | run-20261213T170449Z-f73b2eb137 | [beast] control: B2 exact s202 (Beast ea42ced708) continued 600->900 at constant lr 2.4e-4 (pairs with the lr/5 continuation); dev at 650..900 | failed | — |
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-94fe5fdd40 | SMOKE partial eval v2 on one ckpt | ok | — |
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-ec1d14b203 | partial eval of rlcr11 lr2.5e-4 F.02 control ckpts (s102/s1102 x step1000/1600) | ok | — |
+| 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-954ae787eb | rlcr11 Stage A forced-answer rows w1 lr2.5e-4 F.02 s102 (1600 steps) | ok | — |
