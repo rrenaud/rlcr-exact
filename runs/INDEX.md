@@ -512,3 +512,4 @@
 | 2026-12-13 | rlcr-rarefact | run-20261212T182539Z-e8dfeba9f4 | on-policy gain G0 seed 0 (exact Stage B recipe + thinking; arms differ only in baseline): 300 steps x 16q x 8, grad-var /10; then free-run + gold-curve evals | ok | — |
 | 2026-12-13 | rlcr-lora-ablation-B | run-20261212T072129Z-a7aa3565fb | [beast] B2 exact (W 0.0054 s202) r2 L14-27 at lr 3.39e-4 (2.4e-4 x sqrt(2) for half the rank), matched compute 32 questions/step x 300 steps; pairs with r4 326b079f0f | ok | step300 0.176 / 0.813 |
 | 2026-12-13 | rlcr-rarefact | run-20261212T182539Z-b924753e2d | on-policy gain G1 seed 0 (exact Stage B recipe + thinking; arms differ only in baseline): 300 steps x 16q x 8, grad-var /10; then free-run + gold-curve evals | ok | — |
+| 2026-12-14 | rlcr-lrdecay-B | run-20261213T170449Z-fbe78b0852 | [beast] B2 exact s202 (Beast ea42ced708) continued 600->900 at lr 4.8e-5 (lr/5 decay phase, +50% steps); dev at 650..900 | failed | — |

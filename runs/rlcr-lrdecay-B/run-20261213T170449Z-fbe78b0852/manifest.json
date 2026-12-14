@@ -1,0 +1,71 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/bin/bash",
+    "/home/rrenaud/rlcr-continue/scripts/continue_eval_beast.sh",
+    "/home/rrenaud/gpuq-runs/rlcr-lora-ablation-B/run-20261211T011956Z-ea42ced708",
+    "600",
+    "900",
+    "--lr",
+    "4.8e-5"
+  ],
+  "cwd": "/home/rrenaud/rlcr-continue",
+  "description": "B2 exact s202 (Beast ea42ced708) continued 600->900 at lr 4.8e-5 (lr/5 decay phase, +50% steps); dev at 650..900",
+  "ended_at": "2026-12-14T00:20:28+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 4780,
+      "run_id": "run-20261213T170449Z-fbe78b0852",
+      "timestamp": "2026-12-13T17:04:49+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4790,
+      "run_id": "run-20261213T170449Z-fbe78b0852",
+      "timestamp": "2026-12-13T17:44:29+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 1, \"service_result\": \"exit-code\"}",
+      "event": "failed",
+      "id": 4793,
+      "run_id": "run-20261213T170449Z-fbe78b0852",
+      "timestamp": "2026-12-14T00:20:28+00:00"
+    }
+  ],
+  "exit_code": 1,
+  "expected_end": "2026-12-14T01:14:29+00:00",
+  "expected_seconds": 27000.0,
+  "experiment_id": "rlcr-lrdecay-B",
+  "heartbeat_at": "2026-12-14T00:20:28+00:00",
+  "host": "beast",
+  "parent_run_id": "run-20261211T011956Z-ea42ced708",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "b02083e05c6b19450c170d8f9136680fc02b0eb9",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-lrdecay-B/run-20261213T170449Z-fbe78b0852",
+  "run_id": "run-20261213T170449Z-fbe78b0852",
+  "seq": 1450,
+  "service_result": "exit-code",
+  "started_at": "2026-12-13T17:44:29+00:00",
+  "state": "failed",
+  "submitted_at": "2026-12-13T17:04:49+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261213T170449Z-fbe78b0852.service",
+  "username": "rrenaud"
+}
