@@ -519,3 +519,4 @@
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-94fe5fdd40 | SMOKE partial eval v2 on one ckpt | ok | — |
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-ec1d14b203 | partial eval of rlcr11 lr2.5e-4 F.02 control ckpts (s102/s1102 x step1000/1600) | ok | — |
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-954ae787eb | rlcr11 Stage A forced-answer rows w1 lr2.5e-4 F.02 s102 (1600 steps) | ok | — |
+| 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-df26412f7d | rlcr11 Stage A forced-answer rows w1 lr2.5e-4 F.02 s1102 (1600 steps) | ok | — |
