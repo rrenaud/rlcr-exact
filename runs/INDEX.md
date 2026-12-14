@@ -520,3 +520,6 @@
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-ec1d14b203 | partial eval of rlcr11 lr2.5e-4 F.02 control ckpts (s102/s1102 x step1000/1600) | ok | — |
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-954ae787eb | rlcr11 Stage A forced-answer rows w1 lr2.5e-4 F.02 s102 (1600 steps) | ok | — |
 | 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-df26412f7d | rlcr11 Stage A forced-answer rows w1 lr2.5e-4 F.02 s1102 (1600 steps) | ok | — |
+| 2026-12-14 | rlcr-rd-ppo | run-20261214T174350Z-69f5b9792f | prime-rl PPO+value head port (Rewarding Doubt baseline): smoke, 3 tiny steps | failed | — |
+| 2026-12-14 | rlcr-rd-ppo | run-20261214T174536Z-ca8b20ed5d | prime-rl PPO+value head port: smoke retry (warmup fix) | failed | — |
+| 2026-12-14 | rd-trl-baseline | run-20261214T174656Z-15037d22f4 | RD released PPO (TRL 0.8.6) smoke: Qwen2.5-3B, 16 q x 2 epochs, 16-q eval | ok | — |

@@ -1,0 +1,307 @@
+ids: 16 train, 16 eval
+=== train seed 1 start 2026-12-14T09:46:57-08:00 on NVIDIA GeForce RTX 4090
+The cache for model files in Transformers v4.22.0 has been updated. Migrating your old cache. This is a one-time only operation. You can interrupt this and resume the migration later on by calling `transformers.utils.move_cache()`.
+
+0it [00:00, ?it/s]
+0it [00:00, ?it/s]
+/home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/unsloth/__init__.py:34: UserWarning: Unsloth: 'CUDA_VISIBLE_DEVICES' is currently GPU-c758e32a-603a-ca7d-be55-092bfc96fc25 
+Unsloth currently does not support multi GPU setups - but we are working on it!
+Multiple CUDA devices detected but we require a single device.
+We will override CUDA_VISIBLE_DEVICES to first device: GPU-c758e32a-603a-ca7d-be55-092bfc96fc25.
+  warnings.warn(
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2025.1.5: Fast Qwen2 patching. Transformers: 4.48.0.
+   \\   /|    GPU: NVIDIA GeForce RTX 4090. Max memory: 23.597 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.5.1+cu124. CUDA: 8.9. CUDA Toolkit: 12.4. Triton: 3.1.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.29.post1. FA2 = False]
+ "-____-"     Free Apache license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Unsloth 2025.1.5 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+WARNING:root:The `device_map` argument is not provided. We will override the device_map argument. to set the entire model on the current device. If you want to set the model on multiple devices, please provide a custom `device_map` argument.
+
+Downloading data:   0%|          | 0/47 [00:00<?, ?files/s]
+Downloading data:   2%|▏         | 1/47 [00:00<00:11,  4.16files/s]
+Downloading data: 100%|██████████| 47/47 [00:00<00:00, 191.93files/s]
+
+Generating train split:   0%|          | 0/87622 [00:00<?, ? examples/s]
+Generating train split:   1%|          | 1000/87622 [00:00<00:42, 2023.85 examples/s]
+Generating train split:   3%|▎         | 2865/87622 [00:01<00:31, 2680.75 examples/s]
+Generating train split:   5%|▌         | 4730/87622 [00:01<00:28, 2944.54 examples/s]
+Generating train split:   8%|▊         | 6595/87622 [00:02<00:26, 3082.24 examples/s]
+Generating train split:  10%|▉         | 8460/87622 [00:02<00:23, 3420.30 examples/s]
+Generating train split:  12%|█▏        | 10325/87622 [00:03<00:21, 3588.36 examples/s]
+Generating train split:  14%|█▍        | 12190/87622 [00:03<00:21, 3591.23 examples/s]
+Generating train split:  16%|█▌        | 14055/87622 [00:04<00:20, 3572.51 examples/s]
+Generating train split:  18%|█▊        | 15920/87622 [00:04<00:19, 3626.44 examples/s]
+Generating train split:  20%|██        | 17785/87622 [00:05<00:19, 3641.26 examples/s]
+Generating train split:  22%|██▏       | 19650/87622 [00:06<00:23, 2865.90 examples/s]
+Generating train split:  25%|██▍       | 21515/87622 [00:07<00:27, 2445.15 examples/s]
+Generating train split:  27%|██▋       | 23380/87622 [00:08<00:27, 2374.74 examples/s]
+Generating train split:  29%|██▉       | 25245/87622 [00:08<00:26, 2340.91 examples/s]
+Generating train split:  31%|███       | 27110/87622 [00:09<00:24, 2445.02 examples/s]
+Generating train split:  33%|███▎      | 28974/87622 [00:10<00:23, 2495.38 examples/s]
+Generating train split:  35%|███▌      | 30838/87622 [00:11<00:23, 2440.66 examples/s]
+Generating train split:  37%|███▋      | 32702/87622 [00:11<00:23, 2384.65 examples/s]
+Generating train split:  39%|███▉      | 34566/87622 [00:12<00:21, 2456.78 examples/s]
+Generating train split:  42%|████▏     | 36430/87622 [00:13<00:20, 2480.74 examples/s]
+Generating train split:  44%|████▎     | 38294/87622 [00:14<00:19, 2548.70 examples/s]
+Generating train split:  46%|████▌     | 40158/87622 [00:14<00:17, 2702.99 examples/s]
+Generating train split:  48%|████▊     | 42022/87622 [00:15<00:14, 3067.44 examples/s]
+Generating train split:  50%|█████     | 43886/87622 [00:15<00:13, 3240.20 examples/s]
+Generating train split:  52%|█████▏    | 45750/87622 [00:16<00:12, 3244.01 examples/s]
+Generating train split:  54%|█████▍    | 47614/87622 [00:16<00:12, 3215.43 examples/s]
+Generating train split:  56%|█████▋    | 49478/87622 [00:17<00:12, 3144.35 examples/s]
+Generating train split:  59%|█████▊    | 51342/87622 [00:17<00:11, 3124.43 examples/s]
+Generating train split:  61%|██████    | 53206/87622 [00:18<00:11, 3040.99 examples/s]
+Generating train split:  63%|██████▎   | 55070/87622 [00:19<00:10, 2982.38 examples/s]
+Generating train split:  65%|██████▍   | 56934/87622 [00:19<00:10, 2987.69 examples/s]
+Generating train split:  67%|██████▋   | 58798/87622 [00:20<00:09, 3124.17 examples/s]
+Generating train split:  69%|██████▉   | 60662/87622 [00:20<00:08, 3098.86 examples/s]
+Generating train split:  71%|███████▏  | 62526/87622 [00:21<00:08, 3110.54 examples/s]
+Generating train split:  73%|███████▎  | 64390/87622 [00:22<00:08, 2758.07 examples/s]
+Generating train split:  76%|███████▌  | 66254/87622 [00:23<00:08, 2568.07 examples/s]
+Generating train split:  78%|███████▊  | 68118/87622 [00:23<00:07, 2753.30 examples/s]
+Generating train split:  80%|███████▉  | 69982/87622 [00:24<00:06, 2908.20 examples/s]
+Generating train split:  82%|████████▏ | 71846/87622 [00:24<00:05, 3051.36 examples/s]
+Generating train split:  84%|████████▍ | 73710/87622 [00:25<00:04, 2981.43 examples/s]
+Generating train split:  86%|████████▋ | 75574/87622 [00:26<00:04, 2981.13 examples/s]
+Generating train split:  88%|████████▊ | 77438/87622 [00:26<00:03, 3056.09 examples/s]
+Generating train split:  91%|█████████ | 79302/87622 [00:27<00:02, 3414.83 examples/s]
+Generating train split:  93%|█████████▎| 81166/87622 [00:27<00:01, 3670.55 examples/s]
+Generating train split:  95%|█████████▍| 83030/87622 [00:28<00:01, 3876.08 examples/s]
+Generating train split:  97%|█████████▋| 84894/87622 [00:28<00:00, 3213.45 examples/s]
+Generating train split:  99%|█████████▉| 86758/87622 [00:29<00:00, 2750.12 examples/s]
+Generating train split: 100%|██████████| 87622/87622 [00:29<00:00, 2941.19 examples/s]
+
+Generating validation split:   0%|          | 0/11313 [00:00<?, ? examples/s]
+Generating validation split:   9%|▉         | 1000/11313 [00:00<00:04, 2314.76 examples/s]
+Generating validation split:  23%|██▎       | 2617/11313 [00:01<00:03, 2549.64 examples/s]
+Generating validation split:  37%|███▋      | 4233/11313 [00:01<00:03, 2282.70 examples/s]
+Generating validation split:  52%|█████▏    | 5849/11313 [00:02<00:02, 2591.97 examples/s]
+Generating validation split:  66%|██████▌   | 7465/11313 [00:02<00:01, 2763.88 examples/s]
+Generating validation split:  80%|████████  | 9081/11313 [00:03<00:00, 2812.91 examples/s]
+Generating validation split:  95%|█████████▍| 10697/11313 [00:03<00:00, 2976.17 examples/s]
+Generating validation split: 100%|██████████| 11313/11313 [00:03<00:00, 2891.78 examples/s]
+
+Generating test split:   0%|          | 0/10832 [00:00<?, ? examples/s]
+Generating test split:   9%|▉         | 1000/10832 [00:00<00:04, 2134.91 examples/s]
+Generating test split:  26%|██▌       | 2806/10832 [00:01<00:03, 2312.86 examples/s]
+Generating test split:  43%|████▎     | 4612/10832 [00:01<00:02, 2500.68 examples/s]
+Generating test split:  59%|█████▉    | 6417/10832 [00:02<00:01, 2778.49 examples/s]
+Generating test split:  76%|███████▌  | 8222/10832 [00:03<00:00, 2682.73 examples/s]
+Generating test split:  93%|█████████▎| 10027/10832 [00:03<00:00, 2801.21 examples/s]
+Generating test split: 100%|██████████| 10832/10832 [00:03<00:00, 2867.02 examples/s]
+
+Filter:   0%|          | 0/87622 [00:00<?, ? examples/s]
+Filter:   1%|          | 1000/87622 [00:00<00:21, 4057.55 examples/s]
+Filter:   2%|▏         | 2000/87622 [00:00<00:19, 4366.07 examples/s]
+Filter:   3%|▎         | 3000/87622 [00:00<00:20, 4191.21 examples/s]
+Filter:   5%|▍         | 4000/87622 [00:00<00:20, 4110.95 examples/s]
+Filter:   6%|▌         | 5000/87622 [00:01<00:19, 4207.18 examples/s]
+Filter:   7%|▋         | 6000/87622 [00:01<00:19, 4286.34 examples/s]
+Filter:   8%|▊         | 7000/87622 [00:01<00:18, 4345.04 examples/s]
+Filter:   9%|▉         | 8000/87622 [00:01<00:18, 4416.51 examples/s]
+Filter:  10%|█         | 9000/87622 [00:02<00:17, 4521.02 examples/s]
+Filter:  11%|█▏        | 10000/87622 [00:02<00:17, 4523.36 examples/s]
+Filter:  13%|█▎        | 11000/87622 [00:02<00:16, 4550.32 examples/s]
+Filter:  14%|█▎        | 12000/87622 [00:02<00:16, 4495.22 examples/s]
+Filter:  15%|█▍        | 13000/87622 [00:02<00:16, 4476.60 examples/s]
+Filter:  16%|█▌        | 14000/87622 [00:03<00:16, 4384.57 examples/s]
+Filter:  17%|█▋        | 15000/87622 [00:03<00:21, 3383.04 examples/s]
+Filter:  18%|█▊        | 16000/87622 [00:03<00:19, 3643.63 examples/s]
+Filter:  19%|█▉        | 17000/87622 [00:04<00:18, 3853.28 examples/s]
+Filter:  21%|██        | 18000/87622 [00:04<00:16, 4105.38 examples/s]
+Filter:  22%|██▏       | 19000/87622 [00:04<00:16, 4198.24 examples/s]
+Filter:  23%|██▎       | 20000/87622 [00:04<00:19, 3450.47 examples/s]
+Filter:  24%|██▍       | 21000/87622 [00:05<00:20, 3213.14 examples/s]
+Filter:  25%|██▌       | 22000/87622 [00:05<00:21, 3031.01 examples/s]
+Filter:  26%|██▌       | 23000/87622 [00:05<00:21, 3064.71 examples/s]
+Filter:  27%|██▋       | 24000/87622 [00:06<00:21, 3003.80 examples/s]
+Filter:  29%|██▊       | 25000/87622 [00:06<00:20, 3039.68 examples/s]
+Filter:  30%|██▉       | 26000/87622 [00:07<00:20, 2975.30 examples/s]
+Filter:  31%|███       | 27000/87622 [00:07<00:19, 3055.16 examples/s]
+Filter:  32%|███▏      | 28000/87622 [00:07<00:18, 3236.33 examples/s]
+Filter:  33%|███▎      | 29000/87622 [00:07<00:17, 3393.35 examples/s]
+Filter:  34%|███▍      | 30000/87622 [00:08<00:17, 3205.57 examples/s]
+Filter:  35%|███▌      | 31000/87622 [00:08<00:18, 3130.09 examples/s]
+Filter:  37%|███▋      | 32000/87622 [00:08<00:18, 3034.27 examples/s]
+Filter:  38%|███▊      | 33000/87622 [00:09<00:21, 2529.59 examples/s]
+Filter:  39%|███▉      | 34000/87622 [00:09<00:19, 2681.67 examples/s]
+Filter:  40%|███▉      | 35000/87622 [00:10<00:17, 2961.62 examples/s]
+Filter:  41%|████      | 36000/87622 [00:10<00:16, 3048.18 examples/s]
+Filter:  42%|████▏     | 37000/87622 [00:10<00:16, 3092.13 examples/s]
+Filter:  43%|████▎     | 38000/87622 [00:10<00:15, 3198.48 examples/s]
+Filter:  45%|████▍     | 39000/87622 [00:11<00:14, 3329.30 examples/s]
+Filter:  46%|████▌     | 40000/87622 [00:11<00:12, 3749.80 examples/s]
+Filter:  47%|████▋     | 41000/87622 [00:11<00:11, 4200.75 examples/s]
+Filter:  48%|████▊     | 42000/87622 [00:11<00:09, 4649.86 examples/s]
+Filter:  49%|████▉     | 43000/87622 [00:11<00:08, 5084.57 examples/s]
+Filter:  50%|█████     | 44000/87622 [00:12<00:08, 5121.73 examples/s]
+Filter:  51%|█████▏    | 45000/87622 [00:12<00:08, 5326.37 examples/s]
+Filter:  52%|█████▏    | 46000/87622 [00:12<00:07, 5412.97 examples/s]
+Filter:  54%|█████▎    | 47000/87622 [00:12<00:07, 5486.52 examples/s]
+Filter:  55%|█████▍    | 48000/87622 [00:12<00:06, 5688.14 examples/s]
+Filter:  56%|█████▌    | 49000/87622 [00:12<00:06, 5706.52 examples/s]
+Filter:  57%|█████▋    | 50000/87622 [00:13<00:09, 3932.74 examples/s]
+Filter:  58%|█████▊    | 51000/87622 [00:13<00:08, 4107.90 examples/s]
+Filter:  59%|█████▉    | 52000/87622 [00:13<00:08, 4203.09 examples/s]
+Filter:  60%|██████    | 53000/87622 [00:14<00:08, 4313.70 examples/s]
+Filter:  62%|██████▏   | 54000/87622 [00:14<00:07, 4342.37 examples/s]
+Filter:  63%|██████▎   | 55000/87622 [00:14<00:07, 4289.50 examples/s]
+Filter:  64%|██████▍   | 56000/87622 [00:14<00:07, 4230.31 examples/s]
+Filter:  65%|██████▌   | 57000/87622 [00:14<00:07, 4233.51 examples/s]
+Filter:  66%|██████▌   | 58000/87622 [00:15<00:06, 4232.24 examples/s]
+Filter:  67%|██████▋   | 59000/87622 [00:15<00:06, 4173.39 examples/s]
+Filter:  68%|██████▊   | 60000/87622 [00:15<00:06, 4247.66 examples/s]
+Filter:  70%|██████▉   | 61000/87622 [00:15<00:06, 4182.58 examples/s]
+Filter:  71%|███████   | 62000/87622 [00:16<00:06, 4170.96 examples/s]
+Filter:  72%|███████▏  | 63000/87622 [00:16<00:05, 4164.15 examples/s]
+Filter:  73%|███████▎  | 64000/87622 [00:16<00:05, 4172.78 examples/s]
+Filter:  74%|███████▍  | 65000/87622 [00:16<00:05, 3783.87 examples/s]
+Filter:  75%|███████▌  | 66000/87622 [00:17<00:08, 2686.57 examples/s]
+Filter:  76%|███████▋  | 67000/87622 [00:17<00:07, 2903.79 examples/s]
+Filter:  78%|███████▊  | 68000/87622 [00:18<00:06, 3183.24 examples/s]
+Filter:  79%|███████▊  | 69000/87622 [00:18<00:05, 3363.50 examples/s]
+Filter:  80%|███████▉  | 70000/87622 [00:18<00:04, 3624.48 examples/s]
+Filter:  81%|████████  | 71000/87622 [00:18<00:04, 3748.64 examples/s]
+Filter:  82%|████████▏ | 72000/87622 [00:19<00:03, 3956.60 examples/s]
+Filter:  83%|████████▎ | 73000/87622 [00:19<00:03, 4581.98 examples/s]
+Filter:  84%|████████▍ | 74000/87622 [00:19<00:02, 5387.53 examples/s]
+Filter:  86%|████████▌ | 75000/87622 [00:19<00:02, 6167.93 examples/s]
+Filter:  87%|████████▋ | 76000/87622 [00:19<00:01, 6679.81 examples/s]
+Filter:  88%|████████▊ | 77000/87622 [00:19<00:01, 7160.34 examples/s]
+Filter:  89%|████████▉ | 78000/87622 [00:19<00:01, 7756.78 examples/s]
+Filter:  91%|█████████▏| 80000/87622 [00:19<00:00, 8970.35 examples/s]
+Filter:  94%|█████████▎| 82000/87622 [00:20<00:00, 9596.18 examples/s]
+Filter:  96%|█████████▌| 84000/87622 [00:20<00:00, 7047.82 examples/s]
+Filter:  97%|█████████▋| 85000/87622 [00:20<00:00, 7188.01 examples/s]
+Filter:  98%|█████████▊| 86000/87622 [00:20<00:00, 7384.31 examples/s]
+Filter:  99%|█████████▉| 87000/87622 [00:20<00:00, 7439.92 examples/s]
+Filter: 100%|██████████| 87622/87622 [00:21<00:00, 4170.76 examples/s]
+
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]
+Map: 100%|██████████| 16/16 [00:00<00:00, 1910.03 examples/s]
+
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]
+Map: 100%|██████████| 16/16 [00:00<00:00, 2286.81 examples/s]
+
+Filter:   0%|          | 0/11313 [00:00<?, ? examples/s]
+Filter:   9%|▉         | 1000/11313 [00:00<00:01, 8897.91 examples/s]
+Filter:  18%|█▊        | 2000/11313 [00:00<00:01, 8990.39 examples/s]
+Filter:  27%|██▋       | 3000/11313 [00:00<00:00, 8613.65 examples/s]
+Filter:  35%|███▌      | 4000/11313 [00:00<00:00, 8179.56 examples/s]
+Filter:  44%|████▍     | 5000/11313 [00:00<00:00, 7768.43 examples/s]
+Filter:  53%|█████▎    | 6000/11313 [00:00<00:00, 8172.35 examples/s]
+Filter:  62%|██████▏   | 7000/11313 [00:00<00:00, 8395.19 examples/s]
+Filter:  71%|███████   | 8000/11313 [00:00<00:00, 8485.56 examples/s]
+Filter:  80%|███████▉  | 9000/11313 [00:01<00:00, 8413.06 examples/s]
+Filter:  88%|████████▊ | 10000/11313 [00:01<00:00, 8567.86 examples/s]
+Filter:  97%|█████████▋| 11000/11313 [00:01<00:00, 8952.65 examples/s]
+Filter: 100%|██████████| 11313/11313 [00:01<00:00, 8500.00 examples/s]
+
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]
+Map: 100%|██████████| 16/16 [00:00<00:00, 4159.21 examples/s]
+
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]
+Map: 100%|██████████| 16/16 [00:00<00:00, 2596.79 examples/s]
+In file included from /home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/Python.h:12,
+                 from /tmp/tmpbob2e749/main.c:5:
+/home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/pyconfig.h:1796:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1796 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpbob2e749/main.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/Python.h:12,
+                 from /tmp/tmpq0dakqnm/main.c:4:
+/home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/pyconfig.h:1796:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1796 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpq0dakqnm/main.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/Python.h:12,
+                 from /tmp/tmpvrx02ag7/main.c:4:
+/home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/pyconfig.h:1796:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1796 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpvrx02ag7/main.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/Python.h:12,
+                 from /tmp/tmp2iydu4fr/main.c:4:
+/home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/pyconfig.h:1796:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1796 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmp2iydu4fr/main.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+In file included from /home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/Python.h:12,
+                 from /tmp/tmpsztzoutb/main.c:4:
+/home/rrenaud/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11/pyconfig.h:1796:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1796 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpsztzoutb/main.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+Finished epoch 0. Average reward: -7.190035386451944
+Finished epoch 1. Average reward: -7.762891686774516
+Finished Training!
+Best avg reward -7.190035386451944 in epoch 0
+=== train exit 0 2026-12-14T09:49:31-08:00
+/home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/unsloth/__init__.py:34: UserWarning: Unsloth: 'CUDA_VISIBLE_DEVICES' is currently GPU-c758e32a-603a-ca7d-be55-092bfc96fc25 
+Unsloth currently does not support multi GPU setups - but we are working on it!
+Multiple CUDA devices detected but we require a single device.
+We will override CUDA_VISIBLE_DEVICES to first device: GPU-c758e32a-603a-ca7d-be55-092bfc96fc25.
+  warnings.warn(
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2025.1.5: Fast Qwen2 patching. Transformers: 4.48.0.
+   \\   /|    GPU: NVIDIA GeForce RTX 4090. Max memory: 23.597 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.5.1+cu124. CUDA: 8.9. CUDA Toolkit: 12.4. Triton: 3.1.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.29.post1. FA2 = False]
+ "-____-"     Free Apache license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+
+Downloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Downloading shards:  50%|█████     | 1/2 [00:36<00:36, 36.46s/it]
+Downloading shards: 100%|██████████| 2/2 [00:57<00:00, 27.63s/it]
+Downloading shards: 100%|██████████| 2/2 [00:57<00:00, 28.96s/it]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  2.36it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.69it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.63it/s]
+unsloth/qwen2.5-3b-instruct does not have a padding token! Will use pad_token = <|vision_pad|>.
+Unsloth 2025.1.5 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]
+Map: 100%|██████████| 16/16 [00:00<00:00, 2465.52 examples/s]
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [00:00<00:00,  1.04it/s]
+100%|██████████| 1/1 [00:00<00:00,  1.04it/s]
+{"model": "/data/gpuq-runs/rrenaud/rd-trl-baseline/run-20261214T174656Z-15037d22f4/checkpoints/ppo-s1/model_finetuned_epoch2", "n": 16, "wrong_format_rate": 0.0, "ece": 0.5562499761581421, "accuracy": 0.4375, "auroc": 0.5555555555555556, "brier": 0.550625}
+=== eval exit 0 2026-12-14T09:50:42-08:00: /data/gpuq-runs/rrenaud/rd-trl-baseline/run-20261214T174656Z-15037d22f4/checkpoints/ppo-s1/model_finetuned_epoch2
+SUMMARY {"steps": 4, "sec_per_step": 11.196714043617249, "wall_sec_per_step": 12.072322309017181, "n": 16, "ece": 0.5562499761581421, "auroc": 0.5555555555555556, "brier": 0.550625, "accuracy": 0.4375, "wrong_format_rate": 0.0}

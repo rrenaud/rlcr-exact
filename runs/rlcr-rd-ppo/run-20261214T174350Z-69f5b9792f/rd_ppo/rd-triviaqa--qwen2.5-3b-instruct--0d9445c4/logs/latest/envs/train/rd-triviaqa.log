@@ -1,0 +1,40 @@
+09:44:03    INFO Started sample server store=http://127.0.0.1:46731 address=ipc:///tmp/prl-sample-server-w3tthzn0/socket
+09:44:03    INFO Started env worker pool address=tcp://127.0.0.1:43463 pool=elastic workers=1 max_workers=inf multiplex=128
+09:44:05    INFO Started env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-oziwhn6s/0
+09:44:05    INFO Started interception server url=http://127.0.0.1:40805
+09:44:05    INFO Grew interception pool to 1 server(s) multiplex=32
+09:44:42    INFO [c34a0581] Starting episode env=rd-triviaqa idx=0
+09:44:42 WARNING [c34a0581] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
+09:44:42    INFO [0eda489a] Starting episode env=rd-triviaqa idx=0
+09:44:42    INFO [8fbcb3a6] Starting episode env=rd-triviaqa idx=0
+09:44:42    INFO [a8755de2] Starting episode env=rd-triviaqa idx=0
+09:44:45    INFO Grew renderer pool to 1 renderer(s) multiplex=256
+09:44:45    INFO [8fbcb3a6/1162b003 agent] Finished rollout in 2.8s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=0ms setup=195ms agent=2.6s finalize=0ms score=1ms teardown=1ms)
+09:44:45    INFO [8fbcb3a6] Finished episode in 2.8s rollouts=1 failed=0
+09:44:45    INFO [c34a0581/980b1e92 agent] Finished rollout in 3.0s stop=agent_completed turns=1 branches=1 reward=12.500 rewards=(rd_reward=12.500) metrics=(correct=1 format_ok=1 confidence=1) tokens=(input=154 output=11) timing=(boot=1ms setup=199ms agent=2.8s finalize=0ms score=1ms teardown=1ms)
+09:44:45    INFO [c34a0581] Finished episode in 3.0s rollouts=1 failed=0
+09:44:45    INFO [0eda489a/bc8ad75d agent] Finished rollout in 3.0s stop=agent_completed turns=1 branches=1 reward=6.516 rewards=(rd_reward=6.516) metrics=(correct=0 format_ok=1 confidence=0.7) tokens=(input=154 output=11) timing=(boot=0ms setup=196ms agent=2.8s finalize=0ms score=1ms teardown=3ms)
+09:44:45    INFO [0eda489a] Finished episode in 3.0s rollouts=1 failed=0
+09:44:45    INFO [a8755de2/740ce6d0 agent] Finished rollout in 3.0s stop=agent_completed turns=1 branches=1 reward=-10.003 rewards=(rd_reward=-10.003) metrics=(correct=0 format_ok=1 confidence=1) tokens=(input=154 output=12) timing=(boot=0ms setup=195ms agent=2.8s finalize=0ms score=1ms teardown=6ms)
+09:44:45    INFO [a8755de2] Finished episode in 3.0s rollouts=1 failed=0
+W1214 09:44:45.819000 3956830 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1214 09:44:45.819000 3956830 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1214 09:44:45.820000 3956830 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1214 09:44:46.397000 3956830 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1214 09:44:46.414000 3956830 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+09:44:47    INFO [7da11473] Starting episode env=rd-triviaqa idx=1
+09:44:47    INFO [dfe1431a] Starting episode env=rd-triviaqa idx=1
+09:44:47    INFO [2dcf95ae] Starting episode env=rd-triviaqa idx=1
+09:44:47    INFO [825fa1eb] Starting episode env=rd-triviaqa idx=1
+09:44:47    INFO [a5c6d1d5] Starting episode env=rd-triviaqa idx=2
+09:44:47    INFO [131e87a1] Starting episode env=rd-triviaqa idx=2
+09:44:47    INFO [a5c6d1d5/f56946f1 agent] Cancelled the streamed turn after 116ms
+09:44:47    INFO [7da11473/4ff06512 agent] Cancelled the streamed turn after 118ms
+09:44:47    INFO [2dcf95ae/42a9ffe3 agent] Cancelled the streamed turn after 122ms
+09:44:47    INFO [825fa1eb/442c9f15 agent] Cancelled the streamed turn after 118ms
+09:44:47    INFO [131e87a1/17ee997a agent] Cancelled the streamed turn after 99ms
+09:44:47    INFO [dfe1431a/1ed22a35 agent] Cancelled the streamed turn after 121ms
+09:44:47    INFO Stopped env worker taskset=rd-triviaqa address=ipc:///tmp/prl-env-pool-oziwhn6s/0
+09:44:47    INFO Stopped interception server url=http://127.0.0.1:40805
+09:44:48    INFO The sample server stopped; stopping the env worker pool
+09:44:49    INFO Stopped env worker pool address=tcp://127.0.0.1:43463

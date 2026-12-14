@@ -1,0 +1,37 @@
+DEBUG: Server startup function called
+DEBUG: Initializing logging
+DEBUG: Logging initialized
+DEBUG: Initializing Prometheus metrics
+DEBUG: Prometheus metrics initialized
+[2m2026-12-14 17:44:13[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1364:[0m Starting router on 0.0.0.0:8000 | mode: Regular { worker_urls: ["http://localhost:8100"] } | policy: StickyLeastLoaded | kv_connector: Nixl | max_payload: 512MB
+DEBUG: Creating HTTP client
+DEBUG: HTTP client created
+DEBUG: Creating AppContext
+[2m2026-12-14 17:44:13[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m233:[0m SLL: session expiration 7200s, active window 7200s, rebalance ratio 0
+DEBUG: AppContext created
+[2m2026-12-14 17:44:13[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1462:[0m Single router mode (enable_igw=false)
+[2m2026-12-14 17:44:13[0m [32m INFO[0m [2mvllm_router_rs::routers::http::router[0m[2m:[0m [2msrc/routers/http/router.rs[0m[2m:[0m[2m304:[0m Waiting for 1 unique hosts (representing 1 workers) to become healthy (timeout: 4200s)
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::routers::http::router[0m[2m:[0m [2msrc/routers/http/router.rs[0m[2m:[0m[2m374:[0m 1 out of 1 unique hosts are healthy (representing 1 workers)
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::routers::http::router[0m[2m:[0m [2msrc/routers/http/router.rs[0m[2m:[0m[2m143:[0m Discovered model 'Qwen/Qwen2.5-3B-Instruct-base' on worker http://localhost:8100
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::policies::registry[0m[2m:[0m [2msrc/policies/registry.rs[0m[2m:[0m[2m84:[0m Assigning policy sticky_least_loaded to new model Qwen/Qwen2.5-3B-Instruct-base
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1474:[0m Started health checker for workers with 20s interval
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1489:[0m Started request queue with size: 100, timeout: 60s
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1525:[0m Router ready | workers: ["http://localhost:8100"]
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::middleware[0m[2m:[0m [2msrc/middleware.rs[0m[2m:[0m[2m421:[0m Starting concurrency queue processor
+[2m2026-12-14 17:44:41[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1554:[0m Starting server on 0.0.0.0:8000
+[2m2026-12-14 17:44:45[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '980b1e9238f84967854decf94936e1ce' -> replica 'http://localhost:8100' (active sessions on replica: 1)
+[2m2026-12-14 17:44:45[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '1162b00362e24349b90fa58ecbbac662' -> replica 'http://localhost:8100' (active sessions on replica: 2)
+[2m2026-12-14 17:44:45[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '740ce6d0df784141aece2e1c15ed62a2' -> replica 'http://localhost:8100' (active sessions on replica: 3)
+[2m2026-12-14 17:44:45[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session 'bc8ad75dc0b644ebb0bb9d97fe73dcac' -> replica 'http://localhost:8100' (active sessions on replica: 4)
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m668:[0m SLL: finished session '980b1e9238f84967854decf94936e1ce' on replica 'http://localhost:8100'
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m668:[0m SLL: finished session '1162b00362e24349b90fa58ecbbac662' on replica 'http://localhost:8100'
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m668:[0m SLL: finished session 'bc8ad75dc0b644ebb0bb9d97fe73dcac' on replica 'http://localhost:8100'
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m668:[0m SLL: finished session '740ce6d0df784141aece2e1c15ed62a2' on replica 'http://localhost:8100'
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '42a9ffe3aa954cd9acc453b9e136004b' -> replica 'http://localhost:8100' (active sessions on replica: 1)
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '1ed22a35aefa4b73a3c7b5163fa3a390' -> replica 'http://localhost:8100' (active sessions on replica: 2)
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '4ff065125dc8464bb1f42fbe5f4fec58' -> replica 'http://localhost:8100' (active sessions on replica: 3)
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '442c9f1515184b72852402bb4af46198' -> replica 'http://localhost:8100' (active sessions on replica: 4)
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session 'f56946f14a7c4608a89ec77593295945' -> replica 'http://localhost:8100' (active sessions on replica: 5)
+[2m2026-12-14 17:44:47[0m [32m INFO[0m [2mvllm_router_rs::policies::sticky_least_loaded[0m[2m:[0m [2msrc/policies/sticky_least_loaded.rs[0m[2m:[0m[2m614:[0m SLL: new session '17ee997a12514ae88002173c67d46bec' -> replica 'http://localhost:8100' (active sessions on replica: 6)
+[2m2026-12-14 17:44:50[0m [32m INFO[0m [2mvllm_router_rs::server[0m[2m:[0m [2msrc/server.rs[0m[2m:[0m[2m1587:[0m Received terminate signal, starting graceful shutdown
+[2m2026-12-14 17:44:50[0m [33m WARN[0m [2mvllm_router_rs::middleware[0m[2m:[0m [2msrc/middleware.rs[0m[2m:[0m[2m461:[0m Concurrency queue processor shutting down
