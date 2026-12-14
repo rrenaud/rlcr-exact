@@ -526,3 +526,4 @@
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T174743Z-b714f2d0a2 | prime-rl PPO port: smoke with CUDA_LAUNCH_BLOCKING + NCCL debug (diagnose NCCL abort) | failed | — |
 | 2026-12-14 | rd-trl-baseline | run-20261214T175104Z-cb0aa63a6f | RD released PPO (TRL 0.8.6 + value head), Qwen2.5-3B, 1024 q x 2 epochs (256 steps) + released eval on 512, seed 1 | ok | — |
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T175356Z-30a0b5e96a | prime-rl PPO port: smoke (record pass as warmup: zero-loss backward) | failed | — |
+| 2026-12-14 | rd-trl-baseline | run-20261214T184245Z-711e238a4a | RD released PPO (TRL 0.8.6 + value head), Qwen2.5-3B, 1024 q x 2 epochs (256 steps) + released eval on 512, seed 2 | ok | — |
