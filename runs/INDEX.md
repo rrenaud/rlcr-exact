@@ -531,3 +531,4 @@
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T184615Z-288bf1b97f | prime-rl PPO port: smoke (targets from the first pass, no extra pass) | failed | — |
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T202315Z-1d06f28904 | prime-rl PPO port: smoke (clean_exit decorator fixed) | ok | — |
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T202623Z-6b5dd02ab7 | prime-rl PPO port: smoke (last-pass ratio logging) | ok | — |
+| 2026-12-14 | rlcr-stage-D | run-20261213T171142Z-f01ccce2c0 | [beast] Stage D: B2 exact (lr 2.4e-4 W 0.0054 s202) r4 L14-27, 16 q x 8 x 600 on the 20k fresh pool (one pass, 0.48 of pool); pairs with Stage B ea42ced708 | ok | step600 0.167 / 0.830 |

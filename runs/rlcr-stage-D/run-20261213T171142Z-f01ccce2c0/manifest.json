@@ -1,0 +1,74 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "RLCR_DATA=/home/rrenaud/prune-data/gpuq-runs/rrenaud",
+    "VLLM_PY=/home/rrenaud/envs/vllm-rocm/bin/python",
+    "HF_HUB_CACHE=/home/rrenaud/.cache/huggingface/hub",
+    "PYTHONPATH=src",
+    "EXTRA_ARGS=--train-questions /home/rrenaud/rlcr-data/hotpot_pool/questions_fresh20k.jsonl",
+    "/bin/bash",
+    "scripts/prereg_run.sh",
+    "B2",
+    "exact"
+  ],
+  "cwd": "/home/rrenaud/rlcr-continue",
+  "description": "Stage D: B2 exact (lr 2.4e-4 W 0.0054 s202) r4 L14-27, 16 q x 8 x 600 on the 20k fresh pool (one pass, 0.48 of pool); pairs with Stage B ea42ced708",
+  "ended_at": "2026-12-14T20:44:29+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 4785,
+      "run_id": "run-20261213T171142Z-f01ccce2c0",
+      "timestamp": "2026-12-13T17:11:42+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4811,
+      "run_id": "run-20261213T171142Z-f01ccce2c0",
+      "timestamp": "2026-12-14T07:00:45+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4812,
+      "run_id": "run-20261213T171142Z-f01ccce2c0",
+      "timestamp": "2026-12-14T20:44:29+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-14T21:00:45+00:00",
+  "expected_seconds": 50400.0,
+  "experiment_id": "rlcr-stage-D",
+  "heartbeat_at": "2026-12-14T20:44:28+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "b02083e05c6b19450c170d8f9136680fc02b0eb9",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-stage-D/run-20261213T171142Z-f01ccce2c0",
+  "run_id": "run-20261213T171142Z-f01ccce2c0",
+  "seq": 1453,
+  "service_result": "success",
+  "started_at": "2026-12-14T07:00:45+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-13T17:11:42+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261213T171142Z-f01ccce2c0.service",
+  "username": "rrenaud"
+}
