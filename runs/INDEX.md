@@ -523,3 +523,4 @@
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T174350Z-69f5b9792f | prime-rl PPO+value head port (Rewarding Doubt baseline): smoke, 3 tiny steps | failed | — |
 | 2026-12-14 | rlcr-rd-ppo | run-20261214T174536Z-ca8b20ed5d | prime-rl PPO+value head port: smoke retry (warmup fix) | failed | — |
 | 2026-12-14 | rd-trl-baseline | run-20261214T174656Z-15037d22f4 | RD released PPO (TRL 0.8.6) smoke: Qwen2.5-3B, 16 q x 2 epochs, 16-q eval | ok | — |
+| 2026-12-14 | rlcr-rd-ppo | run-20261214T174743Z-b714f2d0a2 | prime-rl PPO port: smoke with CUDA_LAUNCH_BLOCKING + NCCL debug (diagnose NCCL abort) | failed | — |
