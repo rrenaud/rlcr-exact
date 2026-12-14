@@ -67,6 +67,9 @@ ap.add_argument("--lam", type=float, default=1.0, help="rlec_rlcr: weight of the
 ap.add_argument("--gamma", type=float, default=0.0, help="rlec_rlcr knob: correctness bonus gamma*y added to every "
                 "row's reward whatever the decision, so the answer keeps a correctness signal when the model says IDK "
                 "(the confidence head still carries only the RLCR term)")
+ap.add_argument("--head-scale", type=float, default=1.0, help="rlec_rlcr exact knob: multiply the confidence-head "
+                "weights (not the reward) by this; 1 + 2 gamma / lam keeps the head's weight relative to the answer's "
+                "correctness weight (lam/2 + gamma) at its gamma = 0 ratio, since Adam normalises the shared LoRA update")
 ap.add_argument("--lam-scale", action="store_true", help="rlec_rlcr: also scale the RLCR term by (1-p)^b")
 ap.add_argument("--b", type=float, default=-1, help="rlec: fixed stability coefficient; < 0 = linear 0 -> 1 over --b-steps")
 ap.add_argument("--b-steps", type=int, default=0, help="rlec: steps of the b ramp (0 = --steps)")
@@ -83,6 +86,7 @@ sys.path.insert(0, a.rlcr)
 from reward_fns import accuracy_reward
 
 assert not (a.conf_format == "bits4" and a.arm == "exact"), "bits4 is sampled-only on Tinker"
+assert a.head_scale == 1.0 or (a.arm == "exact" and a.objective == "rlec_rlcr"), "--head-scale: exact rlec_rlcr only"
 assert a.objective == "rlcr" or ((a.arm == "sampled" or a.objective == "rlec_rlcr") and a.conf_format == "rlcr11" and not a.oracle), \
     "rlec objectives: rlcr11 format, no oracle; rlec is sampled-only (no confidence), rlec_rlcr takes either arm"
 RLEC_SYS = ("A conversation between User and Assistant. The user asks a question, and the Assistant solves it. The "
@@ -510,7 +514,7 @@ for step in range(start + 1, a.steps + 1):
                 data.append(datum(P, g["toks"][:cut], list(w / n_rows)))
             else:
                 r, first_w, branch, digit_w, path_w, d = g["terms"]
-                cs = g.get("cscale", 1.0)  # rlec_rlcr: the head carries only the (scaled) RLCR term
+                cs = g.get("cscale", 1.0) * a.head_scale  # rlec_rlcr: the head carries only the (scaled) RLCR term
                 first_w, path_w = first_w * cs, path_w * cs
                 digit_w = digit_w * cs if digit_w is not None else None
                 two_d = {cut: (FIRST, first_w / n_rows)}
