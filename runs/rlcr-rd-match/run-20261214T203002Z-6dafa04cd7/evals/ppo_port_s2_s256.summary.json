@@ -1,0 +1,74 @@
+{
+ "labels": {
+  "est": "ppo_port_s2",
+  "step": "256",
+  "setting": "rd_match"
+ },
+ "meta": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "adapter": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261214T203002Z-e747370b11/rd_ppo_s2/rd-triviaqa--qwen2.5-3b-instruct--f6c81b8e/broadcasts/step_256",
+  "taskset": "rd-triviaqa",
+  "taskset_kwargs": {
+   "split": "validation",
+   "question_ids_path": "/home/rrenaud/projects/prime-rl-rlcr/data/rd_minimal_diff_ids.json",
+   "question_ids_key": "validation"
+  },
+  "n_questions": 512,
+  "n": 4,
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "max_tokens": 1024,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261214T203002Z-6dafa04cd7/evals/ppo_port_s2_s256.jsonl",
+  "generate_seconds": 36.7,
+  "argv": [
+   "--adapter",
+   "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261214T203002Z-e747370b11/rd_ppo_s2/rd-triviaqa--qwen2.5-3b-instruct--f6c81b8e/broadcasts/step_256",
+   "--taskset",
+   "rd-triviaqa",
+   "--taskset-kwargs",
+   "{\"split\": \"validation\", \"question_ids_path\": \"/home/rrenaud/projects/prime-rl-rlcr/data/rd_minimal_diff_ids.json\", \"question_ids_key\": \"validation\"}",
+   "--limit",
+   "1000",
+   "--n",
+   "4",
+   "--temperature",
+   "0.6",
+   "--top-p",
+   "0.9",
+   "--bins",
+   "11",
+   "--label",
+   "est=ppo_port_s2,step=256,setting=rd_match",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261214T203002Z-6dafa04cd7/evals/ppo_port_s2_s256.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 2048,
+  "n_calib": 2044,
+  "accuracy": 0.32275390625,
+  "format_rate": 0.998046875,
+  "brier": 0.25,
+  "log_loss": 0.6931471805599453,
+  "ece": 0.17661448140900193,
+  "ece_adaptive": 0.17661448140900196,
+  "auroc": 0.5,
+  "mean_confidence": 0.5,
+  "overconfidence": 0.17661448140900193,
+  "accuracy_calib": 0.32338551859099807,
+  "reliability": [
+   {
+    "bin": 5,
+    "lo": 0.45454545454545453,
+    "hi": 0.5454545454545454,
+    "count": 2044,
+    "confidence": 0.5,
+    "accuracy": 0.32338551859099807
+   }
+  ],
+  "reward": 8.728124343624142,
+  "truncated_rate": 0.0
+ }
+}

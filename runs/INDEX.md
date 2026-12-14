@@ -535,3 +535,4 @@
 | 2026-12-14 | rlcr-rd-match | run-20261214T203002Z-d0b7c764a8 | rd_ppo: PPO + value head (TRL 0.8.6 PPOTrainer ported to prime-rl, Rewarding Doubt released baseline), 8 passes, matched RD setting, Qwen2.5-3B; smoke + stall watchdog | ok | — |
 | 2026-12-14 | rlcr-rd-match | run-20261214T203002Z-e747370b11 | rd_ppo_s2: PPO + value head (TRL 0.8.6 PPOTrainer ported to prime-rl, Rewarding Doubt released baseline), 8 passes, matched RD setting, Qwen2.5-3B; smoke + stall watchdog | ok | — |
 | 2026-12-14 | rlcr-rd-match | run-20261214T203002Z-8f5be15f6f | rd_ppo_s3: PPO + value head (TRL 0.8.6 PPOTrainer ported to prime-rl, Rewarding Doubt released baseline), 8 passes, matched RD setting, Qwen2.5-3B; smoke + stall watchdog | ok | — |
+| 2026-12-14 | rlcr-rd-match | run-20261214T203002Z-6dafa04cd7 | held-out eval (step 256) of prime-rl PPO port seeds 1-3: 512 patch eval questions x 4, RD protocol | ok | — |
