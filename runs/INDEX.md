@@ -516,3 +516,4 @@
 | 2026-12-14 | rlcr-rarefact | run-20261212T182539Z-d10adacf2e | on-policy gain G2 seed 0 (exact Stage B recipe + thinking; arms differ only in baseline): 300 steps x 16q x 8, grad-var /10; then free-run + gold-curve evals | ok | — |
 | 2026-12-14 | rlcr11-forced-answer | run-20261210T070216Z-b02726d22e | SMOKE forced rows + partial eval (12 steps) and ckpt partial eval | ok | — |
 | 2026-12-14 | rlcr-lrdecay-B | run-20261213T170449Z-f73b2eb137 | [beast] control: B2 exact s202 (Beast ea42ced708) continued 600->900 at constant lr 2.4e-4 (pairs with the lr/5 continuation); dev at 650..900 | failed | — |
+| 2026-12-14 | rlcr11-forced-answer | run-20261214T034953Z-94fe5fdd40 | SMOKE partial eval v2 on one ckpt | ok | — |
