@@ -34,3 +34,19 @@ checkpoint Brier/AUROC/acc, train args JSON) is regenerated on every export. `ru
 line per run. Annotate a line by hand when the description doesn't say what the run was (e.g. "bits4 exact
 MSB-first s202") or to note why it failed. The auto line's metric is the last dev checkpoint, not the
 late-window mean.
+
+## Viewpoint: KQuity through an RLCR lens (use sometimes, when the user is thinking about KQ)
+
+KQuity (`rrenaud/KQuity`, Killer Queen win-probability) is a *state evaluator*: calibrated P(gold wins) from 52 on-screen
+features. The RLCR lens asks for the other half, the *answer*: what is in the players' heads (plan, priority, intended
+win condition), stated as a discrete choice plus a confidence and scored by a proper rule against what happens later.
+- Policy over state eval: targets are "what will this team try next / which macro wins from here", not just P(win).
+- Latent intent is not on screen, but its consequences are. Make synthetic targets an LLM can state and the event
+  stream can verify (win condition type, next gate/queen kill/snail move within N s, berries in the next 30 s), or
+  label plans in hindsight from the future and train a forward model to predict them from the present.
+- Carry over RLCR lessons: use a small fixed vocabulary of plans so the distribution can be scored exactly; avoid
+  targets the prompt already gives away (the math "tag copies analysis" dead end: an LLM that sees the win-prob number
+  just copies it); let the win-prob model act as critic (a plan's value = change in P(win)); allow IDK (quiz show).
+- Interacting beats reading: logged games give one action per state and no counterfactuals. Cheapest interactive form
+  is a pause-predict-reveal forecasting game on real replays (Brier reward); next is a text macro-strategy game whose
+  state is KQuity's features and whose dynamics are fit to the data.
