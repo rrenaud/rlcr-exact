@@ -1,0 +1,72 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "SMOKE=1",
+    "INIT=/data/gpuq-runs/rrenaud/rlcr-rarefact/run-20261212T182539Z-e8dfeba9f4/checkpoints/rarefact11_exact_lr0.0001_W0.02_s0_tq_think1groupK4rexa/step300",
+    "TQ=data/rarefact-elbow/fixed200.jsonl",
+    "/bin/bash",
+    "scripts/rarefact_gainB.sh",
+    "G0",
+    "1"
+  ],
+  "cwd": "/home/rrenaud/rlcr-exact-rarefact",
+  "description": "elbow smoke: G0 continue from step300 + fixed200 questions + tq evals",
+  "ended_at": "2026-12-15T13:27:05+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 5557,
+      "run_id": "run-20261215T103544Z-53a1d28573",
+      "timestamp": "2026-12-15T10:35:44+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5606,
+      "run_id": "run-20261215T103544Z-53a1d28573",
+      "timestamp": "2026-12-15T13:18:52+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 5607,
+      "run_id": "run-20261215T103544Z-53a1d28573",
+      "timestamp": "2026-12-15T13:27:05+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-15T13:43:52+00:00",
+  "expected_seconds": 1500.0,
+  "experiment_id": "rlcr-rarefact",
+  "heartbeat_at": "2026-12-15T13:27:04+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261215T085131Z-a7e6c2332e",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "0b55f08a842ea5470ae79023d6d5e46cbd509c05",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rarefact/run-20261215T103544Z-53a1d28573",
+  "run_id": "run-20261215T103544Z-53a1d28573",
+  "seq": 1701,
+  "service_result": "success",
+  "started_at": "2026-12-15T13:18:52+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-15T10:35:44+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261215T103544Z-53a1d28573.service",
+  "username": "rrenaud"
+}
