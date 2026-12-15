@@ -538,3 +538,4 @@
 | 2026-12-14 | rlcr-rd-match | run-20261214T203002Z-6dafa04cd7 | held-out eval (step 256) of prime-rl PPO port seeds 1-3: 512 patch eval questions x 4, RD protocol | ok | — |
 | 2026-12-15 | rlcr-rd-ppo | run-20261215T103542Z-697ec5eb13 | prime-rl PPO port, TRL-matched (minibatch order 4x2, no dropout, confidence T0.7 rep 1.05): smoke | failed | — |
 | 2026-12-15 | rlcr-rarefact | run-20261215T103544Z-53a1d28573 | elbow smoke: G0 continue from step300 + fixed200 questions + tq evals | ok | — |
+| 2026-12-15 | rlcr-stage-D | run-20261213T171143Z-b89b8ba787 | [beast] Stage D: B2 exact (lr 2.4e-4 W 0.0054 s202) r4 L14-27, 32 q x 4 rollouts x 600 on the 20k fresh pool (one pass, 0.96 of pool); pairs with D 16x8 | ok | step600 0.173 / 0.835 |

@@ -1,0 +1,116 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "RLCR_DATA=/home/rrenaud/prune-data/gpuq-runs/rrenaud",
+    "VLLM_PY=/home/rrenaud/envs/vllm-rocm/bin/python",
+    "HF_HUB_CACHE=/home/rrenaud/.cache/huggingface/hub",
+    "PYTHONPATH=src",
+    "EXTRA_ARGS=--train-questions /home/rrenaud/rlcr-data/hotpot_pool/questions_fresh20k.jsonl --problems-per-step 32 --rollouts-per-question 4",
+    "/bin/bash",
+    "scripts/prereg_run.sh",
+    "B2",
+    "exact"
+  ],
+  "cwd": "/home/rrenaud/rlcr-continue",
+  "description": "Stage D: B2 exact (lr 2.4e-4 W 0.0054 s202) r4 L14-27, 32 q x 4 rollouts x 600 on the 20k fresh pool (one pass, 0.96 of pool); pairs with D 16x8",
+  "ended_at": "2026-12-15T15:59:24+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 4786,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-13T17:11:43+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4813,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-14T20:44:30+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261214T224243Z-df7b799509\", \"uid\": 1000}",
+      "event": "preemption_requested",
+      "id": 4816,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-14T22:42:43+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 1, \"unit\": \"gpuq-run-20261213T171143Z-b89b8ba787-r1.service\"}",
+      "event": "requeued",
+      "id": 4817,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-14T22:43:50+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4822,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-14T22:47:57+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261215T080227Z-4c7b842a5f\", \"uid\": 1001}",
+      "event": "preemption_requested",
+      "id": 4824,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-15T08:02:27+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 2, \"unit\": \"gpuq-run-20261213T171143Z-b89b8ba787-r2.service\"}",
+      "event": "requeued",
+      "id": 4825,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-15T08:02:47+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4828,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-15T08:13:49+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4829,
+      "run_id": "run-20261213T171143Z-b89b8ba787",
+      "timestamp": "2026-12-15T15:59:24+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-15T22:13:49+00:00",
+  "expected_seconds": 50400.0,
+  "experiment_id": "rlcr-stage-D",
+  "heartbeat_at": "2026-12-15T15:59:22+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "b02083e05c6b19450c170d8f9136680fc02b0eb9",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 2,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-stage-D/run-20261213T171143Z-b89b8ba787",
+  "run_id": "run-20261213T171143Z-b89b8ba787",
+  "seq": 1454,
+  "service_result": "success",
+  "started_at": "2026-12-15T08:13:49+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-13T17:11:43+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261213T171143Z-b89b8ba787-r2.service",
+  "username": "rrenaud"
+}
