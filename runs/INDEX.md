@@ -541,3 +541,4 @@
 | 2026-12-15 | rlcr-stage-D | run-20261213T171143Z-b89b8ba787 | [beast] Stage D: B2 exact (lr 2.4e-4 W 0.0054 s202) r4 L14-27, 32 q x 4 rollouts x 600 on the 20k fresh pool (one pass, 0.96 of pool); pairs with D 16x8 | ok | step600 0.173 / 0.835 |
 | 2026-12-16 | rlcr-rarefact | run-20261215T151125Z-bb321e24b3 | elbow: G0 continued from step300 to 600 (seed 1, fresh questions) | ok | — |
 | 2026-12-16 | rlcr-lrdecay-B | run-20261216T021604Z-0f39453a67 | [beast] dev eval (rerun: RLCR_DATA was unset) of the lr/5 continuation fbe78b0852 and constant-lr control f73b2eb137, steps 650..900 | ok | — |
+| 2026-12-16 | rlcr-rarefact | run-20261215T151241Z-8c0c69ca70 | elbow: G0 on 200 fixed questions, 200 steps (~16 epochs), dev every 25 | preempted | — |
