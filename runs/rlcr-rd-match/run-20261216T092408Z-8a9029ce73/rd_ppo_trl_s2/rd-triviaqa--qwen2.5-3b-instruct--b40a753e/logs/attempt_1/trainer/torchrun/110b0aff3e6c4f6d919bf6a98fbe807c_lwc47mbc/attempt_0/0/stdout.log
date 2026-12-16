@@ -1,0 +1,807 @@
+[2m02:14:35[0m [1m   INFO[0m [1m[22mStarting RL trainer in World(world_size=1, rank=0, local_rank=0, local_world_size=1, num_nodes=1) (output_dir=/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261216T092408Z-8a9029ce73/rd_ppo_trl_s2/rd-triviaqa--qwen2.5-3b-instruct--b40a753e)[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261216T092408Z-8a9029ce73/rd_ppo_trl_s2/rd-triviaqa--qwen2.5-3b-instruct--b40a753e)[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mInitializing torch distributed (timeout=900s)[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mUsing Gloo backend for CPU and NCCL backend for GPU[0m[0m
+[2m02:14:35[0m [33m[1mWARNING[0m [33m[1m[22mGPU 0 (0000:01:00.0) reports no NUMA node; skipping NUMA binding[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mCPU optimizer uses 32 intra-op threads (32 CPUs in this rank's affinity mask, 1 local ranks)[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mEP auto: model is not MoE, resolving ep=1[0m[0m
+[2m02:14:35[0m [1m   INFO[0m [1m[22mInitializing checkpoint manager (None)[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mInitializing model (name='Qwen/Qwen2.5-3B-Instruct' trust_remote_code=False vlm=None conversion_dir=None init=PretrainedInit(type='pretrained') seq_len=4096 attn='auto' compile=CompileConfig(fullgraph=False, mode=None) fusions=FusionsConfig(enabled=['gate_up', 'qkv'], shard_fused_on_dim1=False) ac=ActivationCheckpointConfig(mode='full', freq=1, targets=None, token_chunk_size=None) ac_offloading=ActivationOffloadingConfig(max_inflight_activations=5) offload='full' reshard_after_forward=True dp_replicate=1 ep=1 moe=MoERuntimeConfig(compute=BF16MoEComputeConfig(apply_to='all', type='bf16', backend='torch'), dispatch=TorchMoEDispatchConfig(type='torch', transport='bf16')) cp=1 optimization_dtype='float32' reduce_dtype='float32' reduce_scatter_max_input_buffers=1 quantization=None dsa_backend='cudnn_flashmla' dsv4_kv_precision='fp8' dsv4_compressor_backend='cudnn' freeze_moe_router=True freeze_engram_tables=False lora=LoRAConfig(rank=8, alpha=8.0, dropout=0.0, target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj', 'experts', 'fc1_latent_proj', 'fc2_latent_proj']) debug=DebugModelConfig(num_layers=None, force_balanced_routing=False) fused_lm_head_token_chunk_size=8192)[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mAuto-resolved attn='auto' to 'flash_attention_2' (SM89)[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mLoading model Qwen/Qwen2.5-3B-Instruct using Qwen2ForCausalLM to meta device[0m[0m
+[2m02:14:36[0m [33m[1mWARNING[0m [33m[1m[22mSkipping runtime model fusions because LoRA targets the unfused projections[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mInjecting chunked LM head with chunk size 8192[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mLoRA enabled: 14,966,784 adapter params on 252 modules (3,100,905,472 total)[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mApplied full activation checkpointing to 36 layers (freq=1)[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mCompiled 36 layers (fullgraph=False, mode=None)[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mBuilding 1-D device mesh with ['dp_shard'], [1][0m[0m
+[2m02:14:36[0m [33m[1mWARNING[0m [33m[1m[22mModel uses tied word embeddings, so skipping the last-layer no-reshard optimization.[0m[0m
+[2m02:14:36[0m [1m   INFO[0m [1m[22mLoading weights using HF DCP from /scratch/hf/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mInitializing loss function (type='custom' import_path='rlcr_prime.loss.ppo_critic_loss' kwargs={'cliprange': 0.2, 'cliprange_value': 0.2, 'vf_coef': 0.1} candidate_token_ids=[] critic=PPOCriticConfig(gamma=1.0, lam=0.95, init_kl_coef=0.05, adap_kl_target=6.0, horizon=10000.0, dropout=0.0, mini_batch_size=4, ppo_epochs=4, seed=0, ratio_threshold=10.0, lr=None))[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mInitializing optimizer (lr=1e-05 weight_decay=0.0 max_norm=None passes=1 type='adamw' betas1=0.9 betas2=0.999 eps=1e-08)[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mCPU optimizer step allocated 0.06 GiB of pageable FP32 masters; persistent GPU parameters use configured compute dtypes[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mUsing CPU offload for gradients and the optimizer step[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mLoading native read-only-gradient multi-tensor CPU AdamW kernel[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mNative full offload uses pageable FP32 gradients and bounded mixed-dtype transfer rings (4 D2H slots, 4 H2D slots, 0.11 GiB pinned, 0.06 GiB pageable accumulator)[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mPPO critic: value head on hidden size 2048, gamma=1.0 lam=0.95 init_kl_coef=0.05 adap_kl_target=6.0 horizon=10000.0 dropout=0.0 mini_batch_size=4 ppo_epochs=4 seed=0 ratio_threshold=10.0 lr=None[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mInitializing scheduler (type='constant' start_step=0)[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mInitializing data loader (fake=None num_workers=1 pad_to_seq_len=False)[0m[0m
+[2m02:14:38[0m [33m[1mWARNING[0m [33m[1m[22mPeak FLOPS undefined for `NVIDIA GeForce RTX 4090`. Falling back to A100 (312 TFLOPS)[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mStarting training loop (max_steps=256)[0m[0m
+[2m02:14:38[0m [1m   INFO[0m [1m[22mBroadcasting startup policy weights (v0) to inference engines[0m[0m
+[2m02:15:07[0m [1m   INFO[0m [1m[22mWarming up the trainer[0m[0m
+[2m02:15:14[0m [1m   INFO[0m [1m[22mWarmed up the trainer in 6.9s (peak memory 18.8 GiB)[0m[0m
+[2m02:15:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   41.6s | Loss 4.0469 | Entropy 0.0427 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2336 tokens/s | MFU 9.4% | MFU 6DN 13.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:15:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:15:31[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:15:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |   11.3s | Loss 2.1317 | Entropy 0.3894 | Mismatch KL 0.0799 | LR 1.00e-05 | Throughput 3245 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:15:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:15:40[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.3s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:15:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |    9.3s | Loss 5.3309 | Entropy 0.0105 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2919 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:15:40[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:15:51[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.0s for a batch, at least as long as its 4.3s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:15:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |   10.4s | Loss 6.4505 | Entropy 0.0042 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2624 tokens/s | MFU 10.6% | MFU 6DN 15.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:15:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:16:01[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:16:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 5 |   10.4s | Loss 4.0815 | Entropy 0.0514 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3231 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:16:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:16:14[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.7s for a batch, at least as long as its 4.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:16:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 6 |   12.5s | Loss 1.7386 | Entropy 0.2722 | Mismatch KL 0.0713 | LR 1.00e-05 | Throughput 2461 tokens/s | MFU 9.9% | MFU 6DN 14.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:16:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:16:22[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 4.1s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:16:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 7 |    8.2s | Loss 4.5955 | Entropy 0.0249 | Mismatch KL 0.0005 | LR 1.00e-05 | Throughput 2851 tokens/s | MFU 11.5% | MFU 6DN 17.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:16:22[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:16:32[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:16:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 8 |   10.0s | Loss 4.5139 | Entropy 0.0115 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2929 tokens/s | MFU 11.8% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:16:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:16:42[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:16:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 9 |    9.7s | Loss 4.8273 | Entropy 0.0273 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3185 tokens/s | MFU 12.8% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:16:42[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:16:55[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 9.3s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:16:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 10 |   13.0s | Loss 3.6622 | Entropy 0.0370 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 3111 tokens/s | MFU 12.5% | MFU 6DN 18.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:16:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:17:03[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 4.2s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:17:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 11 |    8.3s | Loss 4.2399 | Entropy 0.0248 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2925 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:17:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:17:14[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 4.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:17:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 12 |   10.7s | Loss 4.9652 | Entropy 0.3267 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 2520 tokens/s | MFU 10.2% | MFU 6DN 15.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:17:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:17:24[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:17:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 13 |   10.4s | Loss 4.8696 | Entropy 0.2631 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3208 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:17:24[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:17:33[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.2s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:17:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 14 |    8.8s | Loss 5.7948 | Entropy 0.0042 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3156 tokens/s | MFU 12.7% | MFU 6DN 18.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:17:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:17:45[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.9s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:17:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 15 |   11.9s | Loss 3.1316 | Entropy 0.2683 | Mismatch KL 0.0144 | LR 1.00e-05 | Throughput 2958 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:17:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:17:53[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 4.9s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:17:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 16 |    8.6s | Loss 3.0334 | Entropy 0.0358 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3102 tokens/s | MFU 12.5% | MFU 6DN 18.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:17:53[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:18:04[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:18:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 17 |   10.5s | Loss 4.5750 | Entropy 0.0130 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2959 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:18:04[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:18:15[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 4.4s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:18:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 18 |   11.0s | Loss 3.8241 | Entropy 0.0215 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2640 tokens/s | MFU 10.7% | MFU 6DN 15.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:18:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:18:25[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.7s for a batch, at least as long as its 4.2s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:18:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 19 |    9.9s | Loss 3.0590 | Entropy 0.0064 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2713 tokens/s | MFU 10.9% | MFU 6DN 16.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:18:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:18:36[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.2s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:18:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 20 |   11.3s | Loss 2.9112 | Entropy 0.0249 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2868 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:18:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:18:46[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.2s for a batch, at least as long as its 4.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:18:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 21 |    9.9s | Loss 4.1743 | Entropy 0.0421 | Mismatch KL 0.0010 | LR 1.00e-05 | Throughput 2414 tokens/s | MFU 9.7% | MFU 6DN 14.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:18:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:18:54[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.2s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:18:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 22 |    8.7s | Loss 5.7879 | Entropy 0.0120 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3209 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:18:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:19:05[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.2s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:19:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 23 |   11.0s | Loss 3.8545 | Entropy 0.0236 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 2681 tokens/s | MFU 10.8% | MFU 6DN 16.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:19:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:19:16[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.0s for a batch, at least as long as its 4.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:19:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 24 |   10.5s | Loss 4.5289 | Entropy 0.3189 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 2632 tokens/s | MFU 10.6% | MFU 6DN 15.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:19:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:19:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.2s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:19:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 25 |   10.9s | Loss 2.1565 | Entropy 0.4961 | Mismatch KL 0.0362 | LR 1.00e-05 | Throughput 2771 tokens/s | MFU 11.2% | MFU 6DN 16.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:19:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:19:36[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.2s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:19:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 26 |    9.2s | Loss 5.8538 | Entropy 0.0063 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2773 tokens/s | MFU 11.2% | MFU 6DN 16.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:19:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:19:46[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 4.3s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:19:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 27 |   10.4s | Loss 3.9547 | Entropy 0.0121 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2668 tokens/s | MFU 10.8% | MFU 6DN 15.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:19:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:19:56[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.8s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:19:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 28 |    9.9s | Loss 3.2471 | Entropy 0.0235 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2798 tokens/s | MFU 11.3% | MFU 6DN 16.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:19:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:20:07[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:20:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 29 |   10.5s | Loss 4.9860 | Entropy 0.0118 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3185 tokens/s | MFU 12.9% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:20:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:20:17[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.9s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:20:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 30 |    9.9s | Loss 3.1069 | Entropy 0.0275 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2882 tokens/s | MFU 11.6% | MFU 6DN 17.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:20:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:20:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:20:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 31 |   10.2s | Loss 4.0416 | Entropy 0.0532 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 2804 tokens/s | MFU 11.3% | MFU 6DN 16.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:20:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:20:37[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.2s for a batch, at least as long as its 4.2s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:20:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 32 |   10.4s | Loss 3.9832 | Entropy 0.0512 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 2718 tokens/s | MFU 11.0% | MFU 6DN 16.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:20:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:20:47[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.8s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:20:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 33 |    9.4s | Loss 5.8332 | Entropy 0.0314 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3263 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:20:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:20:57[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:20:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 34 |   10.2s | Loss 4.7843 | Entropy 0.0858 | Mismatch KL 0.0118 | LR 1.00e-05 | Throughput 3175 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:20:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:21:08[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.0s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:21:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 35 |   11.2s | Loss 2.9512 | Entropy 0.0846 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 2730 tokens/s | MFU 11.0% | MFU 6DN 16.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:21:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:21:19[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 4.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:21:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 36 |   11.0s | Loss 1.8385 | Entropy 0.0832 | Mismatch KL 0.0011 | LR 1.00e-05 | Throughput 2509 tokens/s | MFU 10.1% | MFU 6DN 15.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:21:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:21:28[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.3s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:21:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 37 |    9.3s | Loss 3.5219 | Entropy 0.1480 | Mismatch KL 0.0019 | LR 1.00e-05 | Throughput 2825 tokens/s | MFU 11.4% | MFU 6DN 16.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:21:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:21:38[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.9s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:21:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 38 |    9.4s | Loss 4.9733 | Entropy 0.0855 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3250 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:21:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:21:49[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:21:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 39 |   10.9s | Loss 1.0318 | Entropy 0.4816 | Mismatch KL 0.0310 | LR 1.00e-05 | Throughput 2817 tokens/s | MFU 11.4% | MFU 6DN 16.8% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:21:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:21:59[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:21:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 40 |   10.6s | Loss 3.2568 | Entropy 0.0936 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 2764 tokens/s | MFU 11.1% | MFU 6DN 16.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:21:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:22:09[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.0s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:22:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 41 |    9.8s | Loss 3.0627 | Entropy 0.5595 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 3047 tokens/s | MFU 12.3% | MFU 6DN 18.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:22:09[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:22:21[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 8.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:22:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 42 |   12.3s | Loss 1.9090 | Entropy 0.0851 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 3243 tokens/s | MFU 13.1% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:22:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:22:29[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 3.8s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:22:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 43 |    7.5s | Loss 0.7455 | Entropy 0.1927 | Mismatch KL 0.0600 | LR 1.00e-05 | Throughput 3101 tokens/s | MFU 12.5% | MFU 6DN 18.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:22:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:22:39[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.0s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:22:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 44 |   10.5s | Loss -0.0316 | Entropy 0.0953 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 3275 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:22:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:22:50[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:22:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 45 |   10.6s | Loss 0.5547 | Entropy 0.1828 | Mismatch KL 0.0026 | LR 1.00e-05 | Throughput 2814 tokens/s | MFU 11.4% | MFU 6DN 16.8% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:22:50[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:23:00[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:23:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 46 |   10.2s | Loss 0.9302 | Entropy 0.2058 | Mismatch KL 0.0040 | LR 1.00e-05 | Throughput 3204 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:23:00[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:23:10[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:23:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 47 |   10.1s | Loss 5.4405 | Entropy 0.1757 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 3210 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:23:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:23:20[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:23:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 48 |   10.1s | Loss -0.3762 | Entropy 0.3471 | Mismatch KL 0.0043 | LR 1.00e-05 | Throughput 3217 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:23:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:23:31[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:23:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 49 |   10.7s | Loss 14.5426 | Entropy 0.2145 | Mismatch KL 0.0007 | LR 1.00e-05 | Throughput 2845 tokens/s | MFU 11.5% | MFU 6DN 17.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:23:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:23:41[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.9s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:23:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 50 |    9.4s | Loss 2.5616 | Entropy 0.3325 | Mismatch KL 0.0018 | LR 1.00e-05 | Throughput 3256 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:23:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:23:51[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:23:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 51 |   10.2s | Loss 2.6640 | Entropy 0.5645 | Mismatch KL 0.0014 | LR 1.00e-05 | Throughput 3168 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:23:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:24:01[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:24:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 52 |   10.0s | Loss 3.3361 | Entropy 0.4377 | Mismatch KL 0.0052 | LR 1.00e-05 | Throughput 3251 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:24:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:24:12[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.2s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:24:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 53 |   11.3s | Loss 1.5190 | Entropy 0.4358 | Mismatch KL 0.0193 | LR 1.00e-05 | Throughput 2840 tokens/s | MFU 11.5% | MFU 6DN 16.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:24:12[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:24:21[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:24:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 54 |    9.3s | Loss 0.5020 | Entropy 0.3840 | Mismatch KL 0.0143 | LR 1.00e-05 | Throughput 3106 tokens/s | MFU 12.5% | MFU 6DN 18.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:24:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:24:33[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.2s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:24:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 55 |   11.2s | Loss 0.4327 | Entropy 0.6972 | Mismatch KL 0.0044 | LR 1.00e-05 | Throughput 2867 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:24:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:24:42[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.0s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:24:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 56 |    9.5s | Loss 0.5182 | Entropy 0.3629 | Mismatch KL 0.0133 | LR 1.00e-05 | Throughput 3277 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:24:42[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:24:53[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:24:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 57 |   10.4s | Loss 1.2367 | Entropy 0.4939 | Mismatch KL 0.0091 | LR 1.00e-05 | Throughput 2845 tokens/s | MFU 11.5% | MFU 6DN 17.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:24:53[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:25:03[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:25:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 58 |   10.1s | Loss 0.7212 | Entropy 0.4211 | Mismatch KL 0.0418 | LR 1.00e-05 | Throughput 3245 tokens/s | MFU 13.1% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:25:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:25:13[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:25:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 59 |   10.1s | Loss 0.7777 | Entropy 0.3880 | Mismatch KL 0.0440 | LR 1.00e-05 | Throughput 3290 tokens/s | MFU 13.3% | MFU 6DN 19.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:25:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:25:23[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:25:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 60 |   10.1s | Loss 0.6812 | Entropy 0.3484 | Mismatch KL 0.0089 | LR 1.00e-05 | Throughput 3304 tokens/s | MFU 13.3% | MFU 6DN 19.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:25:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:25:33[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:25:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 61 |   10.5s | Loss 0.6399 | Entropy 0.2874 | Mismatch KL 0.0053 | LR 1.00e-05 | Throughput 2877 tokens/s | MFU 11.6% | MFU 6DN 17.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:25:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:25:44[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:25:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 62 |   10.2s | Loss 0.6230 | Entropy 0.5771 | Mismatch KL 0.0032 | LR 1.00e-05 | Throughput 3011 tokens/s | MFU 12.1% | MFU 6DN 18.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:25:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:25:54[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:25:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 63 |   10.3s | Loss 0.8852 | Entropy 0.2908 | Mismatch KL 0.0050 | LR 1.00e-05 | Throughput 3303 tokens/s | MFU 13.3% | MFU 6DN 19.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:25:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:26:05[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:26:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 64 |   10.7s | Loss 0.2576 | Entropy 0.1492 | Mismatch KL 0.0012 | LR 1.00e-05 | Throughput 2828 tokens/s | MFU 11.4% | MFU 6DN 16.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:26:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:26:15[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:26:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 65 |   10.0s | Loss 0.6815 | Entropy 0.2989 | Mismatch KL 0.0023 | LR 1.00e-05 | Throughput 2935 tokens/s | MFU 11.8% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:26:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:26:25[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:26:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 66 |   10.4s | Loss 0.9408 | Entropy 0.2338 | Mismatch KL 0.0019 | LR 1.00e-05 | Throughput 2976 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:26:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:26:35[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:26:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 67 |   10.3s | Loss 0.6386 | Entropy 0.2472 | Mismatch KL 0.0055 | LR 1.00e-05 | Throughput 3275 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:26:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:26:46[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:26:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 68 |   10.3s | Loss 0.0885 | Entropy 0.1334 | Mismatch KL 0.0054 | LR 1.00e-05 | Throughput 3030 tokens/s | MFU 12.2% | MFU 6DN 18.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:26:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:26:56[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:26:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 69 |   10.5s | Loss 0.2343 | Entropy 0.1183 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3246 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:26:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:27:06[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:27:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 70 |   10.0s | Loss 0.6926 | Entropy 0.2041 | Mismatch KL 0.0051 | LR 1.00e-05 | Throughput 3257 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:27:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:27:16[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:27:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 71 |   10.2s | Loss 0.5129 | Entropy 0.3620 | Mismatch KL 0.0069 | LR 1.00e-05 | Throughput 3167 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:27:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:27:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:27:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 72 |   10.3s | Loss -0.2175 | Entropy 0.2347 | Mismatch KL 0.0022 | LR 1.00e-05 | Throughput 3046 tokens/s | MFU 12.3% | MFU 6DN 18.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:27:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:27:37[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:27:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 73 |   10.2s | Loss 0.1051 | Entropy 0.1174 | Mismatch KL 0.0076 | LR 1.00e-05 | Throughput 3262 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:27:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:27:47[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:27:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 74 |   10.1s | Loss -0.3348 | Entropy 0.1650 | Mismatch KL 0.0020 | LR 1.00e-05 | Throughput 3267 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:27:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:27:57[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:27:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 75 |   10.2s | Loss 0.6038 | Entropy 0.1147 | Mismatch KL 0.0008 | LR 1.00e-05 | Throughput 3206 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:27:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:28:07[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:28:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 76 |   10.3s | Loss -0.1473 | Entropy 0.1717 | Mismatch KL 0.0008 | LR 1.00e-05 | Throughput 2966 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:28:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:28:18[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:28:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 77 |   10.4s | Loss 0.1324 | Entropy 0.0953 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 3270 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:28:18[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:28:28[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:28:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 78 |   10.0s | Loss 0.4880 | Entropy 0.2959 | Mismatch KL 0.0095 | LR 1.00e-05 | Throughput 3309 tokens/s | MFU 13.3% | MFU 6DN 19.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:28:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:28:38[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:28:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 79 |   10.4s | Loss 0.0842 | Entropy 0.1371 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 2914 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:28:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:28:48[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.3s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:28:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 80 |   10.2s | Loss 0.1811 | Entropy 0.1125 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 2941 tokens/s | MFU 11.9% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:28:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:28:59[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:28:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 81 |   10.2s | Loss 0.0659 | Entropy 0.1950 | Mismatch KL 0.0097 | LR 1.00e-05 | Throughput 3222 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:28:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:29:10[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 4.2s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:29:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 82 |   11.0s | Loss 0.2687 | Entropy 0.2394 | Mismatch KL 0.0111 | LR 1.00e-05 | Throughput 2750 tokens/s | MFU 11.1% | MFU 6DN 16.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:29:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:29:19[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:29:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 83 |    9.2s | Loss -0.4863 | Entropy 0.2252 | Mismatch KL 0.0016 | LR 1.00e-05 | Throughput 3194 tokens/s | MFU 12.9% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:29:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:29:30[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:29:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 84 |   11.0s | Loss 0.0042 | Entropy 0.2776 | Mismatch KL 0.0038 | LR 1.00e-05 | Throughput 2733 tokens/s | MFU 11.0% | MFU 6DN 16.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:29:30[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:29:39[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:29:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 85 |    9.5s | Loss -0.5303 | Entropy 0.2460 | Mismatch KL 0.0016 | LR 1.00e-05 | Throughput 2945 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:29:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:29:50[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:29:50[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 86 |   10.4s | Loss -0.1069 | Entropy 0.1648 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3183 tokens/s | MFU 12.8% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:29:50[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:30:00[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:30:00[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 87 |   10.3s | Loss -0.4248 | Entropy 0.0656 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3000 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:30:00[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:30:11[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:30:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 88 |   10.6s | Loss 0.2012 | Entropy 0.0380 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2974 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:30:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:30:21[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:30:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 89 |   10.7s | Loss 0.5447 | Entropy 0.0290 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2926 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:30:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:30:32[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:30:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 90 |   10.4s | Loss -0.0175 | Entropy 0.0248 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2958 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:30:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:30:42[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:30:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 91 |   10.3s | Loss 0.1815 | Entropy 0.0202 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3312 tokens/s | MFU 13.4% | MFU 6DN 19.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:30:42[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:30:52[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:30:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 92 |   10.1s | Loss 0.3821 | Entropy 0.0226 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3265 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:30:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:31:02[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:31:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 93 |   10.2s | Loss -0.3954 | Entropy 0.0371 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3079 tokens/s | MFU 12.4% | MFU 6DN 18.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:31:02[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:31:13[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:31:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 94 |   10.6s | Loss -0.0069 | Entropy 0.0352 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2976 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:31:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:31:23[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:31:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 95 |   10.3s | Loss -0.0922 | Entropy 0.0269 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3218 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:31:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:31:34[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:31:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 96 |   10.6s | Loss 0.2856 | Entropy 0.0430 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3053 tokens/s | MFU 12.3% | MFU 6DN 18.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:31:34[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:31:44[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:31:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 97 |    9.9s | Loss 0.0418 | Entropy 0.0280 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2958 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:31:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:31:54[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:31:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 98 |   10.3s | Loss 0.2099 | Entropy 0.0342 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3239 tokens/s | MFU 13.1% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:31:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:32:04[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:32:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 99 |   10.4s | Loss 0.0311 | Entropy 0.0645 | Mismatch KL 0.0322 | LR 1.00e-05 | Throughput 2920 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:32:04[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:32:15[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.2s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:32:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 100 |   10.0s | Loss 0.1355 | Entropy 0.0283 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2973 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:32:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:32:25[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:32:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 101 |   10.3s | Loss 0.3749 | Entropy 0.1176 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3259 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:32:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:32:35[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:32:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 102 |   10.2s | Loss 0.2316 | Entropy 0.0214 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3210 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:32:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:32:45[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:32:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 103 |   10.1s | Loss 0.3662 | Entropy 0.0824 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 3139 tokens/s | MFU 12.7% | MFU 6DN 18.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:32:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:32:56[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:32:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 104 |   10.4s | Loss -0.0714 | Entropy 0.0144 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2914 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:32:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:33:06[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:33:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 105 |   10.5s | Loss 0.0957 | Entropy 0.0209 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3023 tokens/s | MFU 12.2% | MFU 6DN 18.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:33:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:33:17[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:33:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 106 |   10.6s | Loss 0.3569 | Entropy 0.0124 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2875 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:33:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:33:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:33:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 107 |   10.2s | Loss 0.0008 | Entropy 0.0429 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3023 tokens/s | MFU 12.2% | MFU 6DN 18.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:33:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:33:38[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:33:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 108 |   10.7s | Loss 0.3855 | Entropy 0.0424 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3015 tokens/s | MFU 12.2% | MFU 6DN 18.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:33:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:33:48[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:33:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 109 |   10.2s | Loss 0.3804 | Entropy 0.1041 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3110 tokens/s | MFU 12.5% | MFU 6DN 18.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:33:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:33:58[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:33:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 110 |   10.5s | Loss -0.3403 | Entropy 0.1169 | Mismatch KL 0.0013 | LR 1.00e-05 | Throughput 3235 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:33:58[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:34:09[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:34:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 111 |   10.1s | Loss -0.1648 | Entropy 0.0294 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3264 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:34:09[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:34:19[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:34:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 112 |   10.1s | Loss 0.1066 | Entropy 0.0134 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3269 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:34:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:34:29[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:34:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 113 |   10.1s | Loss -0.2077 | Entropy 0.0236 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3250 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:34:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:34:39[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:34:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 114 |   10.2s | Loss 0.2110 | Entropy 0.0188 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3194 tokens/s | MFU 12.9% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:34:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:34:49[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:34:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 115 |   10.3s | Loss -0.2100 | Entropy 0.0165 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2961 tokens/s | MFU 11.9% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:34:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:35:01[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:35:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 116 |   11.5s | Loss -0.3759 | Entropy 0.0103 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2367 tokens/s | MFU 9.5% | MFU 6DN 14.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:35:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:35:10[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:35:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 117 |    9.1s | Loss 0.1827 | Entropy 0.0213 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3261 tokens/s | MFU 13.2% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:35:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:35:20[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:35:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 118 |   10.1s | Loss 0.0762 | Entropy 0.0173 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3275 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:35:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:35:30[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:35:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 119 |   10.3s | Loss 0.1829 | Entropy 0.0228 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2959 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:35:30[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:35:41[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:35:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 120 |   10.3s | Loss -0.1585 | Entropy 0.0392 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 3173 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:35:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:35:51[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:35:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 121 |   10.2s | Loss 0.2202 | Entropy 0.0491 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3179 tokens/s | MFU 12.8% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:35:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:36:01[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:36:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 122 |   10.1s | Loss 0.3652 | Entropy 0.0143 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3232 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:36:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:36:11[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:36:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 123 |   10.1s | Loss -0.0416 | Entropy 0.0152 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3227 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:36:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:36:21[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:36:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 124 |   10.3s | Loss -0.1088 | Entropy 0.0261 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2982 tokens/s | MFU 12.0% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:36:21[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:36:32[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:36:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 125 |   10.4s | Loss 0.0923 | Entropy 0.0328 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3144 tokens/s | MFU 12.7% | MFU 6DN 18.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:36:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:36:43[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.0s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:36:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 126 |   10.7s | Loss 0.0328 | Entropy 0.0266 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2984 tokens/s | MFU 12.0% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:36:43[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:36:53[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:36:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 127 |   10.5s | Loss -0.0478 | Entropy 0.0397 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2913 tokens/s | MFU 11.7% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:36:53[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:37:03[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:37:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 128 |   10.2s | Loss -0.1058 | Entropy 0.0270 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3270 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:37:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:37:13[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:37:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 129 |   10.1s | Loss 0.1358 | Entropy 0.0428 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3224 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:37:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:37:23[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:37:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 130 |   10.1s | Loss -0.3653 | Entropy 0.0711 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3258 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:37:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:37:33[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:37:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 131 |   10.1s | Loss 0.4140 | Entropy 0.1147 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 3229 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:37:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:37:44[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:37:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 132 |   10.3s | Loss -0.1236 | Entropy 0.1057 | Mismatch KL 0.0010 | LR 1.00e-05 | Throughput 3043 tokens/s | MFU 12.3% | MFU 6DN 18.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:37:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:37:54[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:37:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 133 |   10.4s | Loss 0.2529 | Entropy 0.1555 | Mismatch KL 0.0023 | LR 1.00e-05 | Throughput 3183 tokens/s | MFU 12.8% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:37:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:38:04[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:38:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 134 |   10.1s | Loss -0.4302 | Entropy 0.1459 | Mismatch KL 0.0012 | LR 1.00e-05 | Throughput 3129 tokens/s | MFU 12.6% | MFU 6DN 18.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:38:04[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:38:15[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:38:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 135 |   10.3s | Loss -0.1693 | Entropy 0.1992 | Mismatch KL 0.0011 | LR 1.00e-05 | Throughput 3134 tokens/s | MFU 12.6% | MFU 6DN 18.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:38:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:38:25[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:38:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 136 |   10.0s | Loss 0.5475 | Entropy 0.1723 | Mismatch KL 0.0058 | LR 1.00e-05 | Throughput 3224 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:38:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:38:35[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:38:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 137 |   10.5s | Loss 0.2300 | Entropy 0.1379 | Mismatch KL 0.0008 | LR 1.00e-05 | Throughput 2920 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:38:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:38:45[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.2s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:38:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 138 |   10.0s | Loss -0.1242 | Entropy 0.1424 | Mismatch KL 0.0021 | LR 1.00e-05 | Throughput 3086 tokens/s | MFU 12.5% | MFU 6DN 18.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:38:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:38:56[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:38:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 139 |   10.6s | Loss 0.1087 | Entropy 0.0901 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 2954 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:38:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:39:06[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:39:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 140 |   10.2s | Loss -0.0116 | Entropy 0.0548 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3160 tokens/s | MFU 12.7% | MFU 6DN 18.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:39:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:39:16[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:39:16[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 141 |   10.3s | Loss 0.4957 | Entropy 0.0497 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3041 tokens/s | MFU 12.3% | MFU 6DN 18.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:39:16[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:39:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.2s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:39:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 142 |   11.1s | Loss -0.3518 | Entropy 0.1124 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2896 tokens/s | MFU 11.7% | MFU 6DN 17.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:39:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:39:37[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:39:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 143 |    9.8s | Loss 0.3571 | Entropy 0.0971 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 2968 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:39:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:39:48[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:39:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 144 |   10.6s | Loss -0.0357 | Entropy 0.1043 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 2965 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:39:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:39:58[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:39:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 145 |   10.2s | Loss -0.5090 | Entropy 0.1200 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 3304 tokens/s | MFU 13.3% | MFU 6DN 19.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:39:58[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:40:08[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:40:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 146 |   10.1s | Loss 0.3263 | Entropy 0.1553 | Mismatch KL 0.0012 | LR 1.00e-05 | Throughput 3176 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:40:08[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:40:18[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:40:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 147 |   10.2s | Loss -0.0472 | Entropy 0.1192 | Mismatch KL 0.0009 | LR 1.00e-05 | Throughput 3181 tokens/s | MFU 12.8% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:40:18[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:40:28[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:40:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 148 |   10.1s | Loss 0.6371 | Entropy 0.1954 | Mismatch KL 0.0030 | LR 1.00e-05 | Throughput 3170 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:40:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:40:39[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:40:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 149 |   10.5s | Loss 0.3150 | Entropy 0.2203 | Mismatch KL 0.0032 | LR 1.00e-05 | Throughput 2939 tokens/s | MFU 11.9% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:40:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:40:49[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.8s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:40:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 150 |    9.5s | Loss 0.0727 | Entropy 0.1887 | Mismatch KL 0.0121 | LR 1.00e-05 | Throughput 2979 tokens/s | MFU 12.0% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:40:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:40:59[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:40:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 151 |   10.5s | Loss -0.4910 | Entropy 0.1293 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 3169 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:40:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:41:10[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:41:10[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 152 |   10.4s | Loss -0.0687 | Entropy 0.1606 | Mismatch KL 0.0369 | LR 1.00e-05 | Throughput 3163 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:41:10[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:41:20[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:41:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 153 |   10.7s | Loss 0.2341 | Entropy 0.1518 | Mismatch KL 0.0021 | LR 1.00e-05 | Throughput 2989 tokens/s | MFU 12.1% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:41:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:41:31[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:41:31[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 154 |   10.6s | Loss 0.4138 | Entropy 0.1765 | Mismatch KL 0.0015 | LR 1.00e-05 | Throughput 2930 tokens/s | MFU 11.8% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:41:31[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:41:41[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:41:41[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 155 |   10.2s | Loss -0.0064 | Entropy 0.2234 | Mismatch KL 0.0014 | LR 1.00e-05 | Throughput 3271 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:41:41[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:41:52[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:41:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 156 |   10.5s | Loss -0.2677 | Entropy 0.1198 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 2956 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:41:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:42:02[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:42:02[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 157 |   10.5s | Loss 0.4711 | Entropy 0.2065 | Mismatch KL 0.0026 | LR 1.00e-05 | Throughput 2969 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:42:02[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:42:12[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:42:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 158 |   10.4s | Loss 0.4254 | Entropy 0.1871 | Mismatch KL 0.0122 | LR 1.00e-05 | Throughput 3010 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:42:12[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:42:23[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:42:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 159 |   10.3s | Loss 0.0239 | Entropy 0.2319 | Mismatch KL 0.0024 | LR 1.00e-05 | Throughput 3252 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:42:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:42:33[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:42:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 160 |   10.1s | Loss 0.3391 | Entropy 0.2873 | Mismatch KL 0.1029 | LR 1.00e-05 | Throughput 3206 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:42:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:42:43[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:42:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 161 |   10.1s | Loss -0.2771 | Entropy 0.2544 | Mismatch KL 0.0068 | LR 1.00e-05 | Throughput 3317 tokens/s | MFU 13.4% | MFU 6DN 19.8% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:42:43[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:42:56[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 9.2s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:42:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 162 |   12.8s | Loss 0.4622 | Entropy 0.1911 | Mismatch KL 0.0062 | LR 1.00e-05 | Throughput 3234 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:42:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:43:03[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 3.8s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:43:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 163 |    7.5s | Loss -0.4380 | Entropy 0.1450 | Mismatch KL 0.0009 | LR 1.00e-05 | Throughput 2988 tokens/s | MFU 12.0% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:43:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:43:14[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:43:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 164 |   10.4s | Loss 0.2038 | Entropy 0.1734 | Mismatch KL 0.0009 | LR 1.00e-05 | Throughput 3210 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:43:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:43:24[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:43:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 165 |   10.3s | Loss 0.0506 | Entropy 0.1702 | Mismatch KL 0.0025 | LR 1.00e-05 | Throughput 2966 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:43:24[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:43:34[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:43:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 166 |   10.5s | Loss 0.0902 | Entropy 0.1631 | Mismatch KL 0.0020 | LR 1.00e-05 | Throughput 2963 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:43:34[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:43:45[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:43:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 167 |   10.2s | Loss 0.3580 | Entropy 0.0485 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 3247 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:43:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:43:55[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:43:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 168 |   10.1s | Loss 0.3555 | Entropy 0.0792 | Mismatch KL 0.0017 | LR 1.00e-05 | Throughput 3181 tokens/s | MFU 12.8% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:43:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:44:05[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:44:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 169 |   10.1s | Loss -0.0625 | Entropy 0.1098 | Mismatch KL 0.0014 | LR 1.00e-05 | Throughput 3180 tokens/s | MFU 12.8% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:44:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:44:15[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:44:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 170 |   10.1s | Loss -0.2909 | Entropy 0.1444 | Mismatch KL 0.0018 | LR 1.00e-05 | Throughput 3200 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:44:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:44:25[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:44:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 171 |   10.3s | Loss 0.2108 | Entropy 0.1360 | Mismatch KL 0.0011 | LR 1.00e-05 | Throughput 2970 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:44:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:44:36[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:44:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 172 |   10.3s | Loss 0.2709 | Entropy 0.1776 | Mismatch KL 0.0024 | LR 1.00e-05 | Throughput 3273 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:44:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:44:46[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:44:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 173 |   10.2s | Loss 0.6398 | Entropy 0.0889 | Mismatch KL 0.0012 | LR 1.00e-05 | Throughput 3286 tokens/s | MFU 13.3% | MFU 6DN 19.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:44:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:44:56[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:44:56[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 174 |   10.3s | Loss 0.1843 | Entropy 0.1635 | Mismatch KL 0.0015 | LR 1.00e-05 | Throughput 3000 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:44:56[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:45:06[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:45:06[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 175 |   10.3s | Loss -0.3895 | Entropy 0.1641 | Mismatch KL 0.0023 | LR 1.00e-05 | Throughput 3335 tokens/s | MFU 13.5% | MFU 6DN 19.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:45:06[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:45:17[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:45:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 176 |   10.1s | Loss 0.2926 | Entropy 0.1169 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 3128 tokens/s | MFU 12.6% | MFU 6DN 18.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:45:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:45:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:45:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 177 |   10.2s | Loss 0.2816 | Entropy 0.0989 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3162 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:45:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:45:37[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:45:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 178 |   10.1s | Loss -0.1492 | Entropy 0.1283 | Mismatch KL 0.0009 | LR 1.00e-05 | Throughput 3245 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:45:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:45:47[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:45:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 179 |   10.1s | Loss -0.2525 | Entropy 0.0786 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 3199 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:45:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:45:57[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:45:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 180 |   10.2s | Loss 0.0085 | Entropy 0.1193 | Mismatch KL 0.0025 | LR 1.00e-05 | Throughput 3242 tokens/s | MFU 13.1% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:45:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:46:07[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:46:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 181 |   10.0s | Loss 0.2830 | Entropy 0.0942 | Mismatch KL 0.0012 | LR 1.00e-05 | Throughput 3195 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:46:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:46:17[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:46:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 182 |   10.1s | Loss 0.0701 | Entropy 0.1354 | Mismatch KL 0.0009 | LR 1.00e-05 | Throughput 3233 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:46:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:46:27[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:46:27[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 183 |   10.0s | Loss -0.2872 | Entropy 0.1308 | Mismatch KL 0.0009 | LR 1.00e-05 | Throughput 3215 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:46:27[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:46:37[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:46:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 184 |   10.2s | Loss -0.0572 | Entropy 0.0741 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3177 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:46:37[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:46:49[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.2s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:46:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 185 |   11.2s | Loss -0.4098 | Entropy 0.0506 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2869 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:46:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:46:58[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 5.9s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:46:58[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 186 |    9.5s | Loss -0.1384 | Entropy 0.0858 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3093 tokens/s | MFU 12.5% | MFU 6DN 18.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:46:58[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:47:09[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:47:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 187 |   10.4s | Loss -0.3403 | Entropy 0.0393 | Mismatch KL 0.0005 | LR 1.00e-05 | Throughput 3278 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:47:09[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:47:19[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:47:19[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 188 |   10.2s | Loss -0.1919 | Entropy 0.0883 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 3155 tokens/s | MFU 12.7% | MFU 6DN 18.8% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:47:19[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:47:29[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:47:29[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 189 |   10.1s | Loss 0.0731 | Entropy 0.0788 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 3109 tokens/s | MFU 12.5% | MFU 6DN 18.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:47:29[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:47:39[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:47:39[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 190 |   10.0s | Loss 0.1976 | Entropy 0.0299 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3250 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:47:39[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:47:49[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:47:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 191 |   10.4s | Loss -0.1075 | Entropy 0.0719 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 3001 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:47:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:47:59[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.3s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:47:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 192 |    9.8s | Loss 0.1863 | Entropy 0.0907 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3303 tokens/s | MFU 13.3% | MFU 6DN 19.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:47:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:48:09[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:48:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 193 |   10.3s | Loss -0.0860 | Entropy 0.0925 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 2989 tokens/s | MFU 12.1% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:48:09[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:48:20[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:48:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 194 |   10.4s | Loss 0.2805 | Entropy 0.0804 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3030 tokens/s | MFU 12.2% | MFU 6DN 18.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:48:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:48:30[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:48:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 195 |   10.7s | Loss -0.2472 | Entropy 0.1260 | Mismatch KL 0.0025 | LR 1.00e-05 | Throughput 2975 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:48:30[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:48:40[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.3s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:48:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 196 |    9.8s | Loss 0.3257 | Entropy 0.0440 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3212 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:48:40[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:48:51[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:48:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 197 |   10.7s | Loss 0.5407 | Entropy 0.0474 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 2925 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:48:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:49:01[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.0s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:49:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 198 |    9.8s | Loss -0.1280 | Entropy 0.0219 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2990 tokens/s | MFU 12.1% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:49:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:49:11[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:49:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 199 |   10.5s | Loss 0.5995 | Entropy 0.0518 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3221 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:49:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:49:22[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.0s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:49:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 200 |    9.8s | Loss 0.3375 | Entropy 0.0695 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3037 tokens/s | MFU 12.3% | MFU 6DN 18.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:49:22[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:49:32[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:49:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 201 |   10.6s | Loss -0.0489 | Entropy 0.0451 | Mismatch KL 0.0004 | LR 1.00e-05 | Throughput 2993 tokens/s | MFU 12.1% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:49:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:49:43[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:49:43[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 202 |   10.5s | Loss -0.1175 | Entropy 0.1095 | Mismatch KL 0.0015 | LR 1.00e-05 | Throughput 2978 tokens/s | MFU 12.0% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:49:43[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:49:53[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:49:53[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 203 |   10.3s | Loss -0.3881 | Entropy 0.0464 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3281 tokens/s | MFU 13.2% | MFU 6DN 19.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:49:53[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:50:03[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:50:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 204 |   10.3s | Loss 0.4596 | Entropy 0.0336 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3005 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:50:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:50:14[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:50:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 205 |   10.3s | Loss -0.3177 | Entropy 0.0524 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3286 tokens/s | MFU 13.3% | MFU 6DN 19.6% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:50:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:50:24[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:50:24[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 206 |   10.2s | Loss -0.1703 | Entropy 0.0518 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 3088 tokens/s | MFU 12.5% | MFU 6DN 18.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:50:24[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:50:34[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:50:34[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 207 |   10.1s | Loss -0.3028 | Entropy 0.0555 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3029 tokens/s | MFU 12.2% | MFU 6DN 18.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:50:34[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:50:45[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 7.1s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:50:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 208 |   11.1s | Loss -0.1546 | Entropy 0.0343 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2905 tokens/s | MFU 11.7% | MFU 6DN 17.3% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:50:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:50:55[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.0s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:50:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 209 |    9.5s | Loss -0.5487 | Entropy 0.0911 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3275 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:50:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:51:05[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:51:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 210 |   10.7s | Loss 0.2409 | Entropy 0.1075 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3000 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:51:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:51:15[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.1s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:51:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 211 |    9.9s | Loss -0.0344 | Entropy 0.1263 | Mismatch KL 0.0163 | LR 1.00e-05 | Throughput 2999 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:51:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:51:25[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:51:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 212 |   10.4s | Loss -0.1700 | Entropy 0.0593 | Mismatch KL 0.0016 | LR 1.00e-05 | Throughput 3269 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:51:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:51:36[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:51:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 213 |   10.1s | Loss -0.3564 | Entropy 0.1662 | Mismatch KL 0.0885 | LR 1.00e-05 | Throughput 3217 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:51:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:51:46[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:51:46[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 214 |   10.4s | Loss -0.0775 | Entropy 0.1207 | Mismatch KL 0.0005 | LR 1.00e-05 | Throughput 2949 tokens/s | MFU 11.9% | MFU 6DN 17.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:51:46[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:51:57[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:51:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 215 |   10.7s | Loss 0.5011 | Entropy 0.1186 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 2856 tokens/s | MFU 11.5% | MFU 6DN 17.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:51:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:52:07[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:52:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 216 |   10.4s | Loss 0.1013 | Entropy 0.1604 | Mismatch KL 0.0060 | LR 1.00e-05 | Throughput 2932 tokens/s | MFU 11.8% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:52:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:52:17[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:52:17[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 217 |   10.3s | Loss 0.3501 | Entropy 0.1317 | Mismatch KL 0.0963 | LR 1.00e-05 | Throughput 3213 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:52:17[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:52:28[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:52:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 218 |   10.3s | Loss -0.1524 | Entropy 0.1122 | Mismatch KL 0.0014 | LR 1.00e-05 | Throughput 2998 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:52:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:52:38[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:52:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 219 |   10.4s | Loss -0.1874 | Entropy 0.1112 | Mismatch KL 0.0005 | LR 1.00e-05 | Throughput 3217 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:52:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:52:48[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:52:48[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 220 |   10.4s | Loss 0.7389 | Entropy 0.0871 | Mismatch KL 0.0005 | LR 1.00e-05 | Throughput 3005 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:52:48[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:52:59[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:52:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 221 |   10.3s | Loss -0.1530 | Entropy 0.0891 | Mismatch KL 0.0051 | LR 1.00e-05 | Throughput 3275 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:52:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:53:09[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:53:09[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 222 |   10.2s | Loss -0.0290 | Entropy 0.0645 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3167 tokens/s | MFU 12.8% | MFU 6DN 18.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:53:09[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:53:20[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 4.1s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:53:20[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 223 |   10.7s | Loss -0.6180 | Entropy 0.0850 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 2758 tokens/s | MFU 11.1% | MFU 6DN 16.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:53:20[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:53:30[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:53:30[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 224 |   10.2s | Loss 0.2016 | Entropy 0.0805 | Mismatch KL 0.0016 | LR 1.00e-05 | Throughput 2938 tokens/s | MFU 11.8% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:53:30[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:53:40[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:53:40[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 225 |   10.6s | Loss -0.0034 | Entropy 0.1677 | Mismatch KL 0.0157 | LR 1.00e-05 | Throughput 2967 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:53:40[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:53:51[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:53:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 226 |   10.5s | Loss -0.1190 | Entropy 0.1483 | Mismatch KL 0.0007 | LR 1.00e-05 | Throughput 3006 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:53:51[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:54:01[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.2s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:54:01[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 227 |    9.8s | Loss 0.1039 | Entropy 0.0536 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3225 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:54:01[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:54:11[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:54:11[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 228 |   10.3s | Loss -0.0803 | Entropy 0.0895 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 3060 tokens/s | MFU 12.3% | MFU 6DN 18.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:54:11[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:54:22[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:54:22[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 229 |   10.6s | Loss 0.2273 | Entropy 0.1079 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 2867 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:54:22[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:54:32[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 4.0s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:54:32[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 230 |   10.6s | Loss 0.7060 | Entropy 0.1044 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 2928 tokens/s | MFU 11.8% | MFU 6DN 17.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:54:32[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:54:42[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:54:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 231 |   10.1s | Loss -0.0063 | Entropy 0.1320 | Mismatch KL 0.0021 | LR 1.00e-05 | Throughput 3254 tokens/s | MFU 13.1% | MFU 6DN 19.4% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:54:42[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:54:52[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:54:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 232 |   10.2s | Loss 0.0250 | Entropy 0.0615 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 2974 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:54:52[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:55:03[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:55:03[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 233 |   10.5s | Loss 0.4855 | Entropy 0.0645 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3224 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:55:03[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:55:13[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:55:13[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 234 |   10.0s | Loss 0.2429 | Entropy 0.0761 | Mismatch KL 0.0005 | LR 1.00e-05 | Throughput 3115 tokens/s | MFU 12.6% | MFU 6DN 18.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:55:13[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:55:23[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:55:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 235 |   10.1s | Loss 0.4396 | Entropy 0.0720 | Mismatch KL 0.0043 | LR 1.00e-05 | Throughput 3191 tokens/s | MFU 12.9% | MFU 6DN 19.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:55:23[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:55:33[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:55:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 236 |   10.2s | Loss 0.0532 | Entropy 0.0645 | Mismatch KL 0.0002 | LR 1.00e-05 | Throughput 2986 tokens/s | MFU 12.0% | MFU 6DN 17.8% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:55:33[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:55:44[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:55:44[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 237 |   10.3s | Loss -0.1323 | Entropy 0.0852 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 3234 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:55:44[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:55:54[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:55:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 238 |   10.1s | Loss 0.4949 | Entropy 0.0504 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3272 tokens/s | MFU 13.2% | MFU 6DN 19.5% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:55:54[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:56:04[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.3s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:56:04[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 239 |   10.2s | Loss -0.1145 | Entropy 0.1158 | Mismatch KL 0.0006 | LR 1.00e-05 | Throughput 2867 tokens/s | MFU 11.6% | MFU 6DN 17.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:56:04[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:56:14[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:56:14[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 240 |   10.4s | Loss 0.7560 | Entropy 0.0965 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3024 tokens/s | MFU 12.2% | MFU 6DN 18.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:56:14[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:56:25[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:56:25[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 241 |   10.4s | Loss -0.5472 | Entropy 0.0565 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3220 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:56:25[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:56:35[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:56:35[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 242 |   10.1s | Loss -0.3437 | Entropy 0.0316 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3217 tokens/s | MFU 13.0% | MFU 6DN 19.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:56:35[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:56:45[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:56:45[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 243 |   10.1s | Loss 0.0522 | Entropy 0.0509 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3198 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:56:45[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:56:55[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:56:55[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 244 |   10.2s | Loss -0.0661 | Entropy 0.0430 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3116 tokens/s | MFU 12.6% | MFU 6DN 18.6% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:56:55[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:57:05[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:57:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 245 |   10.2s | Loss -0.5837 | Entropy 0.0431 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3233 tokens/s | MFU 13.0% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:57:05[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:57:15[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:57:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 246 |   10.1s | Loss -0.0124 | Entropy 0.0272 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3210 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:57:15[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:57:26[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:57:26[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 247 |   10.1s | Loss -0.2125 | Entropy 0.0494 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3058 tokens/s | MFU 12.3% | MFU 6DN 18.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:57:26[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:57:36[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.9s for a batch, at least as long as its 3.7s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:57:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 248 |   10.6s | Loss 0.4242 | Entropy 0.0504 | Mismatch KL 0.0001 | LR 1.00e-05 | Throughput 3049 tokens/s | MFU 12.3% | MFU 6DN 18.2% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:57:36[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:57:47[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:57:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 249 |   10.6s | Loss -0.2187 | Entropy 0.0510 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 2967 tokens/s | MFU 12.0% | MFU 6DN 17.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:57:47[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:57:57[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.2s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:57:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 250 |   10.0s | Loss 0.2943 | Entropy 0.0922 | Mismatch KL 0.0018 | LR 1.00e-05 | Throughput 3008 tokens/s | MFU 12.1% | MFU 6DN 17.9% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:57:57[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:58:07[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.8s for a batch, at least as long as its 3.5s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:58:07[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 251 |   10.3s | Loss 0.5668 | Entropy 0.0721 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3242 tokens/s | MFU 13.1% | MFU 6DN 19.3% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:58:07[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:58:18[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:58:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 252 |   10.4s | Loss 0.3826 | Entropy 0.0243 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 2919 tokens/s | MFU 11.8% | MFU 6DN 17.4% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:58:18[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:58:28[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.7s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:58:28[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 253 |   10.3s | Loss 0.4398 | Entropy 0.0805 | Mismatch KL 0.0130 | LR 1.00e-05 | Throughput 3198 tokens/s | MFU 12.9% | MFU 6DN 19.1% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:58:28[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:58:38[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.4s for a batch, at least as long as its 3.9s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:58:38[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 254 |   10.3s | Loss -0.2364 | Entropy 0.0542 | Mismatch KL 0.0003 | LR 1.00e-05 | Throughput 2853 tokens/s | MFU 11.5% | MFU 6DN 17.0% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:58:38[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:58:49[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.6s for a batch, at least as long as its 3.6s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:58:49[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 255 |   10.2s | Loss -0.2215 | Entropy 0.0648 | Mismatch KL 0.0033 | LR 1.00e-05 | Throughput 3141 tokens/s | MFU 12.7% | MFU 6DN 18.7% | Peak Mem. 18.5 GiB (allocated 18.4)[0m[0m
+[2m02:58:49[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:58:59[0m [33m[1mWARNING[0m [33m[1m[22mTrainer waited 6.5s for a batch, at least as long as its 3.8s active step time. Train-inference compute is imbalanced; add more inference nodes.[0m[0m
+[2m02:58:59[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 256 |   10.3s | Loss -0.0848 | Entropy 0.0462 | Mismatch KL 0.0000 | LR 1.00e-05 | Throughput 3037 tokens/s | MFU 12.3% | MFU 6DN 18.1% | Peak Mem. 18.5 GiB (allocated 18.5)[0m[0m
+[2m02:58:59[0m [33m[1mWARNING[0m [33m[1m[22mDropping 2 non-finite value(s) from metrics.jsonl: critic/ratio_skipped/std, loss/std[0m[0m
+[2m02:58:59[0m [1m   INFO[0m [1m[22mPeak memory: 18.5 GiB[0m[0m
+[2m02:58:59[0m [32m[1mSUCCESS[0m [32m[1m[22mRL trainer finished at step 256[0m[0m
+[2m02:58:59[0m [1m   INFO[0m [1m[22mFinalized metrics at /data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261216T092408Z-8a9029ce73/rd_ppo_trl_s2/rd-triviaqa--qwen2.5-3b-instruct--b40a753e/monitors/file/metrics.jsonl[0m[0m
