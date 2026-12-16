@@ -542,3 +542,4 @@
 | 2026-12-16 | rlcr-rarefact | run-20261215T151125Z-bb321e24b3 | elbow: G0 continued from step300 to 600 (seed 1, fresh questions) | ok | — |
 | 2026-12-16 | rlcr-lrdecay-B | run-20261216T021604Z-0f39453a67 | [beast] dev eval (rerun: RLCR_DATA was unset) of the lr/5 continuation fbe78b0852 and constant-lr control f73b2eb137, steps 650..900 | ok | — |
 | 2026-12-16 | rlcr-rarefact | run-20261215T151241Z-8c0c69ca70 | elbow: G0 on 200 fixed questions, 200 steps (~16 epochs), dev every 25 | preempted | — |
+| 2026-12-16 | rlcr-rd-ppo | run-20261215T151242Z-59d3cb672e | prime-rl PPO port, TRL-matched + RD leading pads: smoke (retry: answer rep penalty dropped) | ok | — |

@@ -1,0 +1,90 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "STAGES=rd_ppo_trl",
+    "POST=model_3b",
+    "/bin/bash",
+    "scripts/smoke_all.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "prime-rl PPO port, TRL-matched + RD leading pads: smoke (retry: answer rep penalty dropped)",
+  "ended_at": "2026-12-16T09:23:46+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 5623,
+      "run_id": "run-20261215T151242Z-59d3cb672e",
+      "timestamp": "2026-12-15T15:12:42+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5642,
+      "run_id": "run-20261215T151242Z-59d3cb672e",
+      "timestamp": "2026-12-16T09:09:04+00:00"
+    },
+    {
+      "details_json": "{\"mode\": \"requeue\", \"reason\": \"queued run-20261216T090957Z-312def5e9b\", \"uid\": 1000}",
+      "event": "preemption_requested",
+      "id": 5644,
+      "run_id": "run-20261215T151242Z-59d3cb672e",
+      "timestamp": "2026-12-16T09:09:58+00:00"
+    },
+    {
+      "details_json": "{\"requeues\": 1, \"unit\": \"gpuq-run-20261215T151242Z-59d3cb672e-r1.service\"}",
+      "event": "requeued",
+      "id": 5645,
+      "run_id": "run-20261215T151242Z-59d3cb672e",
+      "timestamp": "2026-12-16T09:09:59+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5651,
+      "run_id": "run-20261215T151242Z-59d3cb672e",
+      "timestamp": "2026-12-16T09:21:44+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 5652,
+      "run_id": "run-20261215T151242Z-59d3cb672e",
+      "timestamp": "2026-12-16T09:23:46+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-16T09:33:44+00:00",
+  "expected_seconds": 720.0,
+  "experiment_id": "rlcr-rd-ppo",
+  "heartbeat_at": "2026-12-16T09:23:45+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261215T151135Z-15e21d6e2e",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "893ed161eeaa5f48753889f3cd1403848665f2e8",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 1,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-ppo/run-20261215T151242Z-59d3cb672e",
+  "run_id": "run-20261215T151242Z-59d3cb672e",
+  "seq": 1719,
+  "service_result": "success",
+  "started_at": "2026-12-16T09:21:44+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-15T15:12:42+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261215T151242Z-59d3cb672e-r1.service",
+  "username": "rrenaud"
+}
