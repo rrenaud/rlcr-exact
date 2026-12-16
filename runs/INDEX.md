@@ -545,3 +545,5 @@
 | 2026-12-16 | rlcr-rd-ppo | run-20261215T151242Z-59d3cb672e | prime-rl PPO port, TRL-matched + RD leading pads: smoke (retry: answer rep penalty dropped) | ok | — |
 | 2026-12-16 | rlcr-rd-match | run-20261216T092408Z-c63d8f1465 | rd_ppo_trl: PPO port matched to TRL 0.8.6 step (minibatches 4x2, minibatch ratio skip, no dropout, RD samplers, RD leading pads), Qwen2.5-3B; smoke + stall watchdog | ok | — |
 | 2026-12-16 | rlcr-rd-match | run-20261216T092408Z-8a9029ce73 | rd_ppo_trl_s2: PPO port matched to TRL 0.8.6 step (minibatches 4x2, minibatch ratio skip, no dropout, RD samplers, RD leading pads), Qwen2.5-3B; smoke + stall watchdog | ok | — |
+| 2026-12-16 | rlcr-rd-match | run-20261216T092408Z-17ca0b48bd | rd_ppo_trl_s3: PPO port matched to TRL 0.8.6 step (minibatches 4x2, minibatch ratio skip, no dropout, RD samplers, RD leading pads), Qwen2.5-3B; smoke + stall watchdog | ok | — |
+| 2026-12-16 | rlcr-rd-match | run-20261216T114841Z-ffb4166b5d | held-out eval (step 256) of rd_ppo_trl seeds 1-3 (PPO port matched to TRL step + RD pads): 512 patch eval questions x 4, RD protocol | ok | — |
