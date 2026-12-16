@@ -543,3 +543,4 @@
 | 2026-12-16 | rlcr-lrdecay-B | run-20261216T021604Z-0f39453a67 | [beast] dev eval (rerun: RLCR_DATA was unset) of the lr/5 continuation fbe78b0852 and constant-lr control f73b2eb137, steps 650..900 | ok | — |
 | 2026-12-16 | rlcr-rarefact | run-20261215T151241Z-8c0c69ca70 | elbow: G0 on 200 fixed questions, 200 steps (~16 epochs), dev every 25 | preempted | — |
 | 2026-12-16 | rlcr-rd-ppo | run-20261215T151242Z-59d3cb672e | prime-rl PPO port, TRL-matched + RD leading pads: smoke (retry: answer rep penalty dropped) | ok | — |
+| 2026-12-16 | rlcr-rd-match | run-20261216T092408Z-c63d8f1465 | rd_ppo_trl: PPO port matched to TRL 0.8.6 step (minibatches 4x2, minibatch ratio skip, no dropout, RD samplers, RD leading pads), Qwen2.5-3B; smoke + stall watchdog | ok | — |
