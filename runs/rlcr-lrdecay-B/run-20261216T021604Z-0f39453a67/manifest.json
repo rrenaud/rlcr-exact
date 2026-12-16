@@ -1,0 +1,72 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "RLCR_DATA=/home/rrenaud/prune-data/gpuq-runs/rrenaud",
+    "HF_HOME=/home/rrenaud/.cache/huggingface",
+    "HF_HUB_OFFLINE=1",
+    "PYTHONPATH=src",
+    "/bin/bash",
+    "-c",
+    "for r in /home/rrenaud/gpuq-runs/rlcr-lrdecay-B/run-20261213T170449Z-fbe78b0852 /home/rrenaud/gpuq-runs/rlcr-lrdecay-B/run-20261213T170449Z-f73b2eb137; do /home/rrenaud/envs/vllm-rocm/bin/python scripts/prereg_eval.py --split dev --run-dir $r --steps 650,700,750,800,850,900 --model mehuldamani/hotpot-v2-correctness-7b || exit 1; done"
+  ],
+  "cwd": "/home/rrenaud/rlcr-continue",
+  "description": "dev eval (rerun: RLCR_DATA was unset) of the lr/5 continuation fbe78b0852 and constant-lr control f73b2eb137, steps 650..900",
+  "ended_at": "2026-12-16T02:55:04+00:00",
+  "events": [
+    {
+      "details_json": "{\"priority\": \"low\"}",
+      "event": "submitted",
+      "id": 4844,
+      "run_id": "run-20261216T021604Z-0f39453a67",
+      "timestamp": "2026-12-16T02:16:04+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 4845,
+      "run_id": "run-20261216T021604Z-0f39453a67",
+      "timestamp": "2026-12-16T02:16:04+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 4846,
+      "run_id": "run-20261216T021604Z-0f39453a67",
+      "timestamp": "2026-12-16T02:55:04+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-16T03:46:04+00:00",
+  "expected_seconds": 5400.0,
+  "experiment_id": "rlcr-lrdecay-B",
+  "heartbeat_at": "2026-12-16T02:55:03+00:00",
+  "host": "beast",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "low",
+  "provenance": {
+    "git_revision_at_start": "30c49951130ebbd11c34bfed2afc297b5192f60c",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel3+",
+    "resource_environment": {
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "worker_python": "3.14.7 (main, Sep 13 2026, 08:30:29) [GCC 16.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/home/rrenaud/gpuq-runs/rlcr-lrdecay-B/run-20261216T021604Z-0f39453a67",
+  "run_id": "run-20261216T021604Z-0f39453a67",
+  "seq": 1466,
+  "service_result": "success",
+  "started_at": "2026-12-16T02:16:04+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-16T02:16:04+00:00",
+  "uid": 1001,
+  "unit": "gpuq-run-20261216T021604Z-0f39453a67.service",
+  "username": "rrenaud"
+}
