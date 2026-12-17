@@ -1,0 +1,7 @@
+Unused kwargs: ['_load_in_4bit', '_load_in_8bit', 'quant_method']. These kwargs are not used in <class 'transformers.utils.quantization_config.BitsAndBytesConfig'>.
+The model is going to be dequantized in torch.bfloat16 - if you want to upcast it to another dtype, make sure to pass the desired dtype when quantizing the model through `bnb_4bit_quant_type` argument of `BitsAndBytesConfig`
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/home/rrenaud/envs/rd-trl086/lib/python3.11/site-packages/transformers/modeling_utils.py", line 3089, in to
+    raise ValueError(
+ValueError: You cannot cast a bitsandbytes model in a new `dtype`. Make sure to load the model using `from_pretrained` using the desired `dtype` by passing the correct `torch_dtype` argument.
