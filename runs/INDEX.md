@@ -548,3 +548,4 @@
 | 2026-12-16 | rlcr-rd-match | run-20261216T092408Z-17ca0b48bd | rd_ppo_trl_s3: PPO port matched to TRL 0.8.6 step (minibatches 4x2, minibatch ratio skip, no dropout, RD samplers, RD leading pads), Qwen2.5-3B; smoke + stall watchdog | ok | — |
 | 2026-12-16 | rlcr-rd-match | run-20261216T114841Z-ffb4166b5d | held-out eval (step 256) of rd_ppo_trl seeds 1-3 (PPO port matched to TRL step + RD pads): 512 patch eval questions x 4, RD protocol | ok | — |
 | 2026-12-17 | rlcr-rd-match | run-20261217T000849Z-1301e5cef9 | TRL baseline adapters (3 seeds, step 256) under the port's eval: on the dequantized 4-bit base they trained against and on bf16 Qwen2.5-3B-Instruct | failed | — |
+| 2026-12-17 | rlcr-rd-match | run-20261217T001507Z-45d75876e9 | TRL baseline adapters under the port's eval, on the dequantized 4-bit base they trained against (retry, dequant fix) | ok | — |
