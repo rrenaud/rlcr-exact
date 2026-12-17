@@ -1,0 +1,77 @@
+{
+  "archive_path": null,
+  "cancel_requested": 1,
+  "command": [
+    "/usr/bin/env",
+    "STAGE=rd_ppo_trl",
+    "POST=model_3b base_q4",
+    "SKIP_GPU_CHECK=1",
+    "/bin/bash",
+    "scripts/tree_run.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "rd_ppo_trl on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog",
+  "ended_at": "2026-12-17T23:31:30+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 5736,
+      "run_id": "run-20261217T232147Z-c54850058e",
+      "timestamp": "2026-12-17T23:21:47+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5744,
+      "run_id": "run-20261217T232147Z-c54850058e",
+      "timestamp": "2026-12-17T23:22:05+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "cancellation_requested",
+      "id": 5752,
+      "run_id": "run-20261217T232147Z-c54850058e",
+      "timestamp": "2026-12-17T23:31:29+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 130, \"service_result\": \"exit-code\"}",
+      "event": "cancelled",
+      "id": 5753,
+      "run_id": "run-20261217T232147Z-c54850058e",
+      "timestamp": "2026-12-17T23:31:30+00:00"
+    }
+  ],
+  "exit_code": 130,
+  "expected_end": "2026-12-18T00:17:05+00:00",
+  "expected_seconds": 3300.0,
+  "experiment_id": "rlcr-rd-match",
+  "heartbeat_at": "2026-12-17T23:31:28+00:00",
+  "host": "prune",
+  "parent_run_id": null,
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "c689365695c8c9e45bee6a2677392c62d9d6a6f0",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T232147Z-c54850058e",
+  "run_id": "run-20261217T232147Z-c54850058e",
+  "seq": 1751,
+  "service_result": "exit-code",
+  "started_at": "2026-12-17T23:22:05+00:00",
+  "state": "cancelled",
+  "submitted_at": "2026-12-17T23:21:47+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261217T232147Z-c54850058e.service",
+  "username": "rrenaud"
+}

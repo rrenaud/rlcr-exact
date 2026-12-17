@@ -549,3 +549,5 @@
 | 2026-12-16 | rlcr-rd-match | run-20261216T114841Z-ffb4166b5d | held-out eval (step 256) of rd_ppo_trl seeds 1-3 (PPO port matched to TRL step + RD pads): 512 patch eval questions x 4, RD protocol | ok | — |
 | 2026-12-17 | rlcr-rd-match | run-20261217T000849Z-1301e5cef9 | TRL baseline adapters (3 seeds, step 256) under the port's eval: on the dequantized 4-bit base they trained against and on bf16 Qwen2.5-3B-Instruct | failed | — |
 | 2026-12-17 | rlcr-rd-match | run-20261217T001507Z-45d75876e9 | TRL baseline adapters under the port's eval, on the dequantized 4-bit base they trained against (retry, dequant fix) | ok | — |
+| 2026-12-17 | rlcr-rd-match | run-20261217T232124Z-60cf983af7 | dequantize RD 4-bit training base to bf16 for the port | ok | — |
+| 2026-12-17 | rlcr-rd-match | run-20261217T232147Z-c54850058e | rd_ppo_trl on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog | cancelled | — |

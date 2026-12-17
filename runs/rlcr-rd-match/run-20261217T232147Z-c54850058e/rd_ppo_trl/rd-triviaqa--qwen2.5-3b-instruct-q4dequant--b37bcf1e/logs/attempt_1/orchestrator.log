@@ -1,0 +1,366 @@
+W1217 15:24:52.571000 1927433 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 15:24:52.572000 1927433 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 15:24:52.573000 1927433 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 15:24:52.930000 1927433 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 15:24:52.981000 1927433 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[2m15:25:03[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m15:25:03[0m [1m   INFO[0m [1m[22mInitializing policy inference pool (name='/home/rrenaud/models/qwen2.5-3b-instruct-q4dequant' trust_remote_code=False client=PolicyClientConfig(base_url='http://localhost:8000/v1', api_key_var='VLLM_API_KEY', headers={}, headers_from_env={}, timeout=ClientTimeoutConfig(connect=30.0, read=None, write=None, pool=None), wait_for_ready_timeout=3600, skip_model_check=False, admin_base_url=['http://localhost:8100/v1'], admin_token_var='PRIME_RL_ADMIN_TOKEN', dynamo=None))[0m[0m
+[2m15:25:03[0m [1m   INFO[0m [1m[22mInitializing monitors (file)[0m[0m
+[2m15:25:03[0m [1m   INFO[0m [1m[22mInitializing file monitor (path=PosixPath('metrics.jsonl') chunk_bytes=5368709120 compress=True float_decimals=4 live=True trace_sample=1.0)[0m[0m
+[2m15:25:03[0m [1m   INFO[0m [1m[22mLogging metrics and episodes to the local filesystem (/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T232147Z-c54850058e/rd_ppo_trl/rd-triviaqa--qwen2.5-3b-instruct-q4dequant--b37bcf1e)[0m[0m
+[2m15:25:03[0m [1m   INFO[0m [1m[22mInitializing rlcr algorithm for rd-triviaqa[0m[0m
+[2m15:25:04[0m [1m   INFO[0m [1m[22mStarting from scratch[0m[0m
+[2m15:25:04[0m [1m   INFO[0m [1m[22mInitializing batch sender (host='localhost' port=5555 retain=False)[0m[0m
+[2m15:25:04[0m [1m   INFO[0m [1m[22mLoading train environments (rd-triviaqa)[0m[0m
+Using the latest cached version of the dataset since mandarjoshi/trivia_qa couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'unfiltered.nocontext' at /scratch/hf/datasets/mandarjoshi___trivia_qa/unfiltered.nocontext/0.0.0/0f7faf33a3908546c6fd5b73a660e0f8ff173c2f (last modified on Mon Dec  7 14:49:55 2026).
+[2m15:25:06[0m [1m   INFO[0m [1m[22mEnv rd-triviaqa ready in 1.8s (num_tasks=1024)[0m[0m
+[2m15:25:06[0m [32m[1mSUCCESS[0m [32m[1m[22mTrain environments ready in 2.1s[0m[0m
+[2m15:25:06[0m [1m   INFO[0m [1m[22mWaiting for policy inference pool to be ready[0m[0m
+[2m15:25:36[0m [1m   INFO[0m [1m[22mWaiting for inference server at http://localhost:8000 to start up (30s elapsed)[0m[0m
+[2m15:26:06[0m [1m   INFO[0m [1m[22mWaiting for inference server at http://localhost:8000 to start up (60s elapsed)[0m[0m
+[2m15:26:27[0m [32m[1mSUCCESS[0m [32m[1m[22mPolicy inference pool ready after 1m 21s[0m[0m
+[2m15:26:27[0m [1m   INFO[0m [1m[22mInitializing weight broadcast (timeout=3600 type='filesystem' keep_interval=50)[0m[0m
+[2m15:26:27[0m [1m   INFO[0m [1m[22mCollecting inference metrics from server0=http://localhost:8100[0m[0m
+[2m15:26:27[0m [1m   INFO[0m [1m[22mDerived initial max inflight 17 - 69.6K KV cache tokens / 4.1K tokens per episode[0m[0m
+[2m15:26:27[0m [1m   INFO[0m [1m[22mSyncing inference to the trainer's startup broadcast (v0)[0m[0m
+[2m15:26:28[0m [1m   INFO[0m [1m[22mStarting orchestrator loop (max_steps=256)[0m[0m
+[2m15:26:29[0m [1m   INFO[0m [1m[22mFroze 1,341,652 startup objects; full garbage collection every 50 steps[0m[0m
+[2m15:26:39[0m [1m   INFO[0m [1m[22mStep 1 collecting for 1m 35s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:26:42[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 1 |   13.4s | Reward -4.3772 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:26:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:45[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:26:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:46[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:47[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:47[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:47[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=15, cancelled=1[0m[0m
+[2m15:26:47[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v1 (strict_staleness)[0m[0m
+[2m15:26:49[0m [1m   INFO[0m [1m[22mStep 2 collecting for 6.6s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:26:51[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 18/26 episodes (69.2%): stale=15, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:26:51[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 2 |    8.8s | Reward 5.4161 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:26:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:54[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:54[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:55[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:26:56[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:26:56[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v2 (strict_staleness)[0m[0m
+[2m15:26:59[0m [1m   INFO[0m [1m[22mStep 3 collecting for 7.9s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:27:05[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 10/18 episodes (55.6%): stale=8, errored=0, cancelled=2, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:27:05[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 3 |   14.2s | Reward -7.5025 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:27:06[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:07[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:08[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:08[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:09[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:09[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:09[0m [1m   INFO[0m [1m[22mStep 4 collecting for 3.6s | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m15:27:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:10[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:27:11[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:12[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v3 (strict_staleness)[0m[0m
+[2m15:27:19[0m [1m   INFO[0m [1m[22mStep 4 collecting for 13.6s | Train batch 5/8 (62.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m15:27:21[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 11/19 episodes (57.9%): stale=9, errored=0, cancelled=2, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:27:21[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 4 |   15.5s | Reward 0.1028 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:27:21[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:22[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:24[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:24[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:25[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:27:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:28[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:28[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:28[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:29[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=14, cancelled=2[0m[0m
+[2m15:27:29[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v4 (strict_staleness)[0m[0m
+[2m15:27:29[0m [1m   INFO[0m [1m[22mStep 5 collecting for 8.2s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:27:37[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 17/25 episodes (68.0%): stale=14, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:27:37[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 5 |   15.7s | Reward -1.5643 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:27:37[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:39[0m [1m   INFO[0m [1m[22mStep 6 collecting for 2.5s | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m15:27:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:40[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:40[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:41[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:27:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:44[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=13, cancelled=3[0m[0m
+[2m15:27:44[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v5 (strict_staleness)[0m[0m
+[2m15:27:49[0m [1m   INFO[0m [1m[22mStep 6 collecting for 12.5s | Train batch 4/8 (50.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:27:52[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 16/24 episodes (66.7%): stale=13, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:27:52[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 6 |   15.5s | Reward 4.5829 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:27:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:55[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:58[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:27:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:27:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v6 (strict_staleness)[0m[0m
+[2m15:27:59[0m [1m   INFO[0m [1m[22mStep 7 collecting for 7.0s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m15:28:08[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 13/21 episodes (61.9%): stale=10, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:28:08[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 7 |   15.5s | Reward 6.5240 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:28:08[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:09[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:09[0m [1m   INFO[0m [1m[22mStep 8 collecting for 1.6s | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m15:28:09[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:10[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:12[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:12[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:12[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:13[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:13[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:28:13[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:14[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:15[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v7 (strict_staleness)[0m[0m
+[2m15:28:19[0m [1m   INFO[0m [1m[22mStep 8 collecting for 11.6s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:28:23[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 13/21 episodes (61.9%): stale=10, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:28:23[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 8 |   15.9s | Reward -1.6021 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:28:24[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:28[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:28[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:29[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:29[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:28:29[0m [1m   INFO[0m [1m[22mStep 9 collecting for 5.7s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:28:30[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:30[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:31[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:31[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:31[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:32[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=13, cancelled=3[0m[0m
+[2m15:28:32[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v8 (strict_staleness)[0m[0m
+[2m15:28:39[0m [1m   INFO[0m [1m[22mStep 9 collecting for 15.7s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:28:47[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 16/24 episodes (66.7%): stale=13, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:28:47[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 9 |   23.6s | Reward -1.5643 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:28:48[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:48[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:49[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:49[0m [1m   INFO[0m [1m[22mStep 10 collecting for 2.1s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:28:50[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:50[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:50[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:51[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:52[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:28:52[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:53[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:54[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:54[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:55[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:55[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:55[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m15:28:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:57[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:28:58[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 24 finalized units (3 zero-output batch equivalents), by drop reason: stale=24[0m[0m
+[2m15:28:59[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 4 train episodes dispatched before policy v9 (strict_staleness)[0m[0m
+[2m15:28:59[0m [1m   INFO[0m [1m[22mStep 10 collecting for 12.1s | Train batch 0/8 (0.0%); 0 inflight episodes (train=0, eval=0)[0m[0m
+[2m15:29:09[0m [1m   INFO[0m [1m[22mStep 10 collecting for 22.1s | Train batch 3/8 (37.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m15:29:12[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 28/36 episodes (77.8%): stale=24, errored=0, cancelled=4, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:29:12[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 10 |   25.4s | Reward -1.5643 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:29:13[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:14[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:14[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:15[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:18[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:18[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:29:18[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:18[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:19[0m [1m   INFO[0m [1m[22mStep 11 collecting for 6.7s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:29:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:20[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:20[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:21[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:21[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:21[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=15, cancelled=1[0m[0m
+[2m15:29:21[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v10 (strict_staleness)[0m[0m
+[2m15:29:29[0m [1m   INFO[0m [1m[22mStep 11 collecting for 16.7s | Train batch 3/8 (37.5%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m15:29:33[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 18/26 episodes (69.2%): stale=15, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:29:33[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 11 |   20.7s | Reward -4.6897 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:29:34[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:35[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:37[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:37[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:39[0m [1m   INFO[0m [1m[22mStep 12 collecting for 6.0s | Train batch 0/8 (0.0%); 2 inflight episodes (train=2, eval=0)[0m[0m
+[2m15:29:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:41[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:29:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:44[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 2 train episodes dispatched before policy v11 (strict_staleness)[0m[0m
+[2m15:29:49[0m [1m   INFO[0m [1m[22mStep 12 collecting for 16.0s | Train batch 3/8 (37.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:29:54[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 13/21 episodes (61.9%): stale=11, errored=0, cancelled=2, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:29:54[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 12 |   20.8s | Reward -4.3772 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:29:54[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:56[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:57[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:57[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:59[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:29:59[0m [1m   INFO[0m [1m[22mStep 13 collecting for 5.2s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:29:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:29:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:00[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:01[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:01[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:02[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m15:30:03[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:03[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:05[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 24 finalized units (3 zero-output batch equivalents), by drop reason: stale=21, cancelled=3[0m[0m
+[2m15:30:05[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 4 train episodes dispatched before policy v12 (strict_staleness)[0m[0m
+[2m15:30:09[0m [1m   INFO[0m [1m[22mStep 13 collecting for 15.2s | Train batch 2/8 (25.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:30:15[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 25/33 episodes (75.8%): stale=21, errored=0, cancelled=4, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:30:15[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 13 |   20.6s | Reward -1.5643 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:30:16[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:17[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:18[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:19[0m [1m   INFO[0m [1m[22mStep 14 collecting for 4.6s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:30:20[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:20[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:20[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:30:21[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:21[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:22[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:22[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:24[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:24[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:24[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:24[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m15:30:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:26[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v13 (strict_staleness)[0m[0m
+[2m15:30:29[0m [1m   INFO[0m [1m[22mStep 14 collecting for 14.6s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:30:36[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 21/29 episodes (72.4%): stale=18, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:30:36[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 14 |   21.3s | Reward -6.8768 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:30:37[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:38[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:39[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:39[0m [1m   INFO[0m [1m[22mStep 15 collecting for 3.3s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:30:40[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:40[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:41[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:41[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:30:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:42[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:43[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:44[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:45[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m15:30:45[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:46[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v14 (strict_staleness)[0m[0m
+[2m15:30:49[0m [1m   INFO[0m [1m[22mStep 15 collecting for 13.3s | Train batch 1/8 (12.5%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:30:57[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 20/28 episodes (71.4%): stale=17, errored=0, cancelled=3, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:30:57[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 15 |   21.0s | Reward -4.6897 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:30:58[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:30:59[0m [1m   INFO[0m [1m[22mStep 16 collecting for 2.3s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:30:59[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:01[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:01[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:01[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:02[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:02[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:31:03[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:03[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:04[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:05[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:05[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:06[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:06[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m15:31:06[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:07[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 4 train episodes dispatched before policy v15 (strict_staleness)[0m[0m
+[2m15:31:09[0m [1m   INFO[0m [1m[22mStep 16 collecting for 12.3s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
+[2m15:31:18[0m [33m[1mWARNING[0m [33m[1m[22mDiscarded 21/29 episodes (72.4%): stale=17, errored=0, cancelled=4, no_signal=0. Review max_staleness, episode errors, and reward signal.[0m[0m
+[2m15:31:18[0m [32m[1mSUCCESS[0m [32m[1m[22mStep 16 |   20.6s | Reward -1.0429 | Trainable 8/8 (100.0%) | Turns 2.0 | Branches 2.0 | Max Staleness 0 | Truncation 0.0% | Timeout 0.0%[0m[0m
+[2m15:31:18[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:19[0m [1m   INFO[0m [1m[22mStep 17 collecting for 1.7s | Train batch 0/8 (0.0%); 3 inflight episodes (train=3, eval=0)[0m[0m
+[2m15:31:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:19[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:20[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:21[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:22[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:22[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:23[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 8 finalized units (1 zero-output batch equivalents), by drop reason: stale=8[0m[0m
+[2m15:31:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:23[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:24[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:25[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:26[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:27[0m [33m[1mWARNING[0m [33m[1m[22mNo admitted train payload after 16 finalized units (2 zero-output batch equivalents), by drop reason: stale=16[0m[0m
+[2m15:31:27[0m [33m[1mWARNING[0m [33m[1m[22mDropped 1 queued traces dispatched past max_staleness=0. Consider increasing it to avoid this.[0m[0m
+[2m15:31:28[0m [33m[1mWARNING[0m [33m[1m[22mCancelled 3 train episodes dispatched before policy v16 (strict_staleness)[0m[0m
+[2m15:31:29[0m [1m   INFO[0m [1m[22mStep 17 collecting for 11.7s | Train batch 0/8 (0.0%); 1 inflight episodes (train=1, eval=0)[0m[0m
