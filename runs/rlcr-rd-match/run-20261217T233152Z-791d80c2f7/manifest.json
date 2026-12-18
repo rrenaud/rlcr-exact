@@ -1,0 +1,70 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "STAGE=rd_ppo_trl_s3",
+    "POST=model_3b base_q4",
+    "SKIP_GPU_CHECK=1",
+    "/bin/bash",
+    "scripts/tree_run.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "rd_ppo_trl_s3 on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog (requeued)",
+  "ended_at": "2026-12-18T02:12:24+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 5757,
+      "run_id": "run-20261217T233152Z-791d80c2f7",
+      "timestamp": "2026-12-17T23:31:53+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5764,
+      "run_id": "run-20261217T233152Z-791d80c2f7",
+      "timestamp": "2026-12-18T01:25:30+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 5766,
+      "run_id": "run-20261217T233152Z-791d80c2f7",
+      "timestamp": "2026-12-18T02:12:24+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-18T02:20:30+00:00",
+  "expected_seconds": 3300.0,
+  "experiment_id": "rlcr-rd-match",
+  "heartbeat_at": "2026-12-18T02:12:21+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261217T232147Z-fe3478526e",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "c689365695c8c9e45bee6a2677392c62d9d6a6f0",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T233152Z-791d80c2f7",
+  "run_id": "run-20261217T233152Z-791d80c2f7",
+  "seq": 1758,
+  "service_result": "success",
+  "started_at": "2026-12-18T01:25:30+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-17T23:31:53+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261217T233152Z-791d80c2f7.service",
+  "username": "rrenaud"
+}
