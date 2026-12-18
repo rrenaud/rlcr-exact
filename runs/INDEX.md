@@ -552,3 +552,4 @@
 | 2026-12-17 | rlcr-rd-match | run-20261217T232124Z-60cf983af7 | dequantize RD 4-bit training base to bf16 for the port | ok | — |
 | 2026-12-17 | rlcr-rd-match | run-20261217T232147Z-c54850058e | rd_ppo_trl on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog | cancelled | — |
 | 2026-12-18 | rlcr-rd-match | run-20261217T233152Z-4b3e691498 | rd_ppo_trl on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog (requeued) | ok | — |
+| 2026-12-18 | rlcr-rd-match | run-20261217T233152Z-531d1e9aa3 | rd_ppo_trl_s2 on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog (requeued) | ok | — |
