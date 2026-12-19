@@ -1,0 +1,15 @@
+torch 2.13.0+rocm10.0.0 hip 7.15.26333 AMD Radeon Pro W7900 capability (11, 0)
+bf16 matmul 34.1 TFLOP/s
+
+### fa2 {}
+flash_attn 2.8.3 triton_amd None
+### fa2 {} rc=1
+
+### fa2 {'FLASH_ATTENTION_TRITON_AMD_ENABLE': 'TRUE'}
+flash_attn 2.8.3 triton_amd TRUE
+FA2 varlen fwd rel err 1.80e-03; bwd dq 2.86e-03 dk 2.85e-03 dv 1.96e-03
+FA2 OK
+### fa2 {'FLASH_ATTENTION_TRITON_AMD_ENABLE': 'TRUE'} rc=0
+
+### vllm {}
+### vllm {} rc=1

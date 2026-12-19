@@ -1,0 +1,35 @@
+[2m02:18:35[0m [1m   INFO[0m [1m[22mStarting RL run[0m[0m
+[2m02:18:35[0m [1m   INFO[0m [1m[22mTraining from scratch, cleaning any stale rollouts and broadcasts[0m[0m
+[2m02:18:35[0m [1m   INFO[0m [1m[22mPre-downloading model Qwen/Qwen2.5-1.5B-Instruct[0m[0m
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 10 files:  70%|███████   | 7/10 [00:00<00:00, 68.61it/s]
+Fetching 10 files:  90%|█████████ | 9/10 [00:19<00:00, 68.61it/s]
+Fetching 10 files: 100%|██████████| 10/10 [00:27<00:00,  3.43s/it]
+Fetching 10 files: 100%|██████████| 10/10 [00:27<00:00,  2.72s/it]
+[2m02:19:03[0m [1m   INFO[0m [1m[22mConfigs:
+  Command:          /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/command.txt
+  Launch TOML:      /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/rl.toml
+  rl:               /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/resolved/rl.json
+  trainer:          /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/resolved/trainer.json
+  orchestrator:     /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/resolved/orchestrator.json
+  engine:           /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/resolved/engine.json
+  router:           /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/resolved/router.json
+  envs:             /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/resolved/envs/*/*.json
+   calib-qa:        /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/configs/attempt_1/resolved/envs/train/calib-qa.json[0m[0m
+[2m02:19:03[0m [1m   INFO[0m [1m[22mLogs:
+  Trainer:          tail -F /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/logs/attempt_1/trainer.log
+   All ranks:       tail -F /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/logs/attempt_1/trainer/torchrun/*/*/*/*.log
+  Orchestrator:     tail -F /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/logs/attempt_1/orchestrator.log
+  Inference:        tail -F /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/logs/attempt_1/inference.log
+  Envs:             tail -F /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/logs/attempt_1/envs/*/*.log
+   calib-qa:        tail -F /home/rrenaud/gpuq-runs/prime-rl-rocm/run-20261219T065627Z-7e6ecc97b2/sampled/calib-qa--qwen2.5-1.5b-instruct--215647cb/logs/attempt_1/envs/train/calib-qa.log[0m[0m
+[2m02:19:03[0m [1m   INFO[0m [1m[22mUsing local->physical GPU mapping: {0: 0, 1: 0}[0m[0m
+[2m02:19:03[0m [1m   INFO[0m [1m[22mStarting inference on GPU(s) 0[0m[0m
+[2m02:19:03[0m [1m   INFO[0m [1m[22mStarting calib-qa env worker pool[0m[0m
+[2m02:19:03[0m [1m   INFO[0m [1m[22mStarting orchestrator[0m[0m
+[2m02:19:03[0m [1m   INFO[0m [1m[22mStarting trainer on GPU(s) 0[0m[0m
+[2m02:19:03[0m [32m[1mSUCCESS[0m [32m[1m[22mLauncher complete[0m[0m
+[2m02:19:10[0m [31m[1m  ERROR[0m [31m[1m[22mError: Inference failed with exit code 1[0m[0m
+[2m02:19:10[0m [31m[1m  ERROR[0m [31m[1m[22mTerminating all processes...[0m[0m

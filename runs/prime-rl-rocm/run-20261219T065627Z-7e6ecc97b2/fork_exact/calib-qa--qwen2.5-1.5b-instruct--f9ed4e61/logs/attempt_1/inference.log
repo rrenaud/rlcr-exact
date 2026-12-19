@@ -1,0 +1,32 @@
+[2m02:19:23[0m [1m   INFO[0m [1m[22mStarting inference on http://0.0.0.0:8100/v1
+[0m[0m
+Failed to load /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/torchao/_C_cutlass_90a.abi3.so: Could not load this library: /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/torchao/_C_cutlass_90a.abi3.so
+Failed to load /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so: Could not load this library: /home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so
+W1219 02:19:26.457000 381198 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1219 02:19:26.471000 381198 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Patched Scheduler._update_from_kv_xfer_finished to tolerate freed (aborted) KV-transfer reqs.
+Traceback (most recent call last):
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/bin/engine", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/components/engine.py", line 87, in main
+    engine(cli(EngineConfig))
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/components/engine.py", line 77, in engine
+    server(config)
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/inference/vllm/server.py", line 276, in server
+    parser = make_arg_parser(parser)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/vllm/entrypoints/common/cli_args.py", line 484, in make_arg_parser
+    parser = AsyncEngineArgs.add_cli_args(parser)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/vllm/engine/arg_utils.py", line 3293, in add_cli_args
+    load_general_plugins()
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/vllm/plugins/__init__.py", line 90, in load_general_plugins
+    func()
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/inference/patches.py", line 51, in apply_shared_vllm_patches
+    monkey_patch_flashinfer_fp8_ds_mla_draft()
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/src/prime_rl/inference/patches.py", line 547, in monkey_patch_flashinfer_fp8_ds_mla_draft
+    from vllm.v1.attention.backends.flashinfer import FlashInferBackend
+  File "/home/rrenaud/projects/prime-rl-rlcr/ext/prime-rl/.venv-rocm/lib/python3.12/site-packages/vllm/v1/attention/backends/flashinfer.py", line 12, in <module>
+    from flashinfer import (
+ModuleNotFoundError: No module named 'flashinfer'
