@@ -554,3 +554,4 @@
 | 2026-12-18 | rlcr-rd-match | run-20261217T233152Z-4b3e691498 | rd_ppo_trl on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog (requeued) | ok | — |
 | 2026-12-18 | rlcr-rd-match | run-20261217T233152Z-531d1e9aa3 | rd_ppo_trl_s2 on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog (requeued) | ok | — |
 | 2026-12-18 | rlcr-rd-match | run-20261217T233152Z-791d80c2f7 | rd_ppo_trl_s3 on RD's dequantized 4-bit base (base_q4): does the one-in-three collapse go away? smoke + stall watchdog (requeued) | ok | — |
+| 2026-12-19 | rlcr-rd-match | run-20261219T070628Z-aaf3ac7b9b | held-out eval (step 256) of rd_ppo_trl seeds 1-3 trained on RD's dequantized 4-bit base, scored on that base | ok | — |

@@ -1,0 +1,74 @@
+{
+ "labels": {
+  "est": "ppo_trl_q4_s2",
+  "step": "256",
+  "setting": "rd_match"
+ },
+ "meta": {
+  "model": "/home/rrenaud/models/qwen2.5-3b-instruct-q4dequant",
+  "adapter": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T233152Z-531d1e9aa3/rd_ppo_trl_s2/rd-triviaqa--qwen2.5-3b-instruct-q4dequant--57231fd1/broadcasts/step_256",
+  "taskset": "rd-triviaqa",
+  "taskset_kwargs": {
+   "split": "validation",
+   "question_ids_path": "/home/rrenaud/projects/prime-rl-rlcr/data/rd_minimal_diff_ids.json",
+   "question_ids_key": "validation"
+  },
+  "n_questions": 512,
+  "n": 4,
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "max_tokens": 1024,
+  "seed": 0,
+  "mock": false,
+  "out": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261219T070628Z-aaf3ac7b9b/evals/ppo_trl_q4_s2_s256.jsonl",
+  "generate_seconds": 42.6,
+  "argv": [
+   "--adapter",
+   "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T233152Z-531d1e9aa3/rd_ppo_trl_s2/rd-triviaqa--qwen2.5-3b-instruct-q4dequant--57231fd1/broadcasts/step_256",
+   "--taskset",
+   "rd-triviaqa",
+   "--taskset-kwargs",
+   "{\"split\": \"validation\", \"question_ids_path\": \"/home/rrenaud/projects/prime-rl-rlcr/data/rd_minimal_diff_ids.json\", \"question_ids_key\": \"validation\"}",
+   "--limit",
+   "1000",
+   "--n",
+   "4",
+   "--temperature",
+   "0.6",
+   "--top-p",
+   "0.9",
+   "--bins",
+   "11",
+   "--label",
+   "est=ppo_trl_q4_s2,step=256,setting=rd_match",
+   "--out",
+   "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261219T070628Z-aaf3ac7b9b/evals/ppo_trl_q4_s2_s256.jsonl"
+  ]
+ },
+ "metrics": {
+  "n": 2048,
+  "n_calib": 1969,
+  "accuracy": 0.2587890625,
+  "format_rate": 0.96142578125,
+  "brier": 0.1976688674454037,
+  "log_loss": 0.5847439464807425,
+  "ece": 0.030827831386490534,
+  "ece_adaptive": 0.07267648552564752,
+  "auroc": 0.5,
+  "mean_confidence": 0.29999999999999993,
+  "overconfidence": 0.030827831386490534,
+  "accuracy_calib": 0.2691721686135094,
+  "reliability": [
+   {
+    "bin": 3,
+    "lo": 0.2727272727272727,
+    "hi": 0.36363636363636365,
+    "count": 1969,
+    "confidence": 0.29999999999999993,
+    "accuracy": 0.2691721686135094
+   }
+  ],
+  "reward": 7.478617377441909,
+  "truncated_rate": 0.0
+ }
+}

@@ -1,0 +1,70 @@
+{
+  "archive_path": null,
+  "cancel_requested": 0,
+  "command": [
+    "/usr/bin/env",
+    "SPECS=est=ppo_trl_q4:/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T233152Z-4b3e691498/rd_ppo_trl est=ppo_trl_q4_s2:/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T233152Z-531d1e9aa3/rd_ppo_trl_s2 est=ppo_trl_q4_s3:/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261217T233152Z-791d80c2f7/rd_ppo_trl_s3",
+    "BASE_MODEL=/home/rrenaud/models/qwen2.5-3b-instruct-q4dequant",
+    "DIFF=",
+    "/bin/bash",
+    "scripts/rd_ablation_eval.sh"
+  ],
+  "cwd": "/home/rrenaud/projects/prime-rl-rlcr",
+  "description": "held-out eval (step 256) of rd_ppo_trl seeds 1-3 trained on RD's dequantized 4-bit base, scored on that base",
+  "ended_at": "2026-12-19T07:59:04+00:00",
+  "events": [
+    {
+      "details_json": "{}",
+      "event": "submitted",
+      "id": 5833,
+      "run_id": "run-20261219T070628Z-aaf3ac7b9b",
+      "timestamp": "2026-12-19T07:06:28+00:00"
+    },
+    {
+      "details_json": "{}",
+      "event": "started",
+      "id": 5842,
+      "run_id": "run-20261219T070628Z-aaf3ac7b9b",
+      "timestamp": "2026-12-19T07:55:55+00:00"
+    },
+    {
+      "details_json": "{\"exit_code\": 0, \"service_result\": \"success\"}",
+      "event": "completed",
+      "id": 5843,
+      "run_id": "run-20261219T070628Z-aaf3ac7b9b",
+      "timestamp": "2026-12-19T07:59:04+00:00"
+    }
+  ],
+  "exit_code": 0,
+  "expected_end": "2026-12-19T08:35:55+00:00",
+  "expected_seconds": 2400.0,
+  "experiment_id": "rlcr-rd-match",
+  "heartbeat_at": "2026-12-19T07:59:02+00:00",
+  "host": "prune",
+  "parent_run_id": "run-20261219T063428Z-435cf74c8f",
+  "pinned": 0,
+  "preempt_grace_seconds": 900.0,
+  "preempt_requested": 0,
+  "preempt_signal": "SIGUSR1",
+  "priority": "normal",
+  "provenance": {
+    "git_revision_at_start": "6c0382dcbcfbafdd7744c34c3513432d6376e58d",
+    "kernel": "7.3.0-rc2-knlp-dmabuf-74-nfs-asyncrel+",
+    "resource_environment": {
+      "CUDA_VISIBLE_DEVICES": "GPU-c758e32a-603a-ca7d-be55-092bfc96fc25"
+    },
+    "worker_python": "3.14.6 (main, Jun 10 2026, 18:54:31) [GCC 15.2.0]"
+  },
+  "requeues": 0,
+  "resource": "gpu",
+  "run_dir": "/data/gpuq-runs/rrenaud/rlcr-rd-match/run-20261219T070628Z-aaf3ac7b9b",
+  "run_id": "run-20261219T070628Z-aaf3ac7b9b",
+  "seq": 1780,
+  "service_result": "success",
+  "started_at": "2026-12-19T07:55:55+00:00",
+  "state": "completed",
+  "submitted_at": "2026-12-19T07:06:28+00:00",
+  "uid": 1002,
+  "unit": "gpuq-run-20261219T070628Z-aaf3ac7b9b.service",
+  "username": "rrenaud"
+}
